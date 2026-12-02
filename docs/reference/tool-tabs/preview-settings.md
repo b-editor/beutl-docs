@@ -126,7 +126,7 @@ The comparison affects only the preview: the effect stays on in the project and 
 
 ## Show the preview in another window {/* #show-the-preview-in-another-window */}
 
-The display button on the preview (**Show Preview in Another Window**) opens the preview's output in its own window, for example on a second monitor. The window shares the editor's playback, audio, and position, and leaves out selection boundaries, onion skin, and 3D editing handles. It keeps the HDR and tone-mapping settings.
+The display button on the preview (**Show Preview in Another Window**) opens the preview's output in its own window, for example on a second monitor. The window shares the editor's playback, audio, and position, and leaves out the editing handles, the onion skin, and the 3D editing handles. It keeps the HDR and tone-mapping settings.
 
 - **Open in a Window** opens it on the editor's display.
 - **Full Screen: *display* (*width* × *height*)** opens it full screen on that display. Each connected display is listed.

@@ -35,7 +35,7 @@ There are two ways to open this tab.
 
 Right-clicking on an empty area of the graph panel shows the following items.
 
-- **Add Node**: Lists the registered nodes in category submenus. The selected node is placed at the click position.
+- **Add Node**: Lists the registered nodes in the submenus **Input & Output**, **Drawing**, **Geometry**, **AI Generation**, **Groups**, **Filter Effect** (sorted into the library's effect groups), **Shaders**, **Brush**, and **Tools & values**. Nodes that do not fit the graph are hidden. The selected node is placed at the click position.
 - **Reset Zoom**: Returns the graph panel zoom level to 100%.
 
 ### Drag and drop

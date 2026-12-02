@@ -6,7 +6,7 @@ sidebar_position: 24
 
 # Mobile Preview
 
-Use this tab to **watch and hear the preview on your phone** and control playback from it. The phone shows a clean picture without the editor's selection boundaries, onion skin, or guides. The viewer is a page on Beutl Web, so there is nothing to install on the phone.
+Use this tab to **watch and hear the preview on your phone** and control playback from it. The phone shows a clean picture without the editor's handles, onion skin, or guides. The viewer is a page on Beutl Web, so there is nothing to install on the phone.
 
 ## Tab characteristics
 

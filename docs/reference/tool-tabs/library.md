@@ -90,7 +90,7 @@ These tabs show the filter effects and the transitions as tiles, including those
 
 A tile drags like the same item in the **Library** tree. Drop an effect on a **Filter Effect** section in the [Element Property](./element-property.md) tab, or a transition on an element on the timeline, where it goes on the edge nearer the pointer.
 
-The thumbnails show each effect on the frame the preview shows, without selection outlines or handles. A transition takes that frame out and brings it back in. The thumbnails are drawn again once the preview shows another frame and playback has stopped for a moment. When the preview shows nothing, they use sample pictures that come with Beutl.
+The thumbnails show each effect on the frame the preview shows, without handles. A transition takes that frame out and brings it back in. The thumbnails are drawn again once the preview shows another frame and playback has stopped for a moment. When the preview shows nothing, they use sample pictures that come with Beutl.
 
 The pickers that add an effect or change a transition can show tiles too; see [Picking from tiles](./element-property.md#picking-from-tiles). A box at the top of these pickers narrows the list to one group, and **All categories** shows every item again.
 
