@@ -301,6 +301,8 @@ public sealed class MyExtension : Extension
 
 項目に名前を付けるメソッドは、いずれも省略可能な `description` も受け取ります。ライブラリはこれを項目のツールチップと検索結果に表示し、検索では名前の次にこれを照合します。preview.16 以降、Beutl 自身の項目は、「下にあるすべてのレイヤーにエフェクトを適用します（調整レイヤー / adjustment layer）。」のように、1 文の説明のあとにほかの編集ソフトでの呼び名を添えているため、ユーザーはその呼び名でも項目を見つけられます。拡張機能の項目にも同じように説明を付けてください。
 
+preview.17 以降、`AddEasing` や `BindEasing` で登録したイージングは、**「ライブラリ」** タブの **「イージング」** ページにも、Beutl 自身のイージングの後に表示されます。
+
 ### Beutl のグループに加える {/* #library-group-ids */}
 
 preview.17 以降、グループは言語に依存しない ID を持てます。ID は、`string? id` を受け取る `RegisterGroup` と `AddGroup` のオーバーロードで設定します。Beutl は自身のグループを `KnownLibraryGroupIds`（名前空間 `Beutl.Services`）の ID で登録しています。`ThreeD`、`FilterEffect` と `FilterEffectColorCorrection` などのそのカテゴリー、`ClipTransition` とそのカテゴリー、`AudioEffect` とそのカテゴリーなどです。ID を持つグループは同じ ID のグループにまとめられ、そのグループの名前が使われます。ID を持たないグループはこれまでどおり同じ表示名のグループにまとめられますが、Beutl のグループ名は翻訳されるうえ preview.17 で変わったため、Beutl のグループに加えるときは ID を使ってください。ID が異なる 2 つのグループは、名前が同じでもまとめられません。
@@ -323,8 +325,6 @@ public static class ColorEffectLibrary
                     .AddFilterEffect<TEffect>(displayName)));
 }
 ```
-
-preview.17 以降、`AddEasing` や `BindEasing` で登録したイージングは、**「ライブラリ」** タブの **「イージング」** ページにも、Beutl 自身のイージングの後に表示されます。
 
 ## ソース
 

@@ -301,6 +301,8 @@ public sealed class MyExtension : Extension
 
 Each method that names an item also takes an optional `description`. The library shows it as the item's tooltip and in search results, and its search matches it after the name. Since preview.16, Beutl's own items describe themselves in one sentence followed by the names that other editors use for them, such as "Applies effects to everything below it (adjustment layer).", so that users find them by those names too. Describe your items the same way.
 
+Since preview.17, easings that you register with `AddEasing` or `BindEasing` also show on the **Easings** page of the **Library** tab, after Beutl's own.
+
 ### Joining Beutl's groups {/* #library-group-ids */}
 
 Since preview.17, a group can have a language-independent ID, which the overloads of `RegisterGroup` and `AddGroup` that take a `string? id` set. Beutl registers its own groups with the IDs in `KnownLibraryGroupIds` (namespace `Beutl.Services`), such as `ThreeD`, `FilterEffect` and its categories like `FilterEffectColorCorrection`, `ClipTransition` and its categories, and `AudioEffect` and its categories. A group with an ID merges into the group that has the same ID, and keeps that group's name. A group without an ID merges into a group of the same display name, as before, but Beutl's group names are translated and were renamed in preview.17, so join one of Beutl's groups by its ID. Two groups whose IDs differ stay apart, even when their names match.
@@ -323,8 +325,6 @@ public static class ColorEffectLibrary
                     .AddFilterEffect<TEffect>(displayName)));
 }
 ```
-
-Since preview.17, easings that you register with `AddEasing` or `BindEasing` also show on the **Easings** page of the **Library** tab, after Beutl's own.
 
 ## Source
 

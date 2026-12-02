@@ -223,7 +223,7 @@ public static class SceneRenders
 
 タイムラインの位置と長さには `Beutl.MediaTime` を使います。flick の整数値で時刻を表し、1 秒は `705,600,000` flick です。浮動小数点数の秒数を経由せず、`MediaTime.FromFrames` と `Rational` のフレームレートで変換してください。`ToFrame`、`RoundToFrame`、`ToSamples` には `MidpointRounding` による丸め方を明示します。
 
-preview.17 以降、フレームレート、サンプルレート、チャンネルレイアウトはシーンごとの設定になり、プロジェクトは持たなくなりました。これらはプロパティオブジェクトで、`scene.FrameRate.Value` は `Rational`（既定は 30）、`scene.SampleRate.Value` は `int`（既定は 44100）、`scene.ChannelLayout.Value` は `SpeakerLayout`（`Mono`、`Stereo`、`Surround51`、`Surround71`。既定は `Stereo`）です。`SceneRateExtensions` の拡張メソッドは `Scene?` からこれらを読みます。`GetFrameRate()` と `GetSampleRate()` は、レートが正でないときやシーンがないときに 30 と 44100 を返し、`GetChannelLayout()` はレイアウトを `AudioChannelLayout` に変換します。以前のバージョンで保存したプロジェクトを開くと、各シーンはプロジェクトが持っていたレートを引き継ぎます。
+preview.17 以降、フレームレート、サンプルレート、チャンネル構成はシーンごとの設定になり、プロジェクトは持たなくなりました。これらはプロパティオブジェクトで、`scene.FrameRate.Value` は `Rational`（既定は 30）、`scene.SampleRate.Value` は `int`（既定は 44100）、`scene.ChannelLayout.Value` は `SpeakerLayout`（`Mono`、`Stereo`、`Surround51`、`Surround71`。既定は `Stereo`）です。`SceneRateExtensions` の拡張メソッドは `Scene?` からこれらを読みます。`GetFrameRate()` と `GetSampleRate()` は、レートが正でないときやシーンがないときに 30 と 44100 を返し、`GetChannelLayout()` はレイアウトを `AudioChannelLayout` に変換します。以前のバージョンで保存したプロジェクトを開くと、各シーンはプロジェクトが持っていたレートを引き継ぎます。
 
 ```csharp
 using System;
