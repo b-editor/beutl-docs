@@ -10,7 +10,7 @@ Uses a node graph as a custom filter effect. The graph receives the source layer
 
 ## Library location
 
-Library → Filter Effect → Node Graph (Effect)
+Library → Filter Effect → Scripts & Nodes → Node Graph (Effect)
 
 ## Properties
 

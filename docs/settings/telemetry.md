@@ -1,9 +1,9 @@
 ---
-title: Telemetry
+title: Privacy
 description: Control the collection of desktop usage and diagnostic information.
 ---
 
-Open **Settings → Telemetry** to choose which information Beutl collects.
+Open **Settings → Privacy** to choose which information Beutl collects. The switches are in its **Telemetry** section.
 
 ![Telemetry switches with collection disabled](_images/telemetry-settings.png)
 
@@ -19,7 +19,7 @@ Enabling **Logging** also enables the application, package-management, and API-c
 
 ## Source
 
-- [`TelemetrySettingsPage.axaml`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl/Pages/SettingsPages/TelemetrySettingsPage.axaml)
-- [`TelemetrySettingsPageViewModel.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl/ViewModels/SettingsPages/TelemetrySettingsPageViewModel.cs)
+- [`PrivacySettingsPage.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/Pages/SettingsPages/PrivacySettingsPage.axaml)
+- [`PrivacySettingsPageViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/ViewModels/SettingsPages/PrivacySettingsPageViewModel.cs)
 - [`UsageTelemetry.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Editor/Services/UsageTelemetry.cs)
-- [`SettingsStrings.resx`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Language/SettingsStrings.resx)
+- [`SettingsStrings.resx`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Language/SettingsStrings.resx)

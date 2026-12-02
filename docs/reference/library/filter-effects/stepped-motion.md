@@ -10,13 +10,13 @@ Makes the layer move in steps, like stop-motion or animation drawn on twos. The 
 
 ## Library location
 
-Library → Filter Effect → Stepped Motion
+Library → Filter Effect → Time & Animation → Stepped Motion
 
 ## Properties
 
 ### Rate (fps) (FrameRate)
 
-Number of pictures per second. Lower values hold each picture for longer: at `12` in a 24 fps project, each picture shows for two frames. A rate below `1`, such as `0.5`, holds each picture for more than a second.
+Number of pictures per second. Lower values hold each picture for longer: at `12` in a 24 fps scene, each picture shows for two frames. A rate below `1`, such as `0.5`, holds each picture for more than a second.
 
 When the rate has keyframes, each picture is held for one step at the rate in effect at that moment, so the stepping speeds up or slows down smoothly and never goes back to an earlier picture. A rate from an expression applies to the whole time since the element's start, so use keyframes to change the rate over time.
 
@@ -27,7 +27,7 @@ When the rate has keyframes, each picture is held for one step at the rate in ef
 
 ## Usage
 
-Add the effect to an animated title, shape, or video. For even steps, pick a rate that divides the project's frame rate, such as `12` or `8` at 24 fps, or `15` or `10` at 30 fps. Lower it to `4` or less for a choppier look. Keyframe `Rate` from a low value up to the project's frame rate to go from stepped to smooth motion.
+Add the effect to an animated title, shape, or video. For even steps, pick a rate that divides the scene's frame rate, such as `12` or `8` at 24 fps, or `15` or `10` at 30 fps. Lower it to `4` or less for a choppier look. Keyframe `Rate` from a low value up to the scene's frame rate to go from stepped to smooth motion.
 
 ## Source
 

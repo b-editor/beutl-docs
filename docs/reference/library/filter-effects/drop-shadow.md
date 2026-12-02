@@ -10,7 +10,7 @@ Casts a Gaussian-blurred shadow behind the layer. The shadow is offset by `Posit
 
 ## Library location
 
-Library → Filter Effect → Drop Shadow
+Library → Filter Effect → Light & Shadow → Drop Shadow
 
 ## Properties
 

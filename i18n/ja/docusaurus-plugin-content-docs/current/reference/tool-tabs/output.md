@@ -23,8 +23,9 @@ sidebar_position: 5
 タブの上部にプロファイル選択用のヘッダー、その下に選択中のプロファイルの編集領域が縦に並びます。
 
 - **プロファイル選択ボタン（左）**: 現在選択中のプロファイル名を表示します。クリックでプロファイルピッカーが開きます。
+- **チェックしたプロファイルを書き出すボタン**: チェックしたプロファイルの数を表示し、それらを順に書き出します。チェックしたプロファイルがないときは押せません。書き出し中は **書き出しを停止** ボタンに替わり、`2/3` のように書き出し中のプロファイルの番号を表示します。[チェックしたプロファイルを書き出す](#export-checked)を参照してください。
 - **追加ボタン（＋）**: 新しいプロファイルを追加します。シーンに対応する出力拡張機能が複数あるときは、拡張機能を選ぶダイアログが表示されます。1 種類しかない場合はそのまま追加されます。
-- **その他メニュー（︙）**: 現在のプロファイルに対する **削除 / 名前を変更 / プリセットに変換** を行います。
+- **その他メニュー（︙）**: 現在のプロファイルに対する **削除 / 名前を変更… / プリセットに変換** を行います。チェックしたプロファイルの書き出し中は **現在のプロファイルの後で停止** も表示されます。
 - **編集領域**: 選択中のプロファイルの内容（保存先・エンコーダー・動画/音声設定など）が表示されます。プロファイルが未選択のときは何も表示されません。
 
 タブを初めて開いたとき、シーンに既存のプロファイルが無く、対応する出力拡張機能が 1 種類しかなければ、自動で「Default」という名前のプロファイルが作成されます。
@@ -40,7 +41,7 @@ sidebar_position: 5
 
 ## プロファイルピッカー
 
-プロファイル選択ボタンを押すと、プロファイル/プリセットを選択するためのダイアログが開きます。
+プロファイル選択ボタンを押すと、プロファイル/プリセットを選択するためのダイアログが開きます。前回表示していたタブで開き、現在のプロファイルの行が選択された状態になります。
 
 ### 構成
 
@@ -48,7 +49,7 @@ sidebar_position: 5
 - **プロファイルタブ**: 現在のシーンに保存されているプロファイル一覧。
 - **プリセットタブ**: 共有プリセット一覧。
 - **検索ボックス**: 名前のあいまい検索（半角スペース区切りでの AND 検索）。
-- **項目リスト**: 各項目はカーソルを乗せると **ピン留めボタン** と **その他メニュー（︙）** が表示されます。
+- **項目リスト**: 各項目はカーソルを乗せると **ピン留めボタン** と **その他メニュー（︙）** が表示されます。プロファイルの行には、[チェックしたプロファイルを書き出す](#export-checked)ためのチェックボックスもあります。チェックしても選択は変わらず、ダイアログも閉じません。チェックはすぐに保存されます。
 - **チェック / バツ ボタン**: 選択を確定 / 取り消してダイアログを閉じます。
 - **× ボタン**: ダイアログをそのまま閉じます。プロファイル選択ボタンをもう一度押しても同じです。
 
@@ -65,6 +66,7 @@ sidebar_position: 5
 | `Tab` / `Shift + Tab` | プロファイルタブ ↔ プリセットタブを切り替え |
 | `Ctrl + F` (`Cmd + F`) | 検索ボックスを表示してフォーカス |
 | `↑` / `↓` | リスト内の選択を移動 |
+| `Space` | 選択中のプロファイルのチェックを切り替え |
 | `Enter` | 選択を確定 |
 | `Esc` | 検索ボックスを閉じる / フライアウトを閉じる |
 
@@ -76,8 +78,8 @@ sidebar_position: 5
 
 | 種類 | メニュー項目 |
 |------|------|
-| プロファイル | **削除** / **名前を変更** / **プリセットに変換** |
-| プリセット | **削除** / **名前を変更** |
+| プロファイル | **削除** / **名前を変更…** / **プリセットに変換** |
+| プリセット | **削除** / **名前を変更…** |
 
 ## プロファイルの操作
 
@@ -91,7 +93,7 @@ sidebar_position: 5
 
 ### 名前を変更
 
-**︙** メニューから **名前を変更** を選ぶと、その場で名前編集用のフライアウトが開きます。
+**︙** メニューから **名前を変更…** を選ぶと、その場で名前編集用のフライアウトが開きます。
 
 ### プリセットに変換
 
@@ -115,13 +117,13 @@ sidebar_position: 5
 エンコーダーごとに用意された動画・音声の設定エディタが表示されます。各プロパティはプロパティの種類に応じた専用エディタで編集します。
 
 - 動画の **元の解像度** はシーンのフレームサイズと連動します。
-- 新しく作成したエンコーダー設定は、プロジェクトのフレームレート・サンプリングレート・音声チャンネルと、シーンのフレームサイズで開始します。
+- 新しく作成したエンコーダー設定は、シーンのフレームレート・サンプリングレート・音声チャンネル・フレームサイズで開始します。
 - 音声のサンプリングレートは、エンコード時にその設定値に従ってミックスダウンされます。
 - プリセットを適用しても、元の解像度と音声チャンネルは維持されます。組み込みのプラットフォーム向けプリセットは、その名前が示す出力サイズ・フレームレート・サンプリングレートを設定し、ほかのプリセットはこれらも維持します。
 
 ### 音声チャンネル {/* #audio-channels */}
 
-**チャンネル数** で、書き出すスピーカー配置を **モノラル**、**ステレオ**、**5.1ch サラウンド**、**7.1ch サラウンド** から選びます。新しい書き出し設定はプロジェクトの配置で始まり、プロジェクトと異なる配置を選ぶと再生と同じ方法でダウンミックスされます。エンコーダーごとの制限は[マルチチャンネル音声](../../get-started/multichannel-audio.md#書き出す)を参照してください。
+**チャンネル数** で、書き出すスピーカー配置を **モノラル**、**ステレオ**、**5.1ch サラウンド**、**7.1ch サラウンド** から選びます。新しい書き出し設定はシーンの配置で始まり、シーンと異なる配置を選ぶと再生と同じ方法でダウンミックスされます。エンコーダーごとの制限は[マルチチャンネル音声](../../get-started/multichannel-audio.md#書き出す)を参照してください。
 
 チャンネル数を変更すると、音声のビットレートもそれに合わせて変わります。ステレオで 128 kbps なら、5.1ch で 384 kbps、7.1ch で 512 kbps になります。自動のビットレートは自動のままです。プリセットを適用しても現在のチャンネル数は維持され、プリセットのビットレートはそのチャンネル数に換算されます。この一覧にないチャンネル数が保存されている場合は追加の項目として表示され、これまでどおり書き出されます。
 
@@ -162,6 +164,8 @@ FFmpeg でも、`.wav` や `.mp3` のような音声専用の保存先ではフ�
 
 エンコード中も編集を続けられます。書き出しは開始時のシーンと設定のスナップショットを使用し、その後の編集は実行中の書き出しには反映されません。次の書き出しから反映されます。
 
+シーンに描画できない 3D の内容がある場合（Vulkan が使えない場合や、3D シーンが GPU の上限を超える大きさのバッファーを必要とする場合）、書き出しは 3D の内容を欠いたフレームを書き出さずに、理由を示すエラーで失敗します。
+
 ### 進捗
 
 進捗はダイアログではなくタブに表示されるので、エディターが覆われることはありません。エンコードを開始すると **エンコード** の位置に **キャンセル** が表示され、その下に以下が表示されます。
@@ -182,6 +186,16 @@ FFmpeg でも、`.wav` や `.mp3` のような音声専用の保存先ではフ�
 ### 完了通知
 
 エンコードが正常に終わると通知が表示され、その通知の **フォルダーを開く** ボタンから出力先のフォルダーを開けます。
+
+### チェックしたプロファイルを書き出す {/* #export-checked */}
+
+シーンの複数のプロファイルをまとめて書き出すには、[プロファイルピッカー](#プロファイルピッカー)でチェックを付け、ヘッダーの **チェックしたプロファイルを書き出す** ボタンを押します。チェックはプロファイルと一緒に保存されるので、次回からはワンクリックで書き出せます。
+
+- プロファイルは、ピッカーの並び順（ピン留めしたものが先、次に名前順）で 1 つずつ書き出されます。
+- 失敗したプロファイルがあっても書き出しは続きます。終わると、書き出せた数と失敗した数を 1 つの通知で知らせます。
+- **書き出しを停止** は、書き出し中のプロファイルをキャンセルして終了します。**︙** メニューの **現在のプロファイルの後で停止** は、書き出し中のプロファイルが終わってから停止します。各プロファイルの **キャンセル** は、そのプロファイルだけを飛ばします。
+- シーンや出力タブを閉じると、書き出し中のプロファイルが終わったところで終了します。
+- 保存先やエンコーダーが未設定のチェック済みプロファイルは、足りない項目を示すメッセージで失敗します。
 
 ## プリセット
 
@@ -217,13 +231,15 @@ FFmpeg でも、`.wav` や `.mp3` のような音声専用の保存先ではフ�
 
 - [`OutputTabExtension.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/OutputTabExtension.cs)
 - [`SceneOutputExtension.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl/Services/PrimitiveImpls/SceneOutputExtension.cs)
-- [`OutputTabViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/ViewModels/OutputTabViewModel.cs)
-- [`OutputViewModel.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl/ViewModels/Tools/OutputViewModel.cs)
-- [`OutputPickerViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/ViewModels/OutputPickerViewModel.cs)
-- [`OutputTabView.axaml`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/Views/OutputTabView.axaml) / [`.axaml.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/Views/OutputTabView.axaml.cs)
+- [`OutputTabViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/OutputTab/ViewModels/OutputTabViewModel.cs)
+- [`OutputViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/ViewModels/Tools/OutputViewModel.cs)
+- [`OutputPickerViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/OutputTab/ViewModels/OutputPickerViewModel.cs)
+- [`OutputTabView.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/OutputTab/Views/OutputTabView.axaml) / [`.axaml.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/OutputTab/Views/OutputTabView.axaml.cs)
+- [`OutputBatchRun.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/OutputTab/OutputBatchRun.cs) / [`OutputPickerOrder.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/OutputTab/OutputPickerOrder.cs)（チェックしたプロファイルの書き出し）
+- [`Scene3DRenderNode.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Engine/Graphics3D/Scene3DRenderNode.cs)（描画できない 3D の内容）
 - [`OutputView.axaml`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl/Views/Tools/OutputView.axaml) / [`.axaml.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl/Views/Tools/OutputView.axaml.cs)
 - [`OutputPickerFlyout.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/Views/OutputPickerFlyout.cs)
-- [`OutputPickerFlyoutPresenter.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Controls/PropertyEditors/OutputPickerFlyoutPresenter.cs)
+- [`OutputPickerFlyoutPresenter.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Controls/PropertyEditors/OutputPickerFlyoutPresenter.cs)
 - [`AddOutputProfileDialog.axaml`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/Views/AddOutputProfileDialog.axaml) / [`.axaml.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/Views/AddOutputProfileDialog.axaml.cs)
 - [`OutputService.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/OutputService.cs)
 - [`OutputPresetService.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl/Services/OutputPresetService.cs)

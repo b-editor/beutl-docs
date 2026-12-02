@@ -10,22 +10,23 @@ description: "タイムラインの要素の先頭と末尾に設定する組み
 
 ## ライブラリでの場所
 
-「ライブラリ」 → トランジション
+「ライブラリ」 → トランジション → *分類*
+
+ライブラリはトランジションを4つの分類に分けており、下の表もその順に並んでいます。**フェード・ディゾルブ**（クロスディゾルブ、フェード、カラーへのディップ）、**ワイプ**（ワイプ、アイリス、スプリット、ブラインド、チェッカーボード）、**モーション**（プッシュ、スライド、クロスズーム、ズームブラー、ウィップパン）、**スタイライズ**（グリッチ、ライトリーク）です。ライブラリの **トランジション** タブにも同じ分類の見出しが表示されます。
 
 | トランジション | 表示 | 追加のプロパティ |
 | --- | --- | --- |
 | クロスディゾルブ | 不透明な要素の不透明度を保ちながら、2 つの映像を徐々に切り替えます。 | なし |
 | フェード | 前の映像を透明にしてから、次の映像を表示します。中間点では下のレイヤーが見えます。 | なし |
-| ワイプ | 動く境界（直線、広がるボックスやダイヤモンド、回転する時計の針）の後ろに次の映像を表示します。 | 形状、直線の方向、時計回り（クロック） |
 | カラーへのディップ | 指定した単色を経由して切り替えます。 | 色。既定値は黒 (`Colors.Black`) |
-| ホワイトへのディップ | 白を経由して切り替えます。 | なし |
-| プッシュ | 次の映像が入ると同時に、前の映像を画面外へ押し出します。 | 方向 |
-| スライド | 静止した前の映像の上に、次の映像が滑り込みます。 | 方向 |
-| クロスズーム | 前の映像をズームし、次の映像を元の大きさへズームしながら、両者を徐々に切り替えます。 | 方向、タイルモード |
+| ワイプ | 動く境界（直線、広がるボックスやダイヤモンド、回転する時計の針）の後ろに次の映像を表示します。 | 形状、直線の方向、時計回り（クロック） |
 | アイリス | 画面中央から広がる円の内側、または中央へ閉じていく円の外側に、次の映像を表示します。 | 方向 |
 | スプリット | 画面中央から広がる帯の内側に、次の映像を表示します。 | 向き |
 | ブラインド | 同時に広がる平行な帯の内側に、次の映像を表示します。 | 角度、分割数 |
 | チェッカーボード | 格子状のマス目の内側に次の映像を表示します。1 つおきのマス目から先に開きます。 | 列数、行数 |
+| プッシュ | 次の映像が入ると同時に、前の映像を画面外へ押し出します。 | 方向 |
+| スライド | 静止した前の映像の上に、次の映像が滑り込みます。 | 方向 |
+| クロスズーム | 前の映像をズームし、次の映像を元の大きさへズームしながら、両者を徐々に切り替えます。 | 方向、タイルモード |
 | ズームブラー | 放射状のぼかしを伴うズームで 2 つの映像を切り替えます。 | 強さ (%)、方向、タイルモード |
 | ウィップパン | 素早いカメラのパンのように、方向ブラーを伴って映像を画面の端へ流します。 | 強さ (%)、方向 |
 | グリッチ | ずれた走査線の帯と色ずれで映像を切り替えます。 | 強さ (%) |
@@ -133,7 +134,7 @@ description: "タイムラインの要素の先頭と末尾に設定する組み
 
 ### 色 (Color)
 
-カラーへのディップで使用します。
+カラーへのディップで使用します。ホワイトへのディップはライブラリから削除されました。以前のバージョンで保存したホワイトへのディップは、色が白のカラーへのディップとして開くので、見た目は変わりません。
 
 - **型:** `Color`
 - **既定値:** `Colors.Black`
@@ -155,9 +156,9 @@ description: "タイムラインの要素の先頭と末尾に設定する組み
 
 ## ソース
 
-- [`LibraryRegistrar.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor/Services/LibraryRegistrar.cs)
+- [`LibraryRegistrar.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor/Services/LibraryRegistrar.cs)
 - [`ClipTransition.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Graphics/Transitions/ClipTransition.cs)
-- [`組み込みトランジション`](https://github.com/b-editor/beutl/tree/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Graphics/Transitions)
+- [`組み込みトランジション`](https://github.com/b-editor/beutl/tree/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Engine/Graphics/Transitions)
 - [`GraphicsStrings.ja.resx`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Language/GraphicsStrings.ja.resx)
 - [`Strings.ja.resx`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Language/Strings.ja.resx)
 - [`ElementAttributeService.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor/Services/ElementAttributeService.cs)

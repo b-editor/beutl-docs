@@ -10,7 +10,7 @@ A noise gate that closes and attenuates the signal while it stays below `Thresho
 
 ## Library location
 
-Library → Audio Effect → Gate
+Library → Audio Effect → Dynamics → Gate
 
 ## Properties
 

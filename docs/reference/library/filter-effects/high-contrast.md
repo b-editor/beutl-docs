@@ -10,7 +10,7 @@ Increases image contrast and optionally desaturates or inverts the result. Usefu
 
 ## Library location
 
-Library → Filter Effect → High Contrast
+Library → Filter Effect → Color Correction → High Contrast
 
 ## Properties
 

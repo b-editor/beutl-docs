@@ -10,7 +10,7 @@ Multiplies the audio signal by a sine wave of `Frequency`, which turns each tone
 
 ## Library location
 
-Library → Audio Effect → Ring Modulator
+Library → Audio Effect → Delay & Modulation → Ring Modulator
 
 ## Properties
 

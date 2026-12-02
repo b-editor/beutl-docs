@@ -10,7 +10,7 @@ Defines a custom filter effect in C# script. The script has access to the render
 
 ## Library location
 
-Library → Filter Effect → Script → C# Script
+Library → Filter Effect → Scripts & Nodes → C# Script
 
 ## Properties
 

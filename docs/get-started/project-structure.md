@@ -17,15 +17,15 @@ Project, scene, and element data are JSON. Media and Git metadata have their own
 
 ## `MyProject.bep`
 
-The project file records the scenes in the project and shared settings such as frame rate, sample rate, and [speaker layout](./multichannel-audio.md).
+The project file records the scenes in the project.
 
 ## `MyProject.palettes.json` {/* #palettes-file */}
 
-The project's [color palettes](../reference/tool-tabs/element-property.md#picking-colors-and-palettes), the ones saved with **Save in this project**, are kept in this file beside the project file rather than in it, since the project file holds only what the project renders. Beutl creates the file when the first such palette is saved and removes it with the last one.
+The project's [color palettes](../reference/tool-tabs/element-property.md#picking-colors-and-palettes), the ones saved with **Save in This Project**, are kept in this file beside the project file rather than in it, since the project file holds only what the project renders. Beutl creates the file when the first such palette is saved and removes it with the last one.
 
 ## `MyProject.scene`
 
-The scene file stores the scene size, timing, and the elements on its timeline.
+The scene file stores the scene size, frame rate, sample rate, [speaker layout](./multichannel-audio.md), timing, master volume, and the elements on its timeline. Each scene of a project has its own frame rate, sample rate, and speaker layout.
 
 ## `*.belm`
 
@@ -45,9 +45,11 @@ The local UI state in `.beutl` is excluded from project history. See [Version Co
 
 ## Version compatibility {/* #version-compatibility */}
 
-**Projects saved by 2.0.0-preview.16 require at least 2.0.0-preview.15.** Back up the whole project folder before upgrading if you need to open it in preview.14 or earlier.
+**Projects saved by 2.0.0-preview.17 require at least 2.0.0-preview.17.** Back up the whole project folder before upgrading if you need to open it in preview.16 or earlier.
 
-Preview.16 raises the minimum because an expression on a separate component can use `Value` or `ValueAtTime`. Preview.14 and earlier would discard that kind of expression when they saved the project. The minimum applies to all projects saved by preview.16. See [Separate components](./keyframe.md#separate-components).
+Preview.17 raises the minimum because the frame rate, sample rate, and speaker layout moved from the project to each scene. Preview.16 and earlier read them from the project file, so they would play every scene of such a project at 30 fps, 44.1 kHz, and stereo. When preview.17 opens a project saved by an earlier version, each scene that has no settings of its own takes the project's frame rate, sample rate, and speaker layout. The minimum applies to all projects saved by preview.17: the first save of an older project rewrites the version fields of its project file.
+
+Preview.16 raised the minimum to 2.0.0-preview.15 because an expression on a separate component can use `Value` or `ValueAtTime`. Preview.14 and earlier would discard that kind of expression when they saved the project. See [Separate components](./keyframe.md#separate-components).
 
 Preview.11 through preview.15 used a project file format floor of 2.0.0-preview.11.
 
@@ -55,7 +57,7 @@ Project, scene, and element files record the minimum Beutl version needed to ope
 
 Preview.10 raised the floor because the [Stroke](../reference/library/filter-effects/stroke.md) effect's draw order moved from its `Style` property to the pen's **Stroke order**. A saved `Style` is converted when loaded, but an older version would ignore the new setting and draw the stroke over the content. Only the saved value carries over: **Stroke order** cannot be animated, so a `Style` driven by keyframes or an expression loads as its base value.
 
-Preview.9 stores timeline and media times as integer flick counts. Older time strings are converted when loaded; the editor still shows readable time values. Project frame rate and sample rate are stored as project settings, with fractional frame rates preserved as rational values.
+Preview.9 stores timeline and media times as integer flick counts. Older time strings are converted when loaded; the editor still shows readable time values. From preview.9 through preview.16, the frame rate and sample rate were stored as project settings, with fractional frame rates preserved as rational values.
 
 ## Related documents
 
@@ -66,8 +68,8 @@ Preview.9 stores timeline and media times as integer flick counts. Older time st
 ## Source
 
 - [`ProjectService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl/Services/ProjectService.cs)
-- [`Project.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Core/Project.cs)
-- [`Scene.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.ProjectSystem/ProjectSystem/Scene.cs)
+- [`Project.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Core/Project.cs)
+- [`Scene.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.ProjectSystem/ProjectSystem/Scene.cs)
 - [`Element.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.ProjectSystem/ProjectSystem/Element.cs)
 - [`EditorConstants.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Editor/EditorConstants.cs)
 - [`GitCliVersionControlService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Editor/VersionControl/GitCliVersionControlService.cs)
@@ -77,4 +79,4 @@ Preview.9 stores timeline and media times as integer flick counts. Older time st
 - [`ProjectColorPaletteFile.cs`](https://github.com/b-editor/beutl/blob/48658e4918efab9d95204015c41a36864ca60dbc/src/Beutl.Core/ProjectColorPaletteFile.cs) / [`ProjectColorPaletteHost.cs`](https://github.com/b-editor/beutl/blob/48658e4918efab9d95204015c41a36864ca60dbc/src/Beutl/Services/ProjectColorPaletteHost.cs) / [`ProjectThumbnailService.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl/Services/ProjectThumbnailService.cs)
 - [`MediaTimeJsonConverter.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Core/JsonConverters/MediaTimeJsonConverter.cs)
 - [`StrokeEffect.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Graphics/FilterEffects/StrokeEffect.cs)
-- [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Core/Serialization/FileFormat.cs)
+- [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Core/Serialization/FileFormat.cs)

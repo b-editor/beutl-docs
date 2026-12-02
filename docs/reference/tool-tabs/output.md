@@ -23,8 +23,9 @@ Open it from the menu bar via **View → Tools → Output**.
 A header for selecting the profile sits at the top of the tab, with the editing area for the currently selected profile stacked below it.
 
 - **Profile selector button (left)**: Shows the name of the currently selected profile. Click it to open the profile picker.
+- **Export Checked Profiles button**: Shows how many profiles are checked and exports them one after another. It is disabled while no profile is checked. During the run, a **Stop Exporting** button takes its place and shows which profile is exporting, such as `2/3`. See [Exporting checked profiles](#export-checked).
 - **Add button (+)**: Adds a new profile. If the scene has more than one matching output extension, a dialog is shown so you can choose which extension to use. If only one is available, a profile is added immediately.
-- **More menu (...)**: Performs **Delete / Rename / Convert to preset** actions on the current profile.
+- **More menu (...)**: Performs **Remove / Rename… / Convert to Preset** actions on the current profile. While checked profiles are exporting, it also offers **Stop After Current Profile**.
 - **Editing area**: Shows the contents of the selected profile (destination, encoder, video/audio settings, and so on). Nothing is shown when no profile is selected.
 
 The first time you open the tab, if the scene has no existing profile and only one matching output extension is available, a profile named "Default" is created automatically.
@@ -40,7 +41,7 @@ A profile includes the destination path and the full encoder state, while a pres
 
 ## Profile picker
 
-Pressing the profile selector button opens a dialog for choosing a profile or preset.
+Pressing the profile selector button opens a dialog for choosing a profile or preset. It opens on the tab it showed last, with the current profile's row selected.
 
 ### Layout
 
@@ -48,7 +49,7 @@ Pressing the profile selector button opens a dialog for choosing a profile or pr
 - **Profiles tab**: Lists profiles saved in the current scene.
 - **Presets tab**: Lists shared presets.
 - **Search box**: Fuzzy search by name (space-separated terms are AND'd together).
-- **Item list**: Hovering an item reveals a **pin button** and a **more menu (...)**.
+- **Item list**: Hovering an item reveals a **pin button** and a **more menu (...)**. Each profile row also has a check box for [exporting checked profiles](#export-checked). Checking a profile neither selects it nor closes the dialog, and the check is saved at once.
 - **Check / cross buttons**: Confirm or cancel the selection and close the dialog.
 - **X button**: Closes the dialog without applying any change. Pressing the profile selector button again does the same.
 
@@ -65,6 +66,7 @@ Pressing the profile selector button opens a dialog for choosing a profile or pr
 | `Tab` / `Shift + Tab` | Switch between the Profiles tab and the Presets tab |
 | `Ctrl + F` (`Cmd + F`) | Show the search box and focus it |
 | `↑` / `↓` | Move the selection in the list |
+| `Space` | Check or uncheck the selected profile |
 | `Enter` | Confirm the selection |
 | `Esc` | Close the search box / close the flyout |
 
@@ -76,8 +78,8 @@ You can pin a list item using the **pin icon**. Pinned items are kept at the top
 
 | Type | Menu Items |
 |------|------|
-| Profile | **Delete** / **Rename** / **Convert to preset** |
-| Preset | **Delete** / **Rename** |
+| Profile | **Remove** / **Rename…** / **Convert to Preset** |
+| Preset | **Delete** / **Rename…** |
 
 ## Working with profiles
 
@@ -85,17 +87,17 @@ You can pin a list item using the **pin icon**. Pinned items are kept at the top
 
 Press the **+** button in the header. If the scene has more than one matching output extension, a dialog appears so you can pick the type (extension) of the new profile. If only one is available, the profile is added directly. A newly added profile is named "Default" or "Profile N".
 
-### Deleting
+### Removing
 
-Choose **Delete** from the **...** menu in the tab header, or from the **...** menu on the right side of an item in the profile picker.
+Choose **Remove** from the **...** menu in the tab header, or from the **...** menu on the right side of an item in the profile picker.
 
 ### Renaming
 
-Choosing **Rename** from the **...** menu opens an in-place flyout for editing the name.
+Choosing **Rename…** from the **...** menu opens an in-place flyout for editing the name.
 
 ### Converting to a preset
 
-Choosing **Convert to preset** from the **...** menu registers the contents of the current profile as a new preset. The preset's name is the original profile name with "(Preset)" appended.
+Choosing **Convert to Preset** from the **...** menu registers the contents of the current profile as a new preset. The preset's name is the original profile name with "(Preset)" appended.
 
 ## Encoding settings
 
@@ -115,13 +117,13 @@ When you change only the destination while keeping the same encoder, the current
 Each encoder provides its own editor for video and audio settings. Each property is edited with a dedicated editor matching its type.
 
 - The video's **source resolution** is linked to the scene's frame size.
-- A newly created encoder configuration starts with the project's frame rate, audio sample rate, and audio channels, and the scene's frame size.
+- A newly created encoder configuration starts with the scene's frame rate, audio sample rate, audio channels, and frame size.
 - The audio sample rate determines the rate to which audio is mixed down at encode time.
 - A preset keeps the source resolution and the audio channels. The built-in platform presets set the output size, frame rate, and sample rate they are named after; other presets keep those too.
 
 ### Audio channels {/* #audio-channels */}
 
-**Channels** selects the speaker layout the export writes: **Mono**, **Stereo**, **5.1 surround**, or **7.1 surround**. A new export starts with the project's layout, and a layout that differs from the project's is folded with the same downmix as playback. See [Multichannel Audio](../../get-started/multichannel-audio.md#export-it) for the limits of each encoder.
+**Channels** selects the speaker layout the export writes: **Mono**, **Stereo**, **5.1 surround**, or **7.1 surround**. A new export starts with the scene's layout, and a layout that differs from the scene's is folded with the same downmix as playback. See [Multichannel Audio](../../get-started/multichannel-audio.md#export-it) for the limits of each encoder.
 
 Changing the channel count scales the audio bitrate with it, so 128 kbps at stereo becomes 384 kbps at 5.1 and 512 kbps at 7.1. An automatic bitrate stays automatic. Applying a preset keeps the current channel count and converts the preset's bitrate to it. A saved channel count outside this list appears as an extra item and exports as before.
 
@@ -162,6 +164,8 @@ When encoding starts, the render cache and frame cache are cleared up front to s
 
 You can continue editing while the encode runs. Export uses a snapshot of the scene and settings taken when you start it; subsequent edits apply to future exports, not the running one.
 
+If the scene has 3D content that cannot be rendered, because Vulkan is unavailable or a 3D scene needs a larger buffer than the GPU allows, the export fails with an error that gives the reason instead of writing frames without the 3D content.
+
 ### Progress
 
 The progress shows in the tab rather than in a dialog, so nothing covers the editor. When encoding starts, **Cancel** takes the place of **Encode**, and the following appear below it:
@@ -182,6 +186,16 @@ You can stop the encode with the **Cancel** button, which takes the place of **E
 ### Completion notification
 
 When encoding finishes successfully a notification is shown, and its **Open Folder** button opens the destination folder.
+
+### Exporting checked profiles {/* #export-checked */}
+
+To export several profiles of the scene in one go, check them in the [profile picker](#profile-picker) and press the **Export Checked Profiles** button in the header. The checks are saved with the profiles, so the next run takes one click.
+
+- The profiles export one after another, in the order the picker lists them: pinned profiles first, then by name.
+- A profile that fails does not stop the run. When the run ends, one notification reports how many checked profiles were exported and how many failed.
+- **Stop Exporting** cancels the profile exporting now and ends the run. **Stop After Current Profile** in the **...** menu lets that profile finish first. A profile's own **Cancel** skips only that profile.
+- Closing the scene or the Output tab ends the run after the current profile.
+- A checked profile without a destination or an encoder fails with a message that names what is missing.
 
 ## Presets
 
@@ -217,13 +231,15 @@ These are reasonable starting points. Adjust bitrate, length, and other paramete
 
 - [`OutputTabExtension.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/OutputTabExtension.cs)
 - [`SceneOutputExtension.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl/Services/PrimitiveImpls/SceneOutputExtension.cs)
-- [`OutputTabViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/ViewModels/OutputTabViewModel.cs)
-- [`OutputViewModel.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl/ViewModels/Tools/OutputViewModel.cs)
-- [`OutputPickerViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/ViewModels/OutputPickerViewModel.cs)
-- [`OutputTabView.axaml`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/Views/OutputTabView.axaml) / [`.axaml.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/Views/OutputTabView.axaml.cs)
+- [`OutputTabViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/OutputTab/ViewModels/OutputTabViewModel.cs)
+- [`OutputViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/ViewModels/Tools/OutputViewModel.cs)
+- [`OutputPickerViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/OutputTab/ViewModels/OutputPickerViewModel.cs)
+- [`OutputTabView.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/OutputTab/Views/OutputTabView.axaml) / [`.axaml.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/OutputTab/Views/OutputTabView.axaml.cs)
+- [`OutputBatchRun.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/OutputTab/OutputBatchRun.cs) / [`OutputPickerOrder.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/OutputTab/OutputPickerOrder.cs) (exporting checked profiles)
+- [`Scene3DRenderNode.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Engine/Graphics3D/Scene3DRenderNode.cs) (3D content that cannot be rendered)
 - [`OutputView.axaml`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl/Views/Tools/OutputView.axaml) / [`.axaml.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl/Views/Tools/OutputView.axaml.cs)
 - [`OutputPickerFlyout.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/Views/OutputPickerFlyout.cs)
-- [`OutputPickerFlyoutPresenter.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Controls/PropertyEditors/OutputPickerFlyoutPresenter.cs)
+- [`OutputPickerFlyoutPresenter.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Controls/PropertyEditors/OutputPickerFlyoutPresenter.cs)
 - [`AddOutputProfileDialog.axaml`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/Views/AddOutputProfileDialog.axaml) / [`.axaml.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/Views/AddOutputProfileDialog.axaml.cs)
 - [`OutputService.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/OutputTab/OutputService.cs)
 - [`OutputPresetService.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl/Services/OutputPresetService.cs)

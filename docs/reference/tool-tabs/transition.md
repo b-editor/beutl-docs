@@ -27,7 +27,7 @@ You can also double-click an existing transition ramp on the timeline to edit it
 - Use **Delete** beside the type picker to remove the transition from both sides of a shared boundary.
 - Use **Pin Tab** in the tab header's right-click menu to keep this edge open while editing another transition.
 
-The type picker shows the transitions as tiles. Each tile's moving thumbnail plays the transition between the elements on either side of this edge, or brings the one element in or out when the edge has no neighbor. See [Picking from tiles](./element-property.md#picking-from-tiles).
+The type picker shows the transitions as tiles. A box above them narrows the list to one of the [transition groups](../library/transitions/index.md#library-location), such as **Wipes**, and **All categories** shows them all again. Each tile's moving thumbnail plays the transition between the elements on either side of this edge, or brings the one element in or out when the edge has no neighbor. See [Picking from tiles](./element-property.md#picking-from-tiles).
 
 ## Related documents
 

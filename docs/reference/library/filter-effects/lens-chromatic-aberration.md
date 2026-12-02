@@ -10,7 +10,7 @@ Gives the layer the color fringes of a real lens. The red and blue channels are 
 
 ## Library location
 
-Library → Filter Effect → Lens Chromatic Aberration
+Library → Filter Effect → Stylize → Lens Chromatic Aberration
 
 ## Properties
 

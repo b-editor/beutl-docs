@@ -1,18 +1,18 @@
 ---
-title: "Range animator"
+title: "Range Animator"
 description: "Moves, scales, rotates, fades, blurs or tints a selected range of the layer's parts, such as the characters of a split text."
 sidebar_position: 57
 ---
 
-# Range animator
+# Range Animator
 
 Changes a selected range of the layer's parts: it can move them, scale and rotate them, fade them, blur them, and tint them toward a color. Parts that are not selected are left as they are. Keyframe `Offset`, `Start` or `End` to move the range across the parts, for example to bring the characters of a text in one after another, run a wave through them, or color the words of a lyric as they are sung.
 
-The parts are separate draw targets, so the layer needs some: turn on `Split by characters` on a [Text](../drawables/shapes/text.md), put [Split by parts](./split-by-parts.md) or [Split equally](./split-equally.md) before this effect, or apply it to a [Group](../containers/group.md), whose children are its parts. Each Range animator has one range. To combine several, add more than one; each works on the result of the one before.
+The parts are separate draw targets, so the layer needs some: turn on `Split by characters` on a [Text](../drawables/shapes/text.md), put [Split by Parts](./split-by-parts.md) or [Split Equally](./split-equally.md) before this effect, or apply it to a [Group](../containers/group.md), whose children are its parts. Each Range Animator has one range. To combine several, add more than one; each works on the result of the one before.
 
 ## Library location
 
-Library → Filter Effect → Range animator
+Library → Filter Effect → Time & Animation → Range Animator
 
 ## How parts are selected
 
@@ -24,7 +24,7 @@ With `Forward`, `Reverse` or `Random`, each part takes an equal share of the lin
 
 On a text with `Split by characters` on, the parts follow the text rather than the order it is drawn in: `Forward` goes in reading order, spaces take no share, and `Unit` can group the characters into words or lines. A character's stroke and fill always count as one, even when the pen draws the stroke below the fill. `Scale` and `Rotation` work about the center of each character's stroke and fill together, even when `Unit` groups the characters into words or lines.
 
-Other parts, such as the pieces of Split by parts or Split equally, count one by one in the order they come, so `Unit` has no effect on them. This is also true when Split by parts is applied to a text.
+Other parts, such as the pieces of Split by Parts or Split Equally, count one by one in the order they come, so `Unit` has no effect on them. This is also true when Split by Parts is applied to a text.
 
 ## Properties
 
@@ -81,7 +81,7 @@ How the parts line up from 0% to 100%.
 
 The choices are:
 
-- `Forward`: in the order the parts come, such as the reading order of the characters. The pieces of Split by parts come in the order they are found, from the top down.
+- `Forward`: in the order the parts come, such as the reading order of the characters. The pieces of Split by Parts come in the order they are found, from the top down.
 - `Reverse`: the last part first.
 - `From center`: by distance from the center of all the parts together, nearest first. Parts at the same distance share a place.
 - `Random`: in a shuffled order that `Random seed` picks.
@@ -182,13 +182,13 @@ How far a fully selected part is tinted toward `Color`, in percent. At `100`, it
 
 ## Usage
 
-To bring a text in one character at a time, turn on `Split by characters`, add Range animator, and set `Opacity` to `0` and `Position` to `(0, 60)`. The default range covers every character, so the whole text disappears. Keyframe `Offset` from `0` to `100`: the characters leave the range one after another and rise into place. Set `Scale` to `50` or `Rotation` to `-30` for more motion, `Smoothness` to `0` to make each character pop in, or `Unit` to `Words` to bring in a word at a time.
+To bring a text in one character at a time, turn on `Split by characters`, add Range Animator, and set `Opacity` to `0` and `Position` to `(0, 60)`. The default range covers every character, so the whole text disappears. Keyframe `Offset` from `0` to `100`: the characters leave the range one after another and rise into place. Set `Scale` to `50` or `Rotation` to `-30` for more motion, `Smoothness` to `0` to make each character pop in, or `Unit` to `Words` to bring in a word at a time.
 
 To run a wave through a text, set `Shape` to `Triangle`, `End` to `30`, `Scale` to `160` and `Position` to `(0, -30)`, then keyframe `Offset` from `-30` to `100`. The crest starts before the first character and leaves after the last. Pick a `Color` and raise `Color amount` to color the crest too.
 
 To color the words of a lyric as they are sung, set `Unit` to `Words`, `Color` to the highlight color and `Color amount` to `100`. Keep `Start` at `0` and keyframe `End` from `0` to `100` in time with the song, and each word changes color as the range reaches it. At a `Smoothness` of `100`, a word blends into the color as the end of the range passes over it; at `0`, it switches at once.
 
-For a logo with separate shapes on a transparent background, put [Split by parts](./split-by-parts.md) before this effect, choose `Left to right`, and keyframe `Offset` as in the first example to bring the shapes in from left to right.
+For a logo with separate shapes on a transparent background, put [Split by Parts](./split-by-parts.md) before this effect, choose `Left to right`, and keyframe `Offset` as in the first example to bring the shapes in from left to right.
 
 ## Source
 

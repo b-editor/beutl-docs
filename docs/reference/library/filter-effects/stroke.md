@@ -1,10 +1,10 @@
 ---
-title: "Stroke"
+title: "Outline"
 description: "Draws an outline (stroke) around the layer."
 sidebar_position: 5
 ---
 
-# Stroke
+# Outline
 
 Adds an outline (stroke) around the layer's opaque region. The pen's **Stroke order** chooses whether the stroke is drawn over or under the source.
 
@@ -14,7 +14,7 @@ With a mitered join, the effect's output reaches past the content up to three ti
 
 ## Library location
 
-Library → Filter Effect → Stroke
+Library → Filter Effect → Stylize → Outline
 
 ## Properties
 

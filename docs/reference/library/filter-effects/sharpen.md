@@ -10,7 +10,7 @@ Makes details stand out by adding back the difference between a pixel's lightnes
 
 ## Library location
 
-Library → Filter Effect → Sharpen
+Library → Filter Effect → Blur & Sharpen → Sharpen
 
 ## Properties
 

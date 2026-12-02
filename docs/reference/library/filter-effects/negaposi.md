@@ -10,7 +10,7 @@ Selectively inverts each color channel. Set `Red` / `Green` / `Blue` per-channel
 
 ## Library location
 
-Library → Filter Effect → Negaposi
+Library → Filter Effect → Color Correction → Negaposi
 
 ## Properties
 

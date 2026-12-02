@@ -10,7 +10,7 @@ Wraps the layer around a circle, bending its horizontal bands into rings, or unr
 
 ## Library location
 
-Library → Filter Effect → Polar Coordinates
+Library → Filter Effect → Transform & Distort → Polar Coordinates
 
 ## Properties
 

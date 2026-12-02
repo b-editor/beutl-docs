@@ -10,7 +10,7 @@ Inverts the colors of the layer. `Amount` controls the inversion strength; `Excl
 
 ## Library location
 
-Library → Filter Effect → Invert
+Library → Filter Effect → Color Correction → Invert
 
 ## Properties
 

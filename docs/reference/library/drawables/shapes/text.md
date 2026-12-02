@@ -77,7 +77,7 @@ Aligns each line within the width of the longest line: **Align left** (`Start`),
 
 ### Split by characters (SplitByCharacters)
 
-When `true`, each character is rendered as a separate object so effects can be applied per character. [Delay Animation](../../filter-effects/delay-animation.md) and [Range animator](../../filter-effects/range-animator.md) then animate the characters one after another or in a range you move across them, and their `Unit` can treat each word or line as one part.
+When `true`, each character is rendered as a separate object so effects can be applied per character. [Delay Animation](../../filter-effects/delay-animation.md) and [Range Animator](../../filter-effects/range-animator.md) then animate the characters one after another or in a range you move across them, and their `Unit` can treat each word or line as one part.
 
 - **Type:** `bool`
 - **Default:** `false`

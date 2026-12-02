@@ -1,9 +1,9 @@
 ---
-title: テレメトリ
+title: プライバシー
 description: デスクトップの使用状況と診断情報の収集を設定します。
 ---
 
-**設定 → テレメトリ** で、Beutlが収集する情報を選択できます。
+**設定 → プライバシー** の **テレメトリ** で、Beutlが収集する情報を選択できます。
 
 ![情報収集をオフにしたテレメトリ設定](_images/telemetry-settings.png)
 
@@ -19,7 +19,7 @@ description: デスクトップの使用状況と診断情報の収集を設定�
 
 ## ソース
 
-- [`TelemetrySettingsPage.axaml`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl/Pages/SettingsPages/TelemetrySettingsPage.axaml)
-- [`TelemetrySettingsPageViewModel.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl/ViewModels/SettingsPages/TelemetrySettingsPageViewModel.cs)
+- [`PrivacySettingsPage.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/Pages/SettingsPages/PrivacySettingsPage.axaml)
+- [`PrivacySettingsPageViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/ViewModels/SettingsPages/PrivacySettingsPageViewModel.cs)
 - [`UsageTelemetry.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Editor/Services/UsageTelemetry.cs)
-- [`SettingsStrings.ja.resx`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Language/SettingsStrings.ja.resx)
+- [`SettingsStrings.ja.resx`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Language/SettingsStrings.ja.resx)

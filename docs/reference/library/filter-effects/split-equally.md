@@ -1,16 +1,16 @@
 ---
-title: "Split equally"
+title: "Split Equally"
 description: "Splits the layer into a regular grid of tiles with spacing."
 sidebar_position: 25
 ---
 
-# Split equally
+# Split Equally
 
 Splits the layer into a regular grid of tiles with the given divisions and spacing.
 
 ## Library location
 
-Library → Filter Effect → Split equally
+Library → Filter Effect → Transform & Distort → Split Equally
 
 ## Properties
 

@@ -1,16 +1,16 @@
 ---
-title: "Motion blur"
+title: "Motion Blur"
 description: "Averages the drawable at several times within a shutter interval to blur its motion."
 sidebar_position: 39
 ---
 
-# Motion blur
+# Motion Blur
 
 Blurs motion over time by drawing the drawable several times within an exposure and averaging the results. Each sample includes the drawable, its transforms, opacity, media, and the effects before this one. Effects after this one and the drawable's blend mode apply once, to the average.
 
 ## Library location
 
-Library → Filter Effect → Motion blur
+Library → Filter Effect → Blur & Sharpen → Motion Blur
 
 ## Properties
 

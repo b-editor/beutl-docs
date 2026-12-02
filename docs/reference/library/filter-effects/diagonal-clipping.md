@@ -10,7 +10,7 @@ Clips the layer along an angled line or a band. The sign of `Width` determines w
 
 ## Library location
 
-Library → Filter Effect → Diagonal Clipping
+Library → Filter Effect → Masking & Keying → Diagonal Clipping
 
 ## Properties
 

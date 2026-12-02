@@ -1,12 +1,12 @@
 ---
 title: "Group"
-description: "Groups multiple drawables and treats them as a single layer."
+description: "Transforms its children around a shared origin. Opacity and blending apply to the whole group."
 sidebar_position: 2
 ---
 
 # Group
 
-Groups multiple child drawables and treats them as a single unit. Transforms, blends and effects on the group cascade to all children.
+Groups child drawables so that they transform around a shared origin. Opacity and blending apply to the whole group, and effects on the group can use the bounds of all its children.
 It can be used in conjunction with [Portal](../portal/portal-object.md). In this case, the objects flowing from the portal are rendered in the background, while the objects set in `Children` are rendered in the foreground.
 
 ## Library location

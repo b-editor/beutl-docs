@@ -1,12 +1,12 @@
 ---
 title: "Decorator"
-description: "Wraps another drawable and applies extra transforms or effects to it."
+description: "Applies transforms, opacity, blending and effects to each child separately."
 sidebar_position: 1
 ---
 
 # Decorator
 
-Wraps a single child drawable so that you can apply transforms, filter effects, or blend modes to it as a whole, without touching the child.
+Applies transforms, opacity, blending and effects to each child separately, using each child's own bounds and transform origin, without changing the children themselves.
 It can be used in conjunction with [Portal](../portal/portal-object.md). In this case, the objects flowing from the portal are rendered in the background, while the objects set in `Children` are rendered in the foreground.
 
 ## Library location

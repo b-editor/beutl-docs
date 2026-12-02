@@ -1,16 +1,16 @@
 ---
-title: "Light rays"
+title: "Light Rays"
 description: "Stretches the layer's highlights away from a center point and composites them over the original image."
 sidebar_position: 41
 ---
 
-# Light rays
+# Light Rays
 
 Stretches the layer's highlights away from a center point and composites them over the original image. The rays can extend past the layer's edges. This effect requires GPU textures and GLSL execution.
 
 ## Library location
 
-Library → Filter Effect → Light rays
+Library → Filter Effect → Light & Shadow → Light Rays
 
 ## Properties
 

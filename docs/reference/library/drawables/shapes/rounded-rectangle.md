@@ -1,16 +1,16 @@
 ---
-title: "Rounded rectangle"
+title: "Rounded Rectangle"
 description: "Draws a rectangle with rounded corners."
 sidebar_position: 3
 ---
 
-# Rounded rectangle
+# Rounded Rectangle
 
 Draws a rectangle with each corner rounded according to the corner radius. Increasing `Smoothing` bends the corners toward an iOS-style squircle (superellipse) for a softer look.
 
 ## Library location
 
-Library → Rounded rectangle
+Library → Rounded Rectangle
 
 ## Properties
 

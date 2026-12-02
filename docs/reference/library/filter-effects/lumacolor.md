@@ -1,16 +1,16 @@
 ---
-title: "LumaColor"
+title: "Luma Color"
 description: "Maps the layer's luminance to alpha to produce a luma matte."
 sidebar_position: 12
 ---
 
-# LumaColor
+# Luma Color
 
 Maps the layer's per-pixel luminance to alpha, producing a luminance matte. Bright pixels become opaque; dark pixels become transparent.
 
 ## Library location
 
-Library → Filter Effect → LumaColor
+Library → Filter Effect → Color Correction → Luma Color
 
 ## Properties
 

@@ -10,7 +10,7 @@ Adds an echo / delay effect to the audio signal: input is mixed back into itself
 
 ## Library location
 
-Library → Audio Effect → Delay
+Library → Audio Effect → Delay & Modulation → Delay
 
 ## Properties
 

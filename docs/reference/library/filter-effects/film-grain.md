@@ -10,7 +10,7 @@ Adds film-like grain to the layer. The grain is strongest in the midtones and fa
 
 ## Library location
 
-Library → Filter Effect → Film Grain
+Library → Filter Effect → Stylize → Film Grain
 
 ## Properties
 

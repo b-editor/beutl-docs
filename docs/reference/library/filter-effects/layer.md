@@ -10,7 +10,7 @@ When a text object has `Split Per Character` enabled, or when `Split Equally` / 
 
 ## Library location
 
-Library → Filter Effect → Layer
+Library → Filter Effect → Compositing → Layer
 
 ## Properties
 

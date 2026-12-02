@@ -10,7 +10,7 @@ Draws lines where the layer's lightness, color, or transparency changes, so you 
 
 ## Library location
 
-Library → Filter Effect → Edge Detection
+Library → Filter Effect → Stylize → Edge Detection
 
 ## Properties
 

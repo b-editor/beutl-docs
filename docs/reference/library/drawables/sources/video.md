@@ -24,7 +24,7 @@ Time offset within the source video at which playback starts.
 
 ### Speed
 
-Playback speed multiplier (100 = normal speed). When `Speed` has keyframes, the video moves at the speed that the curve gives at each moment, worked out exactly between keyframes, including eased ones: a linear ramp from `100` to `300` over one second plays two seconds of video. Editing the keyframes moves the position right away. With **Use the Global Clock**, the keyframes keep their scene times, and the position still counts from the element's start. **Change to original length** on the timeline measures the same way, so the element ends where the video ends.
+Playback speed multiplier (100 = normal speed). When `Speed` has keyframes, the video moves at the speed that the curve gives at each moment, worked out exactly between keyframes, including eased ones: a linear ramp from `100` to `300` over one second plays two seconds of video. Editing the keyframes moves the position right away. With **Use the Global Clock**, the keyframes keep their scene times, and the position still counts from the element's start. **Change to Original Length** on the timeline measures the same way, so the element ends where the video ends.
 
 - **Type:** `float`
 - **Default:** `100`
@@ -97,7 +97,7 @@ Drag a video file onto the timeline to add it. Adjust `Offset Position` to start
 
 [`src/Beutl.Engine/Graphics/SourceVideo.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Engine/Graphics/SourceVideo.cs)
 
-- [`SourceVideo.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Graphics/SourceVideo.cs) / [`SpeedIntegrator.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Media/SpeedIntegrator.cs) (keyframed speed and **Change to original length**)
+- [`SourceVideo.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Graphics/SourceVideo.cs) / [`SpeedIntegrator.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Media/SpeedIntegrator.cs) (keyframed speed and **Change to Original Length**)
 - [`PropertyEditorMenu.axaml`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml) / [`.axaml.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml.cs) (the **Source** menu)
 - [`VideoTransferInterpretation.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Media/VideoTransferInterpretation.cs) / [`ImmediateCanvas.Drawing.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Graphics/ImmediateCanvas.Drawing.cs) (transfer curve)
 - [`VideoDeinterlaceOptions.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Media/Decoding/VideoDeinterlaceOptions.cs) / [`DecoderRegistry.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Media/Decoding/DecoderRegistry.cs) / [`FFmpegReader.Deinterlace.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.FFmpegWorker/Decoding/FFmpegReader.Deinterlace.cs) (deinterlacing)

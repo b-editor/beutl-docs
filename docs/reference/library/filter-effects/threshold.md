@@ -10,7 +10,7 @@ Two-tone the layer by comparing per-pixel luminance against `Value`, with `Smoot
 
 ## Library location
 
-Library → Filter Effect → Threshold
+Library → Filter Effect → Color Correction → Threshold
 
 ## Properties
 

@@ -10,7 +10,7 @@ Adjusts color saturation. `Amount` of 100 leaves the image unchanged; values abo
 
 ## Library location
 
-Library → Filter Effect → Saturate
+Library → Filter Effect → Color Correction → Saturate
 
 ## Properties
 

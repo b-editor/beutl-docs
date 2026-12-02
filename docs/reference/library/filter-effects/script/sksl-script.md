@@ -10,7 +10,7 @@ Defines a custom filter effect using a SkiaSharp Shading Language (SKSL) shader.
 
 ## Library location
 
-Library → Filter Effect → Script → SKSL Script
+Library → Filter Effect → Scripts & Nodes → SKSL Script
 
 ## Properties
 

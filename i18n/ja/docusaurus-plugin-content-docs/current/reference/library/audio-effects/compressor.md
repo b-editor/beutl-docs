@@ -10,7 +10,7 @@ sidebar_position: 3
 
 ## ライブラリでの場所
 
-「ライブラリ」 → 音声エフェクト → コンプレッサー
+「ライブラリ」 → 音声エフェクト → ダイナミクス → コンプレッサー
 
 ## プロパティ
 
@@ -68,6 +68,15 @@ sidebar_position: 3
 - **アニメーション:** 可
 - **範囲:** `[-24, 24]`
 
+## 入出力カーブ
+
+プロパティタブでは、数値の行の上にコンプレッサーのカーブが表示されます。横軸が入力レベル、縦軸が出力レベルで、範囲は −60 dB から 0 dB です。比較用に 1:1 の線が薄く表示されます。カーブは、キーフレームやニー、メイクアップゲインも含めて、再生ヘッドの位置の値に合わせて変わります。
+
+- カーブ上のハンドルをドラッグすると `スレッショルド` が変わります。
+- スレッショルドより上のカーブをドラッグすると `レシオ` が変わります。ポインターの下の点がポインターに付いてきます。
+
+1 回のドラッグが 1 回の元に戻す操作になり、キーフレームがあるときは数値の行と同じく再生ヘッドの位置のキーフレームが変わります。`スレッショルド` や `レシオ` に式が設定されている間は、ドラッグしても変わりません。数値の行では、式の下の値を編集できます。
+
 ## 補足
 
 - 検出はピークベースです。全チャンネルで最も大きい絶対値から単一のゲイン係数を求め、それを全チャンネルに適用するため、ステレオ感が保たれます。
@@ -80,3 +89,5 @@ sidebar_position: 3
 ## ソース
 
 [`src/Beutl.Engine/Audio/Effects/CompressorEffect.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Audio/Effects/CompressorEffect.cs)
+
+- [`CompressorCurveEditor.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/CompressorProperties/Views/CompressorCurveEditor.cs) / [`CompressorPropertiesViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/CompressorProperties/ViewModels/CompressorPropertiesViewModel.cs)（入出力カーブ）

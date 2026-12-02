@@ -10,7 +10,7 @@ Pixelates the layer into mosaic blocks of the given `TileSize`. The `Origin` pro
 
 ## Library location
 
-Library → Filter Effect → Mosaic
+Library → Filter Effect → Stylize → Mosaic
 
 ## Properties
 

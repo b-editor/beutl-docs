@@ -10,7 +10,7 @@ A brick-wall peak limiter that keeps the output from exceeding `Threshold`. Atta
 
 ## Library location
 
-Library → Audio Effect → Limiter
+Library → Audio Effect → Dynamics → Limiter
 
 ## Properties
 

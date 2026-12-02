@@ -10,7 +10,7 @@ Draws copies of the layer from earlier or later moments together with the curren
 
 ## Library location
 
-Library → Filter Effect → Echo
+Library → Filter Effect → Time & Animation → Echo
 
 ## Properties
 

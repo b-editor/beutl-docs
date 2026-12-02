@@ -10,7 +10,7 @@ Adjusts overall brightness using a single multiplier. Values above 100 brighten,
 
 ## Library location
 
-Library → Filter Effect → Brightness
+Library → Filter Effect → Color Correction → Brightness
 
 ## Properties
 

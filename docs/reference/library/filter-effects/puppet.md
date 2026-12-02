@@ -12,7 +12,7 @@ Only the visible parts of the picture bend, and transparent holes stay holes. Pa
 
 ## Library location
 
-Library → Filter Effect → Puppet
+Library → Filter Effect → Transform & Distort → Puppet
 
 ## Editing pins in the preview
 
@@ -26,7 +26,7 @@ You can place pins on a picture that is already bent: a new pin holds the point 
 
 ### Moving and removing pins
 
-Click **Edit in frame**, the crosshair button left of the effect's eye, or click a pin's row in the **Pins** list, to show the pins in the preview. They show while the **Move** tool is active and playback is stopped, and clicking a row switches to the **Move** tool. See [Editing an effect's handles in the preview](../../tool-tabs/element-property.md#effect-handles).
+Click **Edit in Frame**, the crosshair button left of the effect's eye, or click a pin's row in the **Pins** list, to show the pins in the preview. They show while the **Move** tool is active and playback is stopped, and clicking a row switches to the **Move** tool. See [Editing an effect's handles in the preview](../../tool-tabs/element-property.md#effect-handles).
 
 - Each pin is a circle that shows the number of its row in the **Pins** list. The selected pin is white with a blue ring and sits over the others. Pins keep their size on screen when you zoom the preview.
 - The object's own transform handles and pivot hide meanwhile, also while the effect has no pins.
@@ -44,7 +44,7 @@ The **Pins** list is always open. Each pin has a row with its number and its **X
 
 - Type into **X** and **Y** to put a pin at an exact place.
 - Drag a pin's number up or down to change the order of the pins. The numbers in the preview follow.
-- The row's ⋮ button gives the pin's position keyframes and an expression, as for any property; see [Keyframes](../../../get-started/keyframe.md). Once the pin has keyframes, the arrows in its row go to the previous and next keyframe. After **Separate components**, the button opens the separate **X** and **Y** rows in a pop-up.
+- The row's ⋮ button gives the pin's position keyframes and an expression, as for any property; see [Keyframes](../../../get-started/keyframe.md). Once the pin has keyframes, the arrows in its row go to the previous and next keyframe. After **Separate Components**, the button opens the separate **X** and **Y** rows in a pop-up.
 - **Reset** in the row's menu returns the pin to where its point lies in the unbent picture, so the pin no longer moves that point. When the position has keyframes, only the keyframe at the playhead changes. A separated **X** or **Y** row resets only its own coordinate.
 
 ## Properties

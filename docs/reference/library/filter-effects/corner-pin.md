@@ -12,11 +12,11 @@ The corners must outline a convex shape. When a corner crosses the line between 
 
 ## Library location
 
-Library → Filter Effect → Corner Pin
+Library → Filter Effect → Transform & Distort → Corner Pin
 
 ## Editing the corners in the preview
 
-1. In the Properties tab, click **Edit in frame**, the crosshair button left of the effect's eye. See [Editing an effect's handles in the preview](../../tool-tabs/element-property.md#effect-handles).
+1. In the Properties tab, click **Edit in Frame**, the crosshair button left of the effect's eye. See [Editing an effect's handles in the preview](../../tool-tabs/element-property.md#effect-handles).
 2. The preview shows a blue dot at each corner, joined by lines. The object's own transform handles hide meanwhile. When effects come after Corner Pin, the preview hides them while you edit, so the corners stay on the picture Corner Pin makes, and a note at the bottom of the preview says so. They show again when you play back or select the element.
 3. Drag a corner. A corner can go outside the layer's bounds, and the picture stretches out to it. Each drag is one undo step, and `Esc` cancels it. If a drag makes the layer disappear, the dots stay, so you can drag the corner back.
 
@@ -58,7 +58,7 @@ Where the layer's bottom-left corner goes, set the same way as `Top left`.
 
 ## Usage
 
-To put a picture onto a screen in a video, place the picture's element on a layer above the video, add Corner Pin to the picture, click **Edit in frame**, and drag each corner onto the matching corner of the screen. If the screen moves, add keyframes to the corners, then go to other frames and drag the corners again. To tilt a title back in perspective, move `Top left` and `Top right` toward each other.
+To put a picture onto a screen in a video, place the picture's element on a layer above the video, add Corner Pin to the picture, click **Edit in Frame**, and drag each corner onto the matching corner of the screen. If the screen moves, add keyframes to the corners, then go to other frames and drag the corners again. To tilt a title back in perspective, move `Top left` and `Top right` toward each other.
 
 ## Source
 

@@ -10,7 +10,7 @@ Makes the layer more transparent. Unlike a drawable's own [Opacity](../common-pr
 
 ## Library location
 
-Library → Filter Effect → Opacity
+Library → Filter Effect → Compositing → Opacity
 
 ## Properties
 

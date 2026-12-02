@@ -10,7 +10,7 @@ Applies gamma correction with the given exponent. Lower gamma darkens midtones; 
 
 ## Library location
 
-Library → Filter Effect → Gamma
+Library → Filter Effect → Color Correction → Gamma
 
 ## Properties
 

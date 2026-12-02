@@ -6,11 +6,11 @@ sidebar_position: 4
 
 # Flat Shadow
 
-Projects a flat (long) shadow at the given angle and length. The shadow is swept from the same outline as [Stroke](./stroke.md), traced on the visible edge, and is filled as one shape, so its side edges stay smooth at any length.
+Projects a flat (long) shadow at the given angle and length. The shadow is swept from the same outline as [Outline](./stroke.md), traced on the visible edge, and is filled as one shape, so its side edges stay smooth at any length.
 
 ## Library location
 
-Library → Filter Effect → Flat Shadow
+Library → Filter Effect → Light & Shadow → Flat Shadow
 
 ## Properties
 

@@ -10,7 +10,7 @@ Extracts the layer's highlights, blurs them, and adds them back as a glow in lin
 
 ## Library location
 
-Library → Filter Effect → Bloom
+Library → Filter Effect → Light & Shadow → Bloom
 
 ## Properties
 

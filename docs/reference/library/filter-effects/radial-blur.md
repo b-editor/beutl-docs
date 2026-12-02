@@ -10,7 +10,7 @@ Blurs the layer outward from a center point in `Zoom` mode, or around that point
 
 ## Library location
 
-Library → Filter Effect → Radial Blur
+Library → Filter Effect → Blur & Sharpen → Radial Blur
 
 ## Properties
 

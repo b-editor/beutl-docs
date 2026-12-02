@@ -10,7 +10,7 @@ Sorts pixels along a chosen `Direction` by brightness or hue. The pixels conside
 
 ## Library location
 
-Library → Filter Effect → Pixel Sort
+Library → Filter Effect → Stylize → Pixel Sort
 
 ## Properties
 

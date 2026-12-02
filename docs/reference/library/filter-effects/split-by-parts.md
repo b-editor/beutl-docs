@@ -1,16 +1,16 @@
 ---
-title: "Split by parts"
+title: "Split by Parts"
 description: "Splits the layer into separate sub-targets per connected part."
 sidebar_position: 26
 ---
 
-# Split by parts
+# Split by Parts
 
 Splits the layer into separate targets per connected opaque part. Each connected component becomes its own target that subsequent effects can transform independently.
 
 ## Library location
 
-Library → Filter Effect → Split by parts
+Library → Filter Effect → Transform & Distort → Split by Parts
 
 ## Properties
 
@@ -20,7 +20,7 @@ _This object has no properties of its own. Only the inherited common properties 
 
 Use to animate per-glyph or per-shape independently after applying a single transform that knows about each part.
 
-Put [Delay Animation](./delay-animation.md) or [Range animator](./range-animator.md) after it to animate the parts one after another or a range of them. They count each part made here on its own, even on a text, so their `Unit` has no effect on these parts.
+Put [Delay Animation](./delay-animation.md) or [Range Animator](./range-animator.md) after it to animate the parts one after another or a range of them. They count each part made here on its own, even on a text, so their `Unit` has no effect on these parts.
 
 ## Source
 

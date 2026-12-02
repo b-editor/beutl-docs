@@ -10,7 +10,7 @@ Applies a randomized shake / jitter using Perlin noise. `StrengthX` / `StrengthY
 
 ## Library location
 
-Library → Filter Effect → Shake
+Library → Filter Effect → Time & Animation → Shake
 
 ## Properties
 

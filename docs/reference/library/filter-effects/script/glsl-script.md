@@ -10,7 +10,7 @@ Defines a custom filter effect using a GLSL fragment shader. Runs through the GP
 
 ## Library location
 
-Library → Filter Effect → Script → GLSL Script
+Library → Filter Effect → Scripts & Nodes → GLSL Script
 
 ## Properties
 

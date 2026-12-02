@@ -10,7 +10,7 @@ Applies a 2D transform on the effect chain, independently of the drawable's own 
 
 ## Library location
 
-Library → Filter Effect → Transform
+Library → Filter Effect → Transform & Distort → Transform
 
 ## Properties
 

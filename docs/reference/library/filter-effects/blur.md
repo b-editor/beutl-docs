@@ -10,7 +10,7 @@ Applies a separable Gaussian blur with independent horizontal and vertical sigma
 
 ## Library location
 
-Library → Filter Effect → Blur
+Library → Filter Effect → Blur & Sharpen → Blur
 
 ## Properties
 
