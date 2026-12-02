@@ -101,6 +101,18 @@ The keys work while the preview has the focus, so click the frame first. This al
 
 The **Checkerboard** button, or **`Alt + T`**, shows the frame's transparent parts over a checkerboard instead of black, so they stand apart from black ones. The squares are 8 pixels on screen in two grays, keep their size at any zoom, and move with the frame. Only the editor's preview changes: the preview window, exports, and saved images keep their transparency as before. The setting applies to every editor and is off by default.
 
+### Frame only view {/* #frame-only-view */}
+
+The **Frame only** button after the resolution box, **`Alt + P`**, or **Frame only** in the frame's right-click menu shows only the frame across the whole preview tab, so you can watch a cut larger without leaving the dock. The area around the frame turns black. The playback bar lies over the bottom of the frame while the pointer moves, and fades out about two seconds after the pointer stops.
+
+The view is for watching: it shows the output without handles, guides, or the onion skin, as the preview in another window does, and takes no edits. A click plays or pauses, `Ctrl` + wheel (`Cmd` + wheel on macOS) zooms, and the wheel or a middle-button drag pans a zoomed frame. Press **`Esc`**, **`Alt + P`**, or the button (now **Exit frame only view**) to go back.
+
+### Comparing a filter effect {/* #compare-a-filter-effect */}
+
+**Compare Filter Effect**, a button in the column right of the frame (**`Alt + C`**), shows the frame with and without one filter effect. When the preview asks, click the effect's header in the property editor; an effect inside an effect group works too. The preview then splits at a divider that you can drag. The left side, **Before:** and the effect's name, is drawn with only that effect turned off; the right side, **After**, is drawn as it is. Editing the effect updates both sides, also during playback.
+
+The comparison affects only the preview: the effect stays on in the project and in exports. Press the button or **`Esc`** to end it. Deleting the effect also ends it.
+
 ### Seek bar and time
 
 - The current and total times show in the [time display format](../../settings/editor.md#time-display-format): a timecode such as `00:00:02:15` by default, a time such as `00:00:02.50`, or a frame number such as `75`. Right-click the time to switch the format for the whole editor.
