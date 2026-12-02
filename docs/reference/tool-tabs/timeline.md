@@ -270,6 +270,8 @@ When you have saved [templates](#saving-clips-as-a-template) that hold text, a *
 - A single element follows the cue's start and length and keeps its position.
 - In a set of elements, elements as long as a text element fit the cue with it, like a band behind the text. Other elements, such as a flourish, keep their length and lose only what would outlast the cue. A set keeps its relative layers, groups, and track mattes.
 
+To export subtitles, choose **File → Export Subtitles…**. It exports the selected elements, or the text elements on the layers you choose, as SRT, ASS, or WebVTT. Each text element becomes one cue timed by its start and end on the timeline; elements without text are skipped, and Beutl's styling is not exported.
+
 ## Inline animation editing
 
 This feature shows a property-specific lane directly under an element so you can edit keyframe animations on the timeline without opening the Graph Editor tab.

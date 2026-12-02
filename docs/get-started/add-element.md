@@ -28,5 +28,6 @@ In this method, an empty element is created, so you need to drag and drop the dr
 - An SVG file is added as an image that stays sharp at any size.
 - Several files dropped together line up one after another from the drop point, and sound-only files go on a layer of their own.
 - A subtitle file (SRT, WebVTT, or ASS/SSA) becomes one text element per cue. See [Subtitle files](../reference/tool-tabs/timeline.md#subtitle-files).
+- To pick the files in a dialog instead, choose **File → Import Media…** while a scene is open. The files go in at the playhead, as a drop does.
 
 <video controls muted playsInline title="" src="_images/4.add-element/file-drag-and-drop.mp4" />
