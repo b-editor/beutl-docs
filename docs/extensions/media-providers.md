@@ -19,9 +19,9 @@ An `EncodingController.Encode` implementation receives `IFrameProvider` and `ISa
 
 A read returns `null` after the stream ends. Sample counts and the requested `length` are per channel, not the number of interleaved values. The editor's sample provider returns the requested buffer length and fills any part beyond `SampleCount` with zeroes. Request only the remaining count when the output must end exactly at `SampleCount`.
 
-`ISampleProvider.ChannelLayout` declares the layout of every returned buffer. It is a default member that returns stereo, so an existing provider still compiles, but a provider that returns anything else must declare its layout. An encoder should take its channel count from this property: a new export of a 5.1 or 7.1 project writes the project's channels by default.
+`ISampleProvider.ChannelLayout` declares the layout of every returned buffer. It is a default member that returns stereo, so an existing provider still compiles, but a provider that returns anything else must declare its layout. An encoder should take its channel count from this property: a new export of a 5.1 or 7.1 scene writes the scene's channels by default.
 
-`AudioEncoderSettings.Channels` selects the written layout, and `GetChannelLayout()` maps it to Beutl's default speaker order. The editor's provider composes in the project layout and converts each chunk to the layout from `GetChannelLayout()`. To change the count for an edit or a new export, call `SetChannels(channels)`, which keeps a positive total bitrate proportional to it; do not use it when restoring or copying saved settings.
+`AudioEncoderSettings.Channels` selects the written layout, and `GetChannelLayout()` maps it to Beutl's default speaker order. The editor's provider composes in the scene's layout and converts each chunk to the layout from `GetChannelLayout()`. To change the count for an edit or a new export, call `SetChannels(channels)`, which keeps a positive total bitrate proportional to it; do not use it when restoring or copying saved settings.
 
 For video color settings the user leaves unspecified, `VideoColorDefaults.Get(target, hdr, recordsColor)` returns the tags the built-in encoders write. Keep the values that were set, and translate the rest to your encoder's own tags.
 
@@ -75,7 +75,7 @@ public static class SequentialConsumers
 
 When it exports, Beutl creates a new controller whose `OutputFile` has the name of the chosen file but lies in a temporary folder beside it, and moves what `Encode` wrote to the chosen folder after `Encode` returns. Since preview.11, an encoder can write several files, such as an image sequence: write each one directly in the folder of `OutputFile`, and return their paths from `OutputFiles`. It defaults to `OutputFile` alone, and it need not contain `OutputFile`.
 
-Beutl reads `OutputFiles` after `Encode` returns, on any thread, and checks every file before it moves the first one: a file in another folder, or one that was not written, fails the export. Each file then reaches the chosen folder under its own name, and `OutputFile` under the chosen name. When a move fails part way, Beutl puts back the files it replaced, so a failed or cancelled export leaves that folder as it was; if an earlier file cannot be put back, the error names it. The output tab shows the total size of the files.
+Beutl reads `OutputFiles` after `Encode` returns, on any thread, and checks every file before it moves the first one: a file in another folder, or one that was not written, fails the export. Each file then reaches the chosen folder under its own name, and `OutputFile` under the chosen name. When a move fails part way, Beutl puts back, as far as it can, the files it replaced, and the error names any file it could not put back. Since preview.17, when the files cannot reach the chosen folder, Beutl keeps them in the temporary folder, and the error names that folder. If Beutl cannot undo the moves it already made, some new files can stay in the chosen folder, and the error names them. The output tab shows the total size of the files.
 
 ```csharp
 using System;
@@ -185,7 +185,7 @@ public static class AudioFiles
 }
 ```
 
-Rendering carries the registry in `CompositionContext.Decoders`, beside `Fonts`. A `VideoSource` or `SoundSource` that has a file throws `InvalidOperationException` when it reconciles without one, so code that renders a scene or reads a source outside Beutl's own renderer passes the host's registry wherever an API takes `DecoderRegistry? decoders`, such as `ExportRendererFactory.Create` and `SourceSound.TryGetOriginalDuration`, and in the `SceneRenderServices` of a [scene renderer](#rendering-a-scene). A test makes a registry of its own with `new DecoderRegistry(new ExtensionConfig())` and registers its decoders in it; `BuiltInDecoders.Register(decoders)` adds the built-in WAV and animated image decoders.
+Rendering carries the registry in `CompositionContext.Decoders`, beside `Fonts`. A `VideoSource` or `SoundSource` that has a file throws `InvalidOperationException` when it reconciles without one, so code that renders a scene or reads a source outside Beutl's own renderer passes the host's registry to the APIs that take one, such as `ExportRendererFactory.Create(scene, fonts, decoders)` and `SourceSound.TryGetOriginalDuration(out duration, decoders)`, which require it since preview.17, and in the `SceneRenderServices` of a [scene renderer](#rendering-a-scene). A test makes a registry of its own with `new DecoderRegistry(new ExtensionConfig())` and registers its decoders in it; `BuiltInDecoders.Register(decoders)` adds the built-in WAV and animated image decoders.
 
 ### Rendering a scene {/* #rendering-a-scene */}
 
@@ -217,41 +217,44 @@ public static class SceneRenders
 }
 ```
 
-Without `EditorConfig`, the renderer uses the default render cache and plays proxies where they exist, unless it is told to read the original media with `forceOriginalSource`; without `ProxyConfig`, it asks for proxies of the default preset. `WithoutConfiguration()` keeps the fonts and the registry and leaves both settings out. `SceneRenderServices.Empty` holds nothing, so a text element throws `InvalidOperationException` when it lays out its text, and a video or a sound that has a file when it reconciles. A nested scene renders with the services of the scene that holds it.
+Without `EditorConfig`, the renderer uses the default render cache and plays proxies where they exist, unless it is told to read the original media with `forceOriginalSource`; without `ProxyConfig`, it asks for proxies of the default preset. `services with { EditorConfig = null, ProxyConfig = null }` keeps the fonts and the registry and leaves both settings out; it replaces `WithoutConfiguration()`, which preview.17 removed. `SceneRenderServices.Empty` holds nothing, so a text element throws `InvalidOperationException` when it lays out its text, and a video or a sound that has a file when it reconciles. A nested scene renders with the services of the scene that holds it.
 
-## Media time and project rates {/* #media-time-and-project-rates */}
+## Media time and scene rates {/* #media-time-and-project-rates */}
 
 Timeline positions and durations use `Beutl.MediaTime`, a whole number of flicks, with `705,600,000` flicks per second. Use `MediaTime.FromFrames` and a `Rational` frame rate instead of converting through floating-point seconds. `ToFrame`, `RoundToFrame`, and `ToSamples` require an explicit `MidpointRounding` policy.
 
-Project rates are property objects: `project.FrameRate.Value` is a `Rational` and `project.SampleRate.Value` is an `int`. Set these members directly instead of using the former `ProjectVariableKeys` entries in `Variables`. `project.ChannelLayout.Value` is a `SpeakerLayout` (`Mono`, `Stereo`, `Surround51` or `Surround71`; `Stereo` by default), and the `GetChannelLayout()` extension method turns it into an `AudioChannelLayout`.
+Since preview.17, each scene has its own frame rate, sample rate and channel layout, and the project has none. They are property objects: `scene.FrameRate.Value` is a `Rational`, 30 by default, `scene.SampleRate.Value` an `int`, 44100 by default, and `scene.ChannelLayout.Value` a `SpeakerLayout` (`Mono`, `Stereo`, `Surround51` or `Surround71`; `Stereo` by default). The extension methods of `SceneRateExtensions` read them for a `Scene?`: `GetFrameRate()` and `GetSampleRate()` return 30 and 44100 when the rate is not positive or there is no scene, and `GetChannelLayout()` turns the layout into an `AudioChannelLayout`. When Beutl opens a project saved by an earlier version, each scene takes the rates that the project had.
 
 ```csharp
 using System;
 using Beutl;
 using Beutl.Audio;
+using Beutl.ProjectSystem;
 
 public static class MediaTiming
 {
-    public static void ConfigureRates(Project project)
+    public static void ConfigureRates(Scene scene)
     {
-        project.FrameRate.Value = new Rational(30000, 1001);
-        project.SampleRate.Value = 48000;
-        project.ChannelLayout.Value = SpeakerLayout.Surround51;
+        scene.FrameRate.Value = new Rational(30000, 1001);
+        scene.SampleRate.Value = 48000;
+        scene.ChannelLayout.Value = SpeakerLayout.Surround51;
     }
 
-    public static MediaTime FrameTime(Project project, long frame)
-        => MediaTime.FromFrames(frame, project.FrameRate.Value);
+    public static MediaTime FrameTime(Scene scene, long frame)
+        => MediaTime.FromFrames(frame, scene.GetFrameRate());
 
-    public static long SamplePosition(Project project, MediaTime time)
-        => time.ToSamples(project.SampleRate.Value, MidpointRounding.ToZero);
+    public static long SamplePosition(Scene scene, MediaTime time)
+        => time.ToSamples(scene.GetSampleRate(), MidpointRounding.ToZero);
 
-    public static int ChannelCount(Project project)
-        => project.GetChannelLayout().ChannelCount;
+    public static int ChannelCount(Scene scene)
+        => scene.GetChannelLayout().ChannelCount;
 
     public static string FormatTime(MediaTime time)
         => time.ToTimeSpan().ToString();
 }
 ```
+
+In an editor, change them through `ISceneSettingsService`, as the **Scene settings** tab does: ask the editor for it and pass the values to change, as in `settings.Apply(scene, SceneSettings.From(scene) with { FrameRate = new Rational(60) })`. It commits one undo step when a value differs, and returns `false` without one otherwise.
 
 Use `MediaTime.FromTimeSpan` and `ToTimeSpan()` at an API or display boundary. `MediaTime.ToString()` displays the flick count, not a timecode. For audio processing ranges, use the sample-count helpers described in [Implementing Audio Effects](audio-effects.md).
 
@@ -260,14 +263,15 @@ Since preview.12, the editor shows times in the format the user picks in **Setti
 ```csharp
 using Beutl;
 using Beutl.Configuration;
+using Beutl.ProjectSystem;
 
 public static class EditorTimes
 {
     // Writes a time the way the preview and the timeline show it.
-    public static string Format(GlobalConfiguration configuration, Project? project, MediaTime time)
+    public static string Format(GlobalConfiguration configuration, Scene? scene, MediaTime time)
         => TimeDisplayFormatter.Format(
             time,
-            project.GetFrameRate(),
+            scene.GetFrameRate(),
             configuration.EditorConfig.TimeDisplayFormat.Value);
 }
 ```
@@ -293,6 +297,7 @@ public static class EditorTimes
 - [`MediaTime.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/MediaTime.cs)
 - [`TimeDisplayFormatter.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/TimeDisplayFormatter.cs), [`GotoTimecodeParser.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/GotoTimecodeParser.cs) and [`TimeDisplayFormat.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/TimeDisplayFormat.cs)
 - [`GlobalConfiguration.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/GlobalConfiguration.cs)
-- [`Project.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/Project.cs)
-- [`ProjectRateExtensions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/ProjectRateExtensions.cs)
+- [`Scene.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/ProjectSystem/Scene.cs) and [`Scene.Serialization.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/ProjectSystem/Scene.Serialization.cs)
+- [`SceneRateExtensions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/SceneRateExtensions.cs) and [`ISceneSettingsService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/ISceneSettingsService.cs)
+- [`ExportRendererFactory.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Models/ExportRendererFactory.cs)
 - [`BitmapColorSpaceMapping.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/BitmapColorSpaceMapping.cs) and [`BitmapColorSpaceTransferFn.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/BitmapColorSpaceTransferFn.cs)

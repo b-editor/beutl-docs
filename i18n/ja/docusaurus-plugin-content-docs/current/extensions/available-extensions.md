@@ -15,14 +15,14 @@ Beutlでは以下の機能を拡張できます。
 | EditorExtension | ファイルの編集UIを追加します |
 | OutputExtension | 出力UIを追加します。 |
 | [Extension](sample-extensions.md#sugarshaker) | 拡張機能のベースクラス (`Load(IExtensionContext)` をoverrideして機能を登録できる) |
-| ToolWindowExtension | ウィンドウメニューから開けるツールウィンドウを追加します |
+| [ToolWindowExtension](editor-integration.md#commands) | 「表示」メニューに並ぶツールウィンドウを追加します（preview.17 以降は独自のキーボードのコマンドも持てます） |
 | [PropertyEditorExtension](editor-integration.md#property-editors) | プロパティの特定の型の編集UIを追加します |
 | [ToolTabExtension](sample-extensions.md#tooltabextension) | シーンの編集画面にタブを追加します |
 | [ThemeExtension](implement-theme.md) | 「設定」→「表示」のテーマ選択にテーマを追加します |
 | [ViewExtension](editor-integration.md#commands) | ID とハンドラーを持つコマンドを登録します |
 | [McpToolExtension](editor-integration.md#mcp-tools) | ライブ MCP エンドポイントにツールを追加します |
 | [ElementSourceHandlerExtension](editor-integration.md#element-sources) | 独自のソースからタイムラインの要素を作成します |
-| [BrowserDownloadExtension](editor-integration.md#browser-downloads) | ブラウザタブのページがダウンロード用に提供するファイルと、タブの **「ファイルをダウンロード」** を引き受けます |
+| [BrowserDownloadExtension](editor-integration.md#browser-downloads) | ブラウザタブのページがダウンロード用に提供するファイルと、タブの **「ファイルをダウンロード…」** を引き受けます |
 | ProxyExtension | メディアのプロキシ生成ファクトリーを登録します |
 | TutorialExtension | チュートリアルを登録します |
 
@@ -36,4 +36,4 @@ Beutlでは以下の機能を拡張できます。
 - [`BrowserDownloadExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/BrowserDownloadExtension.cs)
 - [`ProxyExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ProxyExtension.cs)
 - [`TutorialExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/TutorialExtension.cs)
-- [`ViewExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ViewExtension.cs)
+- [`ViewExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ViewExtension.cs) and [`ToolWindowExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ToolWindowExtension.cs)

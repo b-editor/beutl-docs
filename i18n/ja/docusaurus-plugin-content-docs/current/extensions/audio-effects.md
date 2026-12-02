@@ -28,13 +28,15 @@ sidebar_position: 5
 
 ## サンプルレート {/* #sample-rates */}
 
-preview.12 以降、ソースのサンプルレートがプロジェクトと異なるサウンド（48 kHz のプロジェクトにある 44.1 kHz のファイルなど）は、スピード、パンナー、ゲイン、エフェクトの処理をソースのサンプルレートのまま行い、最後のエフェクトのあとでプロジェクトのサンプルレートに変換されます。この中にあるエフェクトは、バッファと `AudioProcessContext.SampleRate` をソースのサンプルレートで受け取り、ノードの遅延もそのサンプルレートで問い合わせられます。サンプルレートはコンテキストかバッファから取得してください。`CreateNode` で受け取る `AudioContext.SampleRate` は、常にプロジェクトのサンプルレートです。ソースのサンプルレートの半分以上の周波数は表現できません。組み込みのイコライザーはバンドの周波数をその直下に制限するため、8 kHz の音声では 10 kHz のバンドが 4 kHz 付近で効きます。
+preview.12 以降、ソースのサンプルレートがシーンと異なるサウンド（48 kHz のシーンにある 44.1 kHz のファイルなど）は、スピード、パンナー、ゲイン、エフェクトの処理をソースのサンプルレートのまま行い、最後のエフェクトのあとでシーンのサンプルレートに変換されます。この中にあるエフェクトは、バッファと `AudioProcessContext.SampleRate` をソースのサンプルレートで受け取り、ノードの遅延もそのサンプルレートで問い合わせられます。サンプルレートはコンテキストかバッファから取得してください。`CreateNode` で受け取る `AudioContext.SampleRate` は、常にシーンのサンプルレートです。ソースのサンプルレートの半分以上の周波数は表現できません。組み込みのイコライザーはバンドの周波数をその直下に制限するため、8 kHz の音声では 10 kHz のバンドが 4 kHz 付近で効きます。
 
-**リサンプリング**エフェクト（`ResamplingEffect`）は、置かれた位置でプロジェクトのサンプルレートに変換するため、そのあとのエフェクトはプロジェクトのサンプルレートで処理されます。エフェクトをプロジェクトのサンプルレートで処理するには、その前にリサンプリングを置きます。`SoundGroup` と `SceneSound` はプロジェクトのサンプルレートでミックスされ、そのエフェクトもプロジェクトのサンプルレートで処理されます。`Compose` をオーバーライドする `Sound` は、`context.CreateResampleNode(sourceSampleRate)` で自らソースのサンプルレートを変換します。その中にあるリサンプリングエフェクトは、音声をそのまま通します。
+**リサンプリング**エフェクト（`ResamplingEffect`）は、置かれた位置でシーンのサンプルレートに変換するため、そのあとのエフェクトはシーンのサンプルレートで処理されます。エフェクトをシーンのサンプルレートで処理するには、その前にリサンプリングを置きます。**ダッキング**エフェクトがある場合は、最初のダッキングの直前で Beutl がこの変換を行うため、ダッキングとそのあとのエフェクトはシーンのサンプルレートで処理されます。`SoundGroup` と `SceneSound` はシーンのサンプルレートでミックスされ、そのエフェクトもシーンのサンプルレートで処理されます。`Compose` をオーバーライドする `Sound` は、`context.CreateResampleNode(sourceSampleRate)` で自らソースのサンプルレートを変換します。その中にあるリサンプリングエフェクトは、音声をそのまま通します。
+
+preview.17 以降、サンプルレートとチャンネル構成は、プロジェクトではなく各シーンの設定（`Scene.SampleRate` と `Scene.ChannelLayout`）です。別のシーンに置いたシーンは、それを含むシーンのサンプルレートとチャンネル構成でミックスされます。
 
 ## チャンネル構成 {/* #channel-layouts */}
 
-プロジェクトは `Project.ChannelLayout` の構成（モノラル、ステレオ、5.1、7.1）で描画されます。各サウンドはパンナーでプロジェクトの構成に配置されるまでソース自身のチャンネルで処理され、エフェクトはそのパンナーの後で実行されます。そのため 5.1 のプロジェクトでは、サードパーティ製のものを含めて、エフェクトは 6 チャンネルを受け取ります。サウンドの出力のチャンネル数が異なると `Composer` が `InvalidOperationException` を投げるので、エフェクトはプロジェクトのチャンネル数を返す必要があります。
+シーンは `Scene.ChannelLayout` の構成（モノラル、ステレオ、5.1、7.1）で描画されます。各サウンドはパンナーでシーンの構成に配置されるまでソース自身のチャンネルで処理され、エフェクトはそのパンナーの後で実行されます。そのため 5.1 のシーンでは、サードパーティ製のものを含めて、エフェクトは 6 チャンネルを受け取ります。サウンドの出力のチャンネル数が異なると `Composer` が `InvalidOperationException` を投げるので、エフェクトはシーンのチャンネル数を返す必要があります。
 
 チャンネルごとの状態はステレオを前提とせず、バッファの `ChannelCount` に合わせて確保し、数が変わったら作り直してください。次のエフェクトは受け取ったバッファのチャンネルをループで処理するので、どの構成でも動作します。
 
@@ -85,11 +87,11 @@ public sealed class PolarityNode : AudioNode
 }
 ```
 
-エフェクトがスピーカーの位置を必要とする場合は、`AudioContext.ChannelLayout` でプロジェクトの構成を取得できます。`GetSpeaker(channel)` と `IndexOf(speaker)` でチャンネルと `AudioSpeakers` を相互に変換します。チャンネルはスピーカーマスクのビットの昇順に並びます。
+エフェクトがスピーカーの位置を必要とする場合は、`AudioContext.ChannelLayout` でシーンの構成を取得できます。`GetSpeaker(channel)` と `IndexOf(speaker)` でチャンネルと `AudioSpeakers` を相互に変換します。チャンネルはスピーカーマスクのビットの昇順に並びます。
 
 入力を持たず、ステレオ以外を出力するノードは、無音の `Flush` が同じチャンネル数になるよう `RecordProcessedChannelCount` を呼んでください。
 
-`Compose` をオーバーライドする `Sound` は、コンテキストの構成で出力する必要があります。`context.CreateSourceNode(source, channelMap)` は、ソースと `Sound.Resource.GetChannelMap()` が返すマップから要素の構成を求めます。`context.CreatePannerNode(Pan, SurroundPan, CenterLevel, LfeLevel, inputLayout)` はプロジェクトの構成に変換します。
+`Compose` をオーバーライドする `Sound` は、コンテキストの構成で出力する必要があります。`context.CreateSourceNode(source, channelMap)` は、ソースと `Sound.Resource.GetChannelMap()` が返すマップから要素の構成を求めます。`context.CreatePannerNode(Pan, SurroundPan, CenterLevel, LfeLevel, inputLayout)` はシーンの構成に変換します。
 
 ## 末尾の排出
 
@@ -118,3 +120,4 @@ public sealed class PolarityNode : AudioNode
 - [`ResamplingEffect.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Audio/Effects/ResamplingEffect.cs) and [`ResampleNode.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Audio/Graph/Nodes/ResampleNode.cs)
 - [`Sound.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Audio/Sound.cs)
 - [`SoundGroup.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Audio/SoundGroup.cs)
+- [`Scene.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/ProjectSystem/Scene.cs) and [`SceneSound.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/ProjectSystem/SceneSound.cs)

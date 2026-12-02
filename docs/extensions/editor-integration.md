@@ -4,7 +4,7 @@ description: Register commands, property editors, MCP tools and element sources,
 sidebar_position: 7
 ---
 
-Beutl 2.0.0-preview.16 exposes these contracts through `Beutl.Extensibility`. Use the [preview.16 SDK](create-csproj.md) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
+Beutl 2.0.0-preview.17 exposes these contracts through `Beutl.Extensibility`. Use the [preview.17 SDK](create-csproj.md) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
 
 ## Commands {/* #commands */}
 
@@ -44,6 +44,8 @@ public sealed class SeekCommands : ViewExtension
 ```
 
 Before executing another extension's definition, check `CanRun(context, execution)` and then call `RunAsync(context, execution)`. The scene editor's play and pause toggle is `editor.playPause`; to start playback, call `IPreviewPlayer.Play()` instead, as [playback integration](pitfalls.md#the-playhead-during-playback) shows.
+
+Since preview.17, a `ToolWindowExtension` can return definitions from its own `ContextCommands` as well. Beutl sets the `IToolWindowContext` that `TryCreateContext` returns as the window's `DataContext`, and runs a `ContextCommandDefinition<TContext>` on it when a key reaches the window, so make `TContext` the type of that context. The commands show in the keymap settings under the window's name, and the user's bindings for them are saved with the others.
 
 ## Property editors {/* #property-editors */}
 
@@ -325,7 +327,7 @@ The scene editor's `IEditorContext` also provides `IExtensionProvider` since pre
 
 ### Downloading the page's media {/* #downloading-the-pages-media */}
 
-Since preview.14, a `BrowserDownloadExtension` can also handle **Download file** in the browser tab's menu, as a downloader that finds the video of a watch page does. Override `TryDownloadPageAsync`. `Claim` and `ImportAsync` now have default implementations that leave every file to the browser, so an extension can implement the command alone.
+Since preview.14, a `BrowserDownloadExtension` can also handle **Download File…** in the browser tab's menu, as a downloader that finds the video of a watch page does. Override `TryDownloadPageAsync`. `Claim` and `ImportAsync` now have default implementations that leave every file to the browser, so an extension can implement the command alone.
 
 - The browser reads the address of the page on display when the command runs, so a player that changed videos with `pushState` gives the new one. It passes that address, with the page title when it has one, to each `BrowserDownloadExtension` in turn until one returns `true`, and opens its download options for the page when none does. A page that shows a file, such as a PDF, goes to the download options without asking.
 - The call runs on the UI thread, and the package stays loaded until it completes. Return `false` at once for a page you do not handle. For one you do, download its media with your own progress and destination, add it to the editor, and return `true` once it is done. Unlike an offer, the command reaches extensions whether or not the project is saved.
@@ -361,7 +363,7 @@ Unread members of saved objects are retained and written back on the next save. 
 
 ## Source
 
-- [`ContextCommands.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ContextCommands.cs)
+- [`ContextCommands.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ContextCommands.cs) and [`ToolWindowExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ToolWindowExtension.cs)
 - [`IContextCommandInteraction.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/IContextCommandInteraction.cs)
 - [`PropertyEditorExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/PropertyEditorExtension.cs)
 - [`PropertyEditorRegistry.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/PropertyEditorRegistry.cs)
@@ -373,8 +375,8 @@ Unread members of saved objects are retained and written back on the next save. 
 - [`McpToolResult.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/McpToolResult.cs)
 - [`ElementDescription.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ElementDescription.cs)
 - [`ElementSourceHandlerExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ElementSourceHandlerExtension.cs)
-- [`IElementAdder.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/IElementAdder.cs) and [`ElementObjectService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/ElementObjectService.cs)
-- [`CanonicalTransformLayout.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Graphics/Transformation/CanonicalTransformLayout.cs)
+- [`IElementAdder.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/IElementAdder.cs) and [`IElementObjectService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/IElementObjectService.cs)
+- [`CanonicalTransformLayout.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/CanonicalTransformLayout.cs)
 - [`BrowserDownloadExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/BrowserDownloadExtension.cs) and [`browser-downloads.md`](https://github.com/b-editor/beutl/blob/main/docs/extension-authoring/browser-downloads.md)
 - [`WebBrowserTabViewModel.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/WebBrowserTab/ViewModels/WebBrowserTabViewModel.cs) and [`WebBrowserTabView.Downloads.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/WebBrowserTab/Views/WebBrowserTabView.Downloads.cs)
 - [`IExtensionProvider.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/IExtensionProvider.cs)

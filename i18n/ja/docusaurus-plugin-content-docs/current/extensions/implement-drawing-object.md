@@ -227,6 +227,7 @@ preview.9 では、これらのオーバーライドはオブジェクトのク�
 `IEditingHandleProvider` を実装すると、プレビューにドラッグできる点を表示できます。ホストはまず選択中のオブジェクトを確認するので、描画オブジェクトだけでなく、その中のエフェクトもハンドルを提供できます。位置は所有する描画オブジェクトのローカルな論理座標で指定します。トランスフォームの適用はホストが行い、ドラッグを離したときに編集を履歴へ確定します。
 
 ```cs
+using System;
 using System.Collections.Generic;
 using Beutl;
 using Beutl.Engine;
@@ -245,8 +246,13 @@ public sealed partial class MarkerDrawable : Drawable, IEditingHandleProvider
 
     public IExpressionProperty<Point> Marker { get; } = Property.CreateAnimatable(new Point(50, 50));
 
-    public IReadOnlyList<EditingHandle> GetEditingHandles(MediaTime time)
-        => [new EditingHandle("marker", Marker.Evaluate(new EvaluationContext(time)), "Marker") { Property = Marker }];
+    public IReadOnlyList<EditingHandle> GetEditingHandles(EditingHandleQuery query)
+        => [new EditingHandle("marker", Marker.Evaluate(new EvaluationContext(query.Time)), "Marker") { Property = Marker }];
+
+    public IReadOnlyList<EditingGuideLine> GetEditingGuides(EditingHandleQuery query) => [];
+
+    // The host writes Marker itself, so no drag reaches this.
+    public Action<Point> BeginEditingHandleDrag(string id, EditingHandleQuery query) => _ => { };
 
     public new partial class Resource
     {
@@ -260,9 +266,9 @@ public sealed partial class MarkerDrawable : Drawable, IEditingHandleProvider
 }
 ```
 
-`Property` を設定すると、ホストがそのプロパティと現在時刻の前後のキーフレームを書き換えます。設定しない場合は、代わりに `MoveEditingHandle(id, position, time)` を呼びます。`Color` を設定すると、ホスト既定のハンドルの色を置き換えます。
+`Property` を設定すると、ホストがそのプロパティと現在時刻の前後のキーフレームを書き換えます。設定していないハンドルでは、ドラッグが始まるとホストが `BeginEditingHandleDrag(id, query)` を呼び、そのドラッグの各位置で、返されたアクションを自身の編集セッションの中で呼びます。そのため、アクションはドラッグの開始時の状態を保持できます。`Color` を設定すると、ホスト既定のハンドルの色を置き換えます。
 
-preview.15 以降、このインターフェースにはメンバーが追加されており、いずれも既定の実装があります。`GetEditingGuides(time)` が返す `EditingGuideLine` は、プレビューがハンドルの下に描く、同じ座標系の線です。ワープのグリッドなどに使います。`Property` のないハンドルのドラッグが始まると、ホストは `BeginEditingHandleDrag(id, time)` を呼び、そのドラッグの各位置で、返されたアクションを自身の編集セッションの中で呼びます。既定のアクションは `MoveEditingHandle` を呼ぶので、ドラッグの開始時の状態を保持したい場合はオーバーライドしてください。`fallbackBounds` を受け取る `GetEditingHandles`、`GetEditingGuides`、`BeginEditingHandleDrag` のオーバーロードには、エフェクトのように独自の大きさを持たないプロバイダーのために、描画オブジェクトのローカルな範囲が渡されます。既定では無視されます。
+preview.17 以降、ホストは各メンバーに 1 つの `EditingHandleQuery` を渡し、プロバイダーは 3 つのメンバーすべてを実装します。`query.Time` はプレビューが表示している時刻です。`query.FallbackBounds` は、エフェクトのように独自の大きさを持たないプロバイダーのための、描画オブジェクトのローカルな範囲で、ホストが範囲を持たないときは空の矩形です。`GetEditingGuides(query)` が返す `EditingGuideLine` は、プレビューがハンドルの下に描く、同じ座標系の線です。ワープのグリッドなどに使い、線がなければ `[]` を返します。以前のバージョンの `MediaTime` を受け取るオーバーロードと `MoveEditingHandle` はなくなりました。
 
 preview.14 以降、プロパティパネルは、`IEditingHandleProvider` を実装したエフェクトの目のアイコンの隣に、照準のアイコンの **「フレームで編集」** ボタンを表示します。エフェクトの一覧の項目にも、単独のエフェクトのヘッダーにも表示されます。このボタンは `IEditorSelection.Select` でエフェクトを選択するので、プレビューにはそのエフェクトのハンドルが表示されます。その間、プレビューは描画オブジェクトのトランスフォームの枠、拡大縮小のハンドル、中心点を描かず、ヒットテストもしないため、ドラッグで編集されるのはエフェクトだけです。描画オブジェクトの本体をクリックすると、その要素が再び選択されます。複数の要素を選んでいる間は、このボタンは表示されません。
 

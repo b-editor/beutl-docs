@@ -227,6 +227,7 @@ In preview.9 these overrides lived on the object class and received a `resource`
 Implement `IEditingHandleProvider` to show draggable points on the preview. The host asks the selected object first, so an effect inside a drawable can provide handles as well as the drawable itself. Positions are in the owning drawable's local logical coordinates; the host applies its transform and commits each drag to the history on release.
 
 ```cs
+using System;
 using System.Collections.Generic;
 using Beutl;
 using Beutl.Engine;
@@ -245,8 +246,13 @@ public sealed partial class MarkerDrawable : Drawable, IEditingHandleProvider
 
     public IExpressionProperty<Point> Marker { get; } = Property.CreateAnimatable(new Point(50, 50));
 
-    public IReadOnlyList<EditingHandle> GetEditingHandles(MediaTime time)
-        => [new EditingHandle("marker", Marker.Evaluate(new EvaluationContext(time)), "Marker") { Property = Marker }];
+    public IReadOnlyList<EditingHandle> GetEditingHandles(EditingHandleQuery query)
+        => [new EditingHandle("marker", Marker.Evaluate(new EvaluationContext(query.Time)), "Marker") { Property = Marker }];
+
+    public IReadOnlyList<EditingGuideLine> GetEditingGuides(EditingHandleQuery query) => [];
+
+    // The host writes Marker itself, so no drag reaches this.
+    public Action<Point> BeginEditingHandleDrag(string id, EditingHandleQuery query) => _ => { };
 
     public new partial class Resource
     {
@@ -260,13 +266,13 @@ public sealed partial class MarkerDrawable : Drawable, IEditingHandleProvider
 }
 ```
 
-With `Property` set, the host writes that property and the keyframes surrounding the current time. Without it, the host calls `MoveEditingHandle(id, position, time)` instead. `Color` replaces the host's default handle color.
+With `Property` set, the host writes that property and the keyframes surrounding the current time. For a handle without it, the host calls `BeginEditingHandleDrag(id, query)` when a drag starts, and then the action it returns with each position, inside its edit session, so the action can keep what the drag started from. `Color` replaces the host's default handle color.
 
-Since preview.15, the interface has more members, all with default implementations. `GetEditingGuides(time)` returns `EditingGuideLine`s, lines in the same coordinates that the preview draws beneath the handles, such as the grid of a warp. When a drag of a handle without `Property` starts, the host calls `BeginEditingHandleDrag(id, time)` and then the action it returns with each position, inside its edit session; the default action calls `MoveEditingHandle`, so override it to keep what the drag started from. The overloads of `GetEditingHandles`, `GetEditingGuides` and `BeginEditingHandleDrag` that take `fallbackBounds` receive the drawable's local bounds, for a provider without a size of its own, such as an effect. By default they ignore it.
+Since preview.17, the host passes one `EditingHandleQuery` to each member, and a provider implements all three. `query.Time` is the time the preview shows. `query.FallbackBounds` is the drawable's local bounds, for a provider without a size of its own, such as an effect, or an empty rectangle when the host has none. `GetEditingGuides(query)` returns `EditingGuideLine`s, lines in the same coordinates that the preview draws beneath the handles, such as the grid of a warp; return `[]` for none. The `MediaTime` overloads and `MoveEditingHandle` of earlier versions are gone.
 
-Since preview.14, the property panel shows an **Edit in frame** button, a crosshair, beside the eye of an effect that implements `IEditingHandleProvider`, both in a list of effects and in the header of a single effect. It selects the effect through `IEditorSelection.Select`, so the preview shows the effect's handles. Meanwhile the preview neither draws nor hit-tests the drawable's transform box, scale handles and pivot, so a drag edits only the effect, until a click on the drawable's body selects its element again. The button does not show while several elements are selected.
+Since preview.14, the property panel shows an **Edit in Frame** button, a crosshair, beside the eye of an effect that implements `IEditingHandleProvider`, both in a list of effects and in the header of a single effect. It selects the effect through `IEditorSelection.Select`, so the preview shows the effect's handles. Meanwhile the preview neither draws nor hit-tests the drawable's transform box, scale handles and pivot, so a drag edits only the effect, until a click on the drawable's body selects its element again. The button does not show while several elements are selected.
 
-Since preview.16, an effect whose handles sit on the picture it receives can implement `IEditingStageProvider`, an `IEditingHandleProvider` with one more member, `EditingStageHint`. While the effect is selected, the preview is paused with its **Move** tool active, and the path editor is closed, the preview renders without the effects after it and shows `EditingStageHint` as a note, so a later effect that moves the picture does not move it away from the handles. The **Puppet**, **Mesh warp** and **Corner Pin** effects implement it.
+Since preview.16, an effect whose handles sit on the picture it receives can implement `IEditingStageProvider`, an `IEditingHandleProvider` with one more member, `EditingStageHint`. While the effect is selected, the preview is paused with its **Move** tool active, and the path editor is closed, the preview renders without the effects after it and shows `EditingStageHint` as a note, so a later effect that moves the picture does not move it away from the handles. The **Puppet**, **Mesh Warp** and **Corner Pin** effects implement it.
 
 ## Source
 

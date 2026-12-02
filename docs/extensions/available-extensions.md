@@ -15,14 +15,14 @@ In Beutl, you can extend the following functionalities:
 | EditorExtension | Adds a UI for editing files |
 | OutputExtension | Adds a UI for output |
 | [Extension](sample-extensions.md#sugarshaker) | Base class for extensions (override `Load(IExtensionContext)` to register functionalities) |
-| ToolWindowExtension | Adds a tool window that can be opened from the Window menu |
+| [ToolWindowExtension](editor-integration.md#commands) | Adds a tool window that the View menu lists, with keyboard commands of its own since preview.17 |
 | [PropertyEditorExtension](editor-integration.md#property-editors) | Adds a UI for editing specific property types |
 | [ToolTabExtension](sample-extensions.md#tooltabextension) | Adds tabs to the scene editing screen |
 | [ThemeExtension](implement-theme.md) | Adds a theme to the picker in Settings → View |
 | [ViewExtension](editor-integration.md#commands) | Registers commands with stable IDs and handlers |
 | [McpToolExtension](editor-integration.md#mcp-tools) | Adds tools to the live MCP endpoint |
 | [ElementSourceHandlerExtension](editor-integration.md#element-sources) | Creates timeline elements from custom source kinds |
-| [BrowserDownloadExtension](editor-integration.md#browser-downloads) | Takes over files that pages in the browser tab offer for download, and the tab's **Download file** command |
+| [BrowserDownloadExtension](editor-integration.md#browser-downloads) | Takes over files that pages in the browser tab offer for download, and the tab's **Download File…** command |
 | ProxyExtension | Registers a media proxy-generator factory |
 | TutorialExtension | Registers tutorials |
 
@@ -36,4 +36,4 @@ In Beutl, you can extend the following functionalities:
 - [`BrowserDownloadExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/BrowserDownloadExtension.cs)
 - [`ProxyExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ProxyExtension.cs)
 - [`TutorialExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/TutorialExtension.cs)
-- [`ViewExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ViewExtension.cs)
+- [`ViewExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ViewExtension.cs) and [`ToolWindowExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ToolWindowExtension.cs)
