@@ -142,7 +142,7 @@ KeyFrameAnimation<float>? current = obj.Size.GetKeyFrameAnimation();
 
 Since preview.15, an expression can build on the keyframes below it. In a script, `Value` is the value of the property's keyframes at the current time, or its set value when it has none, and `ValueAtTime(seconds)` the same at another time, counted from the element's start like `Time`; `Value + 10` offsets the animation. The editor therefore keeps the expression when the user adds keyframes, and keeps the keyframes when the user sets an expression. Code that reads `GetKeyFrameAnimation()` should check `HasExpression` too: while it is `true`, the expression decides the value.
 
-The property menu's **Separate components** gives a vector, color, or similar property an independent track for each component. Its animation is then an `IComponentAnimation`, so `GetKeyFrameAnimation` returns `null`. Use `GetPropertyAnimation` and `SetPropertyAnimation` when code must handle both kinds: `KeyFrameAnimation<T>` and component animations both implement `IPropertyAnimation`, and `IPropertyAnimation<T>.EvaluateAt(time)` reads either. `IComponentAnimation.Components` lists the component properties. `ComponentAnimations.IsSupported(type)`, `Separate(property)`, and `Unseparate(property, time)` do what the menu does; unseparating keeps the value evaluated at `time`.
+The property menu's **Separate Components** gives a vector, color, or similar property an independent track for each component. Its animation is then an `IComponentAnimation`, so `GetKeyFrameAnimation` returns `null`. Use `GetPropertyAnimation` and `SetPropertyAnimation` when code must handle both kinds: `KeyFrameAnimation<T>` and component animations both implement `IPropertyAnimation`, and `IPropertyAnimation<T>.EvaluateAt(time)` reads either. `IComponentAnimation.Components` lists the component properties. `ComponentAnimations.IsSupported(type)`, `Separate(property)`, and `Unseparate(property, time)` do what the menu does; unseparating keeps the value evaluated at `time`.
 
 `IExpression`, `IExpression<T>`, `ExpressionContext`, `PropertyLookup`, and `ExpressionException` are also in `Beutl.Core`, namespace `Beutl`. `IExpressionProperty<T>.Evaluate` accepts `EvaluationContext`; an expression implementation's `IExpression<T>.Evaluate` receives `ExpressionContext`. Both expression and composition contexts derive from `EvaluationContext`; `ExpressionContext` does not derive from `CompositionContext`.
 
@@ -179,7 +179,7 @@ public sealed partial class MyPanel : EngineObject
 
 The row edits two properties as a `Size` when the first one's name ends with `Width`, and as a `Point` otherwise (`PixelSize` and `PixelPoint` for `int`); three make a `Vector3`. The properties must be declared on the same `EngineObject` with `Property.CreateAnimatable`, and the names must match; otherwise each keeps its own row. In a node, each property keeps its own row and port.
 
-The row splits into a row per property while their keyframe times, easings or clocks differ, or while they do not share one expression, and joins again once they match. **Separate components** in its menu splits it by hand; for a joined row that changes only the view, which the panel saves with its view state. A joined row takes one expression that returns the whole value, such as `new Size(Sin(Time) * 100, 100)`; `Size` and `Point` gained `double, double` constructors for expressions like this one. Each property saves it as a `ComponentExpression<TValue, TComponent>` (namespace `Beutl.Engine.Expressions`), which evaluates the shared expression, takes the property's component and keeps the property's keyframes below it. Code that reads one property's `Expression` can meet it; `IComponentExpression` gives its `Source`, `Component` and `ComponentIndex`. Because older versions drop this new type of expression, preview.11 raised the [file format floor](version-mapping.md).
+The row splits into a row per property while their keyframe times, easings or clocks differ, or while they do not share one expression, and joins again once they match. **Separate Components** in its menu splits it by hand; for a joined row that changes only the view, which the panel saves with its view state. A joined row takes one expression that returns the whole value, such as `new Size(Sin(Time) * 100, 100)`; `Size` and `Point` gained `double, double` constructors for expressions like this one. Each property saves it as a `ComponentExpression<TValue, TComponent>` (namespace `Beutl.Engine.Expressions`), which evaluates the shared expression, takes the property's component and keeps the property's keyframes below it. Code that reads one property's `Expression` can meet it; `IComponentExpression` gives its `Source`, `Component` and `ComponentIndex`. Because older versions drop this new type of expression, preview.11 raised the [file format floor](version-mapping.md).
 
 ## The auto-generated `Resource` class
 
@@ -240,7 +240,7 @@ Render code lives on the `Resource` (`Drawable.Resource.OnDraw`, `FilterEffect.R
 
 Base types such as `Drawable`, `Sound`, and `EngineObject` declare a `[FallbackType]`. If a saved project refers to an unavailable extension type, the corresponding fallback keeps its serialized data so it can be saved again. A fallback drawable produces no drawing; it is not a replacement implementation of the missing extension.
 
-Since preview.16, the **Undisplayable data** tool tab lists each fallback with the type it was saved as, under **Missing type** when that type is not loaded and **Load failed** when reading it threw, and the timeline marks the clips that hold one. A user who opens a project without your extension finds there where it was used.
+Since preview.16, the **Undisplayable Data** tool tab lists each fallback with the type it was saved as, under **Missing type** when that type is not loaded and **Load failed** when reading it threw, and the timeline marks the clips that hold one. A user who opens a project without your extension finds there where it was used.
 
 ## Common derived classes
 
@@ -300,6 +300,31 @@ public sealed class MyExtension : Extension
 `AddDrawable<T>()` and `AddSound<T>()` now register the `EngineObject` format as well, so their items can be added to the timeline. `AddMultiple` remains useful when one item offers several representations.
 
 Each method that names an item also takes an optional `description`. The library shows it as the item's tooltip and in search results, and its search matches it after the name. Since preview.16, Beutl's own items describe themselves in one sentence followed by the names that other editors use for them, such as "Applies effects to everything below it (adjustment layer).", so that users find them by those names too. Describe your items the same way.
+
+### Joining Beutl's groups {/* #library-group-ids */}
+
+Since preview.17, a group can have a language-independent ID, which the overloads of `RegisterGroup` and `AddGroup` that take a `string? id` set. Beutl registers its own groups with the IDs in `KnownLibraryGroupIds` (namespace `Beutl.Services`), such as `ThreeD`, `FilterEffect` and its categories like `FilterEffectColorCorrection`, `ClipTransition` and its categories, and `AudioEffect` and its categories. A group with an ID merges into the group that has the same ID, and keeps that group's name. A group without an ID merges into a group of the same display name, as before, but Beutl's group names are translated and were renamed in preview.17, so join one of Beutl's groups by its ID. Two groups whose IDs differ stay apart, even when their names match.
+
+```cs
+using Beutl.Graphics.Effects;
+using Beutl.Language;
+using Beutl.Services;
+
+namespace MyExtension;
+
+public static class ColorEffectLibrary
+{
+    // Adds an effect to the color correction effects of Beutl's library.
+    public static void Register<TEffect>(LibraryService library, string displayName)
+        where TEffect : FilterEffect
+        => library.RegisterGroup(GraphicsStrings.FilterEffect, null, KnownLibraryGroupIds.FilterEffect, effects => effects
+            .AddGroup(GraphicsStrings.FilterEffectCategory_ColorCorrection, null,
+                KnownLibraryGroupIds.FilterEffectColorCorrection, group => group
+                    .AddFilterEffect<TEffect>(displayName)));
+}
+```
+
+Since preview.17, easings that you register with `AddEasing` or `BindEasing` also show on the **Easings** page of the **Library** tab, after Beutl's own.
 
 ## Source
 

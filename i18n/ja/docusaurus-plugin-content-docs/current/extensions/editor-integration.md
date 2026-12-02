@@ -4,7 +4,7 @@ description: 公開された拡張契約を使って、コマンド、プロパ�
 sidebar_position: 7
 ---
 
-Beutl 2.0.0-preview.16 は、これらの契約を `Beutl.Extensibility` から公開しています。[preview.16 の SDK](create-csproj.md) を使い、拡張機能を再ビルドしてください。以前のプレビューでは、名前空間が同じままアセンブリ間を移動した契約型があります。
+Beutl 2.0.0-preview.17 は、これらの契約を `Beutl.Extensibility` から公開しています。[preview.17 の SDK](create-csproj.md) を使い、拡張機能を再ビルドしてください。以前のプレビューでは、名前空間が同じままアセンブリ間を移動した契約型があります。
 
 ## コマンド {/* #commands */}
 
@@ -44,6 +44,8 @@ public sealed class SeekCommands : ViewExtension
 ```
 
 別の拡張機能の定義を実行するときは、`CanRun(context, execution)` を確認してから `RunAsync(context, execution)` を呼びます。シーンエディタの再生と一時停止を切り替えるコマンドの ID は `editor.playPause` です。再生を開始するには、代わりに `IPreviewPlayer.Play()` を呼んでください。[再生との連携](pitfalls.md#the-playhead-during-playback)を参照してください。
+
+preview.17 以降、`ToolWindowExtension` も自身の `ContextCommands` から定義を返せます。Beutl は `TryCreateContext` が返した `IToolWindowContext` をウィンドウの `DataContext` に設定し、キー入力がウィンドウに届くと、`ContextCommandDefinition<TContext>` をそのコンテキストで実行します。そのため、`TContext` にはそのコンテキストの型を指定してください。これらのコマンドはキーマップの設定にウィンドウの名前で表示され、ユーザーが割り当てたキーはほかのコマンドと同じように保存されます。
 
 ## プロパティエディタ {/* #property-editors */}
 
@@ -325,7 +327,7 @@ preview.12 以降は、シーンエディタの `IEditorContext` から `IExtens
 
 ### ページのメディアをダウンロードする {/* #downloading-the-pages-media */}
 
-preview.14 以降、`BrowserDownloadExtension` は、ブラウザタブのメニューの **「ファイルをダウンロード」** も処理できます。視聴ページの動画を見つけるダウンローダーなどに使います。`TryDownloadPageAsync` をオーバーライドしてください。`Claim` と `ImportAsync` には、すべてのファイルをブラウザに任せる既定の実装ができたため、このコマンドだけを実装する拡張機能も作れます。
+preview.14 以降、`BrowserDownloadExtension` は、ブラウザタブのメニューの **「ファイルをダウンロード…」** も処理できます。視聴ページの動画を見つけるダウンローダーなどに使います。`TryDownloadPageAsync` をオーバーライドしてください。`Claim` と `ImportAsync` には、すべてのファイルをブラウザに任せる既定の実装ができたため、このコマンドだけを実装する拡張機能も作れます。
 
 - ブラウザはコマンドの実行時に、表示中のページのアドレスを読み取ります。そのため、`pushState` で動画を切り替えたプレーヤーでは、切り替え後のアドレスになります。ブラウザはそのアドレスを、ページのタイトルが分かればタイトルとともに、各 `BrowserDownloadExtension` に順に渡し、いずれかが `true` を返すまで続けます。どれも処理しなかった場合は、そのページのダウンロードのオプションを開きます。PDF などのファイルを表示しているページは、拡張機能に問い合わせずにダウンロードのオプションを開きます。
 - 呼び出しは UI スレッドで行われ、完了するまでパッケージは読み込まれたままです。処理しないページでは、すぐに `false` を返してください。処理するページでは、独自の進捗表示と保存先でメディアをダウンロードし、エディタに追加して、完了してから `true` を返します。ファイルの提供とは異なり、このコマンドはプロジェクトが保存されているかどうかにかかわらず拡張機能に届きます。
@@ -361,7 +363,7 @@ public sealed class VideoPageDownloads : BrowserDownloadExtension
 
 ## ソース
 
-- [`ContextCommands.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ContextCommands.cs)
+- [`ContextCommands.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ContextCommands.cs) and [`ToolWindowExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ToolWindowExtension.cs)
 - [`IContextCommandInteraction.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/IContextCommandInteraction.cs)
 - [`PropertyEditorExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/PropertyEditorExtension.cs)
 - [`PropertyEditorRegistry.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/PropertyEditorRegistry.cs)
@@ -373,8 +375,8 @@ public sealed class VideoPageDownloads : BrowserDownloadExtension
 - [`McpToolResult.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/McpToolResult.cs)
 - [`ElementDescription.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ElementDescription.cs)
 - [`ElementSourceHandlerExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ElementSourceHandlerExtension.cs)
-- [`IElementAdder.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/IElementAdder.cs) and [`ElementObjectService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/ElementObjectService.cs)
-- [`CanonicalTransformLayout.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Graphics/Transformation/CanonicalTransformLayout.cs)
+- [`IElementAdder.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/IElementAdder.cs) and [`IElementObjectService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/IElementObjectService.cs)
+- [`CanonicalTransformLayout.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/CanonicalTransformLayout.cs)
 - [`BrowserDownloadExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/BrowserDownloadExtension.cs) and [`browser-downloads.md`](https://github.com/b-editor/beutl/blob/main/docs/extension-authoring/browser-downloads.md)
 - [`WebBrowserTabViewModel.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/WebBrowserTab/ViewModels/WebBrowserTabViewModel.cs) and [`WebBrowserTabView.Downloads.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/WebBrowserTab/Views/WebBrowserTabView.Downloads.cs)
 - [`IExtensionProvider.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/IExtensionProvider.cs)

@@ -19,9 +19,9 @@ sidebar_position: 6
 
 ストリームの終端では `null` を返します。サンプル数と要求する `length` はチャンネルごとの数であり、インターリーブした値の総数ではありません。エディターのサンプルプロバイダーは要求された長さのバッファを返し、`SampleCount` を超える部分をゼロで埋めます。出力を正確に `SampleCount` で終える場合は、残りのサンプル数だけを要求してください。
 
-`ISampleProvider.ChannelLayout` は、返すすべてのバッファの構成を宣言します。ステレオを返す既定のメンバーなので既存のプロバイダーはそのままコンパイルできますが、ステレオ以外を返すプロバイダーは構成を宣言する必要があります。エンコーダーはチャンネル数をこのプロパティから取得してください。5.1 や 7.1 のプロジェクトを新しく書き出すと、既定でプロジェクトのチャンネルが書き込まれます。
+`ISampleProvider.ChannelLayout` は、返すすべてのバッファの構成を宣言します。ステレオを返す既定のメンバーなので既存のプロバイダーはそのままコンパイルできますが、ステレオ以外を返すプロバイダーは構成を宣言する必要があります。エンコーダーはチャンネル数をこのプロパティから取得してください。5.1 や 7.1 のシーンを新しく書き出すと、既定でシーンのチャンネルが書き込まれます。
 
-書き込む構成は `AudioEncoderSettings.Channels` で選択し、`GetChannelLayout()` がそれを Beutl の既定のスピーカー順に対応付けます。エディターのプロバイダーはプロジェクトの構成で合成し、各チャンクを `GetChannelLayout()` の構成に変換します。編集や新しい書き出しでチャンネル数を変更するときは `SetChannels(channels)` を呼びます。正の合計ビットレートはチャンネル数に比例して調整されます。保存された設定の復元やコピーには使わないでください。
+書き込む構成は `AudioEncoderSettings.Channels` で選択し、`GetChannelLayout()` がそれを Beutl の既定のスピーカー順に対応付けます。エディターのプロバイダーはシーンの構成で合成し、各チャンクを `GetChannelLayout()` の構成に変換します。編集や新しい書き出しでチャンネル数を変更するときは `SetChannels(channels)` を呼びます。正の合計ビットレートはチャンネル数に比例して調整されます。保存された設定の復元やコピーには使わないでください。
 
 ユーザーが指定しなかった映像の色設定については、`VideoColorDefaults.Get(target, hdr, recordsColor)` が組み込みのエンコーダーの書き込むタグを返します。指定された値はそのまま保ち、残りをエンコーダー固有のタグに変換してください。
 
@@ -75,7 +75,7 @@ public static class SequentialConsumers
 
 書き出しのとき、Beutl は新しいコントローラーを作成します。その `OutputFile` は選択されたファイルと同じ名前ですが、選択されたファイルの隣にある一時フォルダーの中を指します。`Encode` が戻ると、Beutl は書き出されたものを選択されたフォルダーに移動します。preview.11 以降、エンコーダーは連番画像のように複数のファイルを書き出せます。各ファイルを `OutputFile` のフォルダーの直下に書き出し、そのパスを `OutputFiles` から返してください。既定値は `OutputFile` だけで、`OutputFile` を含める必要はありません。
 
-Beutl は `Encode` が戻った後に、任意のスレッドで `OutputFiles` を読み、最初のファイルを移動する前にすべてのファイルを確認します。別のフォルダーにあるファイルや、書き出されていないファイルがあると、書き出しは失敗します。そのあと、各ファイルはそれぞれの名前で、`OutputFile` は選択された名前で、選択されたフォルダーに移動します。途中で移動に失敗した場合は置き換えたファイルを元に戻すため、失敗した書き出しや取り消した書き出しは、そのフォルダーを変更しません。以前のファイルを元に戻せなかった場合は、エラーにその名前が示されます。出力タブには、ファイルの合計サイズが表示されます。
+Beutl は `Encode` が戻った後に、任意のスレッドで `OutputFiles` を読み、最初のファイルを移動する前にすべてのファイルを確認します。別のフォルダーにあるファイルや、書き出されていないファイルがあると、書き出しは失敗します。そのあと、各ファイルはそれぞれの名前で、`OutputFile` は選択された名前で、選択されたフォルダーに移動します。途中で移動に失敗した場合は、置き換えたファイルをできる限り元に戻し、元に戻せなかったファイルがあればエラーにその名前が示されます。preview.17 以降、ファイルを選択されたフォルダーに移動できないときは、Beutl は書き出したファイルを一時フォルダーに残し、エラーにそのフォルダーが示されます。出力タブには、ファイルの合計サイズが表示されます。
 
 ```csharp
 using System;
@@ -185,7 +185,7 @@ public static class AudioFiles
 }
 ```
 
-描画では、レジストリは `Fonts` と並んで `CompositionContext.Decoders` で渡されます。ファイルを持つ `VideoSource` や `SoundSource` は、レジストリなしで `Reconcile` されると `InvalidOperationException` を投げます。そのため、Beutl 自身のレンダラーの外でシーンを描画したりソースを読んだりするコードは、`ExportRendererFactory.Create` や `SourceSound.TryGetOriginalDuration` など、`DecoderRegistry? decoders` を受け取る API と、[シーンのレンダラー](#rendering-a-scene)の `SceneRenderServices` に、ホストのレジストリを渡します。テストでは、`new DecoderRegistry(new ExtensionConfig())` で独自のレジストリを作り、デコーダーを登録します。組み込みの WAV とアニメーション画像のデコーダーは、`BuiltInDecoders.Register(decoders)` で追加できます。
+描画では、レジストリは `Fonts` と並んで `CompositionContext.Decoders` で渡されます。ファイルを持つ `VideoSource` や `SoundSource` は、レジストリなしで `Reconcile` されると `InvalidOperationException` を投げます。そのため、Beutl 自身のレンダラーの外でシーンを描画したりソースを読んだりするコードは、`ExportRendererFactory.Create(scene, fonts, decoders)` や `SourceSound.TryGetOriginalDuration(out duration, decoders)` など、レジストリを受け取る API（preview.17 以降は省略できません）と、[シーンのレンダラー](#rendering-a-scene)の `SceneRenderServices` に、ホストのレジストリを渡します。テストでは、`new DecoderRegistry(new ExtensionConfig())` で独自のレジストリを作り、デコーダーを登録します。組み込みの WAV とアニメーション画像のデコーダーは、`BuiltInDecoders.Register(decoders)` で追加できます。
 
 ### シーンを描画する {/* #rendering-a-scene */}
 
@@ -217,41 +217,44 @@ public static class SceneRenders
 }
 ```
 
-`EditorConfig` がない場合、レンダラーは既定のレンダーキャッシュを使い、`forceOriginalSource` で元のメディアを読むように指定しない限り、プロキシがあればそれを再生します。`ProxyConfig` がない場合は、既定のプリセットのプロキシを求めます。`WithoutConfiguration()` は、フォントとレジストリを残して、この 2 つの設定を外します。`SceneRenderServices.Empty` は何も持たないため、テキストの要素はテキストをレイアウトするときに、ファイルを持つ動画や音声は `Reconcile` されるときに、`InvalidOperationException` を投げます。入れ子のシーンは、それを含むシーンのサービスで描画されます。
+`EditorConfig` がない場合、レンダラーは既定のレンダーキャッシュを使い、`forceOriginalSource` で元のメディアを読むように指定しない限り、プロキシがあればそれを再生します。`ProxyConfig` がない場合は、既定のプリセットのプロキシを求めます。`services with { EditorConfig = null, ProxyConfig = null }` は、フォントとレジストリを残して、この 2 つの設定を外します。preview.17 で削除された `WithoutConfiguration()` の代わりに使います。`SceneRenderServices.Empty` は何も持たないため、テキストの要素はテキストをレイアウトするときに、ファイルを持つ動画や音声は `Reconcile` されるときに、`InvalidOperationException` を投げます。入れ子のシーンは、それを含むシーンのサービスで描画されます。
 
-## メディア時刻とプロジェクトのレート {/* #media-time-and-project-rates */}
+## メディア時刻とシーンのレート {/* #media-time-and-project-rates */}
 
 タイムラインの位置と長さには `Beutl.MediaTime` を使います。flick の整数値で時刻を表し、1 秒は `705,600,000` flick です。浮動小数点数の秒数を経由せず、`MediaTime.FromFrames` と `Rational` のフレームレートで変換してください。`ToFrame`、`RoundToFrame`、`ToSamples` には `MidpointRounding` による丸め方を明示します。
 
-プロジェクトのレートもプロパティオブジェクトです。`project.FrameRate.Value` は `Rational`、`project.SampleRate.Value` は `int` です。以前の `Variables` 内の `ProjectVariableKeys` の項目ではなく、このメンバーに直接設定してください。`project.ChannelLayout.Value` は `SpeakerLayout`（`Mono`、`Stereo`、`Surround51`、`Surround71`。既定は `Stereo`）で、拡張メソッド `GetChannelLayout()` で `AudioChannelLayout` に変換できます。
+preview.17 以降、フレームレート、サンプルレート、チャンネルレイアウトはシーンごとの設定になり、プロジェクトは持たなくなりました。これらはプロパティオブジェクトで、`scene.FrameRate.Value` は `Rational`（既定は 30）、`scene.SampleRate.Value` は `int`（既定は 44100）、`scene.ChannelLayout.Value` は `SpeakerLayout`（`Mono`、`Stereo`、`Surround51`、`Surround71`。既定は `Stereo`）です。`SceneRateExtensions` の拡張メソッドは `Scene?` からこれらを読みます。`GetFrameRate()` と `GetSampleRate()` は、レートが正でないときやシーンがないときに 30 と 44100 を返し、`GetChannelLayout()` はレイアウトを `AudioChannelLayout` に変換します。以前のバージョンで保存したプロジェクトを開くと、各シーンはプロジェクトが持っていたレートを引き継ぎます。
 
 ```csharp
 using System;
 using Beutl;
 using Beutl.Audio;
+using Beutl.ProjectSystem;
 
 public static class MediaTiming
 {
-    public static void ConfigureRates(Project project)
+    public static void ConfigureRates(Scene scene)
     {
-        project.FrameRate.Value = new Rational(30000, 1001);
-        project.SampleRate.Value = 48000;
-        project.ChannelLayout.Value = SpeakerLayout.Surround51;
+        scene.FrameRate.Value = new Rational(30000, 1001);
+        scene.SampleRate.Value = 48000;
+        scene.ChannelLayout.Value = SpeakerLayout.Surround51;
     }
 
-    public static MediaTime FrameTime(Project project, long frame)
-        => MediaTime.FromFrames(frame, project.FrameRate.Value);
+    public static MediaTime FrameTime(Scene scene, long frame)
+        => MediaTime.FromFrames(frame, scene.GetFrameRate());
 
-    public static long SamplePosition(Project project, MediaTime time)
-        => time.ToSamples(project.SampleRate.Value, MidpointRounding.ToZero);
+    public static long SamplePosition(Scene scene, MediaTime time)
+        => time.ToSamples(scene.GetSampleRate(), MidpointRounding.ToZero);
 
-    public static int ChannelCount(Project project)
-        => project.GetChannelLayout().ChannelCount;
+    public static int ChannelCount(Scene scene)
+        => scene.GetChannelLayout().ChannelCount;
 
     public static string FormatTime(MediaTime time)
         => time.ToTimeSpan().ToString();
 }
 ```
+
+エディタでは、**「シーン設定」** タブと同じように `ISceneSettingsService` で変更してください。エディタからこれを取得し、`settings.Apply(scene, SceneSettings.From(scene) with { FrameRate = new Rational(60) })` のように変える値を渡します。値が異なるときは 1 つの履歴として記録し、異ならないときは記録せずに `false` を返します。
 
 他の API や表示との境界では `MediaTime.FromTimeSpan` と `ToTimeSpan()` を使用できます。`MediaTime.ToString()` はタイムコードではなく flick 数を表示します。音声処理の時間範囲には、[音声エフェクトの実装](audio-effects.md)に記載したサンプル数の変換ヘルパーを使用してください。
 
@@ -260,14 +263,15 @@ preview.12 以降、エディタは **「設定」→「エディター」→「
 ```csharp
 using Beutl;
 using Beutl.Configuration;
+using Beutl.ProjectSystem;
 
 public static class EditorTimes
 {
     // Writes a time the way the preview and the timeline show it.
-    public static string Format(GlobalConfiguration configuration, Project? project, MediaTime time)
+    public static string Format(GlobalConfiguration configuration, Scene? scene, MediaTime time)
         => TimeDisplayFormatter.Format(
             time,
-            project.GetFrameRate(),
+            scene.GetFrameRate(),
             configuration.EditorConfig.TimeDisplayFormat.Value);
 }
 ```
@@ -293,6 +297,7 @@ public static class EditorTimes
 - [`MediaTime.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/MediaTime.cs)
 - [`TimeDisplayFormatter.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/TimeDisplayFormatter.cs), [`GotoTimecodeParser.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/GotoTimecodeParser.cs) and [`TimeDisplayFormat.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/TimeDisplayFormat.cs)
 - [`GlobalConfiguration.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/GlobalConfiguration.cs)
-- [`Project.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/Project.cs)
-- [`ProjectRateExtensions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/ProjectRateExtensions.cs)
+- [`Scene.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/ProjectSystem/Scene.cs) and [`Scene.Serialization.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/ProjectSystem/Scene.Serialization.cs)
+- [`SceneRateExtensions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/SceneRateExtensions.cs) and [`ISceneSettingsService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/ISceneSettingsService.cs)
+- [`ExportRendererFactory.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Models/ExportRendererFactory.cs)
 - [`BitmapColorSpaceMapping.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/BitmapColorSpaceMapping.cs) and [`BitmapColorSpaceTransferFn.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/BitmapColorSpaceTransferFn.cs)

@@ -28,13 +28,15 @@ The sample rate must be positive. Latency is non-negative; `int.MaxValue` repres
 
 ## Sample rates {/* #sample-rates */}
 
-Since preview.12, a sound whose source has a sample rate other than the project's, such as a 44.1 kHz file in a 48 kHz project, keeps the source's rate through its speed, panner, gain and effects, and Beutl converts it to the project's rate after the last effect. An effect in that chain receives buffers and `AudioProcessContext.SampleRate` at the source's rate, and Beutl asks its node for latency at that rate. Take the rate from the context or the buffer: `AudioContext.SampleRate` in `CreateNode` is always the project's. A frequency at or above half the source's rate cannot be represented; the built-in equalizer clamps its bands just under it, so a 10 kHz band on 8 kHz audio acts near 4 kHz.
+Since preview.12, a sound whose source has a sample rate other than its scene's, such as a 44.1 kHz file in a 48 kHz scene, keeps the source's rate through its speed, panner, gain and effects, and Beutl converts it to the scene's rate after the last effect. An effect in that chain receives buffers and `AudioProcessContext.SampleRate` at the source's rate, and Beutl asks its node for latency at that rate. Take the rate from the context or the buffer: `AudioContext.SampleRate` in `CreateNode` is always the scene's. A frequency at or above half the source's rate cannot be represented; the built-in equalizer clamps its bands just under it, so a 10 kHz band on 8 kHz audio acts near 4 kHz.
 
-The **Resampling** effect (`ResamplingEffect`) converts to the project's rate where it stands, so the effects after it run at the project's rate; to run an effect at the project's rate, put Resampling before it. `SoundGroup` and `SceneSound` mix at the project's rate, and their effects run at it. A `Sound` that overrides `Compose` converts its source's rate itself with `context.CreateResampleNode(sourceSampleRate)`, and a Resampling effect in its chain passes the audio through.
+The **Resampling** effect (`ResamplingEffect`) converts to the scene's rate where it stands, so the effects after it run at the scene's rate; to run an effect at the scene's rate, put Resampling before it. `SoundGroup` and `SceneSound` mix at the scene's rate, and their effects run at it. A `Sound` that overrides `Compose` converts its source's rate itself with `context.CreateResampleNode(sourceSampleRate)`, and a Resampling effect in its chain passes the audio through.
+
+Since preview.17, the sample rate and the channel layout are settings of each scene, `Scene.SampleRate` and `Scene.ChannelLayout`, instead of the project. A scene placed in another scene is mixed at the rate and in the layout of the scene that holds it.
 
 ## Channel layouts {/* #channel-layouts */}
 
-A project renders in the layout of `Project.ChannelLayout`: mono, stereo, 5.1 or 7.1. Each sound is processed in its own source's channels until its panner places it in the project layout, and its effects run after that panner. In a 5.1 project an effect therefore receives six channels, and that includes third-party effects. `Composer` throws `InvalidOperationException` when a sound's output has another channel count, so an effect must return the project's channel count.
+A scene renders in the layout of `Scene.ChannelLayout`: mono, stereo, 5.1 or 7.1. Each sound is processed in its own source's channels until its panner places it in the scene's layout, and its effects run after that panner. In a 5.1 scene an effect therefore receives six channels, and that includes third-party effects. `Composer` throws `InvalidOperationException` when a sound's output has another channel count, so an effect must return the scene's channel count.
 
 Size per-channel state from the buffer's `ChannelCount` rather than assuming stereo, and rebuild it when the count changes. This effect works in any layout because it loops over the channels of the buffer it receives:
 
@@ -85,11 +87,11 @@ public sealed class PolarityNode : AudioNode
 }
 ```
 
-`AudioContext.ChannelLayout` gives the project layout when an effect needs speaker positions. `GetSpeaker(channel)` and `IndexOf(speaker)` map between channels and `AudioSpeakers`; channels are ordered by ascending speaker-mask bit.
+`AudioContext.ChannelLayout` gives the scene's layout when an effect needs speaker positions. `GetSpeaker(channel)` and `IndexOf(speaker)` map between channels and `AudioSpeakers`; channels are ordered by ascending speaker-mask bit.
 
 A node with no inputs that emits anything other than stereo must call `RecordProcessedChannelCount`, so that its silent `Flush` keeps that count.
 
-A `Sound` that overrides `Compose` must output the context's layout. `context.CreateSourceNode(source, channelMap)` derives the element layout from the source and the map that `Sound.Resource.GetChannelMap()` returns, and `context.CreatePannerNode(Pan, SurroundPan, CenterLevel, LfeLevel, inputLayout)` converts to the project layout.
+A `Sound` that overrides `Compose` must output the context's layout. `context.CreateSourceNode(source, channelMap)` derives the element layout from the source and the map that `Sound.Resource.GetChannelMap()` returns, and `context.CreatePannerNode(Pan, SurroundPan, CenterLevel, LfeLevel, inputLayout)` converts to the scene's layout.
 
 ## Draining the tail
 
@@ -118,3 +120,4 @@ Keep input-dependent state in `OnInputAdded(AudioNode, int)`, `OnInputRemoved(Au
 - [`ResamplingEffect.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Audio/Effects/ResamplingEffect.cs) and [`ResampleNode.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Audio/Graph/Nodes/ResampleNode.cs)
 - [`Sound.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Audio/Sound.cs)
 - [`SoundGroup.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Audio/SoundGroup.cs)
+- [`Scene.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/ProjectSystem/Scene.cs) and [`SceneSound.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/ProjectSystem/SceneSound.cs)
