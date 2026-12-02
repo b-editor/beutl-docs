@@ -32,7 +32,7 @@ Open it from the menu bar via **View → Tools → Proxies**.
 - The source file's **path, size, and modification time** form the key for its proxy. If any of them change, the proxy becomes **Stale** and is treated as missing until you regenerate it. Multiple elements (and multiple projects) that reference the same file with the same deinterlacing settings share one proxy.
 - An element that uses [deinterlacing](../library/drawables/sources/video.md#deinterlacing) gets a proxy made with its deinterlacing settings, so the preview shows deinterlaced frames through the proxy as well. After you change an element's deinterlacing settings, the preview uses the original until you generate a proxy for the new settings.
 - Proxies made by an earlier version of Beutl whose proxy format has since changed are treated as missing; generate them again.
-- A **machine-wide shared store** holds the proxies (default: the `proxies` folder in Beutl's home directory). When the store exceeds its size cap, Beutl automatically removes the least-recently-used proxies. See [Editor settings](../../settings/editor.md#proxy-media) to configure the store.
+- A **machine-wide shared store** holds the proxies (default: the `proxies` folder in Beutl's home directory). When the store exceeds its size cap, Beutl automatically removes the least-recently-used proxies. See [Performance settings](../../settings/performance.md#proxy-media) to configure the store.
 
 ## Tab layout
 
@@ -41,24 +41,24 @@ Open it from the menu bar via **View → Tools → Proxies**.
   - a **state pill**: Ready / Generating / Stale / Failed / Missing / Partial
   - a **quality preset** dropdown (initialized from the *Default preset* setting)
   - **Generate** / **Regenerate** / **Delete** buttons and a progress bar with a cancel button while generating
-- **Toolbar**: **Generate selected** / **Generate all** / **Regenerate selected** / **Delete selected** / **Delete project proxies** / **Refresh**.
+- **Toolbar**: **Generate selected** / **Generate All** / **Regenerate Selected** / **Delete Selected** / **Delete Project Proxies…** / **Refresh**.
 
-**Generate all** processes only video sources at or above 1920x1080 (or at least 32 MB when the resolution is unknown). For lighter sources, use the per-source **Generate** button. If nothing qualifies, a "No video sources met the bulk-generation threshold" notice is shown.
+**Generate All** processes only video sources at or above 1920x1080 (or at least 32 MB when the resolution is unknown). For lighter sources, use the per-source **Generate** button. If nothing qualifies, a "No video sources met the bulk-generation threshold" notice is shown.
 
 :::warning
-The proxy store is shared machine-wide. **Delete project proxies** also removes proxy files used by other projects that reference the same source files. A confirmation dialog warns about this before deletion.
+The proxy store is shared machine-wide. **Delete Project Proxies…** also removes proxy files used by other projects that reference the same source files. A confirmation dialog warns about this before deletion.
 :::
 
 ## Proxies in the editor
 
 - On the timeline, each element with proxy state shows a small **colored dot** in its top-right corner (ready / generating / stale / failed); hover it for details.
-- The **Preview source** option controls whether the preview uses proxies. Choose **Prefer proxy** (default) or **Force original** in **Settings → Editor → Proxy media** or the editor's [Preview Settings tab](./preview-settings.md). The change takes effect on the next frame without reloading the project.
+- The **Preview source** option controls whether the preview uses proxies. Choose **Prefer proxy** (default) or **Force original** in **Settings → Preview → Preview source** or the editor's [Preview Settings tab](./preview-settings.md). The change takes effect on the next frame without reloading the project.
 - When a proxy is missing, stale, or partial, the preview silently falls back to the original media.
 - **Export never uses proxies.** If an original file is missing at export time, export fails with an error rather than using the proxy as a substitute.
 
 ## Related documents
 
-- [Editor settings](../../settings/editor.md#proxy-media)
+- [Performance settings](../../settings/performance.md#proxy-media)
 - [Timeline](./timeline.md)
 - [Output](./output.md)
 

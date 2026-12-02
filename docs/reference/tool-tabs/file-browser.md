@@ -106,7 +106,7 @@ Beutl refuses to rename, delete, or move a file the open project uses, or a fold
 
 ## Online storage
 
-Choose **Storage locations → Beutl storage** to open online storage. If you are not signed in, use **Open account settings** to sign in. Choose **This device** to return to local files.
+Choose **Storage locations → Beutl storage** to open online storage. If you are not signed in, use **Open account settings** to sign in. Choose **This Device** to return to local files.
 
 Online items offer download, copy-link, rename, move, details, public/private, and delete actions according to your permissions. Dropping local files uploads them; dragging online files downloads them before handing them to the editor or another app. Icon and list views are available.
 

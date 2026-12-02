@@ -8,7 +8,7 @@ The package store includes **Extensions**, **Materials**, and **Templates**. A p
 
 ## Install a package
 
-1. Open the **Extensions** window.
+1. Open the **Extensions** window with **View → Extensions** in the menu bar. It used to be under the **Tools** menu, which is gone.
 2. On **Home**, choose **Materials** or **Templates** in the tabs at the top.
 3. Click a package card to open its details.
 4. Select a release in the version picker under the buttons in the header, and press **Install**.

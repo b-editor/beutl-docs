@@ -19,7 +19,7 @@ Add, move, and delete nodes, and wire ports together to build up the processing 
 There are two ways to open this tab.
 
 - From the menu bar, choose **View → Tools → Node Graph** to open the node graph for the currently selected element.
-- In the Properties tab, click the **Open in tab** button on a graph property of a node-based drawable or filter effect to open the same graph in this tab.
+- In the Properties tab, click the **Open in Tab** button on a graph property of a node-based drawable or filter effect to open the same graph in this tab.
 
 ![Nodes with properties and a connected output port](_images/node-graph.png)
 
@@ -35,8 +35,8 @@ There are two ways to open this tab.
 
 Right-clicking on an empty area of the graph panel shows the following items.
 
-- **Add node**: Lists the registered nodes in category submenus. The selected node is placed at the click position.
-- **Reset zoom**: Returns the graph panel zoom level to 100%.
+- **Add Node**: Lists the registered nodes in category submenus. The selected node is placed at the click position.
+- **Reset Zoom**: Returns the graph panel zoom level to 100%.
 
 ### Drag and drop
 
@@ -130,7 +130,7 @@ Nodes that cannot be loaded, such as those from an unavailable extension, appear
 
 **AI Generation** contains **Prompt**, **Generate Image**, **Edit Image**, **Generate Video**, and **Edit Video**. The prompt node combines prompt, style, composition, motion, and exclusions so several generation nodes can share them.
 
-Normal preview and playback show saved results without automatically sending paid requests. Explicitly choose **Run AI nodes** from the canvas menu to start, or **Stop** to cancel. Dependencies run upstream first; unchanged complete requests reuse their results. Explicit regeneration forces new results for its target.
+Normal preview and playback show saved results without automatically sending paid requests. Explicitly choose **Run AI Nodes** from the canvas menu to start, or **Stop** to cancel. Dependencies run upstream first; unchanged complete requests reuse their results. Explicit regeneration forces new results for its target.
 
 Generation nodes offer result history, pinning, pruning, and variation comparisons. Result changes are recorded in undo history. Save a group as a template to reuse it from the **Templates** menu on an empty area.
 

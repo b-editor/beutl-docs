@@ -122,22 +122,22 @@ Commands can ask for text or a selection inside the palette. For example, open a
 
 ### Element right-click menu
 
-- Toggle **Enable element**
+- Toggle **Enable Element**
 - Toggle **Lock** (a locked element cannot be moved, trimmed, split, or deleted)
 - **Editing Mode** submenu: the same tool modes and **Ripple Edit** as in the [empty-area menu](#right-click-menu-on-empty-area)
-- **Split** / **Split by current frame**
+- **Split** / **Split by Current Frame**
 - **Auto Split by Silence** (for elements with audio; opens the [Auto Split by Silence](./silence-split.md) tab)
 - **Cut** / **Copy** / **Delete**
 - **Select Multiple** submenu (see [Selecting several elements at once](#select-multiple))
 - **Track Matte** submenu (see [Track mattes](#track-mattes))
 - **Transition** submenu: **Start Transition** / **End Transition**
-- **Group selected elements** / **Ungroup selected elements**
+- **Group Selected Elements** / **Ungroup Selected Elements**
 - **Rename**
-- **Change to original length** (restore media elements and the like to their original duration)
-- **Change color**
+- **Change to Original Length** (restore media elements and the like to their original duration)
+- **Change Color…**
 - Toggle **Disable Thumbnails**
 - **Save as Template** (see [Saving elements as a template](#saving-clips-as-a-template))
-- **Animation** submenu: **Show all** and each property that has keyframes, to open or close its inline lane, then **Finish editing** / **Bring to the top** (see [Inline animation editing](#inline-animation-editing))
+- **Animation** submenu: **Show All** and each property that has keyframes, to open or close its inline lane, then **Finish Editing** / **Bring to the Top** (see [Inline animation editing](#inline-animation-editing))
 
 ## Element transitions {/* #clip-transitions */}
 
@@ -149,17 +149,17 @@ A track matte uses another layer's alpha or luminance to decide which parts of a
 
 1. Right-click the element to mask and open **Track Matte**.
 2. Choose a mode: **Alpha**, **Luma**, **Inverted Alpha**, or **Inverted Luma**. **None** (the default) turns the matte off.
-3. Under **Source layer**, choose **Layer above** (the default), **Layer below**, or a specific layer. Choosing a source while the mode is **None** switches the mode to **Alpha**. Choosing **None** as the source turns the matte off.
+3. Under **Source Layer**, choose **Layer Above** (the default), **Layer Below**, or a specific layer. Choosing a source while the mode is **None** switches the mode to **Alpha**. Choosing **None** as the source turns the matte off.
 4. To keep the source from drawing, right-click the source element and turn off **Track Matte → Show in output**.
 
 How the source is chosen:
 
-- **Layer above** and **Layer below** use the nearest layer in that direction that has an element at the current frame. They skip empty layers, so the source changes as elements begin and end.
+- **Layer Above** and **Layer Below** use the nearest layer in that direction that has an element at the current frame. They skip empty layers, so the source changes as elements begin and end.
 - A specific layer stays selected when you reorder layers.
 
 When there is no source element at a frame, **Alpha** and **Luma** show nothing and the inverted modes show the whole element.
 
-A matte source ignores **Solo** and **Show in output**, but a layer with **Video** (video mute) on supplies nothing. **Show in output** affects the picture only, so a hidden element's audio still plays. The masked element keeps its blend mode against the layers below it.
+A matte source ignores **Solo** and **Show in Output**, but a layer with **Video** (video mute) on supplies nothing. **Show in Output** affects the picture only, so a hidden element's audio still plays. The masked element keeps its blend mode against the layers below it.
 
 An element with a matte shows its source on the timeline: **↑** for the layer above, **↓** for the layer below, or an arrow and a layer number such as **↑ 3** for a specific layer. All of these settings are recorded in the undo history and are unavailable on a locked element.
 
@@ -216,7 +216,7 @@ An element that needs your attention shows an icon before its name. Point at the
 
 - An outlined warning sign means that part of the element could not be loaded, so the element is read-only. See [Recovering damaged elements](../../get-started/edit-element.md#recovering-damaged-elements).
 - A document with an error mark means that the element holds data this build of Beutl cannot show, such as an object from an extension that is not installed, data that failed to load, or Beutl 1.x content that was not migrated. The tooltip lists each kind with how many there are. Open the [Undisplayable data](./undisplayable-data.md) tab to see each item; its **Locate** button selects the element and scrolls the timeline to it.
-- A filled warning sign means that an object which takes in elements from the layers below it, such as **Group**, **Decorator**, **Time Controller (Video)**, **2D Drawable**, **3D Scene**, or **Sound Group**, has nothing to take in. It has no children of its own, and no element of the kind it needs (visual, 3D, or audio) overlaps it in time on the layers its [portal](../library/portal/portal-object.md) covers. The tooltip says what the object needs: place such an element on a layer below so that the two overlap, and add or enable a portal before the object, with a **Count** that reaches that layer. When the timeline is zoomed out so far that the element is drawn as a narrow block, a small mark on its top edge shows this warning.
+- A filled warning sign means that an object which takes in elements from the layers below it, such as **Group**, **Decorator**, **Time Controller**, **2D Drawable**, **3D Scene**, or **Sound Group**, has nothing to take in. It has no children of its own, and no element of the kind it needs (visual, 3D, or audio) overlaps it in time on the layers its [portal](../library/portal/portal-object.md) covers. The tooltip says what the object needs: place such an element on a layer below so that the two overlap, and add or enable a portal before the object, with a **Count** that reaches that layer. When the timeline is zoomed out so far that the element is drawn as a narrow block, a small mark on its top edge shows this warning.
 
 ## Working in the timeline panel
 
@@ -231,7 +231,7 @@ Zooming with the wheel or a pinch keeps the time under the pointer in place.
 
 ### Fitting the view {/* #fit-the-view */}
 
-**Fit all** (`F`) zooms and scrolls so the whole scene, from its start to its end, fills the width of the timeline. **Fit selection** (`Shift + F`) does the same for the selected elements, from the first start to the last end, and also scrolls to the topmost selected layer when it is out of view; it is unavailable while nothing is selected. Both are at the top of the **Zoom** submenu in the empty-area right-click menu, and in the command palette.
+**Fit All** (`F`) zooms and scrolls so the whole scene, from its start to its end, fills the width of the timeline. **Fit Selection** (`Shift + F`) does the same for the selected elements, from the first start to the last end, and also scrolls to the topmost selected layer when it is out of view; it is unavailable while nothing is selected. Both are at the top of the **Zoom** submenu in the empty-area right-click menu, and in the command palette.
 
 ### Right-click menu on empty area
 
@@ -239,14 +239,14 @@ Zooming with the wheel or a pinch keeps the time under the pointer in place.
 - **Add Element** / **Add from Template** (pick from items registered in the library)
 - **Add Adjustment Layer** (adds a [Backdrop](../library/drawables/sources/backdrop.md)-based element; filter effects you add to it apply to the layers below it)
 - **Paste** (elements, files, or images on the clipboard). When nothing can be pasted, for example onto a locked layer or before the project is saved, the timeline says why.
-- **Set start time** / **Set end time** (snap to the click position)
+- **Set Start Time** / **Set End Time** (snap to the click position)
 - **Gaps** submenu: **Close Gap** (the gap at the click position) / **Close All Gaps** / **Go to Next Gap** / **Go to Previous Gap**
 - **Select Multiple** submenu (see [Selecting several elements at once](#select-multiple))
-- Toggle **Automatically adjusts scene duration**
+- Toggle **Automatically Adjust Scene Duration**
 - Toggle **Snap**
-- **Settings** (open the Scene settings tab)
-- **BPM Grid** (configure BPM, beat, and offset)
-- **Zoom** submenu: **Fit all** / **Fit selection** (see [Fitting the view](#fit-the-view)), then 200% / 170% / 150% / 120% / 100% / 70% / 50% / 20%
+- **Scene settings** (open the Scene settings tab)
+- **BPM Grid…** (configure BPM, beat, and offset)
+- **Zoom** submenu: **Fit All** / **Fit Selection** (see [Fitting the view](#fit-the-view)), then 200% / 170% / 150% / 120% / 100% / 70% / 50% / 20%
 
 ### Drag and drop
 
@@ -276,8 +276,8 @@ An element marks the time of each of its keyframes with a small diamond along it
 
 ### Opening and closing
 
-- Click the **vertical three-dot menu (⋮)** to the right of a property and choose **Edit animation in inline view** to add an inline lane below that element.
-- Or right-click the element and open **Animation**. The submenu lists each property of the element that has keyframes, by its path, such as `Rectangle › Fill › Opacity`. Click a property to open its lane, or to close the lane when it is open, and click **Show all** to open a lane for every one. An element without keyframes shows **No animations**, and on a locked element the items are unavailable.
+- Click the **vertical three-dot menu (⋮)** to the right of a property and choose **Edit Animation in Inline View** to add an inline lane below that element.
+- Or right-click the element and open **Animation**. The submenu lists each property of the element that has keyframes, by its path, such as `Rectangle › Fill › Opacity`. Click a property to open its lane, or to close the lane when it is open, and click **Show All** to open a lane for every one. An element without keyframes shows **No animations**, and on a locked element the items are unavailable.
 - The same property's animation cannot be opened inline twice at once.
 - Close it with the **× button** in the inline lane's header (the property's animation itself remains).
 - The element's right-click menu → **Animation → Finish editing** closes all of that element's inlines at once.
@@ -315,7 +315,7 @@ Right-clicking an empty area of the lane (not on a keyframe) shows the following
   - If the clipboard holds a keyframe: insert the keyframe at the mouse position. If a keyframe already exists at the same time, its value and easing are overwritten.
   - If the clipboard holds an entire animation: replace the existing animation in its entirety.
   - If the pasted keyframe's property type doesn't match, only the easing is applied.
-- **Delete** — delete this property's animation in its entirety (the property reverts to a static value).
+- **Delete Animation** — delete this property's animation in its entirety (the property reverts to a static value).
 
 ### Drag-and-dropping easings
 
@@ -339,7 +339,7 @@ When an animation's **Use the Global Clock** is enabled, moving the element does
 - The scale's times follow the [time display format](../../settings/editor.md#time-display-format): timecodes by default, or times or frame numbers.
 - Drag the red scene start/end bars to change the scene's start time and duration.
 - Click a marker on the upper part of the scale to edit it; drag to move it.
-- Right-click the frame-cache display along the bottom edge for **Delete All / Delete / Lock / Unlock**.
+- Right-click the frame-cache display along the bottom edge for **Delete All Cached Frames** / **Delete Cached Frame Range** / **Lock Cached Frame Range** / **Unlock Cached Frame Range**.
 
 ## Layer headers
 

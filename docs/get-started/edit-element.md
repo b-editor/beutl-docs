@@ -40,7 +40,7 @@ While the preview's **Move** tool is active and playback is stopped, Beutl shows
 - Drag a **corner or edge** handle to scale it (adds/updates a `Scale` transform).
 - Drag the **rotation** handle just outside a corner to rotate it (adds/updates a `Rotation` transform).
 
-Dragging a handle adds the corresponding transform to the object if it does not have one yet. Transforms added inside a filter effect cannot be edited from the preview. The handles also appear over the [HDR preview](../settings/editor.md#hdr-preview). On a macOS trackpad, Shift rotation snaps give [haptic feedback](../reference/tool-tabs/timeline.md#trackpad-haptic-feedback).
+Dragging a handle adds the corresponding transform to the object if it does not have one yet. Transforms added inside a filter effect cannot be edited from the preview. The handles also appear over the [HDR preview](../settings/preview.md#hdr-preview). On a macOS trackpad, Shift rotation snaps give [haptic feedback](../reference/tool-tabs/timeline.md#trackpad-haptic-feedback).
 
 <video controls muted playsInline title="" src="_images/5.edit-element/add-transform.mp4" />
 
@@ -48,7 +48,7 @@ Dragging a handle adds the corresponding transform to the object if it does not 
 
 Properties that refer to an existing scene, drawable, effect, transform, or brush show a target picker. Click the target field and choose a compatible object from the list. Click the field again to close the list without changing the target. Scene references list other scenes in the project; object references list compatible targets in the current scene. Targets that would create a circular reference are excluded.
 
-The field shows the target's name. To clear the reference, open its three-dot menu and select **Null**. Choosing a target links to the existing object; it does not create a copy of it.
+The field shows the target's name. To clear the reference, open its three-dot menu and select **Clear Reference**. Choosing a target links to the existing object; it does not create a copy of it.
 
 ## Property units and time fields
 
@@ -81,7 +81,7 @@ You can change the name with `F2` (`Enter` on macOS) or by double-clicking the e
 
 ## Relinking missing media
 
-If a source file has moved or is missing, choose **Open repair tool** from the missing-media notification. The [Relink missing media](../reference/tool-tabs/missing-media.md) tab lets you select replacement files, review candidates for other missing files, and apply the repairs.
+If a source file has moved or is missing, choose **Open repair tool** from the missing-media notification. The [Relink Missing Media](../reference/tool-tabs/missing-media.md) tab lets you select replacement files, review candidates for other missing files, and apply the repairs.
 
 ## Recovering damaged elements
 

@@ -1,10 +1,10 @@
 ---
-title: "Mobile preview"
+title: "Mobile Preview"
 description: "Preview video and audio and control playback from your phone."
 sidebar_position: 24
 ---
 
-# Mobile preview
+# Mobile Preview
 
 Use this tab to **watch and hear the preview on your phone** and control playback from it. The phone shows a clean picture without the editor's selection boundaries, onion skin, or guides. The viewer is a page on Beutl Web, so there is nothing to install on the phone.
 
@@ -15,7 +15,7 @@ Use this tab to **watch and hear the preview on your phone** and control playbac
 
 ## How to open
 
-Press the display button on the preview (**Show Preview in Another Window**) and choose **Mobile preview**. The tab is not listed in **View → Tools** or the empty-tab picker.
+Press the display button on the preview (**Show Preview in Another Window**) and choose **Mobile Preview**. The tab is not listed in **View → Tools** or the empty-tab picker.
 
 ## Start sharing
 
@@ -29,8 +29,8 @@ Press **Stop** to end sharing. Sharing also stops when you close the tab or swit
 
 ## What the phone receives
 
-- **Video**: VP8 in SDR, or 10-bit VP9 with BT.2020 PQ when the phone can play HDR. The SDR stream follows the preview's [tone mapping](../../settings/editor.md#tone-mapping) mode, where **Auto** works as **None**.
-- **Audio**: Opus. A [5.1 or 7.1 project](../../get-started/multichannel-audio.md) is folded to stereo.
+- **Video**: VP8 in SDR, or 10-bit VP9 with BT.2020 PQ when the phone can play HDR. The SDR stream follows the preview's [tone mapping](../../settings/preview.md#tone-mapping) mode, where **Auto** works as **None**.
+- **Audio**: Opus. A [5.1 or 7.1 scene](../../get-started/multichannel-audio.md) is folded to stereo.
 - **Playback**: play, pause, step between frames, and seek from the phone.
 
 ## Picture quality

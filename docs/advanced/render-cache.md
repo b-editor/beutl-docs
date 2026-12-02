@@ -12,7 +12,7 @@ For example, when a shape has a static outline and an animated shadow, the shape
 
 ## Settings
 
-Enable **Settings → Editor → Node Cache**. Increasing the maximum pixel count lets larger drawing content be cached, at the cost of more memory. See [Editor settings](../settings/editor.md#node-cache).
+Enable **Settings → Performance → Node Cache**. Increasing the maximum pixel count lets larger drawing content be cached, at the cost of more memory. See [Performance settings](../settings/performance.md#node-cache).
 
 ## Determining Cacheability
 

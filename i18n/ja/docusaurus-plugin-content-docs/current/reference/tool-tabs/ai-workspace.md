@@ -15,7 +15,7 @@ AIワークスペースでは、Beutl内で有料の生成・編集機能を利�
 
 ## 開き方
 
-**表示 → ツール → AI** を開くか、シーンを開いた状態で **AI** メニューからタスクを選択します。
+**表示 → ツール → AI** を開きます。シーンを開いているときは、[コマンドパレット](./timeline.md#コマンドパレット)から AI のコマンドを実行することもできます。**AI 画像生成**、**AI画像編集**、**AI動画生成**、**動画編集**、**AI字幕**、**AIジョブ** は、それぞれのセクションでワークスペースを開きます。メニューバーの **AI** メニューはなくなりました。
 
 Beutlアカウントにログインしてください。アカウントでAIを利用できない場合は、Proプランの案内が表示されます。プランのボタンはブラウザーでアカウント管理を開き、Beutlに戻るとアカウント情報を更新します。
 
@@ -47,6 +47,7 @@ Beutlアカウントにログインしてください。アカウントでAIを�
 
 ## ソース
 
+- [`MainViewExtension.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/Services/PrimitiveImpls/MainViewExtension.cs)（コマンドパレットの AI のコマンド）
 - [`AiWorkspaceTabExtension.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/AiWorkspaceTab/AiWorkspaceTabExtension.cs)
 - [`AiWorkspaceViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/AiWorkspaceTab/ViewModels/AiWorkspaceViewModel.cs)
 - [`AiPlanCoordinator.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/AiWorkspaceTab/Services/AiPlanCoordinator.cs)

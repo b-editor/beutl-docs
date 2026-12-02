@@ -1,10 +1,10 @@
 ---
-title: "Relink missing media"
+title: "Relink Missing Media"
 description: "Repair references to moved or missing media files and fonts."
 sidebar_position: 22
 ---
 
-# Relink missing media
+# Relink Missing Media
 
 Use this tab when a scene cannot find or read its video, audio, image, 3D model, LUT, or font files.
 
@@ -17,7 +17,7 @@ Objects that Beutl cannot show for other reasons, such as objects from an extens
 
 ## How to open
 
-Choose **Open repair tool** in the missing-media notification. **Scene → Relink missing media** in the menu bar checks the scene again and opens the tab. This tab is not listed in **View → Tools**.
+Choose **Open repair tool** in the missing-media notification. **Scene → Relink Missing Media** in the menu bar checks the scene again and opens the tab. This tab is not listed in **View → Tools**.
 
 ## Relinking files
 
@@ -31,13 +31,13 @@ A video's picture and its sound are listed as separate rows. Choosing a file for
 
 If the scene changed after the list was made, so that a listed file is no longer used, **Apply and save** changes nothing. The list is refreshed, a message says why, and the other rows keep the replacements chosen for them.
 
-Use **Keep offline** in an item's more menu to leave that item unresolved while repairing other files. **Refresh** checks again after a file has been restored to its original location.
+Use **Keep Offline** in an item's more menu to leave that item unresolved while repairing other files. **Refresh** checks again after a file has been restored to its original location.
 
 ## Related documents
 
 - [Editing Elements](../../get-started/edit-element.md)
 - [Project Structure](../../get-started/project-structure.md)
-- [Undisplayable data](./undisplayable-data.md)
+- [Undisplayable Data](./undisplayable-data.md)
 
 ## Source
 

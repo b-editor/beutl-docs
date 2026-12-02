@@ -1,10 +1,10 @@
 ---
-title: "Undisplayable data"
+title: "Undisplayable Data"
 description: "Find and locate the data this build of Beutl keeps but cannot show, such as objects from extensions that are not installed."
 sidebar_position: 26
 ---
 
-# Undisplayable data
+# Undisplayable Data
 
 Use this tab to find the data in a project that this build of Beutl keeps but cannot show or use: objects whose type comes from an extension that is not installed or from a newer version of Beutl, data that could not be loaded, Beutl 1.x content that was not migrated, and values that this build does not know. Each row says what kind of data it is and where it is, and **Locate** takes you there.
 
@@ -15,7 +15,7 @@ Use this tab to find the data in a project that this build of Beutl keeps but ca
 
 ## How to open
 
-- From the menu bar via **Scene → Undisplayable data** or **View → Tools → Undisplayable data**. The command palette also lists **Undisplayable data**.
+- From the menu bar via **Scene → Undisplayable Data** or **View → Tools → Undisplayable Data**. The command palette also lists **Undisplayable Data**.
 - Choose **Show details** in a notice that Beutl shows when a project or scene opens with such data: **Some data is kept but not shown**, **Node trees from Beutl 1.x were not migrated**, or **Some elements could not be fully loaded**. Beutl switches to a scene that holds such data, starting with the current one, and opens the tab there.
 
 ## What it lists
@@ -54,7 +54,7 @@ On the timeline, an element that holds such data shows a document icon with an e
 - [Timeline](./timeline.md)
 - [Element Property](./element-property.md)
 - [Editing Elements](../../get-started/edit-element.md)
-- [Relink missing media](./missing-media.md)
+- [Relink Missing Media](./missing-media.md)
 
 ## Source
 

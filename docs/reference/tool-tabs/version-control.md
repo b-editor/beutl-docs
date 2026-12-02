@@ -6,7 +6,7 @@ sidebar_position: 19
 
 # Version Control
 
-Record project versions in Git, inspect changed files, restore a previous project state, and synchronize with a remote repository.
+Record project versions in Git, see what each version changed, restore a previous project state, and synchronize with a remote repository.
 
 ## Tab characteristics
 
@@ -22,7 +22,10 @@ For a new project, enable **Track history with Git** in the creation dialog. For
 ## Record and compare versions
 
 - Enter a **Commit message** and press **Commit** to record the current project state.
-- Select a commit in **Version History**, then a file in **Changed Files**, to inspect its diff.
+- While the project has changes that no version records yet, **Version History** starts with **Changes since the last version**, marked **Working**. Select it to list those changes.
+- Select a version to list its changes. The switch above the list chooses **Changes in this version**, what the version changed from the one before it, or **Difference from now**, how the version differs from the current project.
+- The list shows edits rather than files, grouped by scene: elements that were added, removed, moved, or trimmed, the properties, keyframes, easings, and expressions that changed, and scene items such as markers, layer settings, and node graph connections. Other files show their status, and a text file expands to show its line diff.
+- Click an edit to select its element and move the playhead to it. The row's buttons open the element in **Element Property**, or its keyframes in the **Graph Editor**.
 - By default, explicit saves and project closure also record versions when there are changes. Auto-saving edits and recording Git versions are separate operations.
 
 ## Restore and branches
@@ -71,7 +74,7 @@ While you are signed in, the start screen also lists your Beutl repositories; se
 
 ## Settings
 
-**Settings → Editor** includes version-control settings:
+**Settings → Version Control** holds the version-control settings:
 
 | Setting | Default |
 |---------|---------|
@@ -100,4 +103,5 @@ Git LFS stores large media separately from ordinary Git objects. Remote LFS stor
 - [`ConnectRemoteDialog.axaml`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/VersionControlTab/Views/ConnectRemoteDialog.axaml) / [`ConnectRemoteDialogViewModel.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/VersionControlTab/ViewModels/ConnectRemoteDialogViewModel.cs) / [`HostedGitRepositoryConnection.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor/VersionControl/HostedGitRepositoryConnection.cs)
 - [`CloneRepositoryDialog.axaml`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/Views/Dialogs/CloneRepositoryDialog.axaml) / [`RepositoryCloneWorkflow.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/Services/RepositoryCloneWorkflow.cs) / [`GitRepositoryCloner.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor/VersionControl/GitRepositoryCloner.cs) (cloning)
 - [`EditorHostViewModel.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/ViewModels/EditorHostViewModel.cs) (progress in the editor area) / [`ProjectThumbnailService.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/Services/ProjectThumbnailService.cs) (thumbnails)
-- [`EditorSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/Pages/SettingsPages/EditorSettingsPage.axaml) (settings)
+- [`VersionChangeListView.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/VersionControlTab/Views/VersionChangeListView.axaml) / [`VersionControlChangesView.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/VersionControlTab/Views/VersionControlChangesView.axaml) (the change list)
+- [`VersionControlSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/Pages/SettingsPages/VersionControlSettingsPage.axaml) (settings)
