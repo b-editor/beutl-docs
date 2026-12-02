@@ -18,7 +18,6 @@ using Beutl.Editor.Components.NodeGraphTab.ViewModels;
 using Beutl.Editor.Components.NodeGraphTab.Views;
 using Beutl.Editor.Components.PreviewSettingsTab.ViewModels;
 using Beutl.Editor.Components.PreviewSettingsTab.Views;
-using Beutl.Editor.Components.PropertyEditors.Views;
 using Beutl.Editor.Components.SceneSettingsTab.ViewModels;
 using Beutl.Editor.Components.SceneSettingsTab.Views;
 using Beutl.Editor.Components.TimelineTab.ViewModels;
@@ -49,10 +48,11 @@ internal static class EditorScreenshots
     {
         if (id == "telemetry-settings")
         {
-            using var model = new TelemetrySettingsPageViewModel(ScreenshotApp.Instance.Configuration.TelemetryConfig);
-            var view = new TelemetrySettingsPage { DataContext = model };
+            // Since b-editor/beutl#4664 the telemetry switches are on the Privacy page.
+            using var model = new PrivacySettingsPageViewModel(ScreenshotApp.Instance.Configuration.TelemetryConfig);
+            var view = new PrivacySettingsPage { DataContext = model };
             using var host = new CaptureHost(view, 960, 650);
-            host.SaveContent(output, view);
+            await host.SaveContentAsync(output, view);
             return;
         }
         if (id is not ("editor-overview" or "library-tab" or "library-easings" or "timeline-tab"
@@ -67,7 +67,7 @@ internal static class EditorScreenshots
             case "editor-overview":
             {
                 using var host = new CaptureHost(new EditView { DataContext = editor }, 1500, 900);
-                host.Save(output);
+                await host.SaveAsync(output);
                 break;
             }
             case "library-tab":
@@ -88,7 +88,7 @@ internal static class EditorScreenshots
                         item.IsExpanded = true;
                     Settle();
                 }
-                host.Save(output);
+                await host.SaveAsync(output);
                 break;
             }
             case "timeline-tab":
@@ -96,7 +96,7 @@ internal static class EditorScreenshots
                 using var model = new TimelineTabViewModel(editor);
                 model.Options.Value = model.Options.Value with { Scale = 1.2f, Offset = Vector2.Zero };
                 using var host = new CaptureHost(new TimelineTabView { DataContext = model }, 1200, 430);
-                host.Save(output);
+                await host.SaveAsync(output);
                 break;
             }
             case "element-properties":
@@ -106,14 +106,12 @@ internal static class EditorScreenshots
                 // The tab shows what it is opened with; the editor opens the selected element in it.
                 model.Element.Value = fixture.RectangleElement;
                 using var host = new CaptureHost(new ElementPropertyTabView { DataContext = model }, 520, 850);
-                // These editors use ExpandTransitionHelper's own CrossFade, including on initial
-                // attachment. Let it finish while the headless dispatcher runs before capturing.
-                await Task.Delay(ExpandTransitionHelper.DefaultDuration + TimeSpan.FromMilliseconds(100));
-                Settle();
+                // These editors reveal with ExpandTransitionHelper's motion, including on initial attachment;
+                // SaveAsync waits for it.
                 if (id == "keyframe-property")
-                    host.Save(output, new Rect(0, 0, 520, 88));
+                    await host.SaveAsync(output, new Rect(0, 0, 520, 88));
                 else
-                    host.Save(output);
+                    await host.SaveAsync(output);
                 break;
             }
             case "scene-settings-tab":
@@ -121,14 +119,14 @@ internal static class EditorScreenshots
                 using var model = new SceneSettingsTabViewModel(editor);
                 var view = new SceneSettingsTabView { DataContext = model };
                 using var host = new CaptureHost(view, 520, 460);
-                host.Save(output);
+                await host.SaveAsync(output);
                 break;
             }
             case "preview-settings-tab":
             {
                 using var model = new PreviewSettingsTabViewModel(editor);
                 using var host = new CaptureHost(new PreviewSettingsTabView { DataContext = model }, 620, 1000);
-                host.Save(output);
+                await host.SaveAsync(output);
                 break;
             }
             case "graph-editor-tab":
@@ -140,7 +138,7 @@ internal static class EditorScreenshots
                     with { Scale = 1.2f, Offset = Vector2.Zero };
                 model.SelectedAnimation.Value.SelectedView.Value!.SetSelection(fixture.WidthAnimation.KeyFrames);
                 using var host = new CaptureHost(new GraphEditorTabView { DataContext = model }, 1120, 650);
-                host.Save(output);
+                await host.SaveAsync(output);
                 break;
             }
             case "node-graph-tab":
@@ -157,9 +155,7 @@ internal static class EditorScreenshots
                 graph.Connect(outputNode.InputPort, shape.Output);
                 using var model = new NodeGraphViewModel(graph, editor);
                 using var host = new CaptureHost(new NodeGraphView { DataContext = model }, 940, 600);
-                await Task.Delay(ExpandTransitionHelper.DefaultDuration + TimeSpan.FromMilliseconds(100));
-                Settle();
-                host.Save(output);
+                await host.SaveAsync(output);
                 break;
             }
         }
