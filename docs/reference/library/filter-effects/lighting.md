@@ -10,7 +10,7 @@ Adjusts brightness with a `Multiply` color and an `Add` color: `out = src · Mul
 
 ## Library location
 
-Library → Filter Effect → Lighting
+Library → Filter Effect → Color Correction → Lighting
 
 ## Properties
 

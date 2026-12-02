@@ -6,7 +6,7 @@ sidebar_position: 19
 
 # バージョン管理
 
-プロジェクトのバージョンをGitに記録し、ファイルの差分を確認したり、過去の状態を復元したり、リモートリポジトリと同期したりできます。
+プロジェクトのバージョンをGitに記録し、各バージョンの変更を確認したり、過去の状態を復元したり、リモートリポジトリと同期したりできます。
 
 ## タブの特性
 
@@ -22,7 +22,10 @@ sidebar_position: 19
 ## バージョンの記録と比較
 
 - **コミットメッセージ** を入力して **コミット** を押すと、現在のプロジェクト状態を記録します。
-- **バージョン履歴** のコミットを選び、**変更されたファイル** からファイルを選ぶと差分を表示します。
+- まだバージョンに記録していない変更があるときは、**バージョン履歴** の先頭に **作業中** の印が付いた **前回のバージョンからの変更** が表示されます。選ぶと、その変更を一覧にします。
+- バージョンを選ぶと、その変更を一覧にします。一覧の上の切り替えで、直前のバージョンからの変更を示す **このバージョンの変更** と、現在のプロジェクトとの違いを示す **今との差分** を選べます。
+- 一覧はファイルではなく編集の単位で、シーンごとに表示されます。追加・削除・移動・トリムした要素、変更したプロパティ・キーフレーム・イージング・式、マーカーやレイヤーの設定、ノードグラフの接続などのシーンの項目が並びます。ほかのファイルは状態を表示し、テキストファイルは展開すると行の差分を表示します。
+- 編集をクリックすると、その要素を選択して再生ヘッドを移動します。行のボタンで、要素を **要素プロパティ** で、キーフレームを **グラフエディタ** で開きます。
 - 既定では、明示的な保存時とプロジェクトを閉じるときも、変更があればバージョンを記録します。編集内容の自動保存とGitへのバージョン記録は別の操作です。
 
 ## 復元とブランチ
@@ -71,7 +74,7 @@ BeutlのWebサイトにあるリポジトリのリンクからは、そのリポ
 
 ## 設定
 
-**設定 → エディター** にバージョン管理の設定があります。
+**設定 → バージョン管理** にバージョン管理の設定があります。
 
 | 設定内容 | 既定値 |
 |----------|--------|
@@ -100,4 +103,5 @@ Git LFSは大きなメディアを通常のGitオブジェクトとは別に保�
 - [`ConnectRemoteDialog.axaml`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/VersionControlTab/Views/ConnectRemoteDialog.axaml) / [`ConnectRemoteDialogViewModel.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/VersionControlTab/ViewModels/ConnectRemoteDialogViewModel.cs) / [`HostedGitRepositoryConnection.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor/VersionControl/HostedGitRepositoryConnection.cs)
 - [`CloneRepositoryDialog.axaml`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/Views/Dialogs/CloneRepositoryDialog.axaml) / [`RepositoryCloneWorkflow.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/Services/RepositoryCloneWorkflow.cs) / [`GitRepositoryCloner.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor/VersionControl/GitRepositoryCloner.cs)（クローン）
 - [`EditorHostViewModel.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/ViewModels/EditorHostViewModel.cs)（エディターの領域の進捗表示） / [`ProjectThumbnailService.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/Services/ProjectThumbnailService.cs)（サムネイル）
-- [`EditorSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/Pages/SettingsPages/EditorSettingsPage.axaml)（設定）
+- [`VersionChangeListView.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/VersionControlTab/Views/VersionChangeListView.axaml) / [`VersionControlChangesView.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/VersionControlTab/Views/VersionControlChangesView.axaml)（変更の一覧）
+- [`VersionControlSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/Pages/SettingsPages/VersionControlSettingsPage.axaml)（設定）

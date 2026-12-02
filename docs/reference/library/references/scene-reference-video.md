@@ -36,7 +36,7 @@ This object inherits from `Drawable` and exposes the [common properties](../comm
 
 ## Usage
 
-Use to compose multi-scene projects: render reusable elements (logos, lower-thirds, intros) once and instantiate them across scenes. Slip, roll, slide, edge trims, and **Change to original length** use the referenced scene's length. If an expression other than a plain reference picks the scene, its length is unknown, so slip and trim are refused.
+Use to compose multi-scene projects: render reusable elements (logos, lower-thirds, intros) once and instantiate them across scenes. Slip, roll, slide, edge trims, and **Change to Original Length** use the referenced scene's length. If an expression other than a plain reference picks the scene, its length is unknown, so slip and trim are refused.
 
 ## Source
 

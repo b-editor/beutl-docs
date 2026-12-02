@@ -1,16 +1,16 @@
 ---
-title: "Chroma key"
+title: "Chroma Key"
 description: "Removes a hue range to perform green/blue screen keying."
 sidebar_position: 23
 ---
 
-# Chroma key
+# Chroma Key
 
 Removes a hue range to perform green / blue screen keying. Compares pixels in HSV space against a target color with adjustable hue, saturation and edge boundary, and can remove the screen's color that spills onto the parts it keeps.
 
 ## Library location
 
-Library → Filter Effect → Chroma key
+Library → Filter Effect → Masking & Keying → Chroma Key
 
 ## Properties
 

@@ -6,9 +6,9 @@ sidebar_position: 1
 
 # Sound
 
-Imports an audio file (WAV / MP3 / OGG / etc.) as a sound source. The signal is decoded and resampled to the project sample rate at playback time. The sound keeps the source's channels until the panner places it in the [project's speaker layout](../../../get-started/multichannel-audio.md).
+Imports an audio file (WAV / MP3 / OGG / etc.) as a sound source. The signal is decoded and resampled to the scene's sample rate at playback time. The sound keeps the source's channels until the panner places it in the [scene's speaker layout](../../../get-started/multichannel-audio.md).
 
-Speed, the panner, gain, and audio effects run at the sample rate of the file, and the sound is converted to the project's rate after them. To convert it earlier, with the interpolation you choose, add a [Resampling](../audio-effects/resampling.md) effect: the effects after it run at the project's rate.
+Speed, the panner, gain, and audio effects run at the sample rate of the file, and the sound is converted to the scene's rate after them. To convert it earlier, with the interpolation you choose, add a [Resampling](../audio-effects/resampling.md) effect: the effects after it run at the scene's rate.
 
 ## Library location
 

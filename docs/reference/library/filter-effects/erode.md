@@ -10,7 +10,7 @@ Morphological erosion: shrinks opaque regions of the layer by a per-axis radius.
 
 ## Library location
 
-Library → Filter Effect → Erode
+Library → Filter Effect → Stylize → Erode
 
 ## Properties
 

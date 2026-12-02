@@ -17,7 +17,7 @@ You can drag keyframe positions, values, and interpolation curves directly to fi
 ## How to open
 
 The Graph Editor tab does not appear in the **View → Tools** menu.
-In the Properties tab, click the **vertical three-dot menu (⋮)** on the property you want to edit and choose **Edit animation** to open it.
+In the Properties tab, click the **vertical three-dot menu (⋮)** on the property you want to edit and choose **Edit Animation** to open it.
 
 You can also open the same animation in the Graph Editor tab from the **Open** icon button in the header of an inline animation on the timeline.
 
@@ -41,7 +41,7 @@ You can also open the same animation in the Graph Editor tab from the **Open** i
 
 ## Graph and selection tools
 
-**Value graph** shows property values; **Speed graph** shows their change per second. **Transform box** moves or scales the selected keyframes. **Auto height** manages the vertical range and disables manual vertical zoom and scrolling while enabled.
+**Value Graph** shows property values; **Speed Graph** shows their change per second. **Transform box** moves or scales the selected keyframes. **Auto height** manages the vertical range and disables manual vertical zoom and scrolling while enabled.
 
 Apply Linear, Hold, Easy Ease, Ease In, or Ease Out from the toolbar. **Keyframe velocity** adjusts incoming/outgoing speed and influence.
 
@@ -106,7 +106,7 @@ If **Swap the scroll direction of the timeline** is enabled in the settings, the
   - If the keyframe's type does not match the property's, only the easing is applied.
 - **Zoom**: 1% / 5% / 10% / 20% / 50% / 70% / 100% / 120% / 150% / 170% / 200% / 350% / 700% / 875% (vertical zoom level)
 - **View**: A submenu for switching value components (only for properties with multiple components — see below).
-- **BPM Grid** (BPM, beat, and offset settings)
+- **BPM Grid…** (BPM, beat, and offset settings)
 - **Use the Global Clock** toggle
 
 ### Drag and drop
@@ -149,9 +149,9 @@ Shortcut paste inserts at the playhead while retaining relative intervals betwee
 
 The graph's right-click menu includes these operations on the selected channel:
 
-- **Distribute evenly** spaces three or more selected keys evenly between the first and last selected times.
-- **Reverse keyframe times** mirrors the times of two or more selected keys within their selected time range.
-- **Scale values** multiplies the selected values by the factor entered in its dialog.
+- **Distribute Evenly** spaces three or more selected keys evenly between the first and last selected times.
+- **Reverse Keyframe Times** mirrors the times of two or more selected keys within their selected time range.
+- **Scale Values…** multiplies the selected values by the factor entered in its dialog.
 
 ## Global clock and element clock
 

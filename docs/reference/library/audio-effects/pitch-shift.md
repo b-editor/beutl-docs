@@ -10,7 +10,7 @@ Raises or lowers the pitch of the audio signal while keeping its speed. The soun
 
 ## Library location
 
-Library → Audio Effect → Pitch Shift
+Library → Audio Effect → Time & Pitch → Pitch Shift
 
 ## Properties
 

@@ -1,16 +1,16 @@
 ---
-title: "Wave refraction"
+title: "Wave Refraction"
 description: "Refracts the layer through a wave field, like an image seen through rippling water."
 sidebar_position: 42
 ---
 
-# Wave refraction
+# Wave Refraction
 
 Refracts the layer through a sine wave field, like an image seen through rippling water. This effect requires GPU textures and GLSL execution.
 
 ## Library location
 
-Library → Filter Effect → Wave refraction
+Library → Filter Effect → Transform & Distort → Wave Refraction
 
 ## Properties
 

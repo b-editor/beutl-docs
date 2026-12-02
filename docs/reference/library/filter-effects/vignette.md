@@ -10,7 +10,7 @@ Darkens or lightens the layer toward its edges. The shape follows the layer's bo
 
 ## Library location
 
-Library → Filter Effect → Vignette
+Library → Filter Effect → Light & Shadow → Vignette
 
 ## Properties
 

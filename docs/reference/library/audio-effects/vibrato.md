@@ -10,7 +10,7 @@ Makes the pitch of the audio signal waver by reading it through a delay that swi
 
 ## Library location
 
-Library → Audio Effect → Vibrato
+Library → Audio Effect → Delay & Modulation → Vibrato
 
 ## Properties
 

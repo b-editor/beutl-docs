@@ -10,7 +10,7 @@ Tone curves with master, per-channel RGB and HSV-vs-HSV (e.g., hue-vs-saturation
 
 ## Library location
 
-Library → Filter Effect → Curves
+Library → Filter Effect → Color Correction → Curves
 
 ## Properties
 

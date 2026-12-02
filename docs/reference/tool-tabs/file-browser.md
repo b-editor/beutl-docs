@@ -98,15 +98,15 @@ Hovering an item shows a tooltip with media information.
 | Item | Action |
 |------|--------|
 | **Open** | Enters the folder if it is a folder, or opens the file with the default application |
-| **Rename** | Enter a new name in a flyout (an error is shown if a file or folder with the same name exists) |
-| **Delete** | Permanently deletes the item after confirmation — it does not go to the trash. Multiple selections are deleted in one go |
+| **Rename…** | Enter a new name in a flyout (an error is shown if a file or folder with the same name exists) |
+| **Delete…** | Permanently deletes the item after confirmation — it does not go to the trash. Multiple selections are deleted in one go |
 | **Add to Favorites / Remove from Favorites** | The label changes depending on whether the item is already a favorite |
 
 Beutl refuses to rename, delete, or move a file the open project uses, or a folder that contains one, and shows a notification instead. This covers the scene and element files, the media and model files that elements play, and the textures and other files a model refers to. Close the file or remove it from the project first. When you delete several items at once and one of them is in use, including one that came into use while the confirmation was open, none of them is deleted.
 
 ## Online storage
 
-Choose **Storage locations → Beutl storage** to open online storage. If you are not signed in, use **Open account settings** to sign in. Choose **This device** to return to local files.
+Choose **Storage locations → Beutl storage** to open online storage. If you are not signed in, use **Open account settings** to sign in. Choose **This Device** to return to local files.
 
 Online items offer download, copy-link, rename, move, details, public/private, and delete actions according to your permissions. Dropping local files uploads them; dragging online files downloads them before handing them to the editor or another app. Icon and list views are available.
 

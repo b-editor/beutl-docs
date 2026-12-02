@@ -10,7 +10,7 @@ Morphological dilation: expands opaque regions of the layer by a per-axis radius
 
 ## Library location
 
-Library → Filter Effect → Dilate
+Library → Filter Effect → Stylize → Dilate
 
 ## Properties
 

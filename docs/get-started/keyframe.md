@@ -12,7 +12,7 @@ This guide assumes you already understand what keyframes are.
 Here's how to enable animation:
 1. Click the ︙ (vertical ellipsis) on the property you want to animate.
 
-2. Click __Edit animation in inline view__ or __Edit animation__.
+2. Click __Edit Animation in Inline View__ or __Edit Animation__.
 
 3. Animation is now enabled, and the ︙ (vertical ellipsis) changes to a ◇ (diamond) icon. In this state, you can right-click to open the menu.
 
@@ -40,7 +40,7 @@ Clicking the `<` or `>` buttons will move you to the previous or next keyframe.
 ![Easing presets available in the Library](../reference/tool-tabs/_images/easings.png)
 
 ![Keyframes and a spline curve in the Graph Editor](../reference/tool-tabs/_images/graph-editor.png)
-You can edit easing by opening the animation editor from the __Edit animation__ menu.
+You can edit easing by opening the animation editor from the __Edit Animation__ menu.
 
 To change the easing of an existing keyframe, drop the desired easing from the easing list onto the keyframe.
 
@@ -59,11 +59,11 @@ If the control points overlap with the keyframe display and you cannot move the 
 Properties with several values, such as a position's X and Y or a color's channels, share one set of keyframe times and easings by default. To give each value its own animation:
 
 1. Click the ︙ on the property. If it is already animated, right-click the ◇ instead.
-2. Click __Separate components__.
+2. Click __Separate Components__.
 
 Each component then has its own row and its own menu for keyframes, easing, and expressions. Existing keyframes and easing are kept. Points and rectangles with relative values keep a shared unit selector, **Relative (1 = 100%)** or **Absolute (px)**.
 
-__Unseparate components__ keeps the value at the current time and removes the component keyframes and expressions. Undo restores them.
+__Unseparate Components__ keeps the value at the current time and removes the component keyframes and expressions. Undo restores them.
 
 In the [Graph Editor](../reference/tool-tabs/graph-editor.md#properties-with-multiple-components), the toggle to the left of a property's timer button does the same.
 
@@ -74,9 +74,9 @@ Some values that belong together are stored as separate properties, such as a Tr
 - A typed value goes to its own property and follows that property's range.
 - Reset and the row's keyframe commands (the ◇ button, the `<` and `>` buttons, and editing or deleting the animation) act on all of the values as one undo step.
 - A row takes one expression that returns the values together, such as `new Point(Sin(Time) * 100, 0)` for a position or `new Size(Sin(Time) * 100, 100)` for a size. The three values of a Rotation 3D take a `System.Numerics.Vector3`, such as `new System.Numerics.Vector3((float)Sin(Time) * 100, 100, 100)`.
-- In the row's menu, **Copy property path** and **Copy GetProperty code** open a submenu that lists each property.
+- In the row's menu, **Copy Property Path** and **Copy GetProperty Code** open a submenu that lists each property.
 
-When the values differ in keyframe times, easings, or clock, or do not share one expression, they stand apart: the property panel lists them as plain rows, such as **Width** and **Height**, and the inline view and the Graph Editor show a lane or a row for each. They join again once they match. You can also choose __Separate components__ from the row's menu to show them apart; this only changes the view and takes no undo step. To join them again, choose __Unseparate components__ from the menu of either row. It is available while the values have the same keyframe times and easings and share one expression or have none, and it keeps every value and keyframe. In a node graph, each property keeps a row and a port of its own.
+When the values differ in keyframe times, easings, or clock, or do not share one expression, they stand apart: the property panel lists them as plain rows, such as **Width** and **Height**, and the inline view and the Graph Editor show a lane or a row for each. They join again once they match. You can also choose __Separate Components__ from the row's menu to show them apart; this only changes the view and takes no undo step. To join them again, choose __Unseparate Components__ from the menu of either row. It is available while the values have the same keyframe times and easings and share one expression or have none, and it keeps every value and keyframe. In a node graph, each property keeps a row and a port of its own.
 
 | Row | Properties | Objects |
 |-----|------------|---------|
@@ -85,7 +85,7 @@ When the values differ in keyframe times, easings, or clock, or do not share one
 | Skew | Skew X, Skew Y | Skew |
 | Rotation | Rotation X, Rotation Y, Rotation Z | Rotation 3D |
 | Center | Center X, Center Y (and Center Z) | Rotation 3D, Displacement Map's scale and rotation |
-| Size | Width, Height | Rectangle, Ellipse, Rounded rectangle, their geometries, audio visualizers, Plane |
+| Size | Width, Height | Rectangle, Ellipse, Rounded Rectangle, their geometries, audio visualizers, Plane |
 | Emitter Size | Emitter Width, Emitter Height | Particle Emitter |
 | Render Size | Render Width, Render Height | 3D Scene |
 | Texture Size | Texture Width, Texture Height | Drawable Texture |
@@ -96,7 +96,7 @@ When the values differ in keyframe times, easings, or clock, or do not share one
 A joined expression is saved as a new kind of expression, which is why projects saved by 2.0.0-preview.11 do not open in earlier versions. See [Version compatibility](./project-structure.md#version-compatibility).
 
 ## Deleting Animation
-To delete all keyframes and disable animation, right-click the ◇ icon and click __Remove animation__ from the menu.
+To delete all keyframes and disable animation, right-click the ◇ icon and click __Delete Animation__ from the menu.
 
 In complex scenes, deleting unused animations can improve rendering speed.
 
@@ -105,9 +105,9 @@ In complex scenes, deleting unused animations can improve rendering speed.
 An expression computes a property's value with a line of C#, such as `Sin(Time) * 100`. To set one:
 
 1. Click the ︙ on the property. If it is animated, right-click the ◇ instead.
-2. Click __Edit expression__, type the expression, and confirm it with ✓ or `Ctrl + Enter` (`Cmd + Enter` on macOS).
+2. Click __Edit Expression…__, type the expression, and confirm it with ✓ or `Ctrl + Enter` (`Cmd + Enter` on macOS).
 
-On a property without keyframes, the ︙ then turns into an fx icon; click it to edit the expression again. Confirming an empty expression removes it, as __Remove expression__ in the menu does.
+On a property without keyframes, the ︙ then turns into an fx icon; click it to edit the expression again. Confirming an empty expression removes it, as __Delete Expression__ in the menu does.
 
 The editor's **Help** tab lists what an expression can use. Among them:
 
@@ -117,12 +117,14 @@ The editor's **Help** tab lists what an expression can use. Among them:
 | `ValueAtTime(time)` | The same at another time |
 | `Time`, `Start`, `Duration` | The time from the element's start, the element's start, and its length, in seconds |
 | `Progress` | How far the current time is into the element, from `0` to `1` |
-| `GetProperty<T>(path)`, `GetProperty<T>(path, time)` | Another property's value, now or at another time. __Copy GetProperty code__ in a property's menu copies the call for it. |
+| `GetProperty<T>(path)`, `GetProperty<T>(path, time)` | Another property's value, now or at another time. __Copy GetProperty Code__ in a property's menu copies the call for it. |
 | `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | A smooth random offset |
 | `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | `Value` with a smooth random offset on each of its components |
 | `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | The keyframes repeated after the last one, or before the first. See [Looping keyframes](#looping-keyframes). |
 
 Times are in seconds from the element's start, like `Time`. `Value + 10` raises an animation by 10, and `ValueAtTime(Time - 0.5)` follows the property's own animation half a second behind.
+
+To link a property to another without typing the call, choose __Link to another property__ in its menu, then click the property to link to, also on another element. Only properties with the same type of value can be picked, and `Esc` cancels. Beutl sets the expression to the matching `GetProperty` call; __Delete Expression__ removes the link. The item appears while one element is being edited.
 
 `Wiggle` changes about `frequency` times per second and stays within `amplitude` either way, so `Value + Wiggle(2, 10)` shakes a value by up to 10 around its animation. More `octaves`, up to 16, add finer detail. Each property wiggles in its own way, and it wiggles the same way in the preview and in the export. To make several properties wiggle together, give them the same `seed`.
 

@@ -10,7 +10,7 @@ Spreads each point of the layer over the shape of a lens aperture, a circle or a
 
 ## Library location
 
-Library → Filter Effect → Bokeh
+Library → Filter Effect → Blur & Sharpen → Bokeh
 
 ## Properties
 

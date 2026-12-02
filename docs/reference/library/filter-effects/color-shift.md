@@ -10,7 +10,7 @@ Shifts each color channel (R / G / B / A) independently to create chromatic-aber
 
 ## Library location
 
-Library → Filter Effect → Color Shift
+Library → Filter Effect → Stylize → Color Shift
 
 ## Properties
 

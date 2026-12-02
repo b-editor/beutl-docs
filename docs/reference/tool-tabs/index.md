@@ -20,9 +20,9 @@ Drag the tabs to rearrange, stack, or tile them as needed.
 - Choose **View → Reset dock layout** to restore the tab arrangement to its initial state.
 - Save the current arrangement under a name and re-apply it to any scene from the [Dock layout](./dock-layout.md) tab.
 
-Some tabs open from their editing context rather than **View → Tools**: **Element Property**, **Properties**, **Scene settings**, **Graph Editor**, **Transition**, **Relink missing media**, **Mobile preview**, and **Auto Split by Silence**. See their respective pages for instructions on opening them.
+Some tabs open from their editing context rather than **View → Tools**: **Element Property**, **Properties**, **Scene settings**, **Graph Editor**, **Transition**, **Relink Missing Media**, **Mobile Preview**, and **Auto Split by Silence**. See their respective pages for instructions on opening them.
 
-A tab opened this way, such as the Graph Editor from **Edit animation**, goes next to an open tab of the same tool. Otherwise it goes to a dock that holds a tool with the same default place, and then to its tool's default dock, which comes back where you left it even after you closed every tab in it.
+A tab opened this way, such as the Graph Editor from **Edit Animation**, goes next to an open tab of the same tool. Otherwise it goes to a dock that holds a tool with the same default place, and then to its tool's default dock, which comes back where you left it even after you closed every tab in it.
 
 - Hover the selected tab to show its close button. The extension icon appears to the left of the tab title.
 - Press `Ctrl + W` (`Cmd + W` on macOS) to close the focused tool tab, also in a floating window. A tab that cannot close, such as the preview, stays open.
@@ -55,7 +55,7 @@ Pinning a tool in the empty-tab picker only adds it to that picker's favorites; 
 | [Files](./file-browser.md) | Browse files in the project folder or any folder |
 | [Element Property](./element-property.md) | Edit the drawables, sounds, and other objects inside an element |
 | [Output](./output.md) | Manage encoding settings and output profiles |
-| [Scene settings](./scene-settings.md) | Configure scene size, start time, length, layer count, master volume, and the project's audio channels |
+| [Scene settings](./scene-settings.md) | Configure the scene's size, start time, length, layer count, frame rate, sample rate, audio channels, and master volume |
 | [Graph Editor](./graph-editor.md) | Edit time curves of animations |
 | [Node Graph](./node-graph.md) | Place and connect nodes to edit a processing graph |
 | [Scopes](./color-scopes.md) | Waveform / Histogram / Vectorscope / False Color / Zebra displays for video |
@@ -71,9 +71,9 @@ Pinning a tool in the empty-tab picker only adds it to that picker's favorites; 
 | [Version Control](./version-control.md) | Record, compare, and restore project versions with Git |
 | [Browser](./web-browser.md) | Browse websites and download media for the project |
 | [AI](./ai-workspace.md) | Generate and edit images and videos, create subtitles, and manage jobs |
-| [Relink missing media](./missing-media.md) | Repair references to moved or missing media and fonts |
+| [Relink Missing Media](./missing-media.md) | Repair references to moved or missing media and fonts |
 | [Transition](./transition.md) | Edit transitions at the start or end of an element |
-| [Mobile preview](./mobile-preview.md) | Preview video and audio and control playback from your phone |
+| [Mobile Preview](./mobile-preview.md) | Preview video and audio and control playback from your phone |
 | [Auto Split by Silence](./silence-split.md) | Find the silent parts of an audio element, then split or remove them |
 | [Undisplayable data](./undisplayable-data.md) | Find and locate data this build cannot show, such as objects from extensions that are not installed |
 

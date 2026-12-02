@@ -1,16 +1,16 @@
 ---
-title: "Luma key"
+title: "Luma Key"
 description: "Keeps the parts of the layer whose brightness lies between two limits and makes the rest transparent."
 sidebar_position: 46
 ---
 
-# Luma key
+# Luma Key
 
 Keeps the parts of the layer whose brightness lies between `Lower Limit` and `Upper Limit` and makes the rest transparent. Use it to remove the dark parts of a picture, or to keep only a range of brightness. Brightness is the luminance of linear light, as [Threshold](./threshold.md) reads it, and highlights above full scale count as full scale. What is kept keeps its color.
 
 ## Library location
 
-Library → Filter Effect → Luma key
+Library → Filter Effect → Masking & Keying → Luma Key
 
 ## Properties
 

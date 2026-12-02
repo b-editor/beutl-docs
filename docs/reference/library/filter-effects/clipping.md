@@ -10,7 +10,7 @@ Clips the layer to a rectangular region defined by `Left` / `Top` / `Right` / `B
 
 ## Library location
 
-Library → Filter Effect → Clipping
+Library → Filter Effect → Masking & Keying → Clipping
 
 ## Properties
 

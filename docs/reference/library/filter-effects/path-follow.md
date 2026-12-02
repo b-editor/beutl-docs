@@ -10,7 +10,7 @@ Moves the layer along the specified path. `Progress` controls the position; enab
 
 ## Library location
 
-Library → Filter Effect → Path Follow
+Library → Filter Effect → Time & Animation → Path Follow
 
 ## Properties
 

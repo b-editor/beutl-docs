@@ -15,7 +15,7 @@ The AI workspace provides paid generation and editing tools inside Beutl. Availa
 
 ## How to open
 
-Open **View → Tools → AI**, or choose a task from the **AI** menu while a scene is open.
+Open **View → Tools → AI**. While a scene is open, you can also run an AI command from the [command palette](./timeline.md#command-palette): **AI image generation**, **AI image editing**, **AI video generation**, **Video editing**, **AI subtitles**, or **AI jobs** opens the workspace on that section. The menu bar no longer has an **AI** menu.
 
 Sign in to your Beutl account. If your account cannot use AI, the workspace offers Pro-plan guidance. The plan button opens account management in your browser; returning to Beutl refreshes the account information.
 
@@ -47,6 +47,7 @@ Image editing results offer **Add to scene** and **Save to file** actions. Revie
 
 ## Source
 
+- [`MainViewExtension.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/Services/PrimitiveImpls/MainViewExtension.cs) (the AI commands in the command palette)
 - [`AiWorkspaceTabExtension.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/AiWorkspaceTab/AiWorkspaceTabExtension.cs)
 - [`AiWorkspaceViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/AiWorkspaceTab/ViewModels/AiWorkspaceViewModel.cs)
 - [`AiPlanCoordinator.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/AiWorkspaceTab/Services/AiPlanCoordinator.cs)

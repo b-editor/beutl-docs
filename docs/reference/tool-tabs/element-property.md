@@ -56,7 +56,7 @@ Click the button at the right end of the header to open or close the property ar
 | Item | Action |
 |------|--------|
 | **Remove** | Removes this object from the element |
-| **Save as Template** | Names the object and registers it in the library as a template |
+| **Save as Template…** | Names the object and registers it in the library as a template |
 
 ## Adding objects
 
@@ -72,7 +72,7 @@ A new object starts with **Translate**, **Rotation**, and **Scale** transforms, 
 
 ### Adding with `+`
 
-The `+` button and drops always add. On a **Transform**, **Filter Effect**, or **Audio Effect** section, a single transform or effect moves into a new group together with the new one, in one undo step, so nothing is replaced. A new transform goes where the preview's handles would put it: the first Translate on top, the first Rotation right below it, and anything else at the end, so the order you add them in gives the same result. While an expression decides the value, adding from the panel does nothing. **Change** and **Null** appear in the section's right-click menu only to repair a value that could not be loaded.
+The `+` button and drops always add. On a **Transform**, **Filter Effect**, or **Audio Effect** section, a single transform or effect moves into a new group together with the new one, in one undo step, so nothing is replaced. A new transform goes where the preview's handles would put it: the first Translate on top, the first Rotation right below it, and anything else at the end, so the order you add them in gives the same result. While an expression decides the value, adding from the panel does nothing. **Replace Effect…** (**Change Transform Type** on a transform section) and **Clear Value** appear in the section's right-click menu only to repair a value that could not be loaded.
 
 ### Picking from tiles {/* #picking-from-tiles */}
 
@@ -88,9 +88,9 @@ A closed transform, a group, and a transform whose type could not be loaded keep
 
 ### Editing an effect's handles in the preview {/* #effect-handles */}
 
-Some effects have handles of their own in the preview, such as the control points of [Mesh warp](../library/filter-effects/mesh-warp.md), the corners of [Corner Pin](../library/filter-effects/corner-pin.md), the pins of [Puppet](../library/filter-effects/puppet.md), and the handles of some extensions' effects. Such an effect shows a crosshair button, **Edit in frame**, left of its eye, both in a list and as the only effect of a section. Click it to select the effect. The preview then shows the effect's handles and hides the object's transform handles and pivot, so a drag edits only the effect. Click the object in the preview to select its element again and bring the transform handles back. The button is hidden while the tab edits several elements.
+Some effects have handles of their own in the preview, such as the control points of [Mesh Warp](../library/filter-effects/mesh-warp.md), the corners of [Corner Pin](../library/filter-effects/corner-pin.md), the pins of [Puppet](../library/filter-effects/puppet.md), and the handles of some extensions' effects. Such an effect shows a crosshair button, **Edit in Frame**, left of its eye, both in a list and as the only effect of a section. Click it to select the effect. The preview then shows the effect's handles and hides the object's transform handles and pivot, so a drag edits only the effect. Click the object in the preview to select its element again and bring the transform handles back. The button is hidden while the tab edits several elements.
 
-When effects come after Mesh warp, Corner Pin, or Puppet, the preview hides them while that effect is selected, the **Move** tool is active, and playback is stopped. The effect's handles then stay on the picture that the effect makes, even when a later effect would move or reshape it, and a note at the bottom of the preview says that later effects are hidden. The export always includes every effect.
+When effects come after Mesh Warp, Corner Pin, or Puppet, the preview hides them while that effect is selected, the **Move** tool is active, and playback is stopped. The effect's handles then stay on the picture that the effect makes, even when a later effect would move or reshape it, and a note at the bottom of the preview says that later effects are hidden. The export always includes every effect.
 
 ## Editing properties
 
@@ -98,11 +98,11 @@ Expanding an object reveals a per-property editor.
 
 For animated properties, use the **vertical three-dot menu (⋮)** on the right side of the property to open the [Graph Editor](./graph-editor.md) or to inline-expand the animation onto the timeline.
 
-The same menu sets an expression with **Edit expression**. While a property has an expression, its field shows the expression's result, and you can still type, drag, or pick a value for most kinds of property: the edit changes the value under the expression, which the expression reads as `Value`. See [Expressions](../../get-started/keyframe.md#expressions).
+The same menu sets an expression with **Edit Expression…**. While a property has an expression, its field shows the expression's result, and you can still type, drag, or pick a value for most kinds of property: the edit changes the value under the expression, which the expression reads as `Value`. See [Expressions](../../get-started/keyframe.md#expressions).
 
 Reference properties offer a picker for existing targets, and properties with unit metadata show `%`, `°`, or `×` in their labels. See [Choosing reference targets](../../get-started/edit-element.md#reference-targets) and the following section for details.
 
-On properties with several values, such as a point or a color, the same menu offers **Separate components** to animate each value on its own. See [Animating components separately](../../get-started/keyframe.md#separate-components). Values stored as separate properties, such as a Translate's X and Y, share one row; see [Values shown in one row](../../get-started/keyframe.md#joined-rows).
+On properties with several values, such as a point or a color, the same menu offers **Separate Components** to animate each value on its own. See [Animating components separately](../../get-started/keyframe.md#separate-components). Values stored as separate properties, such as a Translate's X and Y, share one row; see [Values shown in one row](../../get-started/keyframe.md#joined-rows).
 
 Sounds also have collapsible **Panner** and **Channel assignment** sections. See [Multichannel Audio](../../get-started/multichannel-audio.md).
 
@@ -143,9 +143,9 @@ Click a color to pick it. Colors equal to the current one are ringed, a tooltip 
 
 - **New palette** adds one of your own palettes, named **Palette 1**, **Palette 2**, and so on.
 - **+** on a palette adds the current color.
-- The palette's **…** button or right-click menu offers **Rename**, **Move up**, **Move down**, **Save in this project** or **Use in all projects**, and **Delete**.
-- Right-click a color of a palette for **Rename**, **Replace with the current color**, **Move to** another palette, and **Delete**.
-- Right-click a recent or default color for **Add to palette** (or **Add to a new palette**). A recent color also offers **Remove from recent colors**, and the **Recent colors** menu offers **Clear recent colors**.
+- The palette's **…** button or right-click menu offers **Rename…**, **Move Up**, **Move Down**, **Save in This Project** or **Use in All Projects**, and **Delete**.
+- Right-click a color of a palette for **Rename…**, **Replace with the Current Color**, **Move To** another palette, and **Delete**.
+- Right-click a recent or default color for **Add to Palette** (or **Add to a New Palette…**). A recent color also offers **Remove from Recent Colors**, and the **Recent colors** menu offers **Clear Recent Colors**.
 
 Your palettes and the recent colors are kept in Beutl's preferences. A project's palettes are written to [a file of their own beside the project file](../../get-started/project-structure.md#palettes-file) as soon as they change, and those edits cannot be undone.
 

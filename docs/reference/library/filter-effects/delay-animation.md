@@ -8,11 +8,11 @@ sidebar_position: 34
 
 Applies its effect chain to each part of the layer with the part's time held back further than the one before, so an animation in the chain runs through the parts one after another. Each part is held back by `Delay` times its place in `Order`. With `Delay mode` set to `Total`, `Delay` is instead the whole spread from the first part to the last.
 
-The parts are separate draw targets, so the layer needs some: turn on `Split by characters` on a [Text](../drawables/shapes/text.md), put [Split equally](./split-equally.md) or [Split by parts](./split-by-parts.md) before this effect, or apply it to a [Group](../containers/group.md), whose children are its parts. On split text, `Unit` moves whole words or lines together. To change only a range of the parts rather than all of them in turn, use [Range animator](./range-animator.md).
+The parts are separate draw targets, so the layer needs some: turn on `Split by characters` on a [Text](../drawables/shapes/text.md), put [Split Equally](./split-equally.md) or [Split by Parts](./split-by-parts.md) before this effect, or apply it to a [Group](../containers/group.md), whose children are its parts. On split text, `Unit` moves whole words or lines together. To change only a range of the parts rather than all of them in turn, use [Range animator](./range-animator.md).
 
 ## Library location
 
-Library → Filter Effect → Delay Animation
+Library → Filter Effect → Time & Animation → Delay Animation
 
 ## Properties
 
@@ -63,9 +63,9 @@ Which part starts first.
 
 The choices are:
 
-- `Forward`: in the order the parts come, such as the reading order of the characters. The pieces of Split by parts come in the order they are found, from the top down.
+- `Forward`: in the order the parts come, such as the reading order of the characters. The pieces of Split by Parts come in the order they are found, from the top down.
 - `Reverse`: the last part first.
-- `From center`: by distance from the center of all the parts together, so the parts nearest the center start first and parts at the same distance start together. It works for several lines of text and for the pieces of Split by parts. As with the orders by position, each typical part size of distance counts as one step. With `Per step`, the nearest parts also wait for their own distance, so when no part sits exactly at the center, such as in a line with an even number of characters, even the first ones start slightly late.
+- `From center`: by distance from the center of all the parts together, so the parts nearest the center start first and parts at the same distance start together. It works for several lines of text and for the pieces of Split by Parts. As with the orders by position, each typical part size of distance counts as one step. With `Per step`, the nearest parts also wait for their own distance, so when no part sits exactly at the center, such as in a line with an even number of characters, even the first ones start slightly late.
 - `Random`: in a shuffled order that `Random seed` picks. Preview and export use the same order.
 - `Left to right`, `Right to left`, `Top to bottom`, `Bottom to top`: by the position of each part's center. Each typical part size along the way counts as one step, so parts level with each other start together. On horizontal split text, `Top to bottom` and `Bottom to top` take a whole line at a time, so all the characters of a line start together even when they differ in height; on vertical text, `Left to right` and `Right to left` do the same with columns.
 

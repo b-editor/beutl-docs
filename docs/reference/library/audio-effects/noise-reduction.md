@@ -10,7 +10,7 @@ Reduces steady background noise such as hiss, hum, fans, and room tone. The effe
 
 ## Library location
 
-Library → Audio Effect → Noise Reduction
+Library → Audio Effect → EQ & Cleanup → Noise Reduction
 
 ## Properties
 

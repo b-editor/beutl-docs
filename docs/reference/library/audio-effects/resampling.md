@@ -1,22 +1,22 @@
 ---
 title: "Resampling"
-description: "Converts a sound from its file's sample rate to the project's with the interpolation you choose."
+description: "Converts a sound from its file's sample rate to the scene's with the interpolation you choose."
 sidebar_position: 11
 ---
 
 # Resampling
 
-Converts a sound from the sample rate of its file to the project's, with the interpolation you choose. Without this effect, the conversion happens after all of the sound's effects. With it, the conversion happens where the effect sits: the effects before it run at the file's sample rate, and the effects after it at the project's. Low-rate material, such as 8 kHz or 11.025 kHz game and sampler audio, can keep the steps of hardware that never interpolated, or be brought up cleanly.
+Converts a sound from the sample rate of its file to the scene's, with the interpolation you choose. Without this effect, the conversion happens after all of the sound's effects. With it, the conversion happens where the effect sits: the effects before it run at the file's sample rate, and the effects after it at the scene's. Low-rate material, such as 8 kHz or 11.025 kHz game and sampler audio, can keep the steps of hardware that never interpolated, or be brought up cleanly.
 
 ## Library location
 
-Library → Audio Effect → Resampling
+Library → Audio Effect → Time & Pitch → Resampling
 
 ## Properties
 
 ### Method
 
-How the gaps between samples are filled when the audio is converted to the project's sample rate. `Hold` is the harshest, then `Linear`, then `Catmull–Rom` and `4-point Lagrange`. `Sinc 16` and `Sinc 64` also take out the frequencies the conversion would add or fold back, for the cleanest result.
+How the gaps between samples are filled when the audio is converted to the scene's sample rate. `Hold` is the harshest, then `Linear`, then `Catmull–Rom` and `4-point Lagrange`. `Sinc 16` and `Sinc 64` also take out the frequencies the conversion would add or fold back, for the cleanest result.
 
 - **Type:** `ResamplingMethod`
 - **Default:** `ResamplingMethod.Hold`
@@ -33,13 +33,13 @@ The choices are:
 
 ## Notes
 
-- Audio that is already at the project's sample rate passes through unchanged. That includes a file at the project's rate, and a [Sound Group](../containers/sound-group.md) or a [Scene Reference (Audio)](../references/scene-reference-audio.md), which mix at the project's rate. A second Resampling effect in the same chain also passes the audio through, because the first one has converted it.
-- When the conversion goes to a lower rate, such as from 96 kHz to 48 kHz, the sinc methods also cut what lies above half of the project's rate, so that little of it folds back into the sound. `Sinc 64` cuts the most.
+- Audio that is already at the scene's sample rate passes through unchanged. That includes a file at the scene's rate, and a [Sound Group](../containers/sound-group.md) or a [Scene Reference (Audio)](../references/scene-reference-audio.md), which mix at the scene's rate. A second Resampling effect in the same chain also passes the audio through, because the first one has converted it.
+- When the conversion goes to a lower rate, such as from 96 kHz to 48 kHz, the sinc methods also cut what lies above half of the scene's rate, so that little of it folds back into the sound. `Sinc 64` cuts the most.
 - The effect reads its input ahead of the output instead of delaying it, so it adds no latency and the sound stays in time with the picture. A seek gives the same samples as playback.
 
 ## Usage
 
-Put the effect first in a sound's audio effect chain to run the other effects at the project's rate. Choose `Sinc 16` or `Sinc 64` for a clean conversion, or `Hold` to keep the raw, stepped sound of low-rate material.
+Put the effect first in a sound's audio effect chain to run the other effects at the scene's rate. Choose `Sinc 16` or `Sinc 64` for a clean conversion, or `Hold` to keep the raw, stepped sound of low-rate material.
 
 ## Source
 

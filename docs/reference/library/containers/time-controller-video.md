@@ -1,16 +1,16 @@
 ---
-title: "Time Controller (Video)"
+title: "Time Controller"
 description: "Controls playback timing (offset and rate) of a child drawable."
 sidebar_position: 4
 ---
 
-# Time Controller (Video)
+# Time Controller
 
 Controls the playback timing of a single child drawable: offsets time, scales playback speed, loops, or holds the first / last frame.
 
 ## Library location
 
-Library → Time Controller (Video)
+Library → Time Controller
 
 ## Properties
 

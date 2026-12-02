@@ -10,7 +10,7 @@ Renders a shadow inside the edges of the layer, as if light came from outside an
 
 ## Library location
 
-Library → Filter Effect → Inner Shadow
+Library → Filter Effect → Light & Shadow → Inner Shadow
 
 ## Properties
 

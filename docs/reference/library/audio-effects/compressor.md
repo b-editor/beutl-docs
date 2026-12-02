@@ -10,7 +10,7 @@ A dynamic-range compressor that reduces the level of the signal once it rises ab
 
 ## Library location
 
-Library → Audio Effect → Compressor
+Library → Audio Effect → Dynamics → Compressor
 
 ## Properties
 
@@ -68,6 +68,15 @@ Gain applied after compression to compensate for the reduced level.
 - **Animatable:** Yes
 - **Range:** `[-24, 24]`
 
+## Transfer curve
+
+The Properties tab shows the compressor's curve above its number rows: output level against input level, from −60 dB to 0 dB, with a faint 1:1 line for comparison. The curve follows the values at the playhead, including keyframes and the knee and makeup gain.
+
+- Drag the handle on the curve to set `Threshold`.
+- Drag the curve above the threshold to set `Ratio`; the point under the pointer follows it.
+
+Each drag is one undo step, and with keyframes it changes the keyframe at the playhead, as the number rows do. While `Threshold` or `Ratio` has an expression, dragging it does nothing; its number row still edits the value under the expression.
+
 ## Notes
 
 - Detection is peak-based: the loudest absolute sample across all channels drives a single gain factor that is applied to every channel, so the stereo image is preserved.
@@ -80,3 +89,5 @@ Set `Threshold` so that only the loudest parts of the signal exceed it, then dia
 ## Source
 
 [`src/Beutl.Engine/Audio/Effects/CompressorEffect.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Audio/Effects/CompressorEffect.cs)
+
+- [`CompressorCurveEditor.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/CompressorProperties/Views/CompressorCurveEditor.cs) / [`CompressorPropertiesViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/CompressorProperties/ViewModels/CompressorPropertiesViewModel.cs) (the transfer curve)

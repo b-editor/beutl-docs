@@ -10,7 +10,7 @@ Rotates all colors of the layer in the hue circle. Saturation and luminance are 
 
 ## Library location
 
-Library → Filter Effect → Hue Rotate
+Library → Filter Effect → Color Correction → Hue Rotate
 
 ## Properties
 

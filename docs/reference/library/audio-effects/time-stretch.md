@@ -10,7 +10,7 @@ Changes the playback speed of the audio signal while preserving its pitch.
 
 ## Library location
 
-Library → Audio Effect → Time Stretch
+Library → Audio Effect → Time & Pitch → Time Stretch
 
 ## Properties
 

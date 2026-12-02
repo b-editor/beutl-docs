@@ -10,7 +10,7 @@ Composites the layer with a configurable `Brush` using a chosen `BlendMode`. Equ
 
 ## Library location
 
-Library → Filter Effect → Blend
+Library → Filter Effect → Compositing → Blend
 
 ## Properties
 

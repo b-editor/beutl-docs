@@ -10,7 +10,7 @@ Distorts an image using the color information of a displacement map as per-pixel
 
 ## Library location
 
-Library → Filter Effect → Displacement Map
+Library → Filter Effect → Transform & Distort → Displacement Map
 
 ## Properties
 

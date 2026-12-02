@@ -6,7 +6,7 @@ sidebar_position: 2
 
 # Rectangle
 
-Draws a rectangle filling the area defined by its width and height. Edges are sharp; use [Rounded rectangle](./rounded-rectangle.md) for rounded corners.
+Draws a rectangle filling the area defined by its width and height. Edges are sharp; use [Rounded Rectangle](./rounded-rectangle.md) for rounded corners.
 
 ## Library location
 

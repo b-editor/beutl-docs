@@ -1,16 +1,16 @@
 ---
-title: "Color key"
+title: "Color Key"
 description: "Removes a specific color range based on RGB distance."
 sidebar_position: 24
 ---
 
-# Color key
+# Color Key
 
 Removes a specific color range based on RGB distance — simpler and stricter than `ChromaKey`, suitable for solid-color keys.
 
 ## Library location
 
-Library → Filter Effect → Color key
+Library → Filter Effect → Masking & Keying → Color Key
 
 ## Properties
 

@@ -15,17 +15,17 @@ A tab that saves the **current arrangement of tool tabs** under a name so you ca
 
 ## How to open
 
-Open it from the menu bar via **View → Manage dock layouts**, or via **View → Tools → Dock layout**.
+Open it from the menu bar via **View → Manage Dock Layouts**, or via **View → Tools → Dock layout**.
 
 ## Layout
 
 - **Save the current layout (`+` button, top)**: Opens a name field prefilled with a suggested name and saves the current arrangement under it. Saving with the name of an existing layout overwrites it.
-- **Reset dock layout (top)**: Restores the tab arrangement of the current scene to its initial state, the same as **View → Reset dock layout**.
+- **Reset Dock Layout (top)**: Restores the tab arrangement of the current scene to its initial state, the same as **View → Reset Dock Layout**.
 - **Layout list**: One row per saved layout. Hover a row (or select it) to reveal the **Apply**, **Rename**, and **Remove** buttons.
 
 ## Apply a layout
 
-Click the row's **Apply dock layout** button, or double-click the row. Saved layouts also appear under **View → Apply dock layout**, so you can switch without opening this tab; that menu entry is hidden while no layouts have been saved.
+Click the row's **Apply Dock Layout** button, or double-click the row. Saved layouts also appear under **View → Apply Dock Layout**, so you can switch without opening this tab; that menu entry is hidden while no layouts have been saved.
 
 Applying a layout replaces the tabs of the current editor: the tabs that were open are closed and the ones the layout names are opened fresh.
 

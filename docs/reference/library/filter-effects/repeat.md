@@ -10,7 +10,7 @@ Repeats the layer in a grid of copies around where it is. Its place in the effec
 
 ## Library location
 
-Library → Filter Effect → Repeat
+Library → Filter Effect → Transform & Distort → Repeat
 
 ## Properties
 

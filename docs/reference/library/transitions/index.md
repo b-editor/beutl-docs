@@ -10,22 +10,23 @@ Transitions blend the video at the beginning or end of an element. They are set 
 
 ## Library location
 
-Library → Transition
+Library → Transition → *group*
+
+The library sorts the transitions into four groups, and the table below follows that order: **Fades & Dissolves** (Cross Dissolve, Fade, Dip to Color), **Wipes** (Wipe, Iris, Split, Blinds, Checkerboard), **Motion** (Push, Slide, Cross Zoom, Zoom Blur, Whip Pan), and **Stylized** (Glitch, Light Leak). The **Transition** tab of the Library shows the same group headings.
 
 | Transition | Appearance | Additional property |
 | --- | --- | --- |
 | Cross Dissolve | Fades between the two elements while keeping opaque elements opaque. | None |
 | Fade | Fades the outgoing element to transparent, then fades the incoming element in. Lower layers show through at the midpoint. | None |
-| Wipe | Reveals the incoming element behind a moving edge: a straight line, a growing box or diamond, or a sweeping clock hand. | Shape, Linear direction, Clockwise |
 | Dip to Color | Fades through a chosen solid color. | Color, default black (`Colors.Black`) |
-| Dip to White | Fades through white. | None |
-| Push | Moves both elements together as the incoming element pushes the outgoing element out. | Direction |
-| Slide | Slides the incoming element over the stationary outgoing element. | Direction |
-| Cross Zoom | Zooms the outgoing element while the incoming element zooms to full size and the two dissolve. | Direction, Tile Mode |
+| Wipe | Reveals the incoming element behind a moving edge: a straight line, a growing box or diamond, or a sweeping clock hand. | Shape, Linear direction, Clockwise |
 | Iris | Reveals the incoming element through a circle growing from the frame center, or outside a circle closing toward the center. | Direction |
 | Split | Reveals the incoming element through a band widening from the frame center. | Orientation |
 | Blinds | Reveals the incoming element through parallel slats that widen together. | Angle, Slats |
 | Checkerboard | Reveals the incoming element through a grid of squares, opening alternate squares first. | Columns, Rows |
+| Push | Moves both elements together as the incoming element pushes the outgoing element out. | Direction |
+| Slide | Slides the incoming element over the stationary outgoing element. | Direction |
+| Cross Zoom | Zooms the outgoing element while the incoming element zooms to full size and the two dissolve. | Direction, Tile Mode |
 | Zoom Blur | Blends the elements through a zoom with a radial blur. | Strength, Direction, Tile Mode |
 | Whip Pan | Slides the elements across the frame with a directional blur, like a fast camera pan. | Strength, Direction |
 | Glitch | Cuts between the elements in shifted scan bands with a color split. | Strength |
@@ -133,7 +134,7 @@ Available for Zoom Blur, Whip Pan, Glitch, and Light Leak. `0` is a plain cross 
 
 ### Color
 
-Available for Dip to Color.
+Available for Dip to Color. Dip to White is no longer in the library: a Dip to White saved by an earlier version opens as Dip to Color with the color set to white, so it looks the same.
 
 - **Type:** `Color`
 - **Default:** `Colors.Black`
@@ -155,9 +156,9 @@ When both elements at a cut draw a [Backdrop](../drawables/sources/backdrop.md),
 
 ## Source
 
-- [`LibraryRegistrar.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor/Services/LibraryRegistrar.cs)
+- [`LibraryRegistrar.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor/Services/LibraryRegistrar.cs)
 - [`ClipTransition.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Graphics/Transitions/ClipTransition.cs)
-- [`Built-in transitions`](https://github.com/b-editor/beutl/tree/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Graphics/Transitions)
+- [`Built-in transitions`](https://github.com/b-editor/beutl/tree/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Engine/Graphics/Transitions)
 - [`GraphicsStrings.resx`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Language/GraphicsStrings.resx)
 - [`ElementAttributeService.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor/Services/ElementAttributeService.cs)
 - [`ElementTransitions.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.ProjectSystem/ProjectSystem/ElementTransitions.cs) / [`SceneCompositor.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.ProjectSystem/SceneCompositor.cs) (transitions between backdrops and between portal groups)

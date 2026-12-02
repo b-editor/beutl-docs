@@ -61,6 +61,7 @@ sidebar_position: 2
 
 - 一覧の先頭には **スプライン補間** のタイル（制御点を 4 つ持つベジエ風のアイコン）があり、
 - 続いて Linear / Quad / Cubic / Quart / Quint / Sine / Expo / Circ / Back / Elastic / Bounce 系の標準イージングと、Hold（保持）が並びます
+- 拡張機能が追加したイージングは組み込みのイージングの後に並び、拡張機能がアンロードされると一覧から消えます
 - タイルをドラッグして、グラフエディタのキーフレームに割り当てられます
 
 ### ライブラリ
@@ -71,12 +72,13 @@ sidebar_position: 2
 
 - **図形・テキスト・メディア**: 円・矩形・角丸四角形・ジオメトリ・テキスト・動画・画像・バックドロップ など
 - **音声**: サウンド・シーンサウンド・サウンドグループ など
-- **3D（実験的機能）**: 3D シーン・立方体・球・平面・モデル・各種ライト
+- **3D（実験的）**: 3D シーン・立方体・球体・平面・円柱・円錐・トーラス・カプセル・モデル・2D描画オブジェクト・押し出し・各種ライト
 - **パーティクル / ノードグラフ描画 / シーン描画 / グループ / デコレータ / 時間制御** など、合成・制御に使うオブジェクト
 - **オーディオビジュアライザ**: 音声波形・スペクトル・スペクトログラム
 - **トランスフォーム**: 移動・スケール・回転・3D回転・歪み
-- **フィルタエフェクト**: ぼかし・モーションブラー・ブルーム・ドロップシャドウ・ストローク・色調補正・カーブ・LUT・ブレンド・モザイク・ディスプレイスメントマップ・スクリプト系（C# / SKSL / GLSL）など
-- **音声エフェクト**: ディレイ・イコライザなど
+- **フィルターエフェクト**: 用途ごとに **ぼかし・シャープ**、**色補正**、**光・影**、**切り抜き・キーイング**、**変形・歪み**、**時間・アニメーション**、**スタイライズ**、**合成**、**スクリプト・ノード**（ノードグラフ、C# / SKSL / GLSL スクリプト）の分類に分かれています
+- **トランジション**: **フェード・ディゾルブ**、**ワイプ**、**モーション**、**スタイライズ** の分類に分かれています
+- **音声エフェクト**: **EQ・ノイズ除去**、**ダイナミクス**、**時間・ピッチ**、**ディレイ・モジュレーション** の分類に分かれています
 
 **グループ**、**デコレーター**、**サウンドグループ**、**3Dシーン** などのコンテナを単独で追加すると（タイムラインやプレビューへのドロップ、または **要素を追加**）、その要素には下の 5 つのレイヤーの要素を取り込む[ポータル](../library/portal/portal-object.md)が付きます。**3Dシーン** では、すぐに何かが表示されるように、すぐ下のレイヤーに **立方体** も追加されます。[3Dシーン](../library/3d-objects/3d-scene.md#使い方)を参照してください。
 
@@ -84,17 +86,17 @@ sidebar_position: 2
 
 ### フィルターエフェクトとトランジション {/* #filter-effect-and-transition */}
 
-フィルターエフェクトとトランジションを、拡張機能が追加したものも含めてライブラリの順にタイルで表示します。各タイルには動くサムネイルと項目の名前が表示されます。タイルにポインターを乗せると、サムネイルが再生され、説明が表示されます。
+フィルターエフェクトとトランジションを、拡張機能が追加したものも含めて、**ぼかし・シャープ** や **ワイプ** のようなライブラリの分類の見出しの下にタイルで表示します。分類のない項目は、最後の **その他** に表示されます。各タイルには動くサムネイルと項目の名前が表示されます。タイルにポインターを乗せると、サムネイルが再生され、説明が表示されます。
 
 タイルは **ライブラリ** のツリーの同じ項目と同じようにドラッグできます。エフェクトは[要素プロパティ](./element-property.md)タブの **フィルターエフェクト** のセクションに、トランジションはタイムラインの要素にドロップします。トランジションは、要素のポインターに近い側の端に設定されます。
 
-サムネイルには、プレビューに表示されているフレームに、選択の枠やハンドルを除いた状態で各エフェクトを掛けた様子が表示されます。トランジションは、そのフレームが消えてまた現れる様子を示します。プレビューに別のフレームが表示され、再生が止まってしばらくすると、サムネイルは描き直されます。プレビューに何も表示されていないときは、Beutl に付属するサンプル画像を使います。
+サムネイルには、プレビューに表示されているフレームに、ハンドルを除いた状態で各エフェクトを掛けた様子が表示されます。トランジションは、そのフレームが消えてまた現れる様子を示します。プレビューに別のフレームが表示され、再生が止まってしばらくすると、サムネイルは描き直されます。プレビューに何も表示されていないときは、Beutl に付属するサンプル画像を使います。
 
-エフェクトを追加する選択画面とトランジションを変更する選択画面でもタイルを表示できます。[タイルから選ぶ](./element-property.md#picking-from-tiles)を参照してください。
+エフェクトを追加する選択画面とトランジションを変更する選択画面でもタイルを表示できます。[タイルから選ぶ](./element-property.md#picking-from-tiles)を参照してください。これらの選択画面の上部にあるボックスで一覧を1つの分類に絞り込めます。**すべての種類** を選ぶと、すべての項目が表示されます。
 
 ### ノードグラフ
 
-ノードベース描画で使えるノードのカテゴリツリーです。ノードの種類別にグループ化されており、ノードグラフ上にドラッグして配置します。
+ノードベース描画で使えるノードのカテゴリツリーです。ノードはノードグラフの **ノードを追加** メニューと同じ分類に分かれ、フィルターエフェクトのノードはライブラリのフィルターエフェクトの分類に従います。ノードグラフ上にドラッグして配置します。
 
 ## 関連ドキュメント
 
@@ -115,5 +117,5 @@ sidebar_position: 2
 - [`NodesView.axaml`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/LibraryTab/Views/LibraryViews/NodesView.axaml) / [`.axaml.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/LibraryTab/Views/LibraryViews/NodesView.axaml.cs)
 - [`LibraryGalleryView.axaml`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/LibraryTab/Views/LibraryViews/LibraryGalleryView.axaml) / [`.axaml.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/LibraryTab/Views/LibraryViews/LibraryGalleryView.axaml.cs)
 - [`LibraryGalleryItemViewModel.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/LibraryTab/ViewModels/LibraryGalleryItemViewModel.cs) / [`LibraryPreviewCapture.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/LibraryThumbnails/LibraryPreviewCapture.cs) / [`LibraryThumbnailSet.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/LibraryThumbnails/LibraryThumbnailSet.cs)
-- [`LibraryRegistrar.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor/Services/LibraryRegistrar.cs) / [`GraphicsStrings.ja.resx`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Language/GraphicsStrings.ja.resx) / [`LibraryItemViewModel.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/LibraryTab/ViewModels/LibraryItemViewModel.cs)（説明と検索）
+- [`LibraryRegistrar.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor/Services/LibraryRegistrar.cs) / [`LibraryEffectCategories.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor/Services/LibraryEffectCategories.cs) （分類） / [`GraphicsStrings.ja.resx`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Language/GraphicsStrings.ja.resx) / [`LibraryItemViewModel.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/LibraryTab/ViewModels/LibraryItemViewModel.cs)（説明と検索）
 - [`LibraryElementDescription.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/Helpers/LibraryElementDescription.cs)（単独で追加したコンテナと3Dシーン）

@@ -10,7 +10,7 @@ Professional color grading: white balance, exposure, contrast (with pivot), satu
 
 ## Library location
 
-Library → Filter Effect → Color Grading
+Library → Filter Effect → Color Correction → Color Grading
 
 ## Properties
 
