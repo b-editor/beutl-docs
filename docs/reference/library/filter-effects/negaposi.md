@@ -6,7 +6,7 @@ sidebar_position: 22
 
 # Negaposi
 
-Selectively inverts each color channel. Set `Red` / `Green` / `Blue` per-channel to control which channels are inverted, with `Strength` blending the result.
+Subtracts the colors of the layer from a reference color set by `Red`, `Green`, and `Blue`, and mixes the result with the original by `Strength`. With the reference at white (`255`, `255`, `255`), the colors invert like a photo negative; with the defaults (`0`, `0`, `0`), the layer turns black. Transparency is kept.
 
 ## Library location
 
@@ -16,7 +16,7 @@ Library → Filter Effect → Color Correction → Negaposi
 
 ### Red
 
-Inversion target value for the red channel (0 / 255 = full invert).
+Red value of the reference color. The red channel is subtracted from it: `255` inverts the channel, and `0` makes it black.
 
 - **Type:** `int`
 - **Default:** `0`
@@ -24,7 +24,7 @@ Inversion target value for the red channel (0 / 255 = full invert).
 
 ### Green
 
-Inversion target value for the green channel.
+Green value of the reference color.
 
 - **Type:** `int`
 - **Default:** `0`
@@ -32,7 +32,7 @@ Inversion target value for the green channel.
 
 ### Blue
 
-Inversion target value for the blue channel.
+Blue value of the reference color.
 
 - **Type:** `int`
 - **Default:** `0`

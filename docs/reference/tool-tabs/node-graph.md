@@ -73,7 +73,7 @@ Each node has a colored header at the top, with ports, property editors, and mon
 ### Right-click menu (header)
 
 - **Delete** (`Delete`): Deletes the node together with all of its connections.
-- **Rename**: Opens a flyout for editing the node name.
+- **Rename…**: Opens a flyout for editing the node name.
 - **Reset Node Size**: Returns a resized node to its type's width and fits its code fields to their text again.
 
 ## Working with ports and connections
@@ -109,7 +109,7 @@ Group nodes and some other nodes have ports that can be added or removed dynamic
 Right-click menu on a port (when it is a dynamic port)
 
 - **Delete**: Deletes that port. Any connection attached to it is also removed.
-- **Rename**: Renames the port.
+- **Rename…**: Renames the port.
 
 ### List-type ports
 

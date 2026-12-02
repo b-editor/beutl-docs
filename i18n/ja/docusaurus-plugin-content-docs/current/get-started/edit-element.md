@@ -71,7 +71,7 @@ Beutlでは編集を簡単にするため、ドラッグ操作中に他の要素
 
 ![要素を分割](_images/5.edit-element/split-element.webp)
 
-音声要素を無音の部分で切るには、右クリックメニューから **無音区間で自動分割** を選びます。[無音区間で自動分割](../reference/tool-tabs/silence-split.md)を参照してください。
+音声要素を無音の部分で切るには、右クリックメニューから **無音区間で自動分割…** を選びます。[無音区間で自動分割](../reference/tool-tabs/silence-split.md)を参照してください。
 
 ## 要素の名前を変更
 Beutlでは要素の色や名前を変えることができ、

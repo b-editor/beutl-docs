@@ -71,7 +71,7 @@ You can also use `Ctrl + K` (`Cmd + K` on macOS) to split the selected element a
 
 ![Splitting Elements](_images/5.edit-element/split-element.webp)
 
-To cut an audio element at its silent parts, choose **Auto Split by Silence** from its right-click menu. See [Auto Split by Silence](../reference/tool-tabs/silence-split.md).
+To cut an audio element at its silent parts, choose **Auto Split by Silence…** from its right-click menu. See [Auto Split by Silence](../reference/tool-tabs/silence-split.md).
 
 ## Renaming Elements
 In Beutl, you can change the color and name of elements,

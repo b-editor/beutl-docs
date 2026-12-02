@@ -126,17 +126,21 @@ Commands can ask for text or a selection inside the palette. For example, open a
 - Toggle **Lock** (a locked element cannot be moved, trimmed, split, or deleted)
 - **Editing Mode** submenu: the same tool modes and **Ripple Edit** as in the [empty-area menu](#right-click-menu-on-empty-area)
 - **Split** / **Split by Current Frame**
-- **Auto Split by Silence** (for elements with audio; opens the [Auto Split by Silence](./silence-split.md) tab)
-- **Cut** / **Copy** / **Delete**
-- **Select Multiple** submenu (see [Selecting several elements at once](#select-multiple))
-- **Track Matte** submenu (see [Track mattes](#track-mattes))
-- **Transition** submenu: **Start Transition** / **End Transition**
-- **Group Selected Elements** / **Ungroup Selected Elements**
-- **Rename**
+- **Auto Split by Silence…** (for elements with audio; opens the [Auto Split by Silence](./silence-split.md) tab)
+- **Estimate BPM…** (for elements with audio): estimates the tempo and the first beat from up to the first 60 seconds of the element's audio, and applies them to the **BPM Grid** when you confirm
+- **Detect Cuts…** (for elements with video): opens a tab that finds the shot changes in the element, then splits the element or adds markers at them
+- **Cut** / **Copy** / **Duplicate** / **Delete**
+- **Rename…**
 - **Change to Original Length** (restore media elements and the like to their original duration)
+- **Add Marker** (a marker on the element moves with it)
+- **Select Multiple** submenu (see [Selecting several elements at once](#select-multiple))
+- **Group Selected Elements** / **Ungroup Selected Elements**
 - **Change Color…**
 - Toggle **Disable Thumbnails**
-- **Save as Template** (see [Saving elements as a template](#saving-clips-as-a-template))
+- **Track Matte** submenu (see [Track mattes](#track-mattes))
+- **Transition** submenu: **Start Transition** / **End Transition**
+- **Save as Template…** (see [Saving elements as a template](#saving-clips-as-a-template))
+- **Send to Agent** (passes the element, or the selected elements, to the Agent tab's message box)
 - **Animation** submenu: **Show All** and each property that has keyframes, to open or close its inline lane, then **Finish Editing** / **Bring to the Top** (see [Inline animation editing](#inline-animation-editing))
 
 ## Element transitions {/* #clip-transitions */}
@@ -165,7 +169,7 @@ An element with a matte shows its source on the timeline: **↑** for the layer 
 
 ## Saving elements as a template {/* #saving-clips-as-a-template */}
 
-**Save as Template** saves the elements **Copy** would take, which are the selection plus every group it touches. A single element saves on its own. Several elements save as one template, which the [Files](./file-browser.md) tab identifies as **Multiple Elements**.
+**Save as Template…** saves the elements **Copy** would take, which are the selection plus every group it touches. A single element saves on its own. Several elements save as one template, which the [Files](./file-browser.md) tab identifies as **Multiple Elements**.
 
 Add it with **Add from Template**, from the Library, or by dropping the template file. Beutl recreates every element with new IDs and keeps their relative start times, layers, names, lengths, and groups as one undo step. If the requested place is taken, the elements go to the nearest free place together; a locked requested layer refuses the template. Elements that overlap on one layer stay overlapped. A matte that names its source layer moves with the set, so it keeps the same source.
 

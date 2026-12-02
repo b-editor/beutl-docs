@@ -15,7 +15,7 @@ sidebar_position: 25
 
 ## 開き方
 
-[タイムライン](./timeline.md)で要素を右クリックし、**無音区間で自動分割** を選びます。このコマンドは、[サウンド](../library/sounds/sound.md)、[シーン参照（音声）](../library/references/scene-reference-audio.md)、音声のある[サウンドグループ](../library/containers/sound-group.md)を持つ、ロックされていない要素で使えます。このタブは **「表示」→「ツール」** や空のタブのツール一覧には表示されません。別の要素でコマンドを選ぶと、タブの対象が切り替わります。
+[タイムライン](./timeline.md)で要素を右クリックし、**無音区間で自動分割…** を選びます。このコマンドは、[サウンド](../library/sounds/sound.md)、[シーン参照（音声）](../library/references/scene-reference-audio.md)、音声のある[サウンドグループ](../library/containers/sound-group.md)を持つ、ロックされていない要素で使えます。このタブは **「表示」→「ツール」** や空のタブのツール一覧には表示されません。別の要素でコマンドを選ぶと、タブの対象が切り替わります。
 
 ## 無音を検出する
 

@@ -56,7 +56,7 @@ Click the button at the right end of the header to open or close the property ar
 | Item | Action |
 |------|--------|
 | **Remove** | Removes this object from the element |
-| **Save as Template** | Names the object and registers it in the library as a template |
+| **Save as Template…** | Names the object and registers it in the library as a template |
 
 ## Adding objects
 

@@ -15,7 +15,7 @@ Use this tab to **find the silent parts of an audio element** and split the elem
 
 ## How to open
 
-Right-click an element on the [Timeline](./timeline.md) and choose **Auto Split by Silence**. The command is available for an unlocked element with a [Sound](../library/sounds/sound.md), a [Scene Reference (Audio)](../library/references/scene-reference-audio.md), or a [Sound Group](../library/containers/sound-group.md) with audio. The tab is not listed in **View → Tools** or the empty-tab picker. Choosing the command on another element retargets the tab.
+Right-click an element on the [Timeline](./timeline.md) and choose **Auto Split by Silence…**. The command is available for an unlocked element with a [Sound](../library/sounds/sound.md), a [Scene Reference (Audio)](../library/references/scene-reference-audio.md), or a [Sound Group](../library/containers/sound-group.md) with audio. The tab is not listed in **View → Tools** or the empty-tab picker. Choosing the command on another element retargets the tab.
 
 ## Detecting silence
 
