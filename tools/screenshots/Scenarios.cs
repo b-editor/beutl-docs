@@ -38,7 +38,9 @@ internal static class Scenarios
                         model.ContextCommandManager!.Register(extension);
                     AppHelper.GetContextCommandManager = () => model.ContextCommandManager;
                     var view = new MainView { DataContext = model };
-                    using var host = new CaptureHost(view, 1100, 650);
+                    // Tall enough for the whole File menu below the menu bar; in a shorter window the menu slides up
+                    // over the bar to fit. The capture keeps the top 360 px.
+                    using var host = new CaptureHost(view, 1100, 800);
                     var file = view.FindControl<Menu>("MenuBar")!.Items.OfType<MenuItem>()
                         .Single(item => Equals(item.Header, Strings.File));
                     file.IsSubMenuOpen = true;
@@ -46,10 +48,13 @@ internal static class Scenarios
                     file.Items.OfType<MenuItem>().Single(item => Equals(item.Header, Strings.CreateNew))
                         .IsSubMenuOpen = true;
                     Settle();
-                    double menuRight = host.Window.GetVisualDescendants().OfType<MenuItem>()
-                        .Where(item => item.IsEffectivelyVisible)
-                        .Select(item => CaptureHost.Bounds(item, host.Window).Right).Max();
-                    await host.SaveAsync(output, new Rect(0, 0, Math.Min(1100, Math.Max(700, menuRight + 24)), 360));
+                    await host.SaveAsync(output, () =>
+                    {
+                        double menuRight = host.Window.GetVisualDescendants().OfType<MenuItem>()
+                            .Where(item => item.IsEffectivelyVisible)
+                            .Select(item => CaptureHost.Bounds(item, host.Window).Right).Max();
+                        return new Rect(0, 0, Math.Min(1100, Math.Max(700, menuRight + 24)), 360);
+                    });
                     file.IsSubMenuOpen = false;
                     AppHelper.GetContextCommandManager = null;
                 }
@@ -97,26 +102,24 @@ internal static class Scenarios
                 try
                 {
                     Settle();
-                    Rect crop;
                     if (id == "create-project-options")
                     {
                         // The format and the dock layout: the settings column from the size row down.
                         var sizeRow = (Control)(dialog.FindControl<Control>("SizeEditor")
                             ?? throw new InvalidOperationException("The new project dialog has no size editor.")).Parent!;
                         var settings = (Grid)sizeRow.Parent!;
-                        crop = settings.Children
+                        await host.SaveAsync(output, () => settings.Children
                             .Where(row => row.IsVisible && Grid.GetRow(row) >= Grid.GetRow(sizeRow))
                             .Select(row => CaptureHost.Bounds(row, host.Window))
                             .Aggregate((union, row) => union.Union(row))
-                            .Inflate(12);
+                            .Inflate(12));
                     }
                     else
                     {
                         var background = dialog.GetVisualDescendants().OfType<Border>()
                             .Single(part => part.Name == "BackgroundElement");
-                        crop = CaptureHost.Bounds(background, host.Window).Inflate(12);
+                        await host.SaveAsync(output, () => CaptureHost.Bounds(background, host.Window).Inflate(12));
                     }
-                    await host.SaveAsync(output, crop);
                 }
                 finally
                 {
@@ -152,7 +155,8 @@ internal static class Scenarios
                 {
                     var content = view.GetVisualDescendants().OfType<StackPanel>()
                         .First(panel => panel.Parent is ScrollViewer);
-                    await host.SaveAsync(output, new Rect(0, 0, 960, Math.Min(760, CaptureHost.Bounds(content.Children[^1], host.Window).Bottom + 24)));
+                    await host.SaveAsync(output, () => new Rect(0, 0, 960,
+                        Math.Min(760, CaptureHost.Bounds(content.Children[^1], host.Window).Bottom + 24)));
                 }
                 break;
             }
@@ -187,7 +191,8 @@ internal static class Scenarios
                 Point target = title.TranslatePoint(default, scroll)!.Value;
                 scroll.Offset = new Vector(0, scroll.Offset.Y + target.Y - 16);
                 Settle();
-                await host.SaveAsync(output, CaptureHost.Bounds(title, host.Window).Union(CaptureHost.Bounds(body, host.Window)));
+                await host.SaveAsync(output,
+                    () => CaptureHost.Bounds(title, host.Window).Union(CaptureHost.Bounds(body, host.Window)));
                 break;
             }
             case "font-settings-linux":
@@ -295,21 +300,23 @@ internal static class Scenarios
             control.TranslatePoint(default, window) ?? throw new InvalidOperationException("Detached screenshot target."),
             control.Bounds.Size);
 
-        public Task SaveAsync(string output, Control target) => SaveAsync(output, Bounds(target, Window));
+        public Task SaveAsync(string output, Control target) => SaveAsync(output, () => Bounds(target, Window));
 
-        public async Task SaveContentAsync(string output, Control view)
+        public Task SaveAsync(string output, Rect? crop = null) => SaveAsync(output, () => crop);
+
+        public Task SaveContentAsync(string output, Control view) => SaveAsync(output, () =>
         {
-            await SettleMotionAsync();
             double bottom = view.GetVisualDescendants().OfType<TextBlock>()
                 .Where(block => block.IsEffectivelyVisible && !string.IsNullOrWhiteSpace(block.Text))
                 .Select(block => Bounds(block, Window).Bottom).Max();
-            Save(output, new Rect(0, 0, Window.ClientSize.Width, Math.Min(Window.ClientSize.Height, bottom + 32)));
-        }
+            return new Rect(0, 0, Window.ClientSize.Width, Math.Min(Window.ClientSize.Height, bottom + 32));
+        });
 
-        public async Task SaveAsync(string output, Rect? crop = null)
+        // The crop is measured once the motion has ended: Bounds follows render transforms, which a motion moves.
+        public async Task SaveAsync(string output, Func<Rect?> crop)
         {
             await SettleMotionAsync();
-            Save(output, crop);
+            Save(output, crop());
         }
 
         // Beutl's UI motion (UiMotion, ImplicitMotion, RevealMotion; 250 ms at most) and FluentAvalonia's dialog fade
