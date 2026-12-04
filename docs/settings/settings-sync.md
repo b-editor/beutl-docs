@@ -7,7 +7,7 @@ Settings sync keeps your Beutl settings consistent across every computer where y
 
 ## Turning sync on
 
-Open **Settings → Account** and sign in. While signed out, sync pauses, and any changes you make are uploaded the next time you sign in.
+Open **Settings → Account** and sign in. While signed out, sync pauses, and any changes you make are uploaded when you sign back in to the same account.
 
 In the **Settings sync** section, click **Turn on sync**. If synced data already exists in the cloud, choose how to initialize this computer:
 
@@ -29,7 +29,7 @@ Select which categories to synchronize under **What to sync**:
 
 Hardware-dependent settings—such as GPU, frame cache, and node cache—are stored per environment and marked with a **Per environment** icon after their label. Changes to these settings apply only to the current computer.
 
-While sync is enabled, pages containing synced settings show **Apply changes to** beside the page title (defaulting to **All environments** when opened):
+While sync is enabled, pages containing synced settings show **Apply changes to** beside the page title. It resets to **All environments** each time you open the Settings dialog, and your selection persists as you switch between settings pages:
 
 - **All environments**: Updates the shared value used by every environment that does not have a local override.
 - **This environment**: Saves a custom value for this computer only.

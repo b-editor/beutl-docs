@@ -9,7 +9,7 @@ The package store distributes **Extensions**, **Materials**, and **Templates**. 
 ## Install a package
 
 1. Open the **Extensions** window via **View → Extensions** in the menu bar (this replaces the removed **Tools** menu).
-2. On **Home**, select the **Materials** or **Templates** tab at the top.
+2. On **Home**, select the **Extensions**, **Materials**, or **Templates** tab at the top.
 3. Click a package card to open its details page.
 4. Choose a release from the version picker below the header buttons and click **Install**.
 
@@ -38,7 +38,7 @@ Queued changes persist across sessions. To cancel a scheduled change, select **C
 
 Extensions installed from the store update automatically by default: Beutl downloads updates in the background and applies them on the next launch before any project opens. To switch to notifications only, or to update extensions only alongside Beutl updates, adjust [Update timing](../settings/extension.md#update-timing) in **Settings → Extensions**.
 
-Update buttons and notifications always target the latest release compatible with your Beutl version, and the details page selects that release automatically. Packages whose newer releases only target other Beutl versions do not show an update.
+Update notifications target the latest release compatible with your Beutl version, and the details page initially selects that release—while the details page's **Update** button updates to whichever compatible release you select. Packages whose newer releases only target other Beutl versions do not show an update.
 
 ## Extension compatibility
 

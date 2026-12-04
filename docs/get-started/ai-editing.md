@@ -34,10 +34,10 @@ If you upgraded from preview.8, reinstall the integration. The previous `beutl-l
 Add a dark blue background and a title that fades in over the first second.
 ```
 
-The `beutl-agent` server discovers running Beutl instances with `list_instances` and their scenes with `list_scenes`, then passes the selected `instanceId` and `sceneId` with each edit. If you have multiple projects or scenes open, tell the agent which one to edit. Changes update in real time in the preview and timeline.
+The agent calls the `beutl-agent` server's `list_instances` and `list_scenes` tools to discover running Beutl instances and their scenes, then passes the selected `instanceId` and `sceneId` with each edit call. If you have multiple projects or scenes open, tell the agent which one to edit. Changes update in real time in the preview and timeline.
 
 :::tip
-Enable **Follow live MCP edits (experimental)** in **Settings → AI Agents** to automatically follow the agent's edits across the active scene, playhead, and property editor. When `instanceId` is omitted, the server edits project files headlessly instead of modifying the running editor.
+Enable **Follow live MCP edits (experimental)** in **Settings → AI Agents** to automatically follow the agent's edits across the active scene, playhead, and property editor. If the agent omits `instanceId`, the edit runs headlessly against project files instead of modifying the running editor.
 :::
 
 ## 3. Review the result

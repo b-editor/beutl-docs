@@ -17,7 +17,7 @@ The font picker searches localized font family names across all languages embedd
 
 Search ignores letter case, full-width/half-width variants, and hiragana/katakana differences. You can omit spaces or hyphens (`notosans` matches `Noto Sans`) or enter multiple keywords to narrow results. Closer matches rank first, ahead of pinned fonts.
 
-Each entry renders in its own typeface—including fonts from material packages, the current project, or custom folders added here. Hovering shows the plain-text name in a tooltip (helpful for symbol fonts), and long names scroll when hovered or selected. On macOS, dot-prefixed system UI fonts appear at the end of the list.
+Each entry renders in its own typeface—including fonts from material packages, the current project, or custom folders added here. Hovering shows the plain-text name in a tooltip (helpful for symbol fonts), and long names scroll when hovered or selected. On macOS, unpinned dot-prefixed system UI fonts appear at the end of the list (when the search box is empty, pinned fonts still sort ahead of unpinned ones).
 
 ## Source
 
