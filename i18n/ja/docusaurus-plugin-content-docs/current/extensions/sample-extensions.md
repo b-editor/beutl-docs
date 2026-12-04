@@ -3,13 +3,12 @@ title: 拡張機能のサンプル
 description: 拡張機能のサンプルを紹介します
 ---
 
-外部のサンプルを移植するときは、[EngineObject](engine-object.md)、[描画オブジェクト](implement-drawing-object.md)、[エフェクト](implement-effect.md)、[エディタとの連携](editor-integration.md)、[メディアのプロバイダー](media-providers.md)の preview.17 用 API と照合してください。描画とフィルターのオーバーライドは入れ子の `Resource` に、ツールタブのタイトルは `IToolContext.Header` に置き、コマンドは ID とハンドラーを持つ定義で指定します。`Load` は、`LibraryService.Current` や static だった `DecoderRegistry` などのシングルトンの代わりにホストのサービスを提供する `IExtensionContext` を受け取ります。
+外部のサンプルを移植するときは、[EngineObject](engine-object.md)、[描画オブジェクト](implement-drawing-object.md)、[エフェクト](implement-effect.md)、[エディタとの連携](editor-integration.md)、[メディアのプロバイダー](media-providers.md)の preview.17 向け API と照合してください。描画やフィルターのオーバーライドは入れ子の `Resource` に、ツールタブのタイトルは `IToolContext.Header` に配置し、コマンドは ID とハンドラーを持つ定義で登録します。また、`Load` は `LibraryService.Current` や static だった `DecoderRegistry` などのシングルトンの代わりに、ホストのサービスを提供する `IExtensionContext` を受け取ります。
 
 ## [SugarShaker](https://github.com/b-editor/SugarShaker)
-Beutlをより簡単に使うための拡張機能です。  
-例えばキーフレームを使わずに、 フェードインアウトなどのアニメーション効果を付けられるようにします。
+Beutl をより手軽に使うための拡張機能集です。キーフレームを使わずに、フェードイン・フェードアウトなどのアニメーション効果を追加できます。
 
-エフェクトの開発の参考にしてください。
+エフェクト開発の参考にしてください。
 
 **フェードインアウト**
 

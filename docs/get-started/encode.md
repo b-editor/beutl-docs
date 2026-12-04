@@ -1,6 +1,6 @@
 ---
 title: Encoding
-description: Explains how to export a project created in Beutl to a video file
+description: How to export a Beutl project to a video file
 sidebar_position: 7
 ---
 
@@ -10,17 +10,16 @@ Work in progress
 
 This page explains how to export a project created in Beutl to a video file.
 
-1. Click __View > Tools > Output__.
-2. The export settings tab will open.
-3. Select the file to save.
-4. Specify the encoder and change the detailed settings if necessary.
-5. Click the encode button.
+1. Select **View > Tools > Output** to open the export settings tab.
+2. Choose the destination file path.
+3. Select an encoder and adjust detailed settings if needed.
+4. Click the encode button to start exporting.
 
-The progress, elapsed and remaining time, frames, and size appear in the Output tab while you keep editing, and **Cancel** takes the place of the encode button until the export ends. See [Output](../reference/tool-tabs/output.md#progress).
+While exporting, you can continue editing. The Output tab displays progress, elapsed and remaining time, frame count, and output size, and the encode button changes to **Cancel** until the export finishes. See [Output](../reference/tool-tabs/output.md#progress).
 
-If the scene has 3D content that cannot be rendered, because Vulkan is unavailable or a 3D scene needs a larger buffer than the GPU allows, the export stops with an error that gives the reason instead of writing frames without the 3D content.
+If a scene contains 3D content that cannot be rendered—for example, because Vulkan is unavailable or a 3D scene requires a larger buffer than the GPU supports—the export stops with an error explaining the cause rather than writing frames without the 3D content.
 
-New encoder settings start with the scene's frame rate, audio sample rate, and audio channels, so a 5.1 or 7.1 scene [exports its surround channels](./multichannel-audio.md#export-it) by default. FFmpeg offers a searchable codec picker and codec-specific option editors, and Windows also provides Media Foundation encoding. See [Output](../reference/tool-tabs/output.md) for these options and presets.
+New encoder settings inherit the scene's frame rate, audio sample rate, and audio channels, so 5.1 and 7.1 scenes [export their surround channels](./multichannel-audio.md#export-it) by default. FFmpeg provides a searchable codec picker and codec-specific option editors, and Windows also supports Media Foundation encoding. See [Output](../reference/tool-tabs/output.md) for full options and presets.
 
 ## Source
 

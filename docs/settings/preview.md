@@ -5,69 +5,69 @@ description: Settings for the preview source, HDR and tone mapping, and guides
 
 ## Preview Source {/* #preview-source */}
 
-Controls whether the preview uses [proxy media](../reference/tool-tabs/proxies.md). Export always uses the original files.
+Controls whether the preview uses [proxy media](../reference/tool-tabs/proxies.md). Exports always use the original source files.
 
-- Prefer proxy __(default value)__
+- Prefer proxy **(default)**
 - Force original
 
 ## Tone Mapping
 
-These settings control how the preview fits frames to the display. They affect the preview, the [preview window](../reference/tool-tabs/preview-settings.md#show-the-preview-in-another-window), and the mobile preview's SDR stream, but not exports.
+Controls how preview frames are mapped to your display. These settings affect the main preview, [detached preview windows](../reference/tool-tabs/preview-settings.md#show-the-preview-in-another-window), and the mobile preview's SDR stream, but do not affect exports.
 
 ### HDR Preview
 
-Uses HDR rendering for the preview, so values above SDR white can show on a display with headroom. The HDR preview works like the SDR one: transform handles, the path editor, [guides](#guides), and the crop rectangle appear over the frame, the frame zooms and pans, and the preview takes clicks, drags, the wheel, and its context menu. On macOS it draws at the display's device pixels.
+Enables HDR rendering in the preview so highlights above SDR white can be shown on HDR-capable displays. All standard interactions work identically to SDR preview—including transform handles, the path editor, [guides](#guides), crop rectangles, zoom/pan, clicks, drags, wheel events, and context menus. On macOS, it renders at native device pixels.
 
-The default setting is __"Off"__.
+Default: **Off**
 
 ### Tone mapping
 
-Selects how the preview fits values the display cannot show.
+Selects how values outside the display's range are mapped:
 
-- Auto __(default value)__
+- Auto **(default)**
 - None
 - Reinhard
 - ACES
 - Hable
 - Fit to display
 
-__Auto__ works as __Fit to display__ while the HDR preview is on a display that shows HDR, and as __None__ everywhere else: the SDR preview, the mobile preview's SDR stream, and the HDR preview on an SDR display. On macOS it follows the screen the preview is on, also when the window moves to another screen. On Windows a display in SDR mode counts as SDR.
+**Auto** behaves as **Fit to display** when **HDR Preview** is shown on an HDR-capable display, and as **None** everywhere else (SDR preview, mobile preview's SDR stream, and HDR preview on an SDR display). On macOS, it dynamically tracks whichever monitor the preview window is on; on Windows, displays in SDR mode are treated as SDR.
 
-__Fit to display__ rolls off only what the display cannot show and keeps hue, where the other modes clip each channel or compress the whole range. Colors outside the display's gamut move toward the gray of their own luminance, and colors the display can show stay as they are. It treats content as peaking at 1000 nits with reference white at 203 nits.
+**Fit to display** rolls off only highlights beyond the display's capability while preserving hue (whereas other modes clip channels or compress the full range). Out-of-gamut colors shift toward gray at matching luminance, while in-gamut colors remain untouched. Content is treated as peaking at 1000 nits with reference white at 203 nits.
 
 | Preview | Highlights | Colors |
 |---------|------------|--------|
-| HDR Preview on macOS | Core Animation tone maps the frame into the screen's current headroom and follows brightness changes. | Fit into the screen's own gamut, so P3 colors show on a P3 screen. |
-| HDR Preview on Windows, display in HDR mode | Rolled off into the display's peak, or __Display peak luminance__ when set. | Fit into the display's primaries. |
-| HDR Preview on Windows, display not in HDR mode | Rolled off into the display's white. | Fit into sRGB in SDR mode, or the display's primaries with Auto Color Management. |
-| HDR Preview on Linux | Passed through, because the display's headroom is not known. | Left as they are. |
-| Without HDR Preview, on a surface without HDR support, and the mobile preview's SDR stream | Rolled off into SDR white. | Fit into sRGB. |
+| HDR Preview on macOS | Core Animation tone-maps frames to the display's current headroom and tracks brightness changes. | Mapped to the display's gamut (e.g., P3 colors on a P3 screen). |
+| HDR Preview on Windows (HDR mode) | Rolled off to the display's peak luminance (or **Display peak luminance** if set). | Mapped to the display's primaries. |
+| HDR Preview on Windows (non-HDR mode) | Rolled off to display white. | Mapped to sRGB in SDR mode, or display primaries with Auto Color Management. |
+| HDR Preview on Linux | Passed through unchanged (display headroom is unknown). | Unchanged. |
+| SDR preview, non-HDR surfaces, and mobile preview SDR stream | Rolled off to SDR white. | Mapped to sRGB. |
 
 :::note
-__Auto__ uses __Fit to display__ only where the display shows HDR because on a display with no headroom the curve also lowers SDR white to about 0.78, so an SDR project would look darker in the preview than it exports. A __None__ saved by an earlier version, which was the old default, reads as __Auto__.
+**Auto** enables **Fit to display** only on HDR displays because on displays without headroom the roll-off curve lowers SDR white to about 0.78, making SDR projects appear darker in preview than in exports. A **None** value saved by an older version (the former default) is migrated to **Auto**.
 :::
 
-On a Windows HDR display, the HDR preview shows reference white at the display's SDR white level in every mode, so it matches the white of the editor's UI.
+On Windows HDR displays, HDR Preview always renders reference white at the display's SDR white level so it matches the editor UI.
 
 ### Exposure
 
-Adjusts the exposure level for tone mapping, from `-5` to `5`.
+Adjusts tone-mapping exposure from `-5` to `5`.
 
-The default value is __"0"__.
+Default: **`0`**
 
 ### Display peak luminance (nits)
 
-The peak that __Fit to display__ rolls highlights off into on a Windows HDR display, for a monitor that reports a wrong peak or none. `0` uses the peak Windows reports. Values range from `0` to `10000`. The description shows what the display reports, or that it is not in HDR mode.
+Overrides the peak luminance target used by **Fit to display** on Windows HDR displays—useful for monitors that report an inaccurate peak or none at all. `0` uses the value reported by Windows (range: `0`–`10000`). The description shows the display's reported peak or indicates that HDR mode is off.
 
-This setting appears on Windows only. The default value is __"0"__.
+Windows only. Default: **`0`**
 
 ## Guides
 
-The safe areas and composition guides over the preview. These are the same settings as in the [Preview Settings](../reference/tool-tabs/preview-settings.md#guides) tab, which describes each guide.
+Configures safe areas and composition overlays on the preview. These mirror the settings in the [Preview Settings](../reference/tool-tabs/preview-settings.md#guides) tab, which documents each guide in detail:
 
-- __Show guides__: turns all guides on or off. The default setting is __"Off"__.
-- __Guides to show__: Title safe, Action safe, Rule of thirds, Center cross, Diagonals, Custom grid, and Aspect ratios.
-- __Guide color__, __Guide opacity__, __Grid columns__, __Grid rows__, and __Aspect ratio frames__.
+- **Show guides**: Toggles all guides on or off. Default: **Off**.
+- **Guides to show**: Title safe, Action safe, Rule of thirds, Center cross, Diagonals, Custom grid, and Aspect ratios.
+- **Guide color**, **Guide opacity**, **Grid columns**, **Grid rows**, and **Aspect ratio frames**.
 
 ## Source
 

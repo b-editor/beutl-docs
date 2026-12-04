@@ -45,7 +45,11 @@ This table lists the versions of Beutl along with their corresponding dependenci
 
 preview.9 to preview.17 use FFmpeg 8.x. The `FFmpeg.AutoGen.Bindings.DynamicallyLoaded` package is `8.1.0`; the installer selects FFmpeg 8.x shared libraries.
 
-`FileFormat.Floor`, the oldest version that can read what Beutl writes, is `2.0.0-preview.17` in preview.17, so a project saved by preview.17 opens only in preview.17 and later, and preview.16 and earlier refuse it. preview.17 moved the frame rate, the sample rate and the channel layout from the project to each scene, and an earlier version, which reads them from the project, would play every scene at 30 fps, 44.1 kHz and stereo. In preview.16 the floor was `2.0.0-preview.15`, so a project saved by preview.16 opens in preview.15 and later. Since preview.15, editing the expression of one property in a joined row, such as the X of a translation, can save a new type of expression, `CombinedValueExpression`, which preview.14 and earlier drop when they save, so preview.16 raised the floor. From preview.11 to preview.15 the floor was `2.0.0-preview.11`. A project saved by preview.11 or later does not open in preview.10 or earlier: preview.11 raised the floor because one expression can now drive the properties that share a row, and an older version would drop that new type of expression when it saves.
+`FileFormat.Floor` defines the oldest Beutl version that can read files written by a given release:
+
+- **preview.17 (`2.0.0-preview.17`)**: Projects saved in preview.17 open only in preview.17 or later; preview.16 and earlier reject them. preview.17 moved frame rate, sample rate, and channel layout from the project to each scene, so older versions reading those values from the project would play every scene at 30 fps, 44.1 kHz, and stereo.
+- **preview.16 (`2.0.0-preview.15`)**: Projects saved in preview.16 open in preview.15 or later. Since preview.15, editing an expression on a single property in a joined row (such as the X axis of a translation) can save a `CombinedValueExpression`, which preview.14 and earlier drop when saving.
+- **preview.11–preview.15 (`2.0.0-preview.11`)**: Projects saved in preview.11 or later do not open in preview.10 or earlier. preview.11 introduced expressions that drive multiple properties sharing a row, which older versions drop when saving.
 
 ## Source
 

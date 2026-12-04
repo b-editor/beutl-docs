@@ -24,41 +24,45 @@ YOUR_PROJECT
 ```
 
 ## Creating a New Package
-1. Go to [Developer](https://beutl.beditor.net/en/developer)
-2. Sign in if you are not already signed in. 3.
-3. Click __[Create New Extension]__.
+1. Open the [Developer](https://beutl.beditor.net/en/developer) page.
+2. Sign in if you are not already signed in.
+3. Click **[Create New Extension]**.
    ![Create New Extension](_images/4.publish/create-project-button.png)
-4. Enter the package ID (in this case, YOUR_PROJECT)
-5. Click __[Create]__.
-   ! [Create Package](_images/4.publish/create-project-page.png)
+4. Enter the package ID (in this case, `YOUR_PROJECT`).
+5. Click **[Create]**.
+   ![Create Package](_images/4.publish/create-project-page.png)
 
 ## Creating a Release
 
-1. Click __[Create Release]__.
+1. Click **[Create Release]**.
    ![Create Release](_images/4.publish/package-dev-page-1.png)
 2. Enter the version.
    ![Create Release](_images/4.publish/create-release-dialog.png)
-3. Click __[Create]__.
-4. The release will be created.
+3. Click **[Create]**.
+4. Confirm that the release appears in the list.
    ![Create Release](_images/4.publish/package-dev-page-2.png)
 5. Click the edit button.
-6. Click __[Select File]__.
+6. Click **[Select File]**.
    ![Edit Release](_images/4.publish/release-view.png)
 7. Select `YOUR_PROJECT.1.0.0.nupkg`.
-
-8. Click __[Publish]__.
-   (To make the package available for users to download, you need to change the package's publish settings)
-9. Click __[Save]__.
+8. Click **[Publish]** (you also need to publish the package itself before users can download it).
+9. Click **[Save]**.
 
 ## Publishing the Package
-Click __[Publish]__.
+Click **[Publish]**.
 ![Publish Package](_images/4.publish/package-publish-button.png)
 
 ## Target version and automatic updates {/* #target-version-and-automatic-updates */}
 
-A release also has a **Target version**, the Beutl versions it runs on: a version such as `2.0.0-preview.17`, which means that version and later, or a NuGet version range such as `[2.0.0-preview.17, 2.0.0-preview.18)`. Beutl offers or installs a release only for a Beutl version that its target version includes.
+Each release specifies a **Target version** indicating which Beutl versions it supports: either a minimum version such as `2.0.0-preview.17` (meaning that version and later) or a NuGet version range such as `[2.0.0-preview.17, 2.0.0-preview.18)`. Beutl only offers or installs a release on Beutl versions matched by its target version.
 
-Since preview.14, Beutl updates installed extensions from the store by itself unless the user chose otherwise: **Settings → Extensions → Update timing** is **Always update automatically** by default. Beutl then checks at startup and every six hours while it runs, downloads the newest release that fits, verifies it, and applies it before a project opens on the next launch. With **With Beutl updates**, it prepares the releases that fit a new version of Beutl when Beutl updates, and with **Notify only**, the user installs them. A release you publish therefore reaches most users without a click, so give it a target version that covers only the Beutl versions it works with.
+Since preview.14, Beutl automatically updates store-installed extensions by default (**Settings → Extensions → Update timing** defaults to **Always update automatically**):
+
+- **Always update automatically**: Checks at startup and every six hours while running, downloads and verifies the newest compatible release, and applies it on the next launch before opening any project.
+- **With Beutl updates**: Prepares compatible extension releases when Beutl itself updates.
+- **Notify only**: Leaves installation to the user.
+
+Because published releases reach most users without manual approval, set a target version that only covers Beutl versions you have verified.
 
 ## Material and template packages
 

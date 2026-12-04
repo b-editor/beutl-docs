@@ -4,10 +4,9 @@ description: Beutl拡張機能用に空のC#プロジェクトを作成する方
 sidebar_position: 2
 ---
 
-Beutl拡張機能用に空のC#プロジェクトを作成する方法を説明します。
+Beutl 拡張機能用の空の C# プロジェクトを、**Visual Studio Code** または **Visual Studio** で作成する手順を説明します。
 
-この記事では、__Visual Studio Code__、__Visual Studio__ を使う方法を紹介します。
-Beutl 2.0 では `Beutl.Extensibility.Sdk` という MSBuild SDK が用意されており、ターゲットフレームワーク・言語デフォルト・標準パッケージ参照（`Beutl.Api`、`Beutl.Extensibility`、`Beutl.ProjectSystem`、`Beutl.NodeGraph`、`Beutl.Editor`、`Beutl.Controls`、`Beutl.Engine.SourceGenerators`）・サイドロード時の出力先を自動で設定してくれます。これを使うと csproj を最小構成で記述できます。
+Beutl 2.0 では `Beutl.Extensibility.Sdk` という MSBuild SDK が用意されており、ターゲットフレームワーク、言語の既定設定、標準パッケージ参照（`Beutl.Api`、`Beutl.Extensibility`、`Beutl.ProjectSystem`、`Beutl.NodeGraph`、`Beutl.Editor`、`Beutl.Controls`、`Beutl.Engine.SourceGenerators`）、およびサイドロード時の出力先を自動で設定します。これにより `.csproj` を最小構成で記述できます。
 
 :::tip
 ターゲットにする Beutl のリリースに合わせて SDK のバージョンを選択してください。SDK と Beutl ランタイムパッケージは同じバージョン体系で配布されます（例: `2.0.0-preview.17`）。別の組み合わせを使いたい場合は `BeutlPackagesVersion` プロパティで参照パッケージのバージョンを上書きできます。
@@ -64,7 +63,7 @@ SDK が以下を自動で行います。
 preview.9 以降の SDK は `Beutl.Engine.SourceGenerators` を `PrivateAssets="all"` のビルド専用アナライザーとして参照します。preview.8 以前で必要だった、ジェネレーターをパッケージ依存関係から除外するための手動設定は不要です。
 :::
 
-以上で拡張機能用に空のC#プロジェクトを作成することができました。
+以上で拡張機能用の空の C# プロジェクトの作成は完了です。
 
 ### 自動参照のカスタマイズ
 
@@ -102,13 +101,13 @@ preview.14 以降、SDK は `Features` に `runtime-async=on` を追加します
 ```
 
 ## Visual Studio
-1. Visual Studio を開いて、__ファイル &gt; 新規作成 &gt; プロジェクト__ をクリックします。
+1. Visual Studio を開き、**ファイル &gt; 新規作成 &gt; プロジェクト** をクリックします。
 ![Visual Studioプロジェクトを作成](_images/2.create-csproj/visual-studio/create-new-project.png)
 
-2. クラスライブラリを選択して、次へをクリックします。
+2. **クラス ライブラリ** を選択して **次へ** をクリックします。
 ![クラスライブラリを選択](_images/2.create-csproj/visual-studio/select-classlib.png)
 
-3. プロジェクト名、場所を入力して次へをクリックします。
+3. プロジェクト名と場所を入力し、**次へ** をクリックします。
 ![プロジェクト名、場所を入力](_images/2.create-csproj/visual-studio/confirm-name-and-location.png)
 
 4. フレームワークは `.NET 11.0`（preview.11 以前は `.NET 10.0`）を選択します（`Beutl.Extensibility.Sdk` 側で上書きされますが、ターゲットの Beutl リリースに合わせておくと最初から IntelliSense が正しく機能します）。
@@ -149,10 +148,10 @@ dotnet nuget add source "https://nuget.beditor.net/v3/index.json" --name nuget.b
 </Project>
 ```
 
-8. __NuGetパッケージの復元__ をクリックして、正常にNuGet依存関係を復元できることをご確認ください。
+8. **NuGet パッケージの復元** をクリックし、NuGet の依存関係が正常に復元されることを確認します。
 ![NuGetパッケージを復元](_images/2.create-csproj/visual-studio/restore-nuget-packages.png)
 
-以上で拡張機能用に空のC#プロジェクトを作成することができました。
+以上で拡張機能用の空の C# プロジェクトの作成は完了です。
 
 ## ソース
 

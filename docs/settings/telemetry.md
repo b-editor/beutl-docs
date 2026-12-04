@@ -3,19 +3,19 @@ title: Privacy
 description: Control the collection of desktop usage and diagnostic information.
 ---
 
-Open **Settings → Privacy** to choose which information Beutl collects. The switches are in its **Telemetry** section.
+Open **Settings → Privacy** and use the switches under **Telemetry** to control what usage and diagnostic data Beutl collects.
 
 ![Telemetry switches with collection disabled](_images/telemetry-settings.png)
 
 ## Application
 
-The **Application** switch controls detailed desktop usage collection. This includes session starts and running time, project and export outcomes, tool tabs and features used, committed edits and edited property names, and enabled effect types.
+Controls collection of detailed desktop usage data, including session starts and runtime, project and export outcomes, tool tabs and features used, committed edit counts, edited property names, and active effect types.
 
-Detailed usage excludes project and file names, paths, URLs, prompts, search terms, command parameters, property values, and media content. You can stop this collection at any time by turning **Application** off.
+It never collects project or file names, paths, URLs, prompts, search terms, command parameters, property values, or media content. You can turn **Application** off at any time.
 
 ## Logging
 
-Enabling **Logging** also enables the application, package-management, and API-client telemetry switches. Turn logging off before disabling those switches individually.
+Enabling **Logging** automatically turns on the application, package-management, and API-client telemetry switches. To disable those switches individually, turn **Logging** off first.
 
 ## Source
 

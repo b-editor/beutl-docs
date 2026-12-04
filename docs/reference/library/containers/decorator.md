@@ -6,8 +6,7 @@ sidebar_position: 1
 
 # Decorator
 
-Applies transforms, opacity, blending and effects to each child separately, using each child's own bounds and transform origin, without changing the children themselves.
-It can be used in conjunction with [Portal](../portal/portal-object.md). In this case, the objects flowing from the portal are rendered in the background, while the objects set in `Children` are rendered in the foreground.
+Applies transforms, opacity, blending, and effects to each child separately—using each child's own bounds and transform origin—without modifying the children themselves. You can also combine it with [Portal](../portal/portal-object.md): objects flowing from the portal render behind the objects in `Children`.
 
 ## Library location
 

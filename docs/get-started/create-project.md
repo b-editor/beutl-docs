@@ -1,36 +1,36 @@
 ---
 title: Creating a Project
-description: How to create a project in Beutl and an explanation of the generated files
+description: How to create and manage projects in Beutl
 sidebar_position: 2
 ---
 
-To create a project, go to the window menu and select __File > Create New > Project…__, or
+To create a project, select **File > Create New > Project…** from the menu bar, or click **Create new project** on the start screen.
+
 ![Menu Create New Project](_images/2.create-project/menu.png)
 
-Click __Create new project__ on the start screen.  
 ![Start Screen Create New Project](_images/2.create-project/start.png)
 
-The **Create new project** dialog has a single page: the [templates](#templates) on the left, and the project's name, location, format, and [dock layout](#dock-layouts) on the right.
+The **Create new project** dialog displays [templates](#templates) on the left, and the project's name, location, format, and [dock layout](#dock-layouts) on the right.
 
 ![Project Name and Location](_images/2.create-project/name-location.png)
 
-1. Choose a template. It fills in the size, frame rate, sample rate, and audio channels.
-2. Enter the project's **Name** and **Location**. The line under them shows the folder that will be created.
-3. Change **Size**, **Frame rate**, **Sample rate**, or **Audio channels** if necessary. The button beside the size swaps the width and height.
+1. Select a template to prefill the size, frame rate, sample rate, and audio channels.
+2. Enter a **Name** and **Location** for the project. The preview line underneath shows the folder path that will be created.
+3. Adjust **Size**, **Frame rate**, **Sample rate**, or **Audio channels** as needed. Use the button next to the size fields to swap width and height.
 4. Choose a **Dock layout**.
-5. Click __[Create New]__ to create the project.
+5. Click **[Create New]** to create the project.
 
 ![Settings](_images/2.create-project/options.png)
 
-These values become the settings of the project's first scene. Each scene has its own frame rate, sample rate, and audio channels, and you can change them later in [Scene settings](../reference/tool-tabs/scene-settings.md). A scene's sample rate is used for its preview audio and as the default for new exports. Frame rate accepts a positive whole number or a fraction such as `30000/1001`, as well as the listed presets.
+These settings apply to the project's initial scene. Each scene maintains its own frame rate, sample rate, and audio channels, which you can change later in [Scene settings](../reference/tool-tabs/scene-settings.md). The sample rate controls both preview audio and the default setting for new exports. For frame rate, you can pick a preset or enter a positive integer or fraction (such as `30000/1001`).
 
-**Audio channels** sets the scene's speaker layout: **Mono**, **Stereo**, **5.1 surround**, or **7.1 surround**. See [Multichannel Audio](./multichannel-audio.md).
+**Audio channels** defines the scene's speaker layout: **Mono**, **Stereo**, **5.1 surround**, or **7.1 surround**. See [Multichannel Audio](./multichannel-audio.md).
 
-When Git is available, check **Track history with Git** at the bottom of the dialog to start recording versions when the project is created. See [Version Control](../reference/tool-tabs/version-control.md).
+If Git is installed, check **Track history with Git** at the bottom of the dialog to initialize version control upon project creation. See [Version Control](../reference/tool-tabs/version-control.md).
 
 ## Templates {/* #templates */}
 
-**Built-in** lists the templates that come with Beutl. All of them use 44100 Hz and **Stereo**.
+**Built-in** lists the templates included with Beutl. All built-in templates default to 44100 Hz and **Stereo**.
 
 | Template | Size | Frame rate |
 |----------|------|------------|
@@ -41,44 +41,46 @@ When Git is available, check **Track history with Git** at the bottom of the dia
 | Gameplay 60 fps | 1920 × 1080 | 60 |
 | Cinema 21:9 | 2560 × 1080 | 24 |
 
-The dialog selects the template that your last project was created from, or **Landscape Full HD** the first time. The **Search** box keeps the templates that contain every word you type, ignoring case, full-width and half-width forms, and the difference between hiragana and katakana.
+By default, the dialog selects the template you used last (or **Landscape Full HD** on first use). Use the **Search** box to filter templates containing all entered keywords; matching ignores letter case, full-width/half-width variants, and hiragana/katakana differences.
 
-**My templates** lists your own templates. To add one, open a project and choose **File > Save as Template**. Beutl saves the project as a `.beutl` package, named after the project file, in the `project-templates` folder of Beutl's home folder (`~/.beutl` by default). A project created from one of your templates is a copy of that project under the new name, so the dialog shows its size, frame rate, sample rate, and audio channels but does not let you change them.
+**My templates** lists your custom templates. To save a project as a template, open it and select **File > Save as Template**. Beutl saves a `.beutl` package named after the project in the `project-templates` directory inside Beutl's home folder (`~/.beutl` by default). Creating a project from a custom template duplicates that project under the new name, so its size, frame rate, sample rate, and audio channels are displayed as read-only.
 
-The **⋯** button on one of your templates renames it, shows it in the file manager, or deletes it. A deleted template leaves the list at once, and **Undo** puts it back. Its file is deleted when the dialog closes, or when you delete or rename another template.
+Click the **⋯** button on any custom template to rename it, reveal it in your file manager, or delete it. Deleting a template removes it from the list immediately, and you can restore it with **Undo** until you close the dialog or rename/delete another template (at which point the file is permanently removed).
 
 ## Dock layouts {/* #dock-layouts */}
 
-**Dock layout** sets how the editor's tabs are arranged when the new project opens.
+**Dock layout** determines how editor tabs are arranged when the new project opens:
 
-- **Landscape** and **Portrait** are the standard arrangements. Until you choose one, the dialog picks it from the size: **Portrait** when the height is greater than the width, **Landscape** otherwise.
-- **Agent** puts the Agent tab on the left and the preview over the timeline, and opens the project list beside the editor.
-- Layouts you saved in the [Dock layout](../reference/tool-tabs/dock-layout.md) tab follow, under their names.
-- **Template** appears when the selected template keeps an arrangement of its own, and is chosen with it.
+- **Landscape** and **Portrait**: Standard layouts. Until you explicitly pick one, Beutl selects **Portrait** if height exceeds width, and **Landscape** otherwise.
+- **Agent**: Places the Agent tab on the left, stacks the preview above the timeline, and opens the project list beside the editor.
+- **Saved layouts**: Custom layouts saved in the [Dock layout](../reference/tool-tabs/dock-layout.md) tab appear under their saved names.
+- **Template**: Appears and is automatically selected when the chosen template includes its own saved layout.
 
 ## The start screen and recent projects
 
-The start screen offers **Create new project**, **Open Project**, **Clone Repository**, and **Tutorials**. Beside them, **Projects** shows the projects you opened, the most recently opened first, as a grid of thumbnails or as a list. Switch between them with the **Grid View** and **List View** buttons; Beutl remembers the choice.
+The start screen provides **Create new project**, **Open Project**, **Clone Repository**, and **Tutorials**. Beside them, **Projects** lists your recent projects (most recent first) as either a thumbnail grid or a list. Toggle layouts with **Grid View** and **List View**; Beutl remembers your preference.
 
-- A single click on a project opens it, and `Enter` opens the selected one. A right click opens only the menu.
-- A thumbnail is the frame on screen when the project was last closed, or, when nothing shows at the playhead, the frame from the middle of the scene's elements. A project that has not been closed since the update shows a placeholder. Thumbnails are kept in the project's `.beutl/thumbnails` folder.
-- While you are signed in to Beutl, the list also shows your Beutl repositories. A project whose Git remote is one of them is labeled **Local copy**. A repository that is not on this computer comes after your projects, labeled **Cloud** with the time since it was last updated. Opening it opens the **Clone Repository** dialog with that repository selected; see [Cloning a repository](../reference/tool-tabs/version-control.md#cloning-a-repository). It shows the thumbnail uploaded by its last push from Beutl, or a cloud picture when there is none.
+- Click a project once (or press `Enter` on a selected project) to open it. Right-clicking opens the context menu without opening the project.
+- Thumbnails capture the frame shown when the project was last closed (or the midpoint of the scene's elements if nothing appeared at the playhead). Projects not yet closed since this update show a placeholder. Thumbnails are stored in the project's `.beutl/thumbnails` folder.
+- While signed in to Beutl, the list also displays your Beutl repositories. Projects linked to a Beutl Git remote are labeled **Local copy**. Repositories not yet on your computer appear after local projects, labeled **Cloud** with their last-updated time and most recently pushed thumbnail (or a cloud icon if none exists). Clicking a **Cloud** entry opens the **Clone Repository** dialog with that repository preselected (see [Cloning a repository](../reference/tool-tabs/version-control.md#cloning-a-repository)).
 
-To open another kind of file, use **File > Open > File…**. To create a scene, use **File > Create New > Scene…** or **Scene > Create New…**; the dialog asks for the new scene's size, frame rate, sample rate, and audio channels. A new scene needs an open project.
+To open other file types, select **File > Open > File…**. To add a scene to an open project, select **File > Create New > Scene…** or **Scene > Create New…** and specify its size, frame rate, sample rate, and audio channels.
 
-Right-click a project for **Open**, **Open in Finder** (**Open in File Explorer** on Windows, **Open in File Manager** on Linux), **Remove**, and **Delete from Disk…**. Choose **Delete from Disk…** to permanently delete it. The confirmation dialog shows whether Beutl will delete the project's own folder and its contents, or only the project file when it is in a shared location. A project that is still loaded is closed once you confirm, and its unsaved changes are discarded. The menu of a **Cloud** repository has only **Clone…** and **Delete Remote Repository…**.
+Right-clicking a project offers **Open**, **Open in Finder** (**Open in File Explorer** on Windows, **Open in File Manager** on Linux), **Remove**, and **Delete from Disk…**.
 
-**Remove** only removes the entry from the recent list; it leaves the files on disk. A loaded project is closed first, and its changes are saved.
+- **Remove**: Removes the project from the recent list while keeping its files on disk. If the project is currently loaded, Beutl saves its changes and closes it first.
+- **Delete from Disk…**: Permanently deletes the project. The confirmation dialog indicates whether Beutl will delete the entire project folder or only the project file (when stored in a shared directory). If the project is loaded, confirming closes it and discards unsaved changes.
+- **Delete Remote Repository…** (on **Cloud** repositories and **Local copy** projects): Deletes the repository from Beutl after you confirm its name. Any local copy remains intact on your computer.
 
-**Delete Remote Repository…**, on a **Cloud** repository or a **Local copy**, deletes the repository from Beutl after you confirm its name. A local copy stays on this computer and can still be opened.
+For **Cloud** repositories, the context menu contains only **Clone…** and **Delete Remote Repository…**.
 
 ## Switching between projects {/* #project-list */}
 
-Opening or creating a project does not close the one you were working on. It stays loaded, and when you return to it, its tabs, unsaved edits, and undo history are as you left them.
+Opening or creating another project does not close your current one. It stays loaded in the background with its tabs, unsaved edits, and undo history preserved.
 
-The **Projects** list in the sidebar shows the same projects as the start screen. Open and close it with the **Expand project list** / **Collapse project list** button in the title bar, and click a project to switch to it. Projects that are not loaded are dimmed. The sidebar does not appear beside the start screen. In a window narrower than 1024 pixels it hides, and the title-bar button opens it over the editor.
+The **Projects** sidebar mirrors the start screen's project list. Toggle it with the **Expand project list** / **Collapse project list** button in the title bar and click any project to switch to it (unloaded projects appear dimmed). The sidebar does not appear alongside the start screen, and in windows narrower than 1024 pixels it stays hidden until opened as an overlay from the title bar.
 
-Right-click a project in the list for **Open**, **Close project**, **Open in Finder** (**Open in File Explorer** on Windows, **Open in File Manager** on Linux), **Copy path**, **Remove from list**, **Delete from Disk…**, and **Delete Remote Repository…** for Beutl repositories. **Close project** unloads the project but keeps it in the list. With **Unload idle projects** in the [editor settings](../settings/editor.md), Beutl also unloads a background project that has been idle for a while, after saving its edits.
+Right-clicking a project in the sidebar offers **Open**, **Close project**, **Open in Finder** (**Open in File Explorer** on Windows, **Open in File Manager** on Linux), **Copy path**, **Remove from list**, **Delete from Disk…**, and (for Beutl repositories) **Delete Remote Repository…**. **Close project** unloads the project from memory while keeping it in the list. When **Unload idle projects** is enabled in [editor settings](../settings/editor.md), Beutl also saves and unloads background projects automatically after a period of inactivity.
 
 ## Source
 

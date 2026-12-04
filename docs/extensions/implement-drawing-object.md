@@ -266,13 +266,17 @@ public sealed partial class MarkerDrawable : Drawable, IEditingHandleProvider
 }
 ```
 
-With `Property` set, the host writes that property and the keyframes surrounding the current time. For a handle without it, the host calls `BeginEditingHandleDrag(id, query)` when a drag starts, and then the action it returns with each position, inside its edit session, so the action can keep what the drag started from. `Color` replaces the host's default handle color.
+With `Property` set, the host updates that property and any surrounding keyframes automatically. Without `Property`, the host calls `BeginEditingHandleDrag(id, query)` when a drag begins and invokes the returned action for each position within its edit session, letting the action capture the initial drag state. Setting `Color` overrides the default handle color.
 
-Since preview.17, the host passes one `EditingHandleQuery` to each member, and a provider implements all three. `query.Time` is the time the preview shows. `query.FallbackBounds` is the drawable's local bounds, for a provider without a size of its own, such as an effect, or an empty rectangle when the host has none. `GetEditingGuides(query)` returns `EditingGuideLine`s, lines in the same coordinates that the preview draws beneath the handles, such as the grid of a warp; return `[]` for none. The `MediaTime` overloads and `MoveEditingHandle` of earlier versions are gone.
+Since preview.17, all three members receive a single `EditingHandleQuery` (replacing the older `MediaTime` overloads and `MoveEditingHandle`):
 
-Since preview.14, the property panel shows an **Edit in Frame** button, a crosshair, beside the eye of an effect that implements `IEditingHandleProvider`, both in a list of effects and in the header of a single effect. It selects the effect through `IEditorSelection.Select`, so the preview shows the effect's handles. Meanwhile the preview neither draws nor hit-tests the drawable's transform box, scale handles and pivot, so a drag edits only the effect, until a click on the drawable's body selects its element again. The button does not show while several elements are selected.
+- `query.Time`: The timestamp currently shown in the preview.
+- `query.FallbackBounds`: The drawable's local bounds for providers without their own size (such as effects), or an empty rectangle if unavailable.
+- `GetEditingGuides(query)`: Returns `EditingGuideLine` entries in the same local coordinates, drawn beneath the handles (such as a warp grid). Return `[]` if none are needed.
 
-Since preview.16, an effect whose handles sit on the picture it receives can implement `IEditingStageProvider`, an `IEditingHandleProvider` with one more member, `EditingStageHint`. While the effect is selected, the preview is paused with its **Move** tool active, and the path editor is closed, the preview renders without the effects after it and shows `EditingStageHint` as a note, so a later effect that moves the picture does not move it away from the handles. The **Puppet**, **Mesh Warp** and **Corner Pin** effects implement it.
+Since preview.14, the property panel displays a crosshair **Edit in Frame** button next to the eye icon on any effect implementing `IEditingHandleProvider` (in both effect lists and single-effect headers, when a single element is selected). Clicking it selects the effect via `IEditorSelection.Select` so its handles appear in the preview, while hiding and disabling hit-testing for the drawable's transform box, scale handles, and pivot until you click the drawable body again.
+
+Since preview.16, an effect whose handles sit directly on its input image can implement `IEditingStageProvider` (extending `IEditingHandleProvider` with `EditingStageHint`). When the effect is selected, the preview is paused with the **Move** tool active, and the path editor is closed, Beutl omits downstream effects and displays `EditingStageHint` as a note so subsequent transforms do not shift the image away from the handles. Built-in **Puppet**, **Mesh Warp**, and **Corner Pin** effects use this interface.
 
 ## Source
 

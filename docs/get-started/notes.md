@@ -1,12 +1,11 @@
 ---
 title: Notes
-description: Explains the notes for using Beutl
+description: Important notes for using Beutl
 sidebar_position: 9
 ---
 
-These notes apply to `v2.0.0-preview.2`. Future updates may improve the points described here.
+These notes apply to `v2.0.0-preview.2` and may change in future updates.
 
 ## Security of Extensions
-Anyone with a Beutl account can publish an extension, so a malicious extension may be available. Install extensions with care.
-If you find an extension that may be malicious, contact us at:
-contact@beditor.net
+
+Anyone with a Beutl account can publish extensions, so be cautious when installing third-party extensions. If you encounter an extension that appears malicious, please report it to `contact@beditor.net`.

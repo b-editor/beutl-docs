@@ -3,43 +3,46 @@ title: Settings Sync
 description: Keep your settings the same on every computer you sign in to.
 ---
 
-Settings sync keeps your settings the same in every environment you sign in to with your Beutl account. Each computer that syncs is an environment.
+Settings sync keeps your Beutl settings consistent across every computer where you sign in with your Beutl account. Each synced computer is called an environment.
 
 ## Turning sync on
 
-Open **Settings → Account** and sign in. Sync needs a sign-in; while you are signed out, sync pauses, and changes made in the meantime are uploaded when you sign in again.
+Open **Settings → Account** and sign in. While signed out, sync pauses, and any changes you make are uploaded the next time you sign in.
 
-In the **Settings sync** section, click **Turn on sync**. When the cloud already holds synced data, choose how to start:
+In the **Settings sync** section, click **Turn on sync**. If synced data already exists in the cloud, choose how to initialize this computer:
 
 - **Use the cloud's settings**
 - **Replace the cloud with this environment's settings**
 
-Either way, other environments keep their own values.
+In either case, other environments retain their per-environment values.
 
 ## What to sync
 
-Choose the categories to sync under **What to sync**:
+Select which categories to synchronize under **What to sync**:
 
-- **Settings**: the values in the Settings dialog. The **Font** and **Privacy** settings never leave the computer.
-- **Keymap**: your keyboard shortcuts.
-- **Prompt Library**: the templates and pinned prompts of the AI prompt library. Unpinned prompts are not synced.
-- **Color Palette**: your color palettes. Recent colors and the palettes saved in a project are not synced.
+- **Settings**: Values from the Settings dialog. **Font** and **Privacy** settings always stay local.
+- **Keymap**: Custom keyboard shortcuts.
+- **Prompt Library**: AI prompt library templates and pinned prompts (unpinned prompts stay local).
+- **Color Palette**: Global color palettes (recent colors and project-scoped palettes stay local).
 
 ## Values for each environment
 
-Some settings depend on the computer, such as the GPU, the frame cache, and the node cache. Each environment keeps its own value of them, and their rows show the **Per environment** icon after the name. A change to them applies to this environment only.
+Hardware-dependent settings—such as GPU, frame cache, and node cache—are stored per environment and marked with a **Per environment** icon after their label. Changes to these settings apply only to the current computer.
 
-While sync is on, the pages with synced settings show **Apply changes to** at the right of the page title. **All environments** changes the shared value, which every environment uses unless it has a value of its own. **This environment** gives this computer a value of its own. The dialog opens on **All environments**.
+While sync is enabled, pages containing synced settings show **Apply changes to** beside the page title (defaulting to **All environments** when opened):
 
-When environments use different values, a mark appears on the row (**Differs between environments**). Its menu lists each value with the environments that use it. For a shared setting, it also offers **Use the default on this environment** and **Set every environment to this value**.
+- **All environments**: Updates the shared value used by every environment that does not have a local override.
+- **This environment**: Saves a custom value for this computer only.
+
+When environments have different values for a setting, a **Differs between environments** indicator appears on that row. Open its menu to inspect each environment's value, or—for shared settings—choose **Use the default on this environment** or **Set every environment to this value**.
 
 ## Managing sync
 
-- **Sync now** syncs at once. The status line shows the time of the last sync, or why the last one failed.
-- The **More actions** button holds **Turn off sync** and **Delete synced data in the cloud**. Deleting the data turns sync off here; other environments stop syncing and keep their settings.
-- **Environments** lists this environment first. Use **Rename** to change its name. **Remove** on another environment deletes that environment's own values, and that computer stops syncing and asks to turn sync on again.
+- **Sync now**: Triggers an immediate sync. The status line displays the last sync timestamp or the reason the last attempt failed.
+- **More actions**: Provides **Turn off sync** and **Delete synced data in the cloud**. Deleting cloud data disables sync on this computer and stops syncing on other environments while preserving their local settings.
+- **Environments**: Lists the current environment first. Click **Rename** to change its name, or **Remove** on another environment to delete its stored overrides and disconnect it from sync.
 
-When a sync changes the language, a notification says that it applies after you restart Beutl.
+If syncing changes the display language, a notification lets you know that the change takes effect after restarting Beutl.
 
 ## Source
 

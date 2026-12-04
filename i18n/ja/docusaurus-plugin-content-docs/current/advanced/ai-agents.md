@@ -6,7 +6,7 @@ sidebar_position: 6
 
 # AIエージェントによる編集
 
-Beutlでは、**AIコーディングエージェント**(Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot など多数)から **Model Context Protocol (MCP)** を通じてプロジェクトを編集できます。エージェントはシーンを宣言的ドキュメントとして読み取り、JSON Merge PatchをBeutlのアンドゥ履歴経由で適用します。静止画やストーリーボードをレンダリングして、結果を確認することもできます。
+Beutlでは、**AIコーディングエージェント**（Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilotなど）から **Model Context Protocol (MCP)** 経由でプロジェクトを編集できます。エージェントはシーンを宣言的ドキュメントとして読み取り、JSON Merge PatchをBeutlのアンドゥ履歴経由で適用します。静止画やストーリーボードをレンダリングして結果を確認することも可能です。
 
 インストールされる MCP サーバーは **`beutl-agent` の1つ**です。Live 編集とヘッドレスのファイル編集の両方に対応し、stdio で通信します。呼び出しごとに対象を指定します。
 
@@ -42,7 +42,7 @@ Beutl の更新後に連携を再インストールしてください。従来�
 
 プロジェクト、入力メディア、出力先など、ツールに渡すファイルパスは**絶対パス**にしてください。従来の `BEUTL_WORKSPACE` 設定は使用されず、相対パスの基準となるワークスペースルートはありません。
 
-選択したフォントにない文字は、アプリと同じように Beutl に同梱のフォールバックフォントとカラー絵文字で描画されるので、`render_still` と `export_video` でもエディターと同じように表示されます。サーバーはフォールバックフォントの順序をシステムの言語に合わせます。アプリは自身の言語設定に合わせます。
+選択したフォントにない文字は、アプリと同様にBeutl同梱のフォールバックフォントとカラー絵文字で描画されるため、`render_still` や `export_video` でもエディターと同じ見た目になります。なお、フォールバックフォントの優先順は、サーバーではシステムの言語設定に、アプリではアプリ自身の言語設定に従います。
 
 手動登録する場合の一般的な JSON 設定例です。
 
@@ -75,11 +75,16 @@ Beutl の更新後に連携を再インストールしてください。従来�
 | レンダー / 確認 | `render_still`, `render_storyboard`, `measure_frame_differences`, `analyze_audio_rhythm`, `export_video`, `read_render_job`, `cancel_render_job` |
 | AI生成（起動中のエディター） | `list_ai_models`, `generate_image`, `edit_image`, `generate_video`, `edit_video`, `transcribe_audio`, `list_ai_jobs`, `read_ai_job`, `cancel_ai_job` |
 
-AI生成は、起動中の Beutl にサインインしたアカウントとその AI クレジットを使用します。生成の呼び出しごとに課金対象のリクエストが発生します。生成メディアは対象シーンの隣に保存され、`apply_edit` で配置できます。タイムアウト後は生成を繰り返さず、`read_ai_job` で既存ジョブを確認するか、`list_ai_jobs` で探してください。読み込んだ拡張機能がツールを追加することもあります。
+AI生成は、起動中の Beutl にサインインしているアカウントとその AI クレジットを使用します。生成の呼び出しごとに課金対象のリクエストが発生します。生成メディアは対象シーンの隣に保存され、`apply_edit` で配置できます。タイムアウトした場合は生成を繰り返さず、`read_ai_job` で既存ジョブを確認するか `list_ai_jobs` で探してください。読み込んだ拡張機能が独自のツールを追加することもあります。
 
-`apply_edit` は完全な望ましい状態の `desired` または部分変更の `patch` の、いずれか一方を受け取ります。部分編集にはJSON Merge Patchの `patch` を使用し、`get_schema` で確認した `schemaVersion` も指定してください。完全な `desired` は状態全体を指定するため、省略した子要素の配列が削除されることがあります。
+`apply_edit` は、完全な状態を指定する `desired` か、部分変更を行う `patch` のどちらか一方を受け取ります。部分編集には JSON Merge Patch の `patch` を使い、`get_schema` で確認した `schemaVersion` も指定してください。`desired` は状態全体を上書きするため、省略した子要素の配列が削除されることがあります。
 
-ノードグラフのツールを使うと、C# を書かずに[ノードグラフ](../reference/tool-tabs/node-graph.md)を作成・編集できます。複数のパス、入力、中間画像を使う GLSL の GPU パスも作れます。こうして作ったグラフは、通常のノードグラフのエフェクトや描画オブジェクトです。`get_node_graph_guide` は規則と例を返し、`list_node_types` はノードの種類とそのメンバーを一覧します。`read_node_graph` は、グラフのノード、値、キーフレーム、接続を、シェーダーのコンパイラーのメッセージなどの診断とともに読み取り、グラフを指定しないときはシーンのグラフを一覧します。`edit_node_graph` は `add`、`update`、`remove`、`connect`、`disconnect` の操作を順に、1 つの取り消し単位として適用し、`validateOnly` では適用せずに検査します。適用できない操作や、コンパイルできない GLSL など新しいエラーを生む編集は適用されず、シーンと履歴はそのまま残ります。`render_still`、`render_storyboard`、`export_video` は、フレームの描画中に失敗したノードを警告に含めます。ストーリーボードや書き出しでは、いくつのショットやフレームで起きても、同じ失敗は 1 回だけ含めます。
+ノードグラフ関連ツールを使うと、C# を書かずに[ノードグラフ](../reference/tool-tabs/node-graph.md)を作成・編集できます。複数パス・入力・中間画像を使った GLSL の GPU パスも構築でき、作成したグラフは通常のノードグラフのエフェクトや描画オブジェクトとして扱われます。
+
+- `get_node_graph_guide` はルールと例を返し、`list_node_types` はノードの種類とメンバーを一覧表示します。
+- `read_node_graph` はグラフのノード・値・キーフレーム・接続をシェーダーコンパイラーの診断メッセージ付きで読み取ります。グラフを指定しない場合はシーン内のグラフを一覧表示します。
+- `edit_node_graph` は `add`、`update`、`remove`、`connect`、`disconnect` を順に1つの取り消し単位として適用します（`validateOnly` で適用前チェックも可能）。適用できない操作や、コンパイルできない GLSL などの新しいエラーが生じる場合、編集は適用されずシーンと履歴はそのまま維持されます。
+- `render_still`、`render_storyboard`、`export_video` は、フレーム描画中に失敗したノードを警告に含めます。ストーリーボードや書き出しでは、複数のショットやフレームに影響しても同じ失敗は1回だけ報告されます。
 
 ## 編集と確認
 

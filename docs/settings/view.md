@@ -5,18 +5,18 @@ description: 'Explanation of settings for language, theme, and more in Beutl.'
 ![Screenshot of view settings](_images/view-settings.png)
 ## Theme
 
-- **Dark** — Beutl's own near-black design. This is the default.
-- **Dark (Classic)** — the plain dark theme, without the design overrides that **Dark** layers on top of it.
+- **Dark** **(default)**: Beutl's custom near-black theme.
+- **Dark (Classic)**: Plain dark theme without the design overrides applied by **Dark**.
 - **Light**
 - **High Contrast**
 - **Follow System**
 
-A theme can bring its own accent color, which is used unless you set an [accent color](#accent-color) of your own. **Dark** uses a blue accent (`#2563EB`); the other built-in themes leave the accent to the OS.
+Themes may include their own accent color, which is used unless you choose a custom [accent color](#accent-color). **Dark** uses a blue accent (`#2563EB`), while the other built-in themes follow the OS accent color.
 
-Extensions can add themes of their own, and any theme they register appears in this list alongside the built-in ones. See [Types of Extensions You Can Develop](../extensions/available-extensions.md).
+Extensions can also register custom themes, which appear in this list alongside the built-in options. See [Types of Extensions You Can Develop](../extensions/available-extensions.md).
 
 :::note
-Settings from Beutl 1.x are migrated automatically. A profile that had **Light**, **High Contrast**, or **Follow System** selected keeps that theme; one that was still on the old default gets the new **Dark** design theme.
+Settings from Beutl 1.x migrate automatically: profiles set to **Light**, **High Contrast**, or **Follow System** keep their choice, while profiles using the old default switch to the new **Dark** theme.
 :::
 
 ## Language
@@ -29,17 +29,17 @@ Settings from Beutl 1.x are migrated automatically. A profile that had **Light**
 
 ## Accent Color
 
-You can set any color.
+Choose any custom accent color for the UI.
 
 ![Screenshot of accent color settings](_images/accent-color.png)
 
 ## Use Native Context Menus
 
-Shows right-click menus as standard macOS menus, with the system's look, keyboard handling, and accessibility. The text box menu becomes a native menu too. The change applies from the next menu you open, without a restart.
+Renders right-click menus (including text box menus) as standard macOS native menus with system appearance, keyboard navigation, and accessibility. Changes apply to the next menu you open without requiring a restart.
 
-Native menus follow the system's light or dark appearance rather than the Beutl theme, and they show no item icons. A menu that holds something a native menu cannot show, such as a header that is not text, keeps Beutl's own look. Turn this off to bring back Beutl's menus everywhere.
+Native menus follow the macOS light or dark appearance instead of Beutl's theme and do not display item icons. Menus containing elements unsupported by native menus (such as non-text headers) continue to use Beutl's custom style. Disable this option to use Beutl's menus everywhere.
 
-This setting appears on macOS only. The default setting is __"On"__.
+macOS only. Default: **On**
 
 ## Source
 

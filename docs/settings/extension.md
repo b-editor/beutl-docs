@@ -6,22 +6,21 @@ description: Extension settings
 
 ## Update timing {/* #update-timing */}
 
-Choose when extensions installed from the store update. Automatic updates take effect before a project opens on the next launch.
+Choose when store-installed extensions are updated. Automatic updates are applied on the next launch before any project opens.
 
-- **Notify only**: When Beutl starts, it checks for updates and shows **Package updates are available.** Its **Open** button opens **Library** in the **Extensions** window, where you update them yourself.
-- **With Beutl updates**: When Beutl prepares an [update of itself](../get-started/install.md#updating-beutl), it also downloads the extension releases for the new version, and the new version applies them when it starts. The ready notification says how many are included. If you update Beutl another way, the new version looks for them when it first starts. Between Beutl updates, you are notified as with **Notify only**.
-- **Always update automatically** __(default value)__: Beutl also downloads extension updates when it starts, when you choose this option, and every six hours while it runs.
+- **Notify only**: Checks for updates at startup and shows **Package updates are available.** Clicking **Open** takes you to **Library** in the **Extensions** window to update manually.
+- **With Beutl updates**: Downloads compatible extension updates whenever Beutl prepares an [application update](../get-started/install.md#updating-beutl), then applies them on the first launch of the new version (the ready notification shows how many are included). If you update Beutl manually, the new version checks on first launch. Between Beutl updates, behaves like **Notify only**.
+- **Always update automatically** **(default)**: Downloads extension updates at startup, immediately when selected, and every six hours while running.
 
-Beutl updates an extension only to a release that supports the Beutl version that will load it, and checks each download against the digest the store publishes. An extension that asks you to accept its license, and materials and templates, are left for you to update. After a launch that applied updates, a notification says **Automatic extension update complete**.
+Extensions only update to releases compatible with your Beutl version, and every download is verified against the store's published digest. Extensions requiring license acceptance, as well as materials and templates, must be updated manually. After updates are applied on launch, a notification shows **Automatic extension update complete**.
 
 ![](_images/decoder-priority-settings.png)
 
-Change the priority of decoders.
-The decoder at the top of the list is given priority.
+Reorder decoders to change their priority—decoders higher in the list are tried first.
 
 ## Extension Settings
 
-Change individual settings for extensions.
+Configure settings for individual extensions.
 
 ### FFmpeg Decoder
 
@@ -29,18 +28,18 @@ Change individual settings for extensions.
 
 #### ThreadCount
 
-Set the number of threads to use for decoding.
+Sets the number of threads used for decoding:
 
-If a value less than 0 is specified, the device's thread count (up to 16) is used.  
-If 0 is specified, FFmpeg will automatically detect the number of threads.
+- Less than `0`: Uses the device's thread count (up to 16).
+- `0`: Lets FFmpeg detect the thread count automatically.
 
-The default value is __"-1"__.
+Default: **`-1`**
 
 #### Acceleration
 
-Set the hardware acceleration used for decoding.
+Selects the hardware acceleration backend used for decoding:
 
-- Software __(default value)__
+- Software **(default)**
 - Auto
 - VDPAU
 - CUDA
@@ -60,29 +59,29 @@ Set the hardware acceleration used for decoding.
 
 #### Use DXVA2
 
-Use DirectX Video Acceleration 2.0 to decode videos quickly.
+Uses DirectX Video Acceleration 2.0 for faster hardware-assisted video decoding.
 
-The default setting is __"On"__.
+Default: **On**
 
 #### Video Stream Seek Threshold
 
-Seek when a frame farther than this frame count is loaded.
+Performs a seek when loading a frame farther away than this frame count.
 
-The default value is __"30"__.
+Default: **`30`**
 
 #### Audio Stream Seek Threshold
 
-Seek when a sample farther than this sample count is loaded.
+Performs a seek when loading a sample farther away than this sample count.
 
-The default value is __"30000"__.
+Default: **`30000`**
 
 #### Number of Frames to Cache
 
-The default value is __"4"__.
+Default: **`4`**
 
 #### Number of Samples to Cache
 
-The default value is __"20"__.
+Default: **`20`**
 
 ## Source
 
