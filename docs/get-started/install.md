@@ -1,37 +1,43 @@
 ---
 title: Installation
-description: How to install Beutl
+description: How to install and update Beutl
 sidebar_position: 1
 ---
 
-This page covers the available ways to install Beutl.
+This page explains how to install and update Beutl.
 
-In the instructions below, `{version}` represents the version of Beutl you are installing.
+In the commands below, replace `{version}` with the version of Beutl you are installing.
 
 ## System requirements {/* #system-requirements */}
 
-Beutl runs on x64 and ARM64 computers. On x64, the processor must support x86-64-v2: the CX16, POPCNT, SSE3, SSSE3, SSE4.1, and SSE4.2 instructions. Every Intel and AMD processor that its maker still supports has them; the last processors without them went out of support around 2013. The .NET 11 runtime that Beutl includes [requires them](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements), so from 2.0.0-preview.12 on, Beutl does not start on an x64 processor without them. The requirement for ARM64 has not changed.
+Beutl supports x64 and ARM64 computers. On x64, your processor must support x86-64-v2 (the CX16, POPCNT, SSE3, SSSE3, SSE4.1, and SSE4.2 instructions). All Intel and AMD processors still supported by their manufacturers include these instructions; the last processors without them reached end of support around 2013. Because the bundled .NET 11 runtime [requires them](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements), Beutl 2.0.0-preview.12 and later will not start on x64 processors that lack x86-64-v2. ARM64 requirements have not changed.
 
 ## For Windows
 
-Windows supports both x64 and ARM64. For an ARM64 device, use an installer with `arm64` in its file name.
+Windows builds are available for both x64 and ARM64. On an ARM64 device, use an installer with `arm64` in its file name.
 
 ### Using the standalone installer (recommended)
-1. Download and run `beutl-standalone-setup.exe` (ARM64: `beutl-standalone-arm64-setup.exe`).
-2. Follow the on-screen instructions to install.
+
+1. Download and run `beutl-standalone-setup.exe` (or `beutl-standalone-arm64-setup.exe` on ARM64).
+2. Follow the on-screen instructions to complete installation.
 3. Launch `Beutl.exe`.
 
-The installer first asks who to install Beutl for. **Install for me only**, the recommended choice, needs no administrator rights and installs into `%LOCALAPPDATA%\Programs\Beutl`. **Install for all users** needs an administrator and installs into `Program Files`. When Beutl is already installed, the installer keeps the choice of that installation and does not ask.
+The installer asks who should have access to Beutl:
 
-The release packages include the .NET runtime. Lightweight installers and framework-dependent archives are no longer published. When updating from an older lightweight or portable Windows installation, download the standalone installer.
+- **Install for me only** (recommended): Requires no administrator privileges and installs to `%LOCALAPPDATA%\Programs\Beutl`.
+- **Install for all users**: Requires administrator privileges and installs to `Program Files`.
+
+If Beutl is already installed, the installer keeps your existing installation scope without asking again.
+
+All release packages bundle the .NET runtime. Lightweight installers and framework-dependent archives are no longer distributed; if you are updating from an older lightweight or portable Windows installation, download the standalone installer instead.
 
 ## For Debian and Ubuntu
 
-The Debian package installs on Ubuntu 22.04, 24.04, and 26.04, and on Debian 12 and 13.
+The Debian package supports Ubuntu 22.04, 24.04, and 26.04, as well as Debian 12 and 13.
 
 ### Installing from Debian package
 
-1. Download `beutl_{version}_amd64.deb` for x64, or `beutl_{version}_arm64.deb` for ARM64. Use the matching downloaded filename in the command below.
+1. Download `beutl_{version}_amd64.deb` for x64 or `beutl_{version}_arm64.deb` for ARM64. Adjust the filename in the command below to match your download.
 2. Run the following commands:
 ```sh
 sudo apt update
@@ -40,19 +46,20 @@ sudo apt install ./beutl_{version}_amd64.deb
 3. Installation is complete.
 
 ### Manual installation
+
 1. Download and extract `Beutl-linux-x64-standalone-{version}.zip` or `Beutl-linux-arm64-standalone-{version}.zip` for your architecture.
-2. Use `chmod` to make `Beutl`, `Beutl.ExceptionHandler`, `Beutl.PackageTools.UI`, `Beutl.FFmpegWorker`, and `Beutl.AgentToolkit.Mcp` executable.
+2. Use `chmod` to grant execute permission to `Beutl`, `Beutl.ExceptionHandler`, `Beutl.PackageTools.UI`, `Beutl.FFmpegWorker`, and `Beutl.AgentToolkit.Mcp`.
 3. Launch `Beutl`.
 
 ## For Linux (Flatpak)
 
-Flatpak lets you install Beutl on any Linux distribution without a distribution-specific package.
+Flatpak lets you install Beutl on any Linux distribution without relying on a distribution-specific package.
 
 :::note
-Requires `flatpak` with the Flathub remote configured. The bundle pulls the `org.freedesktop.Platform` runtime from Flathub on first install.
+Requires `flatpak` with the Flathub remote configured. On first install, the bundle downloads the `org.freedesktop.Platform` runtime from Flathub.
 :::
 
-1. Download `Beutl-{version}.flatpak` for x64, or `Beutl-arm64-{version}.flatpak` for ARM64, from the release page. Use the matching filename below.
+1. Download `Beutl-{version}.flatpak` for x64 or `Beutl-arm64-{version}.flatpak` for ARM64 from the release page. Adjust the filename in the command below to match your download.
 2. Install the bundle for the current user:
 ```sh
 flatpak install --user Beutl-{version}.flatpak
@@ -66,60 +73,60 @@ After installation, Beutl also appears in your desktop environment's application
 
 ### Updating a Flatpak installation
 
-Beutl's built-in updater downloads the new Flatpak bundle and installs it into the same user or system installation for the running architecture. The bundle downloads in the background like any other update (see [Updating Beutl](#updating-beutl)), and installing it waits for you: choose **Install** in the ready notification or in the update dialog. **Later** in the dialog keeps the downloaded bundle until you quit Beutl, so you can install it from the update dialog, which the [Status](../reference/index.md#application-status) popup opens. When the update finishes, close and reopen Beutl to use the new version.
+Beutl's built-in updater downloads the new Flatpak bundle and installs it into your existing user or system installation for the current architecture. Like other updates (see [Updating Beutl](#updating-beutl)), the bundle downloads in the background, and installation waits for your confirmation: click **Install** in the ready notification or in the update dialog. Choosing **Later** keeps the downloaded bundle until you quit Beutl, allowing you to install it later from the update dialog (accessible via the [Status](../reference/index.md#application-status) popup). Once the update finishes, restart Beutl to use the new version.
 
-An installation for all users, which `flatpak install` and GNOME Software make by default, needs an administrator: once you choose **Install**, your desktop asks for the password once. If you cancel the prompt or authentication fails, choose **Retry** to try again, or download the update from **Release notes** and install it yourself.
+System-wide installations (the default for `flatpak install` and GNOME Software) require administrator privileges. After you click **Install**, your desktop environment prompts for your password once. If you cancel or authentication fails, click **Retry**, or open **Release notes** to download and install the update manually.
 
 ## For macOS
 
-- Download and extract `Beutl.osx_arm64.app.zip` or `Beutl.osx_x64.app.zip`.
-- Double-click the downloaded file to extract it.
-- Double-click `Beutl.app` to launch the application.
+1. Download `Beutl.osx_arm64.app.zip` (Apple Silicon) or `Beutl.osx_x64.app.zip` (Intel).
+2. Double-click the downloaded archive to extract it.
+3. Double-click `Beutl.app` to launch Beutl.
 
 ## Updating Beutl
 
-When Beutl finds a new version at startup, it downloads the update in the background while you keep editing. A short **Downloading the update** notification with **Release notes** says so, and the [Status](../reference/index.md#application-status) button in the title bar shows the progress. A required update, which you must install to keep using Beutl, downloads the same way, and its notifications add **Must upgrade for continued use**. To be asked first, turn off **Download updates automatically** on the **Info** page of the settings. Beutl then shows a notification with **Download** and **Release notes**, and **Download** starts the download. If more than one Beutl is running, only one of them downloads without asking, and the others offer **Download**. Open the status popup to see the update dialog; **Run in background** hides it again, and `Esc` cancels the update.
+When Beutl detects a new version at startup, it downloads the update in the background so you can keep editing. A brief **Downloading the update** notification (with a **Release notes** link) appears, and the [Status](../reference/index.md#application-status) button in the title bar displays download progress. Mandatory updates download the same way, with **Must upgrade for continued use** added to the notification.
 
-When the update is ready, a notification shows the version and offers:
+If you prefer to approve downloads manually, disable **Download updates automatically** on the **Info** page in Settings. Beutl will then show a notification with **Download** and **Release notes** buttons instead. When multiple Beutl instances are running, only one downloads automatically while the others show a **Download** button. You can open the update dialog from the Status popup at any time; click **Run in background** to hide it, or press `Esc` to cancel the update.
 
-- **Restart and update**: Beutl closes, the update installs, and Beutl starts again. On Windows, the installer runs without its wizard and shows only its progress, and any error. The Debian package offers **Start installer** instead: Beutl closes and installs the update with `apt` in a terminal, which asks for your password; start Beutl again when it finishes.
-- **Update on quit**: The update installs when you quit Beutl, after your work is saved, and Beutl stays closed.
-- **Release notes**: Opens the release page and keeps the notification on screen.
+Once the update is ready, a notification displays the version with the following options:
 
-A Flatpak installation offers **Install** and **Release notes** instead; see [Updating a Flatpak installation](#updating-a-flatpak-installation).
+- **Restart and update**: Closes Beutl, installs the update, and relaunches Beutl. On Windows, the installer runs silently without a wizard and shows only progress and errors. For Debian packages, this option appears as **Start installer**: Beutl closes and installs the update via `apt` in a terminal (prompting for your password), after which you can relaunch Beutl.
+- **Update on quit**: Installs the update after you save your work and quit Beutl, leaving Beutl closed.
+- **Release notes**: Opens the release page while keeping the notification visible.
 
-When installed extensions update together with Beutl, the notification also says how many, as in **Extension updates included (2)**. See [Update timing](../settings/extension.md#update-timing).
+Flatpak installations show **Install** and **Release notes** instead. See [Updating a Flatpak installation](#updating-a-flatpak-installation).
 
-An update that you leave uninstalled is not downloaded again: when Beutl prepares the same update after a restart, it checks the file it saved and uses it. A Flatpak bundle is downloaded again.
+If installed extensions are updating alongside Beutl, the notification includes the count, such as **Extension updates included (2)**. See [Update timing](../settings/extension.md#update-timing).
 
-If the download or the preparation fails, the notification and the dialog offer **Retry**, and the message names the step that failed.
+If you postpone an update, Beutl reuses the cached file after a restart instead of downloading it again (Flatpak bundles are downloaded again). If downloading or preparing the update fails, both the notification and dialog display **Retry** along with the step that failed.
 
-The first time a newly published version starts, a notification offers **Release notes**, which open that version's release page.
+The first time you launch a newly published version, a notification offers a **Release notes** button to open that version's release page.
 
 ## Before updating
 
-**Projects saved by 2.0.0-preview.16 require at least 2.0.0-preview.15.** If you need to return to preview.14 or earlier, keep a copy of the whole project folder before saving in preview.16. See [Project Structure](./project-structure.md#version-compatibility).
+**Projects saved in 2.0.0-preview.16 require 2.0.0-preview.15 or later.** If you may need to revert to preview.14 or earlier, back up the entire project folder before saving in preview.16. See [Project Structure](./project-structure.md#version-compatibility).
 
-**On x64, Beutl needs a processor with x86-64-v2 since preview.12.** See [System requirements](#system-requirements).
+**Since preview.12, x64 builds require a processor with x86-64-v2 support.** See [System requirements](#system-requirements).
 
-When updating to preview.16, check the parts of your project that use these features.
+After updating to preview.16, check any parts of your project that use these features:
 
-- Videos with keyframed speed can show slightly different source frames because their speed curves are now integrated exactly. See [Video](../reference/library/drawables/sources/video.md).
-- Polar Coordinates now resizes the output by default. The wrap starts at the top and puts the source's top row on the rim. See [Polar Coordinates](../reference/library/filter-effects/polar-coordinates.md).
-- Delay Animation can change the timing of parts with `From center` and the order of parts with `Random`. See [Delay Animation](../reference/library/filter-effects/delay-animation.md).
-- Generate your proxies again after updating from preview.15. See [Proxies](../reference/tool-tabs/proxies.md).
+- **Video**: Videos with keyframed speed may display slightly different source frames because speed curves are now integrated exactly. See [Video](../reference/library/drawables/sources/video.md).
+- **Polar Coordinates**: Resizes the output by default, starts wrapping at the top, and maps the source's top edge to the outer rim. See [Polar Coordinates](../reference/library/filter-effects/polar-coordinates.md).
+- **Delay Animation**: Timing for `From center` and ordering for `Random` may differ. See [Delay Animation](../reference/library/filter-effects/delay-animation.md).
+- **Proxies**: Regenerate existing proxies after updating from preview.15. See [Proxies](../reference/tool-tabs/proxies.md).
 
-Existing projects can look different after updating to preview.15:
+Existing projects may also look different after updating to preview.15:
 
-- **A transition between two elements that both draw a [Backdrop](../reference/library/drawables/sources/backdrop.md), such as two adjustment layers, blends the shots beneath them.** Each side shows the layers beneath it as they are at its own time, so the transition no longer cuts when those layers cut at the boundary. A Fade between two adjustment layers now passes through transparent at its midpoint, where the picture beneath used to show, and a moving transition such as Push moves the layers beneath with each side when **Clear Buffer** is off. See [Transitions](../reference/library/transitions/index.md#usage).
-- **A transition between two groups that take the layers beneath them through a [Portal](../reference/library/portal/portal-object.md) blends the shots they take** in the same way.
-- **An SVG in an image brush or a 3D texture is drawn at the density it is shown at**, so it can look sharper. See [SVG files](../reference/library/drawables/sources/image.md#svg-files).
+- **Transitions between [Backdrop](../reference/library/drawables/sources/backdrop.md) elements (such as two adjustment layers)** now blend the layers beneath them. Each side renders the underlying layers at its own timestamp, preventing abrupt cuts at the transition boundary. A Fade between two adjustment layers now passes through transparency at its midpoint, and moving transitions such as Push move the underlying layers with each side when **Clear Buffer** is off. See [Transitions](../reference/library/transitions/index.md#usage).
+- **Transitions between groups using a [Portal](../reference/library/portal/portal-object.md)** blend the captured underlying layers in the same way.
+- **SVGs in image brushes and 3D textures** are now rendered at display density and may appear sharper. See [SVG files](../reference/library/drawables/sources/image.md#svg-files).
 
-Keyframes and an expression now stay together: adding keyframes to a property with an expression no longer removes the expression, and setting an expression no longer removes the keyframes. See [Expressions](./keyframe.md#expressions).
+Keyframes and expressions now work together: adding keyframes to a property with an expression preserves the expression, and adding an expression preserves existing keyframes. See [Expressions](./keyframe.md#expressions).
 
-On Windows, **Restart and update** now installs without the installer's wizard and starts Beutl again. The update to preview.15 itself still shows the wizard, because the version you update from starts the installer. New installations are for your user account by default, and an installation for all users stays one. See [For Windows](#for-windows).
+On Windows, **Restart and update** now installs without displaying the setup wizard and relaunches Beutl automatically (updating *to* preview.15 still shows the wizard because the older version launches the installer). New installations default to the current user, while existing all-user installations remain system-wide. See [For Windows](#for-windows).
 
-On Windows, a pinch on a precision touchpad now zooms the timeline, the Graph Editor, the node graph, the preview, the path editor, and the waveform of **Auto Split by Silence**, as a trackpad pinch does on a Mac. Over the rest of the window, a pinch no longer acts as `Ctrl` + wheel, which could step a focused number box or scroll a list. On Windows 10, a pinch still acts as `Ctrl` + wheel.
+On Windows 11, precision touchpad pinch gestures now zoom the timeline, Graph Editor, node graph, preview, path editor, and **Auto Split by Silence** waveform, matching macOS trackpad behavior. Elsewhere in the window, pinching no longer triggers `Ctrl` + wheel (preventing unintended number changes or list scrolling). On Windows 10, pinching still acts as `Ctrl` + wheel.
 
 If you use an AI coding agent, [reinstall its Beutl integration](../advanced/ai-agents.md) after updating.
 

@@ -45,19 +45,13 @@ The local UI state in `.beutl` is excluded from project history. See [Version Co
 
 ## Version compatibility {/* #version-compatibility */}
 
-**Projects saved by 2.0.0-preview.17 require at least 2.0.0-preview.17.** Back up the whole project folder before upgrading if you need to open it in preview.16 or earlier.
+**Projects saved in 2.0.0-preview.17 require 2.0.0-preview.17 or later.** If you need to open a project in preview.16 or earlier, back up the entire project folder before upgrading.
 
-Preview.17 raises the minimum because the frame rate, sample rate, and speaker layout moved from the project to each scene. Preview.16 and earlier read them from the project file, so they would play every scene of such a project at 30 fps, 44.1 kHz, and stereo. When preview.17 opens a project saved by an earlier version, each scene that has no settings of its own takes the project's frame rate, sample rate, and speaker layout. The minimum applies to all projects saved by preview.17: the first save of an older project rewrites the version fields of its project file.
-
-Preview.16 raised the minimum to 2.0.0-preview.15 because an expression on a separate component can use `Value` or `ValueAtTime`. Preview.14 and earlier would discard that kind of expression when they saved the project. See [Separate components](./keyframe.md#separate-components).
-
-Preview.11 through preview.15 used a project file format floor of 2.0.0-preview.11.
-
-Project, scene, and element files record the minimum Beutl version needed to open them. Preview.11 raised the floor because a row that shows two or three values together, such as a Translate's X and Y, saves its expression as a new kind of expression. An older version would find no expression there and lose it the next time it saved, so it refuses such a project instead. The floor applies to every project that preview.11 saves, whether or not it uses such an expression. See [Values shown in one row](./keyframe.md#joined-rows).
-
-Preview.10 raised the floor because the [Outline](../reference/library/filter-effects/stroke.md) effect's draw order moved from its `Style` property to the pen's **Stroke order**. A saved `Style` is converted when loaded, but an older version would ignore the new setting and draw the stroke over the content. Only the saved value carries over: **Stroke order** cannot be animated, so a `Style` driven by keyframes or an expression loads as its base value.
-
-Preview.9 stores timeline and media times as integer flick counts. Older time strings are converted when loaded; the editor still shows readable time values. From preview.9 through preview.16, the frame rate and sample rate were stored as project settings, with fractional frame rates preserved as rational values.
+- **preview.17 (minimum: 2.0.0-preview.17)**: Frame rate, sample rate, and speaker layout moved from the project level to individual scenes. The minimum version was raised because preview.16 and earlier read these from the project file and would otherwise play all scenes at 30 fps, 44.1 kHz, and stereo. When preview.17 opens an older project, scenes without their own settings inherit the project's values, and the first save updates the project file's version fields.
+- **preview.16 (minimum: 2.0.0-preview.15)**: Expressions on separated components can now reference `Value` and `ValueAtTime`, which preview.14 and earlier would discard on save. See [Separate components](./keyframe.md#separate-components).
+- **preview.11 – preview.15 (minimum: 2.0.0-preview.11)**: Joined property rows (such as Translate X and Y) save their expression in a new format that older versions would lose on save. Project, scene, and element files record the minimum required version so older builds refuse to open them, even if no joined expression is used. See [Values shown in one row](./keyframe.md#joined-rows).
+- **preview.10**: The [Outline](../reference/library/filter-effects/stroke.md) effect's draw order moved from `Style` to the pen's **Stroke order**. Saved `Style` values convert on load, but older versions ignore the new setting and draw strokes over content. Because **Stroke order** is not animatable, animated `Style` properties load using their base value.
+- **preview.9**: Timeline and media times are stored internally as integer flick counts (legacy time strings convert on load, while the editor continues showing readable times). From preview.9 through preview.16, frame rate and sample rate were stored as project settings, preserving fractional frame rates as rational numbers.
 
 ## Related documents
 

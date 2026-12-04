@@ -5,28 +5,24 @@ sidebar_position: 1
 ---
 
 ## Elements
-Elements are placed on the timeline and evaluated in order from the top.
 
-When evaluated, elements create drawing objects or transform those drawing objects.
-
-The created drawing objects are then passed to the drawing layer after applying animations.
+Elements are placed on the timeline and evaluated in order from top to bottom. During evaluation, each element creates or transforms drawing objects, applies animations, and passes the results to the drawing layer.
 
 ## Drawing Objects
-Drawing objects include ellipses, rectangles, rounded rectangles, videos, etc.
 
-Properties include:
+Drawing objects include shapes (ellipses, rectangles, rounded rectangles), videos, images, and text. Common properties include:
+
 - Transform (move, rotate, scale, etc.)
 - Pen
 - Fill
 - Effects
 
 ## Drawing Scene / Drawing Layer
-A scene or layer that does not consider the timeline.
-A drawing layer can contain multiple drawing objects, and similarly, a drawing scene can contain multiple drawing layers.
 
-When a drawing layer receives drawing objects from elements, it creates drawing nodes as follows:
+A drawing scene and its drawing layers represent the visual hierarchy independent of the timeline. A drawing layer can hold multiple drawing objects, and a drawing scene can hold multiple drawing layers.
 
-The drawing layer tracks changes to the drawing objects and recreates drawing nodes if changes occur.
+When a drawing layer receives drawing objects from elements, it builds a tree of drawing nodes—tracking changes and rebuilding nodes only when needed:
+
 ```
 1. Drawing Node
 2. └ Transform Node
@@ -34,12 +30,8 @@ The drawing layer tracks changes to the drawing objects and recreates drawing no
 4. 　 　 └ Shape Node
 ```
 
-These nodes describe the drawing content, effects, and transforms that produce the image.
+These nodes describe the drawing content, effects, and transforms that produce the final image. This tree structure makes caching straightforward: for example, when an object with a heavy effect animates in from off-screen, caching the output after the effect avoids recomputing the effect on every frame:
 
-This structure is very useful for caching drawing content.
-For example, applying a heavy effect to an object and animating it to appear from off-screen would normally apply the heavy effect every frame.
-
-By caching the object after the effect is applied, the effect only needs to be applied a few times.
 ```
 1. Drawing Node
 2. └ Transform Node
@@ -48,9 +40,9 @@ By caching the object after the effect is applied, the effect only needs to be a
 
 ## Resolution-independent rendering
 
-Changing the preview's rendering resolution does not change the scene's dimensions or object positions. Because of this, the editor can render the preview at a reduced **working density** — Half, Quarter, or fit-to-previewer — to play back and scrub faster. Vector shapes, text, and most effects are re-rasterized at that density instead of being upscaled, so they stay sharp at the smaller size. Encoding always renders at the project resolution (scale 1.0).
+Changing the preview's rendering resolution does not affect the scene's dimensions or object layout. This allows the editor to render previews at a lower **working density**—Half, Quarter, or fit-to-previewer—for smoother playback and scrubbing. Vector shapes, text, and most effects are re-rasterized at the working density rather than stretched, keeping them crisp at smaller sizes. Exports always render at full project resolution (scale 1.0).
 
-The preview density is chosen from the [Preview Settings](../reference/tool-tabs/preview-settings.md) tab. Custom shaders receive the working density through their uniforms; see [GLSL Script](../reference/library/filter-effects/script/glsl-script.md) and [SKSL Script](../reference/library/filter-effects/script/sksl-script.md) for how to keep a shader resolution-independent.
+Select the preview density in the [Preview Settings](../reference/tool-tabs/preview-settings.md) tab. Custom shaders receive the working density via uniforms; see [GLSL Script](../reference/library/filter-effects/script/glsl-script.md) and [SKSL Script](../reference/library/filter-effects/script/sksl-script.md) to keep custom shaders resolution-independent.
 
 ## Source
 

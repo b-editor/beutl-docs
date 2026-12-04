@@ -162,7 +162,7 @@ public sealed class StarShapeExtension : Extension
 }
 ```
 
-`[Export]` 属性を付けることで Beutl のローダーから検出されます。`AddMultiple`, `BindDrawable<T>()` を使えば、`StarShape` を ライブラリへ登録できます。`context.Services` は、preview.14 から `Load` に渡されるホストのサービスプロバイダーです。登録系ヘルパーの全体は [EngineObject リファレンス](engine-object.md#registering-with-the-library) を参照してください。
+`[Export]` 属性を付けることで Beutl のローダーから検出されます。`AddMultiple` と `BindDrawable<T>()` を使えば、`StarShape` をライブラリへ登録できます。`context.Services` は、preview.14 から `Load` に渡されるホストのサービスプロバイダーです。登録系ヘルパーの全体は [EngineObject リファレンス](engine-object.md#registering-with-the-library) を参照してください。
 
 preview.11 以降、ユーザーがライブラリ、タイムライン、プレビューから `StarShape` を追加すると、Beutl は空のトランスフォームのグループに `TranslateTransform`、`RotationTransform`、`ScaleTransform` を追加します。そのため、プロパティパネルには最初から位置、回転、スケールが表示されます。コンストラクターで `Transform` を設定するのは、別のトランスフォームが必要な場合だけにしてください。その場合、Beutl はそのトランスフォームを保ちます。
 
@@ -266,13 +266,17 @@ public sealed partial class MarkerDrawable : Drawable, IEditingHandleProvider
 }
 ```
 
-`Property` を設定すると、ホストがそのプロパティと現在時刻の前後のキーフレームを書き換えます。設定していないハンドルでは、ドラッグが始まるとホストが `BeginEditingHandleDrag(id, query)` を呼び、そのドラッグの各位置で、返されたアクションを自身の編集セッションの中で呼びます。そのため、アクションはドラッグの開始時の状態を保持できます。`Color` を設定すると、ホスト既定のハンドルの色を置き換えます。
+`Property` を設定すると、ホストがそのプロパティと現在時刻の前後のキーフレームを自動で更新します。`Property` を設定していないハンドルでは、ドラッグ開始時に `BeginEditingHandleDrag(id, query)` が呼ばれ、返されたアクションが編集セッション内で各位置に対して呼び出されるため、ドラッグ開始時の状態を保持できます。`Color` を指定すると既定のハンドル色を上書きできます。
 
-preview.17 以降、ホストは各メンバーに 1 つの `EditingHandleQuery` を渡し、プロバイダーは 3 つのメンバーすべてを実装します。`query.Time` はプレビューが表示している時刻です。`query.FallbackBounds` は、エフェクトのように独自の大きさを持たないプロバイダーのための、描画オブジェクトのローカルな範囲で、ホストが範囲を持たないときは空の矩形です。`GetEditingGuides(query)` が返す `EditingGuideLine` は、プレビューがハンドルの下に描く、同じ座標系の線です。ワープのグリッドなどに使い、線がなければ `[]` を返します。以前のバージョンの `MediaTime` を受け取るオーバーロードと `MoveEditingHandle` はなくなりました。
+preview.17 以降、3 つのメンバーはすべて単一の `EditingHandleQuery` を受け取ります（従来の `MediaTime` オーバーロードと `MoveEditingHandle` は削除されました）。
 
-preview.14 以降、プロパティパネルは、`IEditingHandleProvider` を実装したエフェクトの目のアイコンの隣に、照準のアイコンの **「フレームで編集」** ボタンを表示します。エフェクトの一覧の項目にも、単独のエフェクトのヘッダーにも表示されます。このボタンは `IEditorSelection.Select` でエフェクトを選択するので、プレビューにはそのエフェクトのハンドルが表示されます。その間、プレビューは描画オブジェクトのトランスフォームの枠、拡大縮小のハンドル、中心点を描かず、ヒットテストもしないため、ドラッグで編集されるのはエフェクトだけです。描画オブジェクトの本体をクリックすると、その要素が再び選択されます。複数の要素を選んでいる間は、このボタンは表示されません。
+- `query.Time`: プレビューが表示している時刻。
+- `query.FallbackBounds`: エフェクトのように独自のサイズを持たないプロバイダー向けの描画オブジェクトのローカル範囲（取得できない場合は空の矩形）。
+- `GetEditingGuides(query)`: ワープのグリッドなど、ハンドルの下に同じ座標系で描画する `EditingGuideLine` の一覧（不要なら `[]`）。
 
-preview.16 以降、受け取った画像の上にハンドルを置くエフェクトは、`IEditingHandleProvider` にメンバー `EditingStageHint` を 1 つ加えた `IEditingStageProvider` を実装できます。エフェクトが選択され、プレビューが **移動** ツールのまま一時停止していて、パスエディタが閉じている間、プレビューはそのエフェクトより後のエフェクトを除いて描画し、`EditingStageHint` を注記として表示します。そのため、画像を動かす後のエフェクトがあっても、画像がハンドルからずれません。**パペット**、**メッシュワープ**、**コーナーピン**のエフェクトがこれを実装しています。
+preview.14 以降、`IEditingHandleProvider` を実装したエフェクトでは、プロパティパネルの目のアイコンの横に照準アイコンの **「フレームで編集」** ボタンが表示されます（エフェクト一覧・単独エフェクトのヘッダーの両方、単一要素選択時のみ）。クリックすると `IEditorSelection.Select` でエフェクトが選択されてハンドルが表示され、描画オブジェクト本体のトランスフォーム枠・拡大縮小ハンドル・中心点は非表示かつヒットテスト対象外になります。描画オブジェクト本体をクリックすると元の要素選択に戻ります。
+
+preview.16 以降、入力画像の上にハンドルを配置するエフェクトは、`IEditingHandleProvider` に `EditingStageHint` を加えた `IEditingStageProvider` を実装できます。エフェクト選択中かつ **移動** ツールで一時停止中（パスエディタは閉じた状態）の間、後続のエフェクトを省いて描画し `EditingStageHint` を注記として表示するため、後段の移動系エフェクトによって画像とハンドルがずれるのを防げます。**パペット**、**メッシュワープ**、**コーナーピン**の各エフェクトがこれを実装しています。
 
 ## ソース
 

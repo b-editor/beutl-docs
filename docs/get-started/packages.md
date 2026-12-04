@@ -1,45 +1,50 @@
 ---
 title: Materials and Templates
-description: Install materials and object templates from the package store.
+description: Install and manage materials, object templates, and extensions from the package store.
 sidebar_position: 10
 ---
 
-The package store includes **Extensions**, **Materials**, and **Templates**. A package can contain both materials and templates.
+The package store distributes **Extensions**, **Materials**, and **Templates**. A single package can include both materials and templates.
 
 ## Install a package
 
-1. Open the **Extensions** window with **View → Extensions** in the menu bar. It used to be under the **Tools** menu, which is gone.
-2. On **Home**, choose **Materials** or **Templates** in the tabs at the top.
-3. Click a package card to open its details.
-4. Select a release in the version picker under the buttons in the header, and press **Install**.
+1. Open the **Extensions** window via **View → Extensions** in the menu bar (this replaces the removed **Tools** menu).
+2. On **Home**, select the **Extensions**, **Materials**, or **Templates** tab at the top.
+3. Click a package card to open its details page.
+4. Choose a release from the version picker below the header buttons and click **Install**.
 
-The details page is a single column: the header with the install, update, and uninstall buttons and the version picker, then any screenshots, the description, the selected release's notes, and an **Info** list of the name, versions, website, and tags. Installed packages also offer update and uninstall actions.
+The details page uses a single-column layout: a header with install/update/uninstall buttons and the version picker, followed by screenshots (if any), the description, release notes for the selected version, and an **Info** list showing the name, versions, website, and tags. Installed packages also provide update and uninstall buttons.
 
-**Library** lists your packages in the same kind of tabs: **Packages** and **Local Packages**. **Check update** is on the tab row.
+The **Library** view organizes your installed items into **Packages** and **Local Packages** tabs, with **Check update** on the tab bar.
 
-To find a package by name, use the search box at the top right of the window. **`Ctrl + F`** (**`Cmd + F`** on macOS) moves to it and selects its text, and the page you are on stays open until you search.
+To search by name, use the search box in the top-right corner of the window. Pressing **`Ctrl + F`** (**`Cmd + F`** on macOS) focuses the search box and selects its text without leaving your current page until you submit a search.
 
 ## Use the installed files
 
-Open the [Files](../reference/tool-tabs/file-browser.md) tab and choose the pinned **Materials** or **Templates** folder. Installed materials and object templates are grouped by package name.
+Open the [Files](../reference/tool-tabs/file-browser.md) tab and select the pinned **Materials** or **Templates** folder. Installed materials and object templates are grouped by package name.
 
-Drag supported media or object templates to the timeline. Object templates can show thumbnails in the file browser.
+Drag any supported media file or object template directly onto the timeline. Object templates can display preview thumbnails in the file browser.
 
 ## Scheduled changes
 
-Some install, update, or uninstall actions cannot finish while Beutl runs and are scheduled for application exit. While a change is scheduled, the package's row in **Library** offers **Restart**, and the package details show **Restart** above **Cancel**. **Restart** quits Beutl as **Exit** does, after your work is saved. The package tools then apply every scheduled change, and remove the packages those changes leave unneeded, without waiting for you, unless a package asks you to accept its license. Their last page offers **Start Beutl** next to **Close**. When you exit Beutl instead, the package tools open and wait for you to press **Start**. Pending changes are stored and restored across sessions. To withdraw a scheduled action, choose **Cancel** in the row's **…** menu or in the package details.
+Some install, update, or uninstall actions cannot finish while Beutl is running and are queued for application exit. While changes are queued, **Restart** appears on the package's row in **Library** and above **Cancel** on its details page.
+
+- Clicking **Restart** saves your work and closes Beutl just like **Exit**. Package tools then apply all queued changes and clean up unneeded packages automatically (pausing only if a package requires license acceptance), ending with **Start Beutl** alongside **Close**.
+- Closing Beutl normally opens the package tools and waits for you to click **Start**.
+
+Queued changes persist across sessions. To cancel a scheduled change, select **Cancel** from the row's **…** menu or the package details page.
 
 ## Updating extensions {/* #updating-extensions */}
 
-Extensions installed from the store update automatically by default: Beutl downloads their updates in the background and applies them the next time it starts, before a project opens. To be notified instead, or to update them only together with Beutl, change [Update timing](../settings/extension.md#update-timing) in **Settings → Extensions**.
+Extensions installed from the store update automatically by default: Beutl downloads updates in the background and applies them on the next launch before any project opens. To switch to notifications only, or to update extensions only alongside Beutl updates, adjust [Update timing](../settings/extension.md#update-timing) in **Settings → Extensions**.
 
-Update buttons and update notifications offer the newest release that supports your Beutl version, and the package details select that release at first. A package whose newer releases are all for other Beutl versions offers no update.
+Update notifications target the latest release compatible with your Beutl version, and the details page initially selects that release—while the details page's **Update** button updates to whichever compatible release you select. Packages whose newer releases only target other Beutl versions do not show an update.
 
 ## Extension compatibility
 
-An extension that requires APIs absent from your installed Beutl cannot be loaded, installed, or updated. Open **Details** in the error notification to see the affected package and compatibility report. Choose an extension release compatible with your Beutl version, or update Beutl to the version the extension targets. A rejected update leaves the previously installed version in place.
+Extensions that depend on APIs missing from your installed Beutl version cannot be loaded, installed, or updated. Click **Details** on the error notification to view the affected package and compatibility report, then either choose a compatible extension release or update Beutl. A rejected update leaves the previously installed version intact.
 
-When such packages have a newer release, Beutl shows one short warning instead of an error for each: **Package updates are required.** It appears once the update check has finished, and its **Open** button opens the library and checks for updates, so the update buttons are ready. A package without an update, and a side-loaded package, keep the full error.
+If incompatible store packages have a newer compatible release available, Beutl consolidates them into a single **Package updates are required.** warning once the update check completes. Clicking **Open** jumps straight to **Library** and checks for updates so the update buttons are ready. Packages without an available update—as well as side-loaded packages—continue to show the full error.
 
 ## Related documents
 

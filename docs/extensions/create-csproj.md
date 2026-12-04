@@ -4,10 +4,9 @@ description: Explanation of how to create an empty C# project for Beutl extensio
 sidebar_position: 2
 ---
 
-This article explains how to create an empty C# project for Beutl extensions.
+This guide explains how to create an empty C# project for Beutl extensions using **Visual Studio Code** or **Visual Studio**.
 
-This guide introduces the methods using __Visual Studio Code__ or __Visual Studio__.
-Beutl 2.0 ships an MSBuild SDK called `Beutl.Extensibility.Sdk` that wires up the target framework, language defaults, the standard package references (`Beutl.Api`, `Beutl.Extensibility`, `Beutl.ProjectSystem`, `Beutl.NodeGraph`, `Beutl.Editor`, `Beutl.Controls`, `Beutl.Engine.SourceGenerators`), and the sideload output path. Using it keeps the csproj small.
+Beutl 2.0 ships an MSBuild SDK called `Beutl.Extensibility.Sdk` that configures the target framework, language defaults, standard package references (`Beutl.Api`, `Beutl.Extensibility`, `Beutl.ProjectSystem`, `Beutl.NodeGraph`, `Beutl.Editor`, `Beutl.Controls`, `Beutl.Engine.SourceGenerators`), and sideload output path automatically, keeping your `.csproj` minimal.
 
 :::tip
 Pick the SDK version that matches the Beutl release you target. The SDK and the Beutl runtime packages are versioned together (for example, `2.0.0-preview.17`). You can override the resolved package versions with the `BeutlPackagesVersion` property if you need a different combination.
@@ -102,13 +101,13 @@ Since preview.14, the SDK adds `runtime-async=on` to `Features`. An `async` meth
 ```
 
 ## Visual Studio
-1. Open Visual Studio and click __File > New > Project__.
+1. Open Visual Studio and select **File > New > Project**.
 ![Create Visual Studio Project](_images/2.create-csproj/visual-studio/create-new-project.png)
 
-2. Select Class Library and click Next.
+2. Select **Class Library** and click **Next**.
 ![Select Class Library](_images/2.create-csproj/visual-studio/select-classlib.png)
 
-3. Enter the project name and location, then click Next.
+3. Enter the project name and location, then click **Next**.
 ![Confirm Name and Location](_images/2.create-csproj/visual-studio/confirm-name-and-location.png)
 
 4. Select `.NET 11.0` as the framework (`.NET 10.0` for preview.11 and earlier). (The `Beutl.Extensibility.Sdk` will override this anyway, but pick a framework that matches the Beutl release you target so IntelliSense is correct from the start.)
@@ -149,10 +148,10 @@ dotnet nuget add source "https://nuget.beditor.net/v3/index.json" --name nuget.b
 </Project>
 ```
 
-8. Click __Restore NuGet Packages__ to ensure that NuGet dependencies are restored correctly.
+8. Click **Restore NuGet Packages** to verify that NuGet dependencies restore cleanly.
 ![Restore NuGet Packages](_images/2.create-csproj/visual-studio/restore-nuget-packages.png)
 
-This completes the creation of an empty C# project for extensions.
+Your empty C# extension project is now ready.
 
 ## Source
 

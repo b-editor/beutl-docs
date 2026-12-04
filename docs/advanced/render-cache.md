@@ -6,17 +6,17 @@ sidebar_position: 4
 
 ## Cache
 
-Reusing results for drawing content that has not changed can reduce the cost of calculating heavy effects on every frame.
+Reusing rendered output for unchanged drawing content avoids recalculating expensive effects on every frame.
 
-For example, when a shape has a static outline and an animated shadow, the shape and outline can be reused while the shadow is updated. Caching is most useful when only part of the drawing changes.
+For example, if a shape has a static outline and an animated shadow, Beutl can reuse the cached shape and outline while updating only the shadow. Caching delivers the greatest benefit when only part of a drawing changes between frames.
 
 ## Settings
 
-Enable **Settings → Performance → Node Cache**. Increasing the maximum pixel count lets larger drawing content be cached, at the cost of more memory. See [Performance settings](../settings/performance.md#node-cache).
+Enable caching under **Settings → Performance → Node Cache**. Increasing the maximum pixel count allows larger drawing nodes to be cached at the cost of higher memory usage. See [Performance settings](../settings/performance.md#node-cache).
 
 ## Determining Cacheability
 
-Beutl manages the cache automatically. Editing drawing content or effects, or animating their values, redraws the affected parts. Content outside the configured size limits is not cached, so enabling caching does not make every scene faster.
+Beutl manages cache invalidation automatically: editing drawing content or effects, or animating their properties, redraws only the affected nodes. Content outside the configured pixel-count limits is skipped, so enabling caching does not speed up every scene.
 
 ## Source
 

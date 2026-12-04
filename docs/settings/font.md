@@ -3,7 +3,7 @@ title: Fonts
 Description: Set the directory to load fonts from
 ---
 
-Set the directory to load fonts from.
+Configure the directories from which Beutl loads fonts.
 
 **Example for Windows**
 ![Example of font settings screen on Windows](_images/font-settings-on-windows.png)
@@ -13,11 +13,11 @@ Set the directory to load fonts from.
 
 ## Finding a font in the property editor
 
-The font picker searches the font family's names in all languages provided by the font. For example, both `Yu Gothic` and `游ゴシック` can find the same family, regardless of the UI language.
+The font picker searches localized font family names across all languages embedded in each font, so searching for either `Yu Gothic` or `游ゴシック` finds the same family regardless of your UI language.
 
-Search ignores letter case, full-width versus half-width forms, and hiragana versus katakana. You can omit spaces and hyphens (`notosans` finds `Noto Sans`) or enter several words to narrow the results. Closer matches appear first, ahead of pinned fonts.
+Search ignores letter case, full-width/half-width variants, and hiragana/katakana differences. You can omit spaces or hyphens (`notosans` matches `Noto Sans`) or enter multiple keywords to narrow results. Closer matches rank first, ahead of pinned fonts.
 
-Each name is drawn in its own typeface, including fonts from a material package, the project, or a folder added here. The tooltip spells out the name, which helps with symbol fonts. A long name scrolls while it is hovered or selected. On macOS, system UI fonts whose names start with a dot are listed after all other fonts.
+Each entry renders in its own typeface—including fonts from material packages, the current project, or custom folders added here. Hovering shows the plain-text name in a tooltip (helpful for symbol fonts), and long names scroll when hovered or selected. On macOS, unpinned dot-prefixed system UI fonts appear at the end of the list (when the search box is empty, pinned fonts still sort ahead of unpinned ones).
 
 ## Source
 

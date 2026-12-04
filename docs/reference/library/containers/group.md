@@ -6,8 +6,7 @@ sidebar_position: 2
 
 # Group
 
-Groups child drawables so that they transform around a shared origin. Opacity and blending apply to the whole group, and effects on the group can use the bounds of all its children.
-It can be used in conjunction with [Portal](../portal/portal-object.md). In this case, the objects flowing from the portal are rendered in the background, while the objects set in `Children` are rendered in the foreground.
+Groups child drawables so that they transform around a shared origin. Opacity and blending apply to the whole group, and effects on the group can use the bounds of all its children. You can also combine it with [Portal](../portal/portal-object.md): objects flowing from the portal render behind the objects in `Children`.
 
 ## Library location
 

@@ -4,54 +4,52 @@ description: How to use keyframe animation in Beutl
 sidebar_position: 6
 ---
 
-In Beutl, you can add animation effects to various objects using keyframes.
+In Beutl, you can animate properties on objects using keyframes and expressions.
 
-This guide assumes you already understand what keyframes are.
+This guide assumes you are already familiar with the basic concept of keyframes.
 
 ## Preparation
-Here's how to enable animation:
-1. Click the ︙ (vertical ellipsis) on the property you want to animate.
 
-2. Click __Edit Animation in Inline View__ or __Edit Animation__.
+To enable animation on a property:
 
-3. Animation is now enabled, and the ︙ (vertical ellipsis) changes to a ◇ (diamond) icon. In this state, you can right-click to open the menu.
+1. Click the ︙ (vertical ellipsis) next to the property you want to animate.
+2. Select **Edit Animation in Inline View** or **Edit Animation**.
+3. Animation is enabled and the ︙ icon changes to ◇ (diamond). Right-click the ◇ icon at any time to open the animation menu.
 
 <video controls muted playsInline title="" src="_images/6.keyframe/enable-animation.mp4" />
 
 ## Adding/Removing Keyframes
 
-To add a keyframe at a specific frame, click the ◇ icon.
-It will change to ◆, indicating that a keyframe has been added.
-
-You can also drag and drop the desired easing from the easing list to add it.
+To add a keyframe at the current frame, click the ◇ icon. It changes to ◆ to show that a keyframe is present. You can also add a keyframe by dragging and dropping an easing from the easing list.
 
 Click the ◆ icon again to remove the keyframe.
 
 <video controls muted playsInline title="" src="_images/6.keyframe/edit-keyframe.mp4" />
 
 ## Navigating to Keyframes
-When animation is enabled on a property, it should look like this:
+
+When animation is enabled on a property, navigation buttons appear beside the keyframe icon:
+
 ![Property editor with animation enabled](_images/6.keyframe/property.png)
 
-Clicking the `<` or `>` buttons will move you to the previous or next keyframe.
+Click `<` or `>` to jump to the previous or next keyframe.
 
 ## Easing
 
 ![Easing presets available in the Library](../reference/tool-tabs/_images/easings.png)
 
 ![Keyframes and a spline curve in the Graph Editor](../reference/tool-tabs/_images/graph-editor.png)
-You can edit easing by opening the animation editor from the __Edit Animation__ menu.
 
-To change the easing of an existing keyframe, drop the desired easing from the easing list onto the keyframe.
+Open the animation editor from the **Edit Animation** menu to adjust easing curves. To change the easing of an existing keyframe, drag and drop an easing from the easing list onto it.
 
-The default easing is spline easing, which allows you to adjust acceleration and deceleration using the green circle control points.
+The default easing is spline easing, which lets you fine-tune acceleration and deceleration using the green circular control points.
 
-The easing list also includes a **Hold** easing, which keeps the value fixed until the next keyframe (step interpolation). Use it to switch between discrete states with no in-between animation.
+The easing list also includes **Hold** easing, which keeps a value constant until the next keyframe (step interpolation). Use it when you want instant switches between states with no in-between motion.
 
 <video controls muted playsInline title="" src="_images/6.keyframe/easing.mp4" />
 
 :::tip
-If the control points overlap with the keyframe display and you cannot move the control points, hold down the `Alt` key while dragging to move the control points.
+If a control point overlaps a keyframe marker and is hard to grab, hold `Alt` while dragging to move the control point.
 :::
 
 ## Animating Components Separately {/* #separate-components */}

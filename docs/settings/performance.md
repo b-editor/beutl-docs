@@ -5,7 +5,7 @@ description: Settings for the GPU, the frame and node caches, and proxy storage
 
 ## GPU {/* #gpu */}
 
-Selects the GPU that renders. The list shows **Auto** __(default value)__ and each GPU that Beutl finds. A change takes effect after Beutl restarts.
+Selects the GPU used for rendering. Choose **Auto** **(default)** or any detected GPU. Changes take effect after restarting Beutl.
 
 ## Frame Cache
 
@@ -13,38 +13,38 @@ Selects the GPU that renders. The list shows **Auto** __(default value)__ and ea
 
 ### Enable Frame Cache
 
-When enabled, frame caching is activated.
+Enables or disables in-memory frame caching.
 
-The default setting is __"Off"__.
+Default: **Off**
 
 ### Maximum Byte Size
 
-Adjust the cache size to not exceed this byte size (in megabytes).
+Sets the upper limit for the frame cache in megabytes.
 
-The default value is half of the memory available to the .NET runtime. This follows a container or job memory limit when one is configured, rather than always using the device's physical memory.
+By default, this is half the memory available to the .NET runtime (respecting container or job memory limits when configured, rather than always using total physical RAM).
 
 ### Scale
 
-When saving the cache to memory, use this setting to reduce resolution to save memory.
+Reduces cached frame resolution to save memory:
 
 - Original
-- Match preview screen __(default value)__
+- Match preview screen **(default)**
 - Half
 - Quarter
 
 :::tip
-If the preview screen size is equal to or larger than the original size, the resolution remains unchanged.
+If the preview viewport is equal to or larger than the original resolution, the resolution is kept unchanged.
 :::
 
 ### Color Space
 
-When saving the cache to memory, use this setting to change the color space to save memory.
+Changes the color space of cached frames to reduce memory usage:
 
-- RGBA __(default value)__
+- RGBA **(default)**
 - YUV
 
 :::tip
-YUV uses I420.
+YUV uses I420 format.
 :::
 
 ## Node Cache
@@ -53,48 +53,46 @@ YUV uses I420.
 
 ### Enable Node Cache
 
-When enabled, node caching is activated.
+Enables or disables render-node caching.
 
-The default setting is __"Off"__.
+Default: **Off**
 
 :::caution
-The node cache can change what the preview renders, and it rarely helps while content is animating; it may slow rendering instead. Export always renders without it, so the preview may not match the exported result.
+Node caching can alter preview rendering and rarely helps while content is animating—it may even reduce performance. Because exports never use the node cache, the preview may differ from the exported video.
 :::
 
 ### Maximum Pixel Count
 
-Nodes exceeding this pixel count will not be cached.
+Nodes larger than this pixel count are not cached.
 
-The default value is __"1000000"__.
+Default: **`1000000`**
 
 ### Minimum Pixel Count
 
-Nodes below this pixel count will not be cached.
+Nodes smaller than this pixel count are not cached.
 
-The default value is __"1"__.
+Default: **`1`**
 
 ## Proxy Media
 
-These settings control where the [proxy media](../reference/tool-tabs/proxies.md) is stored. Whether the preview uses proxies is set on the [Preview](./preview.md#preview-source) page.
+Configures storage for [proxy media](../reference/tool-tabs/proxies.md). To control whether the preview uses proxies, see [Preview](./preview.md#preview-source).
 
 ### Store Location
 
-Proxy files are stored in this folder.
-
-The default location is the `proxies` folder in Beutl's home directory. A change takes effect after Beutl restarts.
+Folder where proxy files are saved. Defaults to the `proxies` folder inside Beutl's home directory. Changes take effect after restarting Beutl.
 
 ### Maximum Store Size
 
-When the store exceeds this size (in GiB), Beutl removes the least-recently-used proxies.
+Maximum total storage size for proxies in GiB. When exceeded, Beutl evicts the least-recently-used proxies.
 
-The default value is __"50"__ GiB (allowed range: 5–500). A change takes effect after Beutl restarts.
+Default: **`50`** GiB (range: 5–500). Changes take effect after restarting Beutl.
 
 ### Default Preset
 
-Sets the quality preset initially selected in the Proxies tool tab.
+Sets the quality preset initially selected in the Proxies tool tab:
 
 - Half proxy (1/2)
-- Quarter proxy (1/4) __(default value)__
+- Quarter proxy (1/4) **(default)**
 - Eighth proxy (1/8)
 
 ## Source

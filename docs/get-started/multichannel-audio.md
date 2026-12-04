@@ -1,10 +1,10 @@
 ---
 title: Multichannel Audio
-description: Mix in mono, stereo, 5.1, or 7.1, place sounds with the panner, assign source channels, and export surround audio.
+description: Mix in mono, stereo, 5.1, or 7.1, position sounds with the panner, assign source channels, and export surround audio.
 sidebar_position: 11
 ---
 
-Every scene mixes in one speaker layout, and the scenes of a project can use different layouts. Stereo is the default, and a stereo scene with the panner at its defaults sounds exactly as it did before multichannel audio was added.
+Each scene mixes in a single speaker layout, and different scenes within the same project can use different layouts. Stereo is the default; a stereo scene using default panner settings sounds identical to how it did before multichannel audio support was added.
 
 ## Choose the speaker layout
 
@@ -15,67 +15,67 @@ Every scene mixes in one speaker layout, and the scenes of a project can use dif
 | 5.1 surround | 6 | L, R, C, LFE, Ls, Rs |
 | 7.1 surround | 8 | L, R, C, LFE, Lrs, Rrs, Ls, Rs |
 
-Choose the layout with **Audio channels** when you [create a project](./create-project.md), which sets it for the first scene, or when you create a scene. To change it later, open [Scene settings](../reference/tool-tabs/scene-settings.md), choose **Audio channels**, and press **Apply**. The change applies to that scene only, is one undoable edit together with the scene's other settings, and pauses playback.
+Select the layout under **Audio channels** when [creating a project](./create-project.md) (for the initial scene) or creating a new scene. To change it later, open [Scene settings](../reference/tool-tabs/scene-settings.md), pick a new **Audio channels** option, and click **Apply**. The change applies only to that scene, pauses playback, and is recorded as a single undo step alongside any other scene settings changes.
 
 ## Place a sound with the panner
 
-Each sound has a **Panner** section below its audio effects in the [Element Property](../reference/tool-tabs/element-property.md) tab. Expand it to see a speaker diagram for the scene's layout and a puck.
+Each sound has a **Panner** section below its audio effects in the [Element Property](../reference/tool-tabs/element-property.md) tab. Expand it to view a speaker diagram for the scene's layout along with a draggable puck.
 
-- Drag the puck to change **Pan** and **Front / back** together in one undo step. Double-click the diagram to reset both to 0.
-- Use the number editors below the diagram for exact values, keyframes, and expressions. An expression on **Pan** or **Front / back** disables dragging. With keyframes, a drag edits the keyframe at or after the current time.
+- Drag the puck to adjust **Pan** and **Front / back** together in one undo step. Double-click the diagram to reset both to `0`.
+- Use the numeric fields below the diagram for exact values, keyframes, and expressions. Setting an expression on **Pan** or **Front / back** disables puck dragging. When keyframed, dragging updates the keyframe at or after the current time.
 
 | Property | Range | Default | What it does |
 |----------|-------|---------|--------------|
-| **Pan** | `-100` to `100` | `0` | Balance between the left and right sides. Both sides stay at full level at `0`; `100` silences the left side. |
-| **Front / back** | `0` to `100` | `0` | Moves a sound from the front speakers to the surrounds at equal power. In 7.1, `50` is the side speakers and `100` is the rear speakers. |
-| **Center** | `0` to `100` | `0` | Moves part of the front image into the center speaker, less as **Pan** moves off-center. |
-| **LFE** | `0` to `100` | `0` | Sends a 120 Hz low-pass of the sound to the LFE channel. |
+| **Pan** | `-100` to `100` | `0` | Controls left/right balance. At `0`, both sides play at full level; at `100`, the left side is silent. |
+| **Front / back** | `0` to `100` | `0` | Moves sound from the front speakers to the surrounds at equal power. In 7.1, `50` targets the side speakers and `100` targets the rear speakers. |
+| **Center** | `0` to `100` | `0` | Routes part of the front image to the center speaker (reduced as **Pan** moves off-center). |
+| **LFE** | `0` to `100` | `0` | Sends a 120 Hz low-pass signal of the sound to the LFE channel. |
 
-What the panner can do depends on the scene's layout and the sound. Each sound has its own panner, even when several sounds belong to one element:
+Available panner controls depend on both the scene's layout and the sound's channel count. Even when multiple sounds belong to the same element, each sound has its own panner:
 
 | Scene | Sound | Available |
 |---------|------|-----------|
-| Mono | Any | Nothing. The panner has no effect, so its controls are disabled. |
+| Mono | Any | None (the panner has no effect, so its controls are disabled). |
 | Stereo | Any | **Pan** |
-| 5.1 or 7.1 | One or two channels | All four properties |
-| 5.1 or 7.1 | Three or more channels, or a sound group or scene reference | **Pan** only. The sound's channels keep their own speaker positions. |
+| 5.1 or 7.1 | 1 or 2 channels | All four properties |
+| 5.1 or 7.1 | 3+ channels, sound group, or scene reference | **Pan** only (existing channels keep their original speaker positions). |
 
-[Audio effects](../reference/library/audio-effects/index.md) run after the panner, so in a surround scene they process all of the scene's channels. The master output holds every sample within full scale, so a large gain or a delay fed back at 100% cannot exceed 0 dBFS.
+[Audio effects](../reference/library/audio-effects/index.md) are applied after the panner, so in surround scenes they process all scene channels. The master output clamps samples within full scale so high gain or 100% delay feedback never exceeds 0 dBFS.
 
 ## Assign source channels
 
-The built-in decoders read a source's own channels, and a sound keeps them until the panner places it in the scene's layout. [Sound](../reference/library/sounds/sound.md) objects also have a **Channel assignment** section, which is collapsed until you expand it. It takes any channels from a source, for example stereo from channels 3 and 4 of a four-channel camera file.
+Built-in decoders read all channels from a source file and preserve them until the panner maps them to the scene's layout. [Sound](../reference/library/sounds/sound.md) objects also include a collapsible **Channel assignment** section that lets you route specific source channels—for example, extracting channels 3 and 4 from a four-channel camera recording as stereo.
 
-1. Choose a **Format**: **Auto**, **Mono**, **Stereo**, **5.1ch**, or **7.1ch**. **Auto** uses the source's own channels and is the default.
-2. Beutl fills in a default assignment for that format. Mono takes channel 1. Stereo takes channels 1 and 2, or channel 1 on both sides of a one-channel source. 5.1 and 7.1 take the channel that matches each speaker.
-3. Change a row to pick a different source channel for that sound channel, or choose **None** for silence. Source channels read like `3 (Ls)`, or as plain numbers when the source has no speaker positions. Each selection is one undo step.
+1. Select a **Format**: **Auto** (default, keeps the source's channels), **Mono**, **Stereo**, **5.1ch**, or **7.1ch**.
+2. Beutl populates a default mapping for that format (Mono uses channel 1; Stereo uses channels 1 and 2, or channel 1 on both sides for mono sources; 5.1 and 7.1 map each speaker to its matching channel).
+3. Change any row to select a different source channel or **None** for silence. Source channels display with speaker labels when available (such as `3 (Ls)`), or as plain numbers otherwise. Each change is recorded as one undo step.
 
-A missing or unreadable source only offers **Auto**. An assignment records the layout of the source it was made for. If the file is replaced by one with different channels, the sound uses **Auto** until you assign it again, so a saved "channel 3" never reads a different channel silently.
+Missing or unreadable sources offer **Auto** only. Because each assignment stores the source's channel layout, replacing the file with one that has a different channel configuration falls back to **Auto** until reassigned—preventing a saved "channel 3" from silently reading the wrong track.
 
 ## Play it back
 
-Mono and stereo scenes are always sent to the device as stereo. On Windows and Linux they stay on the front pair of a surround output.
+Mono and stereo scenes always output as stereo. On Windows and Linux, they play through the front left and right speakers of a surround output.
 
-How a 5.1 or 7.1 scene plays depends on the platform:
+Playback for 5.1 and 7.1 scenes depends on the operating system:
 
-- **Windows** (XAudio2) and **Linux** (the bundled OpenAL Soft): the scene goes to the device as is when the device has all of its speakers, with each channel sent straight to its speaker. Otherwise Beutl folds it to the device's layout. On a stereo device you hear the same fold as a stereo export: the ITU-R BS.775 downmix, with center and surrounds at 0.7071 and the LFE dropped.
-- **macOS**: the scene plays through `AVSampleBufferAudioRenderer`, which hands the whole layout to macOS, so Spatial Audio can be selected on AirPods. If the renderer cannot start within two seconds, playback falls back to OpenAL Soft.
+- **Windows** (XAudio2) and **Linux** (bundled OpenAL Soft): Outputs directly when the audio device supports all scene speakers; otherwise Beutl downmixes to the device's layout. On stereo devices, playback uses the same ITU-R BS.775 downmix as stereo exports (center and surrounds at 0.7071, LFE dropped).
+- **macOS**: Uses `AVSampleBufferAudioRenderer` to pass the full surround layout to macOS, enabling Spatial Audio on AirPods. If the renderer fails to start within two seconds, playback falls back to OpenAL Soft.
 
-The [Audio Visualizer](../reference/tool-tabs/audio-visualizer.md#meter) tab's Meter view shows one bar per channel in surround scenes, with BS.1770 multichannel loudness. Timeline waveforms, [audio visualizer drawables](../reference/library/drawables/audio-visualizers/index.md), and the [mobile preview](../reference/tool-tabs/mobile-preview.md) use a stereo fold.
+In surround scenes, the [Audio Visualizer](../reference/tool-tabs/audio-visualizer.md#meter) tab's Meter view shows one bar per channel along with BS.1770 multichannel loudness. Timeline waveforms, [audio visualizer drawables](../reference/library/drawables/audio-visualizers/index.md), and the [mobile preview](../reference/tool-tabs/mobile-preview.md) use a stereo downmix.
 
 ## Export it
 
-**Channels** in the [Output](../reference/tool-tabs/output.md#audio-channels) tab selects what an export writes: mono, stereo, 5.1 surround, or 7.1 surround. A new export starts with the scene's layout, and a different choice is folded with the same downmix as playback. A 5.1 scene can therefore be exported as stereo.
+Use **Channels** in the [Output](../reference/tool-tabs/output.md#audio-channels) tab to choose the exported layout (mono, stereo, 5.1 surround, or 7.1 surround). New exports default to the scene's layout; selecting a different layout applies the same downmix used during playback (allowing, for example, a 5.1 scene to be exported as stereo).
 
-Some encoders and destinations limit the channel count:
+Some encoders and containers restrict supported channel counts:
 
 | Encoder | Limit |
 |---------|-------|
-| FFmpeg | 7.1 AAC cannot be written to `.aac` (ADTS) or MPEG-TS. Use MP4, MOV, or MKV, or another codec such as PCM. |
-| AVFoundation | AAC accepts 1, 2, or 6 channels. Apple Lossless does not take 4 or 8 channels (7.1), because it places those speakers differently from Beutl. For counts these formats do not take, use Linear PCM or the FFmpeg encoder. |
-| Media Foundation | AAC accepts 1, 2, or 6 channels (6 on Windows 10 and later). PCM and float accept any count. |
+| FFmpeg | 7.1 AAC cannot be written to `.aac` (ADTS) or MPEG-TS. Use MP4, MOV, or MKV, or switch to another codec such as PCM. |
+| AVFoundation | AAC supports 1, 2, or 6 channels. Apple Lossless does not support 4 or 8 channels (7.1) due to speaker-order differences with Beutl. Use Linear PCM or the FFmpeg encoder for unsupported channel counts. |
+| Media Foundation | AAC supports 1, 2, or 6 channels (6 channels require Windows 10 or later). PCM and float support any channel count. |
 
-An export that exceeds a limit stops with an error message instead of writing a file with misplaced channels.
+If an export exceeds these limits, Beutl stops with an error message rather than producing a file with misordered channels.
 
 ## Related documents
 

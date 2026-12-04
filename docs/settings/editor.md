@@ -8,41 +8,41 @@ Settings for the preview, tone mapping, and guides are on the [Preview](./previe
 
 ## Automatically Adjust Scene Duration
 
-When enabled, the scene length will be automatically adjusted when an element is added if necessary.
+Automatically extends the scene duration when you add an element that goes past the current end.
 
 ## Auto-Save
 
-Edits are saved automatically after changes are committed. Auto-save is always enabled; the former **Enable Auto-Save** switch has been removed.
+Changes are saved automatically as soon as edits are committed. Auto-save is always enabled (the previous **Enable Auto-Save** switch has been removed).
 
-See [Editing Elements](../get-started/edit-element.md#recovering-damaged-elements) for how Beutl protects element files that could not be fully restored.
+See [Editing Elements](../get-started/edit-element.md#recovering-damaged-elements) for how Beutl protects element files that cannot be fully restored.
 
 ## Move the Playhead with a Click on the Timeline
 
-When on, a click on the timeline moves the playhead. When off, the playhead moves only from the ruler or by dragging its line, so an accidental click on an empty part of the timeline leaves it where it is, and a plain drag on an empty part selects elements without a modifier key. See [Timeline](../reference/tool-tabs/timeline.md#selection).
+When enabled, clicking anywhere on the timeline moves the playhead. When disabled, the playhead moves only via the ruler or by dragging the playhead line—preventing accidental clicks on empty space from moving it, and letting you drag on empty space to select elements without holding a modifier key. See [Timeline](../reference/tool-tabs/timeline.md#selection).
 
-The default setting is __"On"__.
+Default: **On**
 
 ## Time Display Format {/* #time-display-format */}
 
-How times are shown in the preview, the rulers of the timeline and the graph editor, and the marker lists. You can also switch it by right-clicking the time in the preview.
+Controls how time is formatted in the preview, timeline and graph editor rulers, and marker lists. You can also switch formats by right-clicking the time display in the preview.
 
-- Time (00:00:02.50): hours, minutes, seconds, and hundredths of a second
-- Timecode (00:00:02:15) __(default value)__: hours, minutes, seconds, and frames
-- Frame Number (75): the number of the frame from the start of the timeline
+- **Time (`00:00:02.50`)**: Hours, minutes, seconds, and hundredths of a second.
+- **Timecode (`00:00:02:15`)** **(default)**: Hours, minutes, seconds, and frames.
+- **Frame Number (`75`)**: Frame count from the start of the timeline.
 
-At 29.97 and 59.94 fps, a timecode counts its frames in drop-frame and puts a semicolon before them, as in `00:01:00;02`, so it stays within two frames of the clock. Other frame rates, 23.976 fps included, count every frame. When you type a position to jump to, you can type it as it is shown; see [Playback and playhead navigation](../reference/tool-tabs/timeline.md#playback-and-playhead-navigation).
+At 29.97 and 59.94 fps, timecode uses drop-frame numbering with a semicolon before the frame count (such as `00:01:00;02`) to stay within two frames of real time. Other frame rates (including 23.976 fps) use non-drop-frame counting. When jumping to a position, enter the value in the active format; see [Playback and playhead navigation](../reference/tool-tabs/timeline.md#playback-and-playhead-navigation).
 
 ## Show Timeline Thumbnails by Default
 
-Shows filmstrips and waveforms on timeline elements. When off, elements show none until you turn off **Disable Thumbnails** in an element's right-click menu, which keeps zooming a timeline full of media responsive. An element's own choice is kept only where it differs from this setting, so the other elements follow the setting when it changes.
+Displays video filmstrips and audio waveforms on timeline elements. When disabled, thumbnails are hidden unless you uncheck **Disable Thumbnails** in an element's right-click menu, which helps keep zooming responsive on media-heavy timelines. Per-element overrides are stored only when they differ from this setting, so untouched elements follow changes here automatically.
 
-The default setting is __"On"__.
+Default: **On**
 
 ## Timeline Layer Height {/* #timeline-layer-height */}
 
-The height of the rows on the timeline, which the [inline animation](../reference/tool-tabs/timeline.md#inline-animation-editing) lanes share. Taller rows make filmstrips, waveforms, and the inline animation graphs easier to see.
+Sets the row height on the timeline and in [inline animation](../reference/tool-tabs/timeline.md#inline-animation-editing) lanes. Taller rows make filmstrips, waveforms, and inline curves easier to read.
 
-- Small __(default value)__
+- Small **(default)**
 - Medium
 - Large
 
@@ -52,15 +52,15 @@ The height of the rows on the timeline, which the [inline animation](../referenc
 
 ### Enable Pointer Lock
 
-Hides the cursor while you drag a value, such as a number box or its label in the property editor or a color wheel in the [Color Grading](../reference/tool-tabs/color-grading.md) tab, and puts it back where the drag began. This works on Windows and macOS.
+Hides the mouse cursor while dragging a numeric value, property label, or [Color Grading](../reference/tool-tabs/color-grading.md) color wheel, then restores the cursor to its starting position on release. Supported on Windows and macOS.
 
-The default setting is __"On"__.
+Default: **On**
 
 ## Unload Idle Projects {/* #unload-idle-projects */}
 
-Beutl can keep several projects loaded at once. When **Unload idle projects** is on, a project open in the background is unloaded after its edits are saved, once nothing has run for it for the time set in **Minutes before an idle project is unloaded**. Selecting the project again reads it from its file.
+Beutl can keep multiple projects loaded at once. When **Unload idle projects** is enabled, background projects that remain inactive for the duration set in **Minutes before an idle project is unloaded** are saved and unloaded from memory, and reloaded when selected again.
 
-The default setting is __"On"__, and the default time is __"10"__ minutes. The shortest time is 1 minute.
+Default: **On**, **10** minutes (minimum: 1 minute).
 
 ## Source
 

@@ -3,13 +3,12 @@ title: Sample Extensions
 description: Introduction to sample extensions
 ---
 
-When adapting external samples, compare them with the preview.17 APIs in [EngineObject](engine-object.md), [drawing objects](implement-drawing-object.md), [effects](implement-effect.md), [editor integration](editor-integration.md) and [media providers](media-providers.md). Drawing and filter overrides belong on the nested `Resource`, tool tab titles belong to `IToolContext.Header`, commands use definitions with IDs and handlers, and `Load` takes an `IExtensionContext` that gives the host's services instead of singletons such as `LibraryService.Current` and the static `DecoderRegistry`.
+When adapting external samples, check them against the preview.17 APIs in [EngineObject](engine-object.md), [drawing objects](implement-drawing-object.md), [effects](implement-effect.md), [editor integration](editor-integration.md), and [media providers](media-providers.md). Specifically, drawing and filter overrides belong on the nested `Resource`, tool tab titles belong to `IToolContext.Header`, commands use definitions with IDs and handlers, and `Load` receives an `IExtensionContext` for host services instead of singletons like `LibraryService.Current` or the static `DecoderRegistry`.
 
 ## [SugarShaker](https://github.com/b-editor/SugarShaker)
-A set of extensions to make Beutl easier to use.  
-For example, it allows you to add animation effects like fade-in and fade-out without using keyframes.
+A collection of extensions that simplify common workflows in Beutl, such as adding fade-in and fade-out animations without keyframes.
 
-Use this as a reference for developing effects.
+Use this repository as a reference when developing effects.
 
 **Fade In/Out**
 
