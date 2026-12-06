@@ -1,5 +1,5 @@
 ---
-title: Exporting
+title: Exporting a Video
 description: How to export a Beutl project to a video file
 sidebar_position: 7
 ---

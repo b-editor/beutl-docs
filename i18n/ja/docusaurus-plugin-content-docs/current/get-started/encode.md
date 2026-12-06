@@ -1,5 +1,5 @@
 ---
-title: 書き出し
+title: 動画の書き出し
 description: Beutlで作成したプロジェクトを動画ファイルに書き出す方法を説明します
 sidebar_position: 7
 ---

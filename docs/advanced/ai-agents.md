@@ -104,10 +104,6 @@ An export that an agent starts with `export_video` in a running editor appears w
 
 `send_feedback` lets an agent report a defect, a missing capability, or confusing behavior in Beutl to its developers, on its own judgment. The report carries the title and message the agent writes, the Beutl version and OS, an ID of the Beutl session when there is one, and, when given, a tool name and an error code. The tool tells the agent to leave project content, file paths, media names, prompts, and account details out of what it writes, but the text is sent as written. The agent goes on with its work whether or not the report is sent.
 
-### The browser tab {/* #browser-tab */}
-
-The browser tools open, read, and act on the [Browser](../reference/tool-tabs/web-browser.md) tabs of a running editor, so an agent can find media on the web and save it with `browser_download` into the project's `resources/downloads` folder. The tab shares your sign-ins, so it asks you the first time an agent uses it, and again before it gives a page files from outside the project's `resources` folder. See [Agents in the browser](../reference/tool-tabs/web-browser.md#agents).
-
 `apply_edit` accepts either a complete `desired` document or a partial `patch` (not both). For targeted edits, send a JSON Merge Patch in `patch` along with the `schemaVersion` returned by `get_schema`. A full `desired` document replaces the whole state, so omitting child arrays can delete existing content.
 
 The node graph tools create and edit [node graphs](../reference/tool-tabs/node-graph.md) without C#, including multi-pass GLSL GPU passes with custom inputs and intermediate images. Graphs created this way behave like standard Node Graph effects or drawables:
@@ -116,6 +112,10 @@ The node graph tools create and edit [node graphs](../reference/tool-tabs/node-g
 - `read_node_graph` reads a graph's nodes, values, keyframes, connections, and diagnostics (such as shader compiler messages), or lists all graphs in the scene when no graph is specified.
 - `edit_node_graph` applies `add`, `update`, `remove`, `connect`, and `disconnect` operations in order as a single undo step (`validateOnly` checks them without applying). If an edit fails to apply or introduces a new error (such as GLSL that fails to compile), nothing is applied and the scene and its history remain unchanged.
 - `render_still`, `render_storyboard`, and `export_video` report any node failures during frame rendering in their warnings. Storyboards and video exports report each failure once, regardless of how many shots or frames it affects.
+
+### The browser tab {/* #browser-tab */}
+
+The browser tools open, read, and act on the [Browser](../reference/tool-tabs/web-browser.md) tabs of a running editor, so an agent can find media on the web and save it with `browser_download` into the project's `resources/downloads` folder. The tab shares your sign-ins, so it asks you the first time an agent uses it, and again before it gives a page files from outside the project's `resources` folder. See [Agents in the browser](../reference/tool-tabs/web-browser.md#agents).
 
 ## Edit and inspect
 

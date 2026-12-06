@@ -75,7 +75,7 @@ You can clear local download history and delete browser cookies. Cookie deletion
 
 One answer covers every site, for reading and acting alike. **Let agents use the browser** on the browser settings page is on while either allow is in effect, and turning it off takes both back.
 
-While an agent works in a tab, the tab says **An agent is operating this tab.** and offers **Stop**. After **Stop**, the agent's next call asks again. An agent can work in a tab that is behind other tabs without bringing it to the front. It never types into password, sign-in code, or payment card fields. Its clicks and keys are script events, which a few sites ignore. On macOS, your typing stays in the editor while an agent works in a tab.
+While an agent works in a tab, the tab says **An agent is operating this tab.** and offers **Stop**. After **Stop**, the agent's next call asks again. An agent can work in a tab that is behind other tabs without bringing it to the front. The tools that type and fill in forms refuse password, sign-in code, and payment card fields, so that an agent does not type a secret by mistake. This is no protection from an agent that means to: a script it runs in the page can still read and fill those fields, and a screenshot of the page shows a card number or sign-in code in full. Its clicks and keys are script events, which a few sites ignore. On macOS, your typing stays in the editor while an agent works in a tab.
 
 Before an agent gives files to a page, such as for an upload, the tab asks **Let the agent send files to (site)?** and lists the full path of every file. **Send** gives that site those files only, and there is no way to allow it always. Images, videos, and sounds in the project's `resources` folder go without a question.
 
