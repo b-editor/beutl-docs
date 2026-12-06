@@ -13,7 +13,7 @@ In Beutl, you can extend the editor with the following extension types:
 | [DecodingExtension](media-providers.md#decoders) | Adds video/audio decoding and input file support |
 | [ControllableEncodingExtension](media-providers.md) | Adds video/audio encoding and output file support |
 | EditorExtension | Adds a UI for editing files |
-| OutputExtension | Adds an output UI |
+| OutputExtension | Adds a kind of profile to the **Export** tab |
 | [Extension](sample-extensions.md#sugarshaker) | Base class for extensions (override `Load(IExtensionContext)` to register features) |
 | [ToolWindowExtension](editor-integration.md#commands) | Adds a tool window to the View menu (supports custom keyboard commands since preview.17) |
 | [PropertyEditorExtension](editor-integration.md#property-editors) | Adds a UI for editing specific property types |

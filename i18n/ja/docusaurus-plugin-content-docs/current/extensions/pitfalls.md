@@ -3,7 +3,18 @@ title: 拡張機能開発の注意点
 description: 拡張機能のビルド・パッケージ作成・テストで見落としやすい Beutl 2.x の動作と、その対処方法をまとめます。
 ---
 
-API からは読み取りにくく、拡張機能の作者が実際につまずいた動作をまとめたページです。Beutl 本体で直すべきものには、対応する Issue へのリンクを付けています。対象は Beutl 2.0.0-preview.17 です。以下の API を移行してから、対応する SDK で拡張機能を再ビルドしてください。
+API からは読み取りにくく、拡張機能の作者が実際につまずいた動作をまとめたページです。Beutl 本体で直すべきものには、対応する Issue へのリンクを付けています。対象は Beutl 2.0.0-preview.18 です。以下の API を移行してから、対応する SDK で拡張機能を再ビルドしてください。
+
+## preview.17 からの移行 {/* #migrating-from-preview-17 */}
+
+preview.17 の拡張機能を移行するときは、次の変更を確認してください。ほとんどの拡張機能は、テスト用のプロジェクトを Avalonia 12.2.1 に移し、preview.18 の SDK で再ビルドするだけで済みます。6 つのリソース文字列のほかに、削除された公開 API はありません。
+
+- **テスト用のプロジェクト**: ターゲットフレームワークは `net11.0`、ファイル形式の下限は preview.17 のままです。preview.18 で保存したプロジェクトは preview.17 でも開けます。Avalonia は 12.2.1 になるため、`Avalonia.Headless` などの Avalonia のパッケージを Beutl のバージョンに固定しているテスト用のプロジェクトは 12.2.1 に移します。`Avalonia.Controls.DataGrid`、`Avalonia.Controls.WebView`、`Avalonia.Controls.ItemsRepeater` のバージョンは変わらず、`BeutlHostPackageReference` は自動で追従します。`Beutl.Engine` が、Beutl の同梱する Clipper2 2.0.0 に依存するようになったため、Clipper2 を使う拡張機能は `BeutlHostPackageReference` で参照してください。[バージョンの対応表](version-mapping.md)を参照してください。
+- **リソース文字列**: シーンの参照が、それを含むシーンや、そのシーンを表示するシーンも表示できるようになり、循環を報告しなくなったため、`NodeGraphStrings.Scene_CircularReference` はなくなりました。`SettingsStrings.AiAgents_RuntimeDetectedProviders`、`AiAgents_RuntimeCustomProviders`、`AiAgents_RuntimeExecutableOverride`、`AiAgents_RuntimeClaudePath`、`AiAgents_RuntimeCodexPath` もなくなりました。独自の文字列を用意してください。また、「出力」タブが「書き出し」タブになったため、`Strings.Output` は「書き出し」、`Strings.Encode` は「書き出す」、`Strings.Encoding` は「書き出し中...」になりました。
+- **密度 1 のカスタムエフェクト**: `CustomFilterEffectContext.DeviceBufferSize` と `CreateTarget` は、ほかの密度と同じように、密度 1 でも端数のあるサイズを切り上げます。以前は切り捨てていました。そのため、ターゲットの幅や高さが preview.17 より 1 デバイスピクセル大きくなることがあり、1 ピクセルより狭い範囲にも 1 ピクセルが割り当てられます。サイズは自分で計算せず、`DeviceBufferSize` かターゲットから取得してください。[レンダーターゲットを直接処理する](implement-effect.md#processing-the-render-target)を参照してください。
+- **MCP ツールの結果**: `McpToolResult.Json` は、テキストのブロックを値から 1 行で書き出し、ASCII 以外の文字をそのまま残します。以前は値の元の JSON をコピーしていたため、`JsonSerializer` が書いた `\uXXXX` がそのまま残っていました。1000 階層より深く入れ子になった値では `InvalidOperationException` を投げます。[MCP ツール](editor-integration.md#mcp-tools)を参照してください。
+- **拡張機能の設定**: 設定の同期で、拡張機能の設定をユーザーのほかの環境に送れるようになりました。対象は、拡張機能が `[SyncScope]` を付けた設定だけです。属性を付けなければ何も変わりません。[拡張機能の設定](#extension-settings)を参照してください。
+- **モーションを減らす**: 新しい **「設定」→「表示」→「モーションを減らす」** をオンにすると、Beutl の UI は時間をかけてスライドしたり大きさを変えたりしなくなります。`Beutl.Controls` のモーションのヘルパーはこの設定に従い、独自のアニメーションは `UiMotion.IsReduced` で設定を確認できます。[共通のコントロールを使う](#use-the-shared-controls)を参照してください。
 
 ## preview.16 からの移行 {/* #migrating-from-preview-16 */}
 
@@ -293,6 +304,55 @@ public static class TimingEdits
 }
 ```
 
+### 拡張機能の設定 {/* #extension-settings */}
+
+拡張機能は、ユーザーが変更できる設定を `ExtensionSettings` に持たせ、`Settings` から返します。各設定は `Property.CreateValue` で作った `IProperty<T>` として宣言し、コンストラクターで `ScanProperties<T>()` を呼び、値が変わったら `OnChanged()` を呼んでください。Beutl は `Load` を呼ぶ前に保存した値を復元し、拡張機能を **「設定」→「拡張機能」→「拡張機能の設定」** に並べます。ユーザーはそこで設定を編集します。`OnChanged()` が呼ばれるたびに、Beutl は設定を自身のホームフォルダーの `extensionsSettings.json` に、拡張機能の型の完全な名前で保存します。
+
+preview.18 以降、設定の同期で、これらの設定をユーザーのほかの環境（同じ Beutl アカウントでサインインしているほかのパソコン）に送れるようになりました。`Beutl.Configuration` の `[SyncScope]` を設定に付けるか、設定のクラスに付けて、そのクラスが宣言するすべての設定に適用します。設定自身の属性が、クラスの属性より優先されます。
+
+- `SettingSyncScope.Shared`: すべての環境で 1 つの値を使います。ある環境での変更はほかの環境にも届きます。
+- `SettingSyncScope.PerEnvironment`: 各環境がそれぞれの値を持ちます。スレッド数やハードウェアの選択のように、パソコンに依存する値に使います。
+- `SettingSyncScope.NotSynced`: 設定はそのパソコンから出ません。
+
+設定自身にもクラスにも属性がない設定は同期されないため、何も宣言しない拡張機能の設定は、これまでどおり各パソコンに留まります。設定が送られるのは、ユーザーが **「拡張機能の設定」** を同期している間（[設定の同期](../settings/settings-sync.md)を参照してください）で、拡張機能が読み込まれている間だけです。各値は設定ファイルに保存される形のまま送られるため、トークンのような秘密の値や、ファイルパスのように 1 台のパソコンでしか意味を持たない値は同期しないでください。設定の同期は、ほかの環境で変更された設定を、Beutl の実行中にも設定します。そのため、設定を `Load` で 1 度だけ読むのではなく、`ValueChanged` などで変更に追従してください。
+
+```csharp
+using Beutl;
+using Beutl.Configuration;
+using Beutl.Extensibility;
+
+namespace MyExtension;
+
+// Every setting that this class declares has one value for every environment.
+[SyncScope(SettingSyncScope.Shared)]
+public sealed partial class MySettings : ExtensionSettings
+{
+    public MySettings()
+    {
+        ScanProperties<MySettings>();
+        ShowHints.ValueChanged += (_, _) => OnChanged();
+        ThreadCount.ValueChanged += (_, _) => OnChanged();
+        ToolPath.ValueChanged += (_, _) => OnChanged();
+    }
+
+    public IProperty<bool> ShowHints { get; } = Property.CreateValue(true);
+
+    // Depends on the computer, so each environment keeps its own.
+    [SyncScope(SettingSyncScope.PerEnvironment)]
+    public IProperty<int> ThreadCount { get; } = Property.CreateValue(4);
+
+    // A path only means something on one computer.
+    [SyncScope(SettingSyncScope.NotSynced)]
+    public IProperty<string> ToolPath { get; } = Property.CreateValue("");
+}
+
+[Export]
+public sealed class SampleExtension : Extension
+{
+    public override MySettings Settings { get; } = new();
+}
+```
+
 ## エディタとの連携
 
 ### タイムラインに対応するライブラリ項目を登録する
@@ -393,11 +453,13 @@ public sealed class TapRecorder(IPreviewPlayer player)
 
 preview.12 で追加された `Beutl.Controls.AnimatedThumbnail` は、`IAnimatedThumbnailSource` を表示します。静止時は静止画を、`IsPlaying` が `true` の間は 1 枚のシートに並べたフレームをループで表示します。ソースには、画面に表示されている間だけ静止画を、再生中だけフレームを要求するため、長い一覧でも見えている分だけを読み込みます。
 
+preview.18 以降、**「設定」→「表示」→「モーションを減らす」** をオンにすると、Beutl の UI は時間をかけてスライドしたり、大きくなったり、周りのコントロールを押しのけたりしなくなります。コントロールはその場でフェードし、大きさや位置はすぐに変わります。`UiMotion.Reveal` や `SmoothHeight` など、`Beutl.Controls` のモーションのヘルパーはこの設定に従います。位置や大きさを自分でアニメーションさせるときは、動きを始めるときに `UiMotion.IsReduced(visual)` を確認し、`true` を返す間は最後の値をすぐに設定してください。これは、コントロールが置かれたウィンドウの設定を読みます。[拡張機能が開くウィンドウ](#windows-that-your-extension-opens)を参照してください。
+
 プロパティのコントロールを調整するときは、Beutl のテーマで余白とラベルの位置を確かめてください。ヘッドレス描画はレイアウトの確認に役立ちますが、公開前には Beutl 本体でも確認してください。
 
 ### 拡張機能が開くウィンドウ {/* #windows-that-your-extension-opens */}
 
-preview.14 以降、`Beutl.Controls` のコントロールは、継承される添付プロパティ `ControlConfiguration.Configuration` と `ControlFonts.Fonts` から、ユーザーの設定とホストのフォントを取得します。同じように、`ControlNotifications.Notifications` はホストの `INotificationService` をビューに伝えます。preview.15 以降は `ControlDecoders.Decoders` がホストの `DecoderRegistry` を伝え、動画と音声のプロパティのファイルピッカーは、これを読んで提示するファイルの種類を決めます。Beutl は自分のウィンドウ（フローティングにしたツールタブや `ToolWindowExtension` のウィンドウを含みます）にこれらを設定し、ツールタブ、フライアウト、ポップアップの中のコントロールはそれを継承します。拡張機能が自分で作って表示するウィンドウには設定されません。そのため、macOS のネイティブのコンテキストメニューとプロパティのドラッグ中のポインターのロックはユーザーの設定ではなく既定値に従い、フォントのピッカーはプロジェクトのフォントを含まない独自のフォントマネージャーを作り、`ControlNotifications.GetNotifications` と `ControlDecoders.GetDecoders` は `null` を返します。ウィンドウを開くコントロールから、これらをコピーしてください。
+preview.14 以降、`Beutl.Controls` のコントロールは、継承される添付プロパティ `ControlConfiguration.Configuration` と `ControlFonts.Fonts` から、ユーザーの設定とホストのフォントを取得します。同じように、`ControlNotifications.Notifications` はホストの `INotificationService` をビューに伝えます。preview.15 以降は `ControlDecoders.Decoders` がホストの `DecoderRegistry` を伝え、動画と音声のプロパティのファイルピッカーは、これを読んで提示するファイルの種類を決めます。Beutl は自分のウィンドウ（フローティングにしたツールタブや `ToolWindowExtension` のウィンドウを含みます）にこれらを設定し、ツールタブ、フライアウト、ポップアップの中のコントロールはそれを継承します。拡張機能が自分で作って表示するウィンドウには設定されません。そのため、macOS のネイティブのコンテキストメニュー、プロパティのドラッグ中のポインターのロック、preview.18 以降の **「モーションを減らす」** はユーザーの設定ではなく既定値に従い、フォントのピッカーはプロジェクトのフォントを含まない独自のフォントマネージャーを作り、`ControlNotifications.GetNotifications` と `ControlDecoders.GetDecoders` は `null` を返します。ウィンドウを開くコントロールから、これらをコピーしてください。
 
 ```csharp
 using Avalonia.Controls;
@@ -438,6 +500,7 @@ preview.11 以降の macOS では、**「設定」→「表示」→「ネイテ
 - [`Sdk.targets`](https://github.com/b-editor/beutl/blob/main/sdk/Beutl.Extensibility.Sdk/Sdk/Sdk.targets) and [`host-libraries.md`](https://github.com/b-editor/beutl/blob/main/docs/extension-authoring/host-libraries.md)
 - [`PluginLoadContext.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PluginLoadContext.cs)
 - [`Extension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/Extension.cs) and [`IExtensionContext.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/IExtensionContext.cs)
+- [`ExtensionSettings.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ExtensionSettings.cs), [`ExtensionSettingsStore.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/ExtensionSettingsStore.cs), [`SyncScopeAttribute.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/SyncScopeAttribute.cs) and [`SettingSyncScope.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/SettingSyncScope.cs)
 - [`INotificationService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/Services/INotificationService.cs) and [`GlobalConfiguration.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/GlobalConfiguration.cs)
 - [`JsonSerializationContext.Serialize.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/Serialization/JsonSerializationContext.Serialize.cs)
 - [`JsonSerializationContext.Deserialize.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/Serialization/JsonSerializationContext.Deserialize.cs)
@@ -455,6 +518,7 @@ preview.11 以降の macOS では、**「設定」→「表示」→「ネイテ
 - [`SearchablePickerViewModel.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/PropertyEditors/SearchablePickerViewModel.cs)
 - [`EmptyState.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/EmptyState.cs), [`StatusLabel.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/StatusLabel.cs) and [`SimpleColorPickerButton.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/PropertyEditors/SimpleColorPickerButton.cs)
 - [`AnimatedThumbnail.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/AnimatedThumbnail.cs) and [`IAnimatedThumbnailSource.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/IAnimatedThumbnailSource.cs)
+- [`UiMotion.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/UiMotion.cs)
 - [`ColorBalancePad.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/PropertyEditors/ColorBalancePad.cs)
 - [`NativeContextMenus.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/NativeContextMenu/NativeContextMenus.cs) and [`ContextMenuEntry.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/NativeContextMenu/ContextMenuEntry.cs)
 - [`ControlConfiguration.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/ControlConfiguration.cs), [`ControlFonts.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/ControlFonts.cs), [`ControlNotifications.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/ControlNotifications.cs), [`ControlDecoders.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/ControlDecoders.cs) and [`UiFonts.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/Styling/UiFonts.cs)

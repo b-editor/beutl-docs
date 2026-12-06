@@ -9,6 +9,7 @@ This table lists the versions of Beutl along with their corresponding dependenci
 
 | Beutl            | .NET | [Avalonia](https://github.com/AvaloniaUI/Avalonia) | FFmpeg |
 | ---------------- | ---- | -------------------------------------------------- | ------ |
+| 2.0.0-preview.18 | 11.0 | 12.2.1                                             | 8.x    |
 | 2.0.0-preview.17 | 11.0 | 12.2.0                                             | 8.x    |
 | 2.0.0-preview.16 | 11.0 | 12.2.0                                             | 8.x    |
 | 2.0.0-preview.15 | 11.0 | 12.1.6                                             | 8.x    |
@@ -43,11 +44,11 @@ This table lists the versions of Beutl along with their corresponding dependenci
 | 1.0.0-preview.2  | 7.0  | 11.0.4                                             | 6.0    |
 | 1.0.0-preview.1  | 7.0  | 11.0.4                                             | 6.0    |
 
-preview.9 to preview.17 use FFmpeg 8.x. The `FFmpeg.AutoGen.Bindings.DynamicallyLoaded` package is `8.1.0`; the installer selects FFmpeg 8.x shared libraries.
+preview.9 to preview.18 use FFmpeg 8.x. The `FFmpeg.AutoGen.Bindings.DynamicallyLoaded` package is `8.1.0`; the installer selects FFmpeg 8.x shared libraries.
 
 `FileFormat.Floor` defines the oldest Beutl version that can read files written by a given release:
 
-- **preview.17 (`2.0.0-preview.17`)**: Projects saved in preview.17 open only in preview.17 or later; preview.16 and earlier reject them. preview.17 moved frame rate, sample rate, and channel layout from the project to each scene, so older versions reading those values from the project would play every scene at 30 fps, 44.1 kHz, and stereo.
+- **preview.17–preview.18 (`2.0.0-preview.17`)**: Projects saved in preview.17 or later open only in preview.17 or later; preview.16 and earlier reject them. preview.17 moved frame rate, sample rate, and channel layout from the project to each scene, so older versions reading those values from the project would play every scene at 30 fps, 44.1 kHz, and stereo.
 - **preview.16 (`2.0.0-preview.15`)**: Projects saved in preview.16 open in preview.15 or later. Since preview.15, editing an expression on a single property in a joined row (such as the X axis of a translation) can save a `CombinedValueExpression`, which preview.14 and earlier drop when saving.
 - **preview.11–preview.15 (`2.0.0-preview.11`)**: Projects saved in preview.11 or later do not open in preview.10 or earlier. preview.11 introduced expressions that drive multiple properties sharing a row, which older versions drop when saving.
 

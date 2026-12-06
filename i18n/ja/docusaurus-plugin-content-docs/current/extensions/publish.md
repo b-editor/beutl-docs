@@ -55,7 +55,7 @@ YOUR_PROJECT
 
 ## ターゲットバージョンと自動更新 {/* #target-version-and-automatic-updates */}
 
-各リリースには、対応する Beutl のバージョンを示す **「ターゲットバージョン」** を設定します。`2.0.0-preview.17` のような最小バージョン（そのバージョン以降）または `[2.0.0-preview.17, 2.0.0-preview.18)` のような NuGet のバージョン範囲で指定でき、Beutl はこの範囲に含まれるバージョンに対してのみリリースを提示・インストールします。
+各リリースには、対応する Beutl のバージョンを示す **「ターゲットバージョン」** を設定します。`2.0.0-preview.18` のような最小バージョン（そのバージョン以降）または `[2.0.0-preview.18, 2.0.0-preview.19)` のような NuGet のバージョン範囲で指定でき、Beutl はこの範囲に含まれるバージョンに対してのみリリースを提示・インストールします。
 
 preview.14 以降、**「設定」→「拡張機能」→「更新のタイミング」** の既定値が **「常に自動更新」** となり、ストアからインストールした拡張機能は自動で更新されます。
 
@@ -67,11 +67,12 @@ preview.14 以降、**「設定」→「拡張機能」→「更新のタイミ�
 
 ## 素材とテンプレートのパッケージ
 
-配布する素材を `.nupkg` の最上位の `materials/` に、オブジェクトテンプレートを `templates/` に配置してください。
+配布する素材を `.nupkg` の最上位の `materials/` に、オブジェクトテンプレートを `templates/` に配置してください。Beutl はそれぞれを、パッケージ ID を名前にしたフォルダーにコピーします。preview.18 以降、**「ファイル」** タブとテンプレートのメニューはこのフォルダーをストアでのパッケージ名で表示し、テンプレートのメニューはテンプレートをフォルダーごとにまとめます。そのため、`templates/` の中でテンプレートをフォルダーに分けて整理できます。
 
 利用者向けの手順は[素材とテンプレート](../get-started/packages.md)を参照してください。
 
 ## ソース
 
 - [`PackageInstaller.Data.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Api/Services/PackageInstaller.Data.cs)
+- [`PackageDisplayNames.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackageDisplayNames.cs) and [`ObjectTemplateFolder.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/ObjectTemplateFolder.cs)
 - [`UpdateConfig.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/UpdateConfig.cs), [`CheckForPackageUpdatesTask.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/Services/StartupTasks/CheckForPackageUpdatesTask.cs) and [`PackageCompatibility.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackageCompatibility.cs)
