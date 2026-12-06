@@ -3,7 +3,18 @@ title: Pitfalls in Extension Development
 description: Behaviors of Beutl 2.x that are easy to miss when building, packaging and testing an extension, and how to work with them.
 ---
 
-This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.17; rebuild extensions against its SDK after migrating the APIs below.
+This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.18; rebuild extensions against its SDK after migrating the APIs below.
+
+## Migrating from preview.17 {/* #migrating-from-preview-17 */}
+
+Check these changes when you move an extension from preview.17. Most extensions only need a rebuild against the preview.18 SDK, with their test projects moved to Avalonia 12.2.1. No public API was removed apart from six resource strings.
+
+- **Test projects:** The target framework stays `net11.0`, and the file format floor stays at preview.17, so a project saved by preview.18 still opens in preview.17. Avalonia moves to 12.2.1, so a test project that pins Avalonia packages, such as `Avalonia.Headless`, to Beutl's version moves to 12.2.1; `Avalonia.Controls.DataGrid`, `Avalonia.Controls.WebView` and `Avalonia.Controls.ItemsRepeater` keep their versions, and a `BeutlHostPackageReference` follows on its own. `Beutl.Engine` now depends on Clipper2 2.0.0, which Beutl ships, so an extension that uses Clipper2 references it with a `BeutlHostPackageReference`. See the [version table](version-mapping.md).
+- **Resource strings:** `NodeGraphStrings.Scene_CircularReference` is gone, because a scene reference may now show the scene that holds it, or a scene that shows that one, and nothing reports a cycle. `SettingsStrings.AiAgents_RuntimeDetectedProviders`, `AiAgents_RuntimeCustomProviders`, `AiAgents_RuntimeExecutableOverride`, `AiAgents_RuntimeClaudePath` and `AiAgents_RuntimeCodexPath` are gone too. Provide your own strings. The **Output** tab is now the **Export** tab, so `Strings.Output` and `Strings.Encode` say "Export", and `Strings.Encoding` says "Exporting...".
+- **Custom effects at 1x:** `CustomFilterEffectContext.DeviceBufferSize` and `CreateTarget` round a fractional size up at density 1 too, as at every other density, where they used to truncate it. A target can therefore be one device pixel wider or taller than in preview.17, and bounds narrower than a pixel get one pixel. Take sizes from `DeviceBufferSize` or from the target instead of computing them yourself. See [processing the render target](implement-effect.md#processing-the-render-target).
+- **MCP tool results:** `McpToolResult.Json` writes its text block from the value, on one line and with non-ASCII text as it is, where it used to copy the value's raw JSON, in which `JsonSerializer` writes such text as `\uXXXX`. A value nested more than 1000 levels deep throws `InvalidOperationException`. See [MCP tools](editor-integration.md#mcp-tools).
+- **Extension settings:** Settings sync can now carry an extension's settings to the user's other environments, but only the settings that the extension marks with `[SyncScope]`. Without the attribute nothing changes. See [extension settings](#extension-settings).
+- **Reduce motion:** The new **Settings → View → Reduce motion** keeps Beutl's UI from sliding and resizing over time. The motion helpers of `Beutl.Controls` follow it, and `UiMotion.IsReduced` tells your own animations. See [use the shared controls](#use-the-shared-controls).
 
 ## Migrating from preview.16 {/* #migrating-from-preview-16 */}
 
@@ -293,6 +304,55 @@ public static class TimingEdits
 }
 ```
 
+### Extension settings {/* #extension-settings */}
+
+An extension keeps the settings that the user can change in an `ExtensionSettings`, which it returns from `Settings`. Declare each setting as an `IProperty<T>` made with `Property.CreateValue`, call `ScanProperties<T>()` in the constructor, and call `OnChanged()` when a value changes. Beutl restores the saved values before it calls `Load`, lists the extension under **Settings → Extensions → Extensions Settings**, where the user edits them, and saves them to `extensionsSettings.json` in its home folder, under the full name of the extension's type, each time `OnChanged()` is called.
+
+Since preview.18, settings sync can carry these settings to the user's other environments, the other computers where they sign in with their Beutl account. Mark a setting with `[SyncScope]` from `Beutl.Configuration`, or mark the settings class for every setting that it declares; a setting's own attribute wins over its class's.
+
+- `SettingSyncScope.Shared`: one value for every environment, so a change made in one reaches the others.
+- `SettingSyncScope.PerEnvironment`: each environment keeps its own value. Use it for a value that depends on the computer, such as a thread count or a hardware choice.
+- `SettingSyncScope.NotSynced`: the setting stays on the computer.
+
+A setting without the attribute, on itself or on its class, is not synced, so an extension that declares nothing keeps its settings to each computer as before. Settings travel only while the user syncs **Extension settings** (see [settings sync](../settings/settings-sync.md)), and only while the extension is loaded. Each value is sent as the settings file saves it, so do not sync a secret such as a token, or a value that only means something on one computer, such as a file path. Settings sync sets a synced setting whenever another environment changed it, also while Beutl runs, so follow the changes of your settings, for example with `ValueChanged`, instead of reading them once in `Load`.
+
+```csharp
+using Beutl;
+using Beutl.Configuration;
+using Beutl.Extensibility;
+
+namespace MyExtension;
+
+// Every setting that this class declares has one value for every environment.
+[SyncScope(SettingSyncScope.Shared)]
+public sealed partial class MySettings : ExtensionSettings
+{
+    public MySettings()
+    {
+        ScanProperties<MySettings>();
+        ShowHints.ValueChanged += (_, _) => OnChanged();
+        ThreadCount.ValueChanged += (_, _) => OnChanged();
+        ToolPath.ValueChanged += (_, _) => OnChanged();
+    }
+
+    public IProperty<bool> ShowHints { get; } = Property.CreateValue(true);
+
+    // Depends on the computer, so each environment keeps its own.
+    [SyncScope(SettingSyncScope.PerEnvironment)]
+    public IProperty<int> ThreadCount { get; } = Property.CreateValue(4);
+
+    // A path only means something on one computer.
+    [SyncScope(SettingSyncScope.NotSynced)]
+    public IProperty<string> ToolPath { get; } = Property.CreateValue("");
+}
+
+[Export]
+public sealed class SampleExtension : Extension
+{
+    public override MySettings Settings { get; } = new();
+}
+```
+
 ## Editor integration
 
 ### Register timeline-compatible library items
@@ -393,11 +453,13 @@ For a color that is not a property of an object, such as one of your settings, u
 
 `Beutl.Controls.AnimatedThumbnail`, new in preview.12, shows an `IAnimatedThumbnailSource`: its still at rest, and its frames, laid out in one sheet, in a loop while `IsPlaying` is `true`. It asks the source for the still only while it is on screen and for the frames only while it plays, so a long list loads only what is seen.
 
+Since preview.18, **Settings → View → Reduce motion** keeps Beutl's UI from sliding, growing and pushing its neighbors aside over time: controls fade in place, and sizes and positions change at once. The motion helpers of `Beutl.Controls`, such as `UiMotion.Reveal` and `SmoothHeight`, follow it. When you animate a position or a size yourself, ask `UiMotion.IsReduced(visual)` as the motion starts, and set the end value at once while it returns `true`. It reads the setting of the window that the control is in; see [windows that your extension opens](#windows-that-your-extension-opens).
+
 When adjusting a property's controls, check their spacing and label alignment under Beutl's theme. Headless rendering is useful for layout checks, but also check the result in Beutl before release.
 
 ### Windows that your extension opens {/* #windows-that-your-extension-opens */}
 
-Since preview.14, the controls of `Beutl.Controls` take the user's settings and the host's fonts from inherited attached properties, `ControlConfiguration.Configuration` and `ControlFonts.Fonts`, and `ControlNotifications.Notifications` carries the host's `INotificationService` to views the same way. Since preview.15, `ControlDecoders.Decoders` carries the host's `DecoderRegistry`, which the file pickers of video and sound properties read for the file types they offer. Beutl sets them on its windows, including floating tool tabs and the windows of a `ToolWindowExtension`, and a control in a tool tab, a flyout or a popup inherits them. A window that your extension creates and shows itself has none: native context menus on macOS and the pointer lock of property drags follow their defaults instead of the user's settings, a font picker makes a font manager of its own without the project's fonts, and `ControlNotifications.GetNotifications` and `ControlDecoders.GetDecoders` return `null`. Copy them from the control that opens the window:
+Since preview.14, the controls of `Beutl.Controls` take the user's settings and the host's fonts from inherited attached properties, `ControlConfiguration.Configuration` and `ControlFonts.Fonts`, and `ControlNotifications.Notifications` carries the host's `INotificationService` to views the same way. Since preview.15, `ControlDecoders.Decoders` carries the host's `DecoderRegistry`, which the file pickers of video and sound properties read for the file types they offer. Beutl sets them on its windows, including floating tool tabs and the windows of a `ToolWindowExtension`, and a control in a tool tab, a flyout or a popup inherits them. A window that your extension creates and shows itself has none: native context menus on macOS, the pointer lock of property drags and, since preview.18, **Reduce motion** follow their defaults instead of the user's settings, a font picker makes a font manager of its own without the project's fonts, and `ControlNotifications.GetNotifications` and `ControlDecoders.GetDecoders` return `null`. Copy them from the control that opens the window:
 
 ```csharp
 using Avalonia.Controls;
@@ -438,6 +500,7 @@ Since preview.11, on macOS a `ContextMenu`, or a `ContextFlyout` that is a `Menu
 - [`Sdk.targets`](https://github.com/b-editor/beutl/blob/main/sdk/Beutl.Extensibility.Sdk/Sdk/Sdk.targets) and [`host-libraries.md`](https://github.com/b-editor/beutl/blob/main/docs/extension-authoring/host-libraries.md)
 - [`PluginLoadContext.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PluginLoadContext.cs)
 - [`Extension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/Extension.cs) and [`IExtensionContext.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/IExtensionContext.cs)
+- [`ExtensionSettings.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ExtensionSettings.cs), [`ExtensionSettingsStore.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/ExtensionSettingsStore.cs), [`SyncScopeAttribute.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/SyncScopeAttribute.cs) and [`SettingSyncScope.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/SettingSyncScope.cs)
 - [`INotificationService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/Services/INotificationService.cs) and [`GlobalConfiguration.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/GlobalConfiguration.cs)
 - [`JsonSerializationContext.Serialize.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/Serialization/JsonSerializationContext.Serialize.cs)
 - [`JsonSerializationContext.Deserialize.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/Serialization/JsonSerializationContext.Deserialize.cs)
@@ -455,6 +518,7 @@ Since preview.11, on macOS a `ContextMenu`, or a `ContextFlyout` that is a `Menu
 - [`SearchablePickerViewModel.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/PropertyEditors/SearchablePickerViewModel.cs)
 - [`EmptyState.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/EmptyState.cs), [`StatusLabel.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/StatusLabel.cs) and [`SimpleColorPickerButton.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/PropertyEditors/SimpleColorPickerButton.cs)
 - [`AnimatedThumbnail.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/AnimatedThumbnail.cs) and [`IAnimatedThumbnailSource.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/IAnimatedThumbnailSource.cs)
+- [`UiMotion.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/UiMotion.cs)
 - [`ColorBalancePad.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/PropertyEditors/ColorBalancePad.cs)
 - [`NativeContextMenus.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/NativeContextMenu/NativeContextMenus.cs) and [`ContextMenuEntry.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/NativeContextMenu/ContextMenuEntry.cs)
 - [`ControlConfiguration.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/ControlConfiguration.cs), [`ControlFonts.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/ControlFonts.cs), [`ControlNotifications.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/ControlNotifications.cs), [`ControlDecoders.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/ControlDecoders.cs) and [`UiFonts.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/Styling/UiFonts.cs)

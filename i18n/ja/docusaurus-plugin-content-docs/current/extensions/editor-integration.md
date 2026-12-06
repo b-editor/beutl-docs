@@ -4,7 +4,7 @@ description: 公開された拡張契約を使って、コマンド、プロパ�
 sidebar_position: 7
 ---
 
-Beutl 2.0.0-preview.17 は、これらの契約を `Beutl.Extensibility` から公開しています。[preview.17 の SDK](create-csproj.md) を使い、拡張機能を再ビルドしてください。以前のプレビューでは、名前空間が同じままアセンブリ間を移動した契約型があります。
+Beutl 2.0.0-preview.18 は、これらの契約を `Beutl.Extensibility` から公開しています。[preview.18 の SDK](create-csproj.md) を使い、拡張機能を再ビルドしてください。以前のプレビューでは、名前空間が同じままアセンブリ間を移動した契約型があります。
 
 ## コマンド {/* #commands */}
 
@@ -165,7 +165,7 @@ public sealed class PercentEditorContext(IPropertyAdapter<float> property)
 
 `Tools` は毎回同じ定義を返し、UI の状態に依存させないでください。ホストはバックグラウンドスレッドから読むことがあります。衝突を避けるため、ツール名に拡張機能固有の接頭辞を付けてください。名前は 1～128 文字で、ASCII の英数字、`_`、`-`、`.` が使えます。引数のスキーマは `type` が `object` の JSON オブジェクトである必要があります。`instanceId` はホストが予約しています。
 
-`InvokeAsync` は UI スレッドで呼ばれます。重い処理は別のスレッドへ移し、キャンセルを確認してください。`await` の間にエディタが閉じることがあるため、完了後にはサービスを取得し直します。呼び出し側が対処できる失敗は `McpToolResult.Error(...)` で返してください。
+`InvokeAsync` は UI スレッドで呼ばれます。重い処理は別のスレッドへ移し、キャンセルを確認してください。`await` の間にエディタが閉じることがあるため、完了後にはサービスを取得し直します。呼び出し側が対処できる失敗は `McpToolResult.Error(...)` で返してください。`McpToolResult.Json(value)` は JSON の値をテキストとして返し、値がオブジェクトのときは構造化コンテンツとしても返します。preview.18 以降、このテキストは 1 行で書き出され、ASCII 以外の文字はそのまま残ります。
 
 ```csharp
 using Beutl.Editor.Services;

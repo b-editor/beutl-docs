@@ -54,7 +54,7 @@ Click **[Publish]**.
 
 ## Target version and automatic updates {/* #target-version-and-automatic-updates */}
 
-Each release specifies a **Target version** indicating which Beutl versions it supports: either a minimum version such as `2.0.0-preview.17` (meaning that version and later) or a NuGet version range such as `[2.0.0-preview.17, 2.0.0-preview.18)`. Beutl only offers or installs a release on Beutl versions matched by its target version.
+Each release specifies a **Target version** indicating which Beutl versions it supports: either a minimum version such as `2.0.0-preview.18` (meaning that version and later) or a NuGet version range such as `[2.0.0-preview.18, 2.0.0-preview.19)`. Beutl only offers or installs a release on Beutl versions matched by its target version.
 
 Since preview.14, Beutl automatically updates store-installed extensions by default (**Settings → Extensions → Update timing** defaults to **Always update automatically**):
 
@@ -66,11 +66,12 @@ Because published releases reach most users without manual approval, set a targe
 
 ## Material and template packages
 
-Place the materials you want to distribute in a top-level `materials/` directory in the `.nupkg`, and object templates in `templates/`.
+Place the materials you want to distribute in a top-level `materials/` directory in the `.nupkg`, and object templates in `templates/`. Beutl copies each into a folder named after the package ID. Since preview.18, the **Files** tab and the template menus show that folder by the package's name in the store, and the template menus group templates by folder, so you can arrange yours in folders inside `templates/`.
 
 See [Materials and Templates](../get-started/packages.md) for the user workflow.
 
 ## Source
 
 - [`PackageInstaller.Data.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Api/Services/PackageInstaller.Data.cs)
+- [`PackageDisplayNames.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackageDisplayNames.cs) and [`ObjectTemplateFolder.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/ObjectTemplateFolder.cs)
 - [`UpdateConfig.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/UpdateConfig.cs), [`CheckForPackageUpdatesTask.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/Services/StartupTasks/CheckForPackageUpdatesTask.cs) and [`PackageCompatibility.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackageCompatibility.cs)

@@ -4,7 +4,7 @@ description: Register commands, property editors, MCP tools and element sources,
 sidebar_position: 7
 ---
 
-Beutl 2.0.0-preview.17 exposes these contracts through `Beutl.Extensibility`. Use the [preview.17 SDK](create-csproj.md) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
+Beutl 2.0.0-preview.18 exposes these contracts through `Beutl.Extensibility`. Use the [preview.18 SDK](create-csproj.md) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
 
 ## Commands {/* #commands */}
 
@@ -165,7 +165,7 @@ Derive from `McpToolExtension` to contribute a tool to Beutl's live MCP endpoint
 
 Keep `Tools` stable and independent of UI state: the host can read it from a background thread. Prefix tool names to avoid collisions. A tool name accepts 1–128 ASCII letters, digits, `_`, `-` or `.`. An argument schema must be a JSON object whose `type` is `object`; `instanceId` is reserved by the host.
 
-`InvokeAsync` runs on the UI thread. Move expensive work away from it, observe cancellation, and resolve editor services again after an `await` because the editor may have closed. Return `McpToolResult.Error(...)` for a failure the caller can act on.
+`InvokeAsync` runs on the UI thread. Move expensive work away from it, observe cancellation, and resolve editor services again after an `await` because the editor may have closed. Return `McpToolResult.Error(...)` for a failure the caller can act on. `McpToolResult.Json(value)` returns a JSON value as text, and also as structured content when the value is an object; since preview.18, the text is written on one line, with non-ASCII text as it is.
 
 ```csharp
 using Beutl.Editor.Services;
