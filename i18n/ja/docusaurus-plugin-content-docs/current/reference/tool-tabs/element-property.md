@@ -102,7 +102,7 @@ sidebar_position: 4
 
 参照のプロパティには既存の対象を選ぶ欄があり、単位が定義されたプロパティには `%`・`°`・`×` がラベルに表示されます。詳しくは [参照先を選ぶ](../../get-started/edit-element.md#reference-targets) と、その次の節を参照してください。
 
-ファイルの入力欄には、対応する種類のローカルファイルをドラッグ&ドロップして指定することもできます。イージングのプロパティには種類の選択とカーブのプレビューがあり、スプラインイージングではカーブの制御点をドラッグして直接調整できます。カーブはキーボードでも操作できます。`Tab` で 2 つの制御点の間を移動してから次の項目へ進み、矢印キーで選択中の制御点を `0.01` ずつ、`Shift` を押しながらで `0.1` ずつ動かします。キーを 1 回押すごとに 1 回の取り消し単位になります。値の列が狭いときは、カーブが行の幅いっぱいに表示されます。
+ファイルの入力欄には、対応する種類のローカルファイルをドラッグ&ドロップして指定することもできます。イージングのプロパティには種類の選択とカーブのプレビューがあり、スプラインイージングではカーブの制御点をドラッグして直接調整できます。種類の選択では、組み込みのイージングが **円弧 · イーズインアウト** のように系統と種類で表示されます。カーブはキーボードでも操作できます。`Tab` で 2 つの制御点の間を移動してから次の項目へ進み、矢印キーで選択中の制御点を `0.01` ずつ、`Shift` を押しながらで `0.1` ずつ動かします。キーを 1 回押すごとに 1 回の取り消し単位になります。値の列が狭いときは、カーブが行の幅いっぱいに表示されます。
 
 [テキスト](../library/drawables/shapes/text.md)の **テキスト** のように複数行を入力する欄では、長い行が欄の幅で折り返されます。コードの欄は折り返さず、書いたとおりの行を保ち、横にスクロールします。対象は [GLSLスクリプト](../library/filter-effects/script/glsl-script.md)、[SKSLスクリプト](../library/filter-effects/script/sksl-script.md)、[C#スクリプト](../library/filter-effects/script/csharp-script.md) エフェクトのスクリプト、シェーダーのパスノードの **コード**、**C# 式** ノードのスクリプトです。コードの欄は等幅フォントで表示され、このタブでもノード上でも、`Tab` で次の欄へ移る代わりにタブ文字を入力します。`Shift + Tab` では、これまでどおり前の欄へ戻ります。**C# 式** ノードのスクリプトは複数行になり、`Enter` で改行します。
 
@@ -185,6 +185,7 @@ sidebar_position: 4
 - [`StorageFileEditor.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Controls/PropertyEditors/StorageFileEditor.cs)
 - [`EasingEditor.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Controls/PropertyEditors/EasingEditor.cs)
 - [`EasingCurveEditor.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Controls/PropertyEditors/EasingCurveEditor.cs)
+- [`GraphicsStrings.ja.resx`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Language/GraphicsStrings.ja.resx)（イージングの名前）
 - [`ComponentEditors.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/PropertyEditors/Views/ComponentEditors.cs)
 - [`SoundPannerEditor.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/SoundPannerProperties/Views/SoundPannerEditor.axaml)
 - [`ChannelMapEditor.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/ChannelMapProperties/Views/ChannelMapEditor.axaml)

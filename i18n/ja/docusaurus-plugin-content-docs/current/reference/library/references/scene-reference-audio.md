@@ -16,7 +16,7 @@ sidebar_position: 2
 
 ### 参照するシーン (ReferencedScene)
 
-音声を取り込む参照先のシーン。[参照先の選択](../../../get-started/edit-element.md#reference-targets)から、プロジェクト内の既存のシーンを指定します。循環参照になるシーンは候補に表示されません。
+音声を取り込む参照先のシーン。[参照先の選択](../../../get-started/edit-element.md#reference-targets)から、この参照を含むシーン自身も含めて、プロジェクト内の任意のシーンを指定できます。自分自身を再生するシーンは自分のコピーを 1 つだけ再生し、そのコピーの中の参照は無音になります。互いを再生し合うシーンも同じように終わります。
 
 - **型:** `Scene?`
 - **既定値:** なし (`null`)
@@ -35,3 +35,4 @@ sidebar_position: 2
 [`src/Beutl.ProjectSystem/ProjectSystem/SceneSound.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneSound.cs)
 
 - [`ReferencePropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/ViewModels/ReferencePropertyEditorViewModel.cs)
+- [`SceneSound.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.ProjectSystem/ProjectSystem/SceneSound.cs) / [`SceneEvaluationGuard.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.ProjectSystem/ProjectSystem/SceneEvaluationGuard.cs)（自分自身を再生するシーン）

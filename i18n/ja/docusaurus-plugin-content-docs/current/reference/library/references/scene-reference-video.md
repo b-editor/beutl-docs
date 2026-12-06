@@ -16,7 +16,7 @@ sidebar_position: 1
 
 ### 参照するシーン (ReferencedScene)
 
-出力を取り込む参照先のシーン。[参照先の選択](../../../get-started/edit-element.md#reference-targets)から、プロジェクト内の既存のシーンを指定します。循環参照になるシーンは候補に表示されません。
+出力を取り込む参照先のシーン。[参照先の選択](../../../get-started/edit-element.md#reference-targets)から、この参照を含むシーン自身も含めて、プロジェクト内の任意のシーンを指定できます。自分自身を表示するシーンは自分のコピーを 1 つだけ描画し、そのコピーの中の参照は何も描画しません。互いを表示し合うシーンも同じように終わるため、参照のつながりの中で各シーンが表示されるのは 2 回までです。
 
 - **型:** `Scene?`
 - **既定値:** なし (`null`)
@@ -43,3 +43,4 @@ sidebar_position: 1
 [`src/Beutl.ProjectSystem/ProjectSystem/SceneDrawable.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.ProjectSystem/ProjectSystem/SceneDrawable.cs)
 
 - [`ReferencePropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/ViewModels/ReferencePropertyEditorViewModel.cs)
+- [`SceneDrawable.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.ProjectSystem/ProjectSystem/SceneDrawable.cs) / [`SceneEvaluationGuard.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.ProjectSystem/ProjectSystem/SceneEvaluationGuard.cs)（自分自身を表示するシーン）

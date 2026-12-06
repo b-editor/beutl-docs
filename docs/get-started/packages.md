@@ -21,7 +21,7 @@ To search by name, use the search box in the top-right corner of the window. Pre
 
 ## Use the installed files
 
-Open the [Files](../reference/tool-tabs/file-browser.md) tab and select the pinned **Materials** or **Templates** folder. Installed materials and object templates are grouped by package name.
+Open the [Files](../reference/tool-tabs/file-browser.md) tab and select the pinned **Materials** or **Templates** folder. Installed materials and object templates are grouped by package: each package has a folder of its own, which the Files tab shows by the name the store gives the package, in the app's language. On disk the folder keeps the package ID, which the tab also shows until Beutl has learned the package's name from the store. The template menus, such as the timeline's [Add from Template](../reference/tool-tabs/timeline.md#saving-clips-as-a-template), group templates by these folders too.
 
 Drag any supported media file or object template directly onto the timeline. Object templates can display preview thumbnails in the file browser.
 
@@ -55,6 +55,7 @@ If incompatible store packages have a newer compatible release available, Beutl 
 
 - [`PackageKind.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Api/Services/PackageKind.cs)
 - [`PackageInstaller.Data.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Api/Services/PackageInstaller.Data.cs)
+- [`PackageDisplayNames.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Api/Services/PackageDisplayNames.cs) (package names)
 - [`PackageDetailsPageViewModel.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl/ViewModels/ExtensionsPages/DiscoverPages/PackageDetailsPageViewModel.cs)
 - [`DiscoverPage.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl/Pages/ExtensionsPages/DiscoverPage.axaml)
 - [`PackageDetailsPage.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl/Pages/ExtensionsPages/DiscoverPages/PackageDetailsPage.axaml)

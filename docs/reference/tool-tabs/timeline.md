@@ -43,7 +43,9 @@ You can drag the splitters between the columns to change their widths.
 ### Selection
 
 - Click an element to select it; `Ctrl` (or `Cmd` on macOS) + click to add to or remove from the selection.
-- `Ctrl` (`Cmd`) + drag on an empty area to select with a rectangular marquee.
+- Clicking one of several selected elements selects it alone when you release the button, while dragging it moves the whole selection. A press becomes a drag only after the pointer moves 3 pixels, so a click does not nudge an element.
+- `Shift` + click selects every element in the span from the element you last clicked to the one you click, on the layers between them. `Ctrl + Shift` + click (`Cmd + Shift` on macOS) adds that span to the selection.
+- `Ctrl` (`Cmd`) + drag on an empty area to select with a rectangular marquee. `Shift` + drag adds the elements in the marquee to the current selection.
 - `Ctrl + A` (`Cmd + A`) selects every element, and `Ctrl + Shift + A` (`Cmd + Shift + A`) clears the selection.
 
 When **Move the playhead with a click on the timeline** is turned off in the [Editor settings](../../settings/editor.md#move-the-playhead-with-a-click-on-the-timeline), a click on the timeline leaves the playhead where it is, and a plain drag on an empty area selects elements. The playhead then moves from the ruler, or by dragging its line, where the cursor shows that it can be taken.
@@ -173,6 +175,8 @@ An element with a matte shows its source on the timeline: **↑** for the layer 
 
 Add it with **Add from Template**, from the Library, or by dropping the template file. Beutl recreates every element with new IDs and keeps their relative start times, layers, names, lengths, and groups as one undo step. If the requested place is taken, the elements go to the nearest free place together; a locked requested layer refuses the template. Elements that overlap on one layer stay overlapped. A matte that names its source layer moves with the set, so it keeps the same source.
 
+**Add from Template** groups the templates into submenus by the folder they are in under the `templates` folder, such as the folder a [package](../../get-started/packages.md) installed, which shows the package's name. Templates saved directly in `templates` follow the submenus, and when every template is in one folder the menu stays flat. The **Apply Template** and **Add from Template** menus of the property editors group templates the same way. The command palette lists every template in one list, with its folder beside it.
+
 ## Editing modes
 
 Choose a tool mode with its button above the layer headers, from the **Editing Mode** submenu in the empty-area right-click menu, or with one of the keyboard shortcuts above. Only one tool mode can be active at a time. While a mode is active, its button is lit and the timeline shows a border in the same color; click the button again, or press `V` or `Esc`, to return to the normal selection tool. Point at a button to see its name, its current key, and what it does.
@@ -295,6 +299,7 @@ An element marks the time of each of its keyframes with a small diamond along it
   - **× (close)** button
   - **Open** button: open the same animation in the Graph Editor tab
   - Property name text box (read-only)
+  - When the layer header column is narrow, the header drops these in steps: the indent below 160 pixels, **Open** below 146, **×** below 116, and the name below 80. The reorder handle stays, and right-clicking it offers the hidden actions, **Close** and **Open in Tab**.
 - **Timeline side**
   - A border showing the element's frame
   - A **graph of the value** over the element, drawn between the lowest and the highest value its keyframes and easings reach. The value holds before the first keyframe and after the last. A value with several parts, such as a point, a size, a vector, or a color, draws a line for each part, colored as in the Graph Editor. A value the Graph Editor cannot plot shows the **easing curve** between adjacent keyframes instead (drawn upward or downward depending on whether the next value is higher, lower, or the same).
@@ -402,6 +407,8 @@ Depending on the **Settings > Editor > Timeline auto-scroll during playback** se
 - [`TemplateSaving.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/Helpers/TemplateSaving.cs) / [`ElementSet.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.ProjectSystem/ProjectSystem/ElementSet.cs)
 - [`NativeHapticFeedback.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Controls/Helpers/NativeHapticFeedback.cs)
 - [`FileDropLayout.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/TimelineTab/FileDropLayout.cs) / [`CaptionFileDrop.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/TimelineTab/CaptionFileDrop.cs) (dropped files and subtitle files)
+- [`ElementView.SelectBehavior.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/TimelineTab/Views/ElementView.SelectBehavior.cs) / [`TimelineTabViewModel.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/TimelineTab/ViewModels/TimelineTabViewModel.cs) / [`TimelineTabView.PointerInput.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/TimelineTab/Views/TimelineTabView.PointerInput.cs) (selection)
+- [`TemplateMenu.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/Helpers/TemplateMenu.cs) (template submenus) / [`InlineAnimationLayerHeader.axaml.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/TimelineTab/Views/InlineAnimationLayerHeader.axaml.cs) (narrow inline headers)
 - [`ElementCaptionTemplateAdapter.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor/Services/Captions/ElementCaptionTemplateAdapter.cs) (element templates as subtitle templates)
 - [`TimelineSelectionMenu.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/TimelineTab/Views/TimelineSelectionMenu.cs) / [`TimelineTabViewModel.Selection.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/TimelineTab/ViewModels/TimelineTabViewModel.Selection.cs) (Select Multiple)
 - [`GotoTimecodeParser.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.ProjectSystem/GotoTimecodeParser.cs) / [`TimeDisplayFormatter.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.ProjectSystem/TimeDisplayFormatter.cs) / [`TimelineScale.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/Views/TimelineScale.cs) (times and the scale)

@@ -16,7 +16,7 @@ Library → Scene Reference (Audio)
 
 ### Referenced Scene (ReferencedScene)
 
-The scene whose rendered audio is mixed in. Use the [reference target picker](../../../get-started/edit-element.md#reference-targets) to select an existing scene in the project. Scenes that would create a reference cycle are excluded.
+The scene whose rendered audio is mixed in. Use the [reference target picker](../../../get-started/edit-element.md#reference-targets) to select any scene in the project, including the scene this reference is in. A scene that plays itself plays one copy of itself, and the reference inside that copy is silent. Scenes that play each other end the same way.
 
 - **Type:** `Scene?`
 - **Default:** `null`
@@ -35,3 +35,4 @@ Pair with `SceneDrawable` when you want both video and audio of the referenced s
 [`src/Beutl.ProjectSystem/ProjectSystem/SceneSound.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneSound.cs)
 
 - [`ReferencePropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/ViewModels/ReferencePropertyEditorViewModel.cs)
+- [`SceneSound.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.ProjectSystem/ProjectSystem/SceneSound.cs) / [`SceneEvaluationGuard.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.ProjectSystem/ProjectSystem/SceneEvaluationGuard.cs) (a scene that plays itself)

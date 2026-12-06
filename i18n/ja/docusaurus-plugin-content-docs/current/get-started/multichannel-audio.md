@@ -65,7 +65,7 @@ sidebar_position: 11
 
 ## 書き出す
 
-[出力](../reference/tool-tabs/output.md#audio-channels)タブの **チャンネル数** で書き出し配置（モノラル、ステレオ、5.1ch サラウンド、7.1ch サラウンド）を指定します。新規設定はシーンの配置を引き継ぎ、別の配置を選ぶと再生時と同じ方法でダウンミックスされます（5.1ch シーンをステレオで書き出すことも可能です）。
+[書き出し](../reference/tool-tabs/output.md#audio-channels)タブの **チャンネル数** で書き出し配置（モノラル、ステレオ、5.1ch サラウンド、7.1ch サラウンド）を指定します。新規設定はシーンの配置を引き継ぎ、別の配置を選ぶと再生時と同じ方法でダウンミックスされます（5.1ch シーンをステレオで書き出すことも可能です）。
 
 一部のエンコーダーやコンテナではチャンネル数に制限があります。
 
@@ -81,7 +81,7 @@ sidebar_position: 11
 
 - [プロジェクトを作成する](./create-project.md)
 - [シーン設定](../reference/tool-tabs/scene-settings.md)
-- [出力](../reference/tool-tabs/output.md)
+- [書き出し](../reference/tool-tabs/output.md)
 - [オーディオビジュアライザー](../reference/tool-tabs/audio-visualizer.md)
 - [共通プロパティ](../reference/library/common-properties.md#サウンド-sound)
 

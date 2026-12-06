@@ -26,6 +26,17 @@ Reinstall the integration after updating Beutl. This replaces the split setup wi
 
 :::
 
+## Providers for the Agent tab {/* #providers */}
+
+The Agent tab runs a coding agent CLI installed on your computer, and the CLI keeps its own sign-in. **Providers** in **Settings → AI Agents** lists the ones it can use:
+
+- **Claude Code** and **Codex** are found where they are installed. Each row shows the version and path of the CLI it found, and whether it is **Installed**. A Claude Code older than Beutl supports shows **Update required**.
+- Gemini CLI, Antigravity, GitHub Copilot CLI, Cursor, OpenCode, Qwen Code, Cline, Kimi Code CLI, and Mistral Vibe are presets: press **Add** on a row to use it.
+- **Add provider** lists the presets whose CLI was not found, each with the command that installs it and a **Copy install command** button. **Add by command** below them adds any other agent that speaks the Agent Client Protocol (ACP), by its **ID**, **Display name**, **Command**, and **Arguments**.
+- The **⋯** menu of Claude Code and Codex offers **Choose executable…**, and **Use the detected executable** once you have chosen one. The menu of an added provider offers **Remove**. **Re-check** looks for the CLIs again.
+
+Each provider shows its own mark here and in the Agent tab. The tab's model picker also lists, dimmed, presets whose CLI is installed but not added; choosing one, or **Set up providers**, opens this page. The tab remembers the models each provider reported last, so their names and reasoning levels show as soon as it opens, and asks the provider again when you open the model picker.
+
 ## Editing a running editor
 
 1. Call `list_instances` and identify the desired editor by its process ID, project, and active scene.
@@ -67,15 +78,31 @@ Call `get_started` first. The tool returns a compact usage guide.
 | Group | Tools |
 |-------|-------|
 | Live discovery | `list_instances`, `list_scenes` |
-| Session | `open_project`, `create_project`, `add_scene`, `save_project`, `read_operation_status` |
-| Query / schema | `get_started`, `get_schema`, `read_document_summary`, `read_document`, `list_examples`, `get_examples`, `list_fonts`, `list_effects`, `list_effect_recipes`, `get_effect_recipe`, `list_compositions`, `get_composition`, `render_composition_patch`, `validate_shader`, `measure_object_bounds` |
+| Session | `open_project`, `create_project`, `add_scene`, `remove_scene`, `save_project`, `read_operation_status` |
+| Query / schema | `get_started`, `get_schema`, `read_document_summary`, `read_document`, `list_examples`, `get_examples`, `list_fonts`, `list_effects`, `list_effect_recipes`, `get_effect_recipe`, `list_compositions`, `get_composition`, `render_composition_patch`, `validate_shader`, `measure_object_bounds`, `read_scene3d` |
 | Edit | `apply_edit`, `duplicate_object`, `plan_composition`, `apply_composition` |
+| Timeline edits | `split_elements`, `slip_elements`, `ripple_delete`, `ripple_trim`, `roll_elements`, `slide_elements`, `close_gap`, `find_gaps`, `close_all_gaps`, `duplicate_elements`, `split_on_silence` |
+| Markers | `list_markers`, `add_marker`, `edit_marker`, `remove_marker` |
+| Templates | `list_templates`, `save_object_template`, `apply_object_template`, `list_element_templates`, `save_element_template`, `add_element_from_template` |
 | Node graphs | `get_node_graph_guide`, `list_node_types`, `read_node_graph`, `edit_node_graph` |
 | History | `undo`, `redo`, `read_history` |
-| Render / inspection | `render_still`, `render_storyboard`, `measure_frame_differences`, `analyze_audio_rhythm`, `export_video`, `read_render_job`, `cancel_render_job` |
+| Render / inspection | `render_still`, `render_storyboard`, `measure_frame_differences`, `analyze_audio_rhythm`, `measure_audio_loudness`, `export_video`, `read_render_job`, `cancel_render_job` |
+| Media and assets | `scan_missing_media`, `relink_missing_media`, `inspect_project_assets`, `organize_project_assets` |
+| Subtitles | `import_subtitles`, `list_subtitles`, `export_subtitles` |
+| Version control | `read_version_control_status`, `read_version_control_history`, `commit_project` |
+| Proxies (running editor) | `generate_proxies`, `read_proxy_status`, `remove_proxies` |
 | AI generation (running editor) | `list_ai_models`, `generate_image`, `edit_image`, `generate_video`, `edit_video`, `transcribe_audio`, `list_ai_jobs`, `read_ai_job`, `cancel_ai_job` |
+| Browser tab (running editor) | `list_browser_tabs`, `open_browser_tab`, `close_browser_tab`, `browser_navigate`, `browser_read_page`, `browser_find`, `browser_click`, `browser_hover`, `browser_type`, `browser_press_key`, `browser_scroll`, `browser_fill_form`, `browser_wait_for`, `browser_handle_dialog`, `browser_console_messages`, `browser_evaluate`, `browser_screenshot`, `browser_network_requests`, `browser_download`, `browser_upload_file` |
+| Extensions (running editor) | `search_extensions`, `list_store_extensions`, `install_extension`, `list_installed_extensions` |
+| Feedback | `send_feedback` |
 
 AI generation uses the account signed in to the running Beutl app and its AI credits, and each call is a paid request. Generated media is saved next to the target scene and can be placed with `apply_edit`. After a timeout, poll the existing job with `read_ai_job` or locate it with `list_ai_jobs` instead of repeating the generation request. Loaded extensions can also contribute tools.
+
+The marker tools read and leave notes on the scene's timeline, at a point of the preview frame, on an element, or on a property of an object inside an element. `measure_audio_loudness` measures the loudness (BS.1770), loudness range, sample and true peaks, clipping, and silence of the scene's mix or of a media file, and reports numbers only, with no pass or fail. `export_video` reports the integrated loudness and true peak of the file it wrote. `read_scene3d` describes the 3D scenes in the scene, with their cameras, lights, objects, materials, and bounds, without a GPU.
+
+An export that an agent starts with `export_video` in a running editor appears with your own exports in the title bar and can be stopped there, as described in [Export](../reference/tool-tabs/output.md#title-bar).
+
+`send_feedback` lets an agent report a defect, a missing capability, or confusing behavior in Beutl to its developers, on its own judgment. The report carries the title and message the agent writes, the Beutl version and OS, an ID of the Beutl session when there is one, and, when given, a tool name and an error code. The tool tells the agent to leave project content, file paths, media names, prompts, and account details out of what it writes, but the text is sent as written. The agent goes on with its work whether or not the report is sent.
 
 `apply_edit` accepts either a complete `desired` document or a partial `patch` (not both). For targeted edits, send a JSON Merge Patch in `patch` along with the `schemaVersion` returned by `get_schema`. A full `desired` document replaces the whole state, so omitting child arrays can delete existing content.
 
@@ -85,6 +112,10 @@ The node graph tools create and edit [node graphs](../reference/tool-tabs/node-g
 - `read_node_graph` reads a graph's nodes, values, keyframes, connections, and diagnostics (such as shader compiler messages), or lists all graphs in the scene when no graph is specified.
 - `edit_node_graph` applies `add`, `update`, `remove`, `connect`, and `disconnect` operations in order as a single undo step (`validateOnly` checks them without applying). If an edit fails to apply or introduces a new error (such as GLSL that fails to compile), nothing is applied and the scene and its history remain unchanged.
 - `render_still`, `render_storyboard`, and `export_video` report any node failures during frame rendering in their warnings. Storyboards and video exports report each failure once, regardless of how many shots or frames it affects.
+
+### The browser tab {/* #browser-tab */}
+
+The browser tools open, read, and act on the [Browser](../reference/tool-tabs/web-browser.md) tabs of a running editor, so an agent can find media on the web and save it with `browser_download` into the project's `resources/downloads` folder. The tab shares your sign-ins, so it asks you the first time an agent uses it, and again before it gives a page files from outside the project's `resources` folder. See [Agents in the browser](../reference/tool-tabs/web-browser.md#agents).
 
 ## Edit and inspect
 
@@ -107,4 +138,6 @@ The node graph tools create and edit [node graphs](../reference/tool-tabs/node-g
 - [`AgentEditFollower.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl/AgentHost/AgentEditFollower.cs)
 - [`NodeGraphTools.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.AgentToolkit/Tools/NodeGraphTools.cs) / [`StillRenderer.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.AgentToolkit/Rendering/StillRenderer.cs)
 - [`BundledFontRegistration.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.AgentToolkit/Rendering/BundledFontRegistration.cs)
+- [`AgentProviders.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Agents/AgentProviders.cs) / [`AiAgentSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Pages/SettingsPages/AiAgentSettingsPage.axaml) (providers)
+- [`mcp-tool-coverage.md`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/docs/agents/mcp-tool-coverage.md) (every built-in tool) / [`BrowserTools.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.AgentToolkit/Browser/BrowserTools.cs) / [`FeedbackTools.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.AgentToolkit/Tools/FeedbackTools.cs)
 - [`RenderTools.Storyboard.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.AgentToolkit/Tools/RenderTools.Storyboard.cs) / [`VideoExporter.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.AgentToolkit/Rendering/VideoExporter.cs) (node failures in storyboards and exports)

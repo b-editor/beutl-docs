@@ -26,6 +26,17 @@ Beutl の更新後に連携を再インストールしてください。従来�
 
 :::
 
+## エージェントタブのプロバイダー {/* #providers */}
+
+エージェントタブは、パソコンにインストールされているコーディングエージェントの CLI を実行し、CLI 自身のサインインをそのまま使います。**設定 → AI エージェント** の **プロバイダー** に、使える CLI が並びます。
+
+- **Claude Code** と **Codex** は、インストールされている場所から検出されます。各行には見つかった CLI のバージョンとパス、**インストール済み** かどうかが表示されます。Beutl が対応するより古い Claude Code では **更新が必要** と表示されます。
+- Gemini CLI、Antigravity、GitHub Copilot CLI、Cursor、OpenCode、Qwen Code、Cline、Kimi Code CLI、Mistral Vibe はプリセットとして用意されています。行の **追加** を押すと使えるようになります。
+- **プロバイダーを追加** には、CLI が見つからなかったプリセットが、インストール用のコマンドと **インストールコマンドをコピー** ボタンとともに並びます。その下の **コマンドを指定して追加** では、Agent Client Protocol（ACP）に対応したほかのエージェントを **ID**、**表示名**、**コマンド**、**引数** を指定して追加できます。
+- Claude Code と Codex の **⋯** メニューには **実行ファイルを選択…** があり、実行ファイルを選んだあとは **自動検出に戻す** も表示されます。追加したプロバイダーのメニューには **削除** があります。**再検出** で CLI を探し直します。
+
+各プロバイダーは、ここでもエージェントタブでも、それぞれのマークで表示されます。エージェントタブのモデルピッカーには、CLI がインストールされていてもまだ追加していないプリセットも薄く表示され、それを選ぶか **プロバイダーをセットアップ** を押すとこのページが開きます。タブは各プロバイダーが最後に返したモデルを記憶しているため、開いた直後からモデル名と推論レベルが表示され、モデルピッカーを開いたときにプロバイダーに問い合わせ直します。
+
 ## 起動中のエディターを編集する
 
 1. `list_instances` を呼び出し、プロセス ID、プロジェクト、アクティブなシーンから対象のエディターを確認します。
@@ -67,15 +78,31 @@ Beutl の更新後に連携を再インストールしてください。従来�
 | グループ | ツール |
 |---------|-------|
 | Live 対象の検出 | `list_instances`, `list_scenes` |
-| セッション | `open_project`, `create_project`, `add_scene`, `save_project`, `read_operation_status` |
-| クエリ / スキーマ | `get_started`, `get_schema`, `read_document_summary`, `read_document`, `list_examples`, `get_examples`, `list_fonts`, `list_effects`, `list_effect_recipes`, `get_effect_recipe`, `list_compositions`, `get_composition`, `render_composition_patch`, `validate_shader`, `measure_object_bounds` |
+| セッション | `open_project`, `create_project`, `add_scene`, `remove_scene`, `save_project`, `read_operation_status` |
+| クエリ / スキーマ | `get_started`, `get_schema`, `read_document_summary`, `read_document`, `list_examples`, `get_examples`, `list_fonts`, `list_effects`, `list_effect_recipes`, `get_effect_recipe`, `list_compositions`, `get_composition`, `render_composition_patch`, `validate_shader`, `measure_object_bounds`, `read_scene3d` |
 | 編集 | `apply_edit`, `duplicate_object`, `plan_composition`, `apply_composition` |
+| タイムラインの編集 | `split_elements`, `slip_elements`, `ripple_delete`, `ripple_trim`, `roll_elements`, `slide_elements`, `close_gap`, `find_gaps`, `close_all_gaps`, `duplicate_elements`, `split_on_silence` |
+| マーカー | `list_markers`, `add_marker`, `edit_marker`, `remove_marker` |
+| テンプレート | `list_templates`, `save_object_template`, `apply_object_template`, `list_element_templates`, `save_element_template`, `add_element_from_template` |
 | ノードグラフ | `get_node_graph_guide`, `list_node_types`, `read_node_graph`, `edit_node_graph` |
 | 履歴 | `undo`, `redo`, `read_history` |
-| レンダー / 確認 | `render_still`, `render_storyboard`, `measure_frame_differences`, `analyze_audio_rhythm`, `export_video`, `read_render_job`, `cancel_render_job` |
+| レンダー / 確認 | `render_still`, `render_storyboard`, `measure_frame_differences`, `analyze_audio_rhythm`, `measure_audio_loudness`, `export_video`, `read_render_job`, `cancel_render_job` |
+| メディアとアセット | `scan_missing_media`, `relink_missing_media`, `inspect_project_assets`, `organize_project_assets` |
+| 字幕 | `import_subtitles`, `list_subtitles`, `export_subtitles` |
+| バージョン管理 | `read_version_control_status`, `read_version_control_history`, `commit_project` |
+| プロキシ（起動中のエディター） | `generate_proxies`, `read_proxy_status`, `remove_proxies` |
 | AI生成（起動中のエディター） | `list_ai_models`, `generate_image`, `edit_image`, `generate_video`, `edit_video`, `transcribe_audio`, `list_ai_jobs`, `read_ai_job`, `cancel_ai_job` |
+| ブラウザタブ（起動中のエディター） | `list_browser_tabs`, `open_browser_tab`, `close_browser_tab`, `browser_navigate`, `browser_read_page`, `browser_find`, `browser_click`, `browser_hover`, `browser_type`, `browser_press_key`, `browser_scroll`, `browser_fill_form`, `browser_wait_for`, `browser_handle_dialog`, `browser_console_messages`, `browser_evaluate`, `browser_screenshot`, `browser_network_requests`, `browser_download`, `browser_upload_file` |
+| 拡張機能（起動中のエディター） | `search_extensions`, `list_store_extensions`, `install_extension`, `list_installed_extensions` |
+| フィードバック | `send_feedback` |
 
 AI生成は、起動中の Beutl にサインインしているアカウントとその AI クレジットを使用します。生成の呼び出しごとに課金対象のリクエストが発生します。生成メディアは対象シーンの隣に保存され、`apply_edit` で配置できます。タイムアウトした場合は生成を繰り返さず、`read_ai_job` で既存ジョブを確認するか `list_ai_jobs` で探してください。読み込んだ拡張機能が独自のツールを追加することもあります。
+
+マーカーのツールでは、シーンのタイムライン、プレビューのフレーム上の位置、要素、要素内のオブジェクトのプロパティにメモを残し、読み取れます。`measure_audio_loudness` は、シーンのミックスまたはメディアファイルのラウドネス（BS.1770）、ラウドネスレンジ、サンプルピークとトゥルーピーク、クリッピング、無音区間を測定し、合否の判定はせず数値だけを返します。`export_video` は、書き出したファイルの統合ラウドネスとトゥルーピークを返します。`read_scene3d` は、シーン内の 3D シーンのカメラ・ライト・オブジェクト・マテリアル・バウンディングボックスを、GPU を使わずに返します。
+
+起動中のエディターでエージェントが `export_video` で始めた書き出しは、自分の書き出しと一緒にタイトルバーに表示され、そこから停止できます。[書き出し](../reference/tool-tabs/output.md#title-bar)を参照してください。
+
+`send_feedback` を使うと、エージェントが自分の判断で、Beutl の不具合、足りない機能、分かりにくい動作を開発者に報告できます。報告には、エージェントが書いたタイトルと本文、Beutl のバージョンと OS、Beutl のセッションの ID（ある場合）、指定された場合はツール名とエラーコードが含まれます。ツールはエージェントに、プロジェクトの内容、ファイルのパス、メディア名、プロンプト、アカウント情報を書かないよう指示しますが、本文は書かれたとおりに送られます。報告の送信に成功しても失敗しても、エージェントは作業を続けます。
 
 `apply_edit` は、完全な状態を指定する `desired` か、部分変更を行う `patch` のどちらか一方を受け取ります。部分編集には JSON Merge Patch の `patch` を使い、`get_schema` で確認した `schemaVersion` も指定してください。`desired` は状態全体を上書きするため、省略した子要素の配列が削除されることがあります。
 
@@ -85,6 +112,10 @@ AI生成は、起動中の Beutl にサインインしているアカウント�
 - `read_node_graph` はグラフのノード・値・キーフレーム・接続をシェーダーコンパイラーの診断メッセージ付きで読み取ります。グラフを指定しない場合はシーン内のグラフを一覧表示します。
 - `edit_node_graph` は `add`、`update`、`remove`、`connect`、`disconnect` を順に1つの取り消し単位として適用します（`validateOnly` で適用前チェックも可能）。適用できない操作や、コンパイルできない GLSL などの新しいエラーが生じる場合、編集は適用されずシーンと履歴はそのまま維持されます。
 - `render_still`、`render_storyboard`、`export_video` は、フレーム描画中に失敗したノードを警告に含めます。ストーリーボードや書き出しでは、複数のショットやフレームに影響しても同じ失敗は1回だけ報告されます。
+
+### ブラウザタブ {/* #browser-tab */}
+
+ブラウザのツールは、起動中のエディターの[ブラウザ](../reference/tool-tabs/web-browser.md)タブでページを開いて読み、操作します。エージェントは Web で素材を探し、`browser_download` でプロジェクトの `resources/downloads` フォルダーに保存できます。タブはあなたのログイン状態を共有しているため、エージェントが初めて使うときと、プロジェクトの `resources` フォルダー以外のファイルをページに渡す前に確認します。[ブラウザでのエージェント](../reference/tool-tabs/web-browser.md#agents)を参照してください。
 
 ## 編集と確認
 
@@ -107,4 +138,6 @@ AI生成は、起動中の Beutl にサインインしているアカウント�
 - [`AgentEditFollower.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl/AgentHost/AgentEditFollower.cs)
 - [`NodeGraphTools.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.AgentToolkit/Tools/NodeGraphTools.cs) / [`StillRenderer.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.AgentToolkit/Rendering/StillRenderer.cs)
 - [`BundledFontRegistration.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.AgentToolkit/Rendering/BundledFontRegistration.cs)
+- [`AgentProviders.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Agents/AgentProviders.cs) / [`AiAgentSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Pages/SettingsPages/AiAgentSettingsPage.axaml)（プロバイダー）
+- [`mcp-tool-coverage.md`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/docs/agents/mcp-tool-coverage.md)（組み込みのすべてのツール） / [`BrowserTools.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.AgentToolkit/Browser/BrowserTools.cs) / [`FeedbackTools.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.AgentToolkit/Tools/FeedbackTools.cs)
 - [`RenderTools.Storyboard.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.AgentToolkit/Tools/RenderTools.Storyboard.cs) / [`VideoExporter.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.AgentToolkit/Rendering/VideoExporter.cs)（ストーリーボードと書き出しでのノードの失敗）

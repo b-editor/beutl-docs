@@ -21,7 +21,7 @@ sidebar_position: 10
 
 ## インストールしたファイルを使う
 
-[ファイル](../reference/tool-tabs/file-browser.md)タブを開き、ピン留めされている **素材** または **テンプレート** フォルダーを選択します。インストール済みの素材・オブジェクトテンプレートはパッケージ名ごとに整理されています。
+[ファイル](../reference/tool-tabs/file-browser.md)タブを開き、ピン留めされている **素材** または **テンプレート** フォルダーを選択します。インストール済みの素材・オブジェクトテンプレートはパッケージごとに整理されています。各パッケージは専用のフォルダーを持ち、ファイルタブではストアでのパッケージ名がアプリの言語で表示されます。ディスク上のフォルダー名はパッケージ ID のままで、Beutl がストアからパッケージ名を取得するまではタブにもパッケージ ID が表示されます。タイムラインの[テンプレートから追加](../reference/tool-tabs/timeline.md#クリップをテンプレートとして保存する)などのテンプレートのメニューも、これらのフォルダーごとにテンプレートをまとめます。
 
 対応するメディアやオブジェクトテンプレートをそのままタイムラインへドラッグして使えます。オブジェクトテンプレートはファイルブラウザー上にサムネイルを表示できます。
 
@@ -55,6 +55,7 @@ Beutl 実行中に完了できないインストール・更新・アンイン�
 
 - [`PackageKind.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Api/Services/PackageKind.cs)
 - [`PackageInstaller.Data.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Api/Services/PackageInstaller.Data.cs)
+- [`PackageDisplayNames.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Api/Services/PackageDisplayNames.cs)（パッケージ名）
 - [`PackageDetailsPageViewModel.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl/ViewModels/ExtensionsPages/DiscoverPages/PackageDetailsPageViewModel.cs)
 - [`DiscoverPage.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl/Pages/ExtensionsPages/DiscoverPage.axaml)
 - [`PackageDetailsPage.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl/Pages/ExtensionsPages/DiscoverPages/PackageDetailsPage.axaml)

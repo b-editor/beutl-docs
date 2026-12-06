@@ -60,7 +60,7 @@ The proxy store is shared machine-wide. **Delete Project Proxies…** also remov
 
 - [Performance settings](../../settings/performance.md#proxy-media)
 - [Timeline](./timeline.md)
-- [Output](./output.md)
+- [Export](./output.md)
 
 ## Source
 

@@ -50,7 +50,7 @@ When adding a transition at a shared element boundary, the editor divides this i
 Controls how transition progress changes over its duration. Overshooting easing curves are clamped to the start or end of the transition.
 
 - **Type:** `Easing`
-- **Default:** `LinearEasing`
+- **Default:** `LinearEasing` (**Linear**)
 - **Animatable:** No
 
 ### Direction

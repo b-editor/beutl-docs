@@ -54,7 +54,7 @@ Pinning a tool in the empty-tab picker only adds it to that picker's favorites; 
 | [Library](./library.md) | Drag drawables and effects into the scene |
 | [Files](./file-browser.md) | Browse files in the project folder or any folder |
 | [Element Property](./element-property.md) | Edit the drawables, sounds, and other objects inside an element |
-| [Output](./output.md) | Manage encoding settings and output profiles |
+| [Export](./output.md) | Manage encoding settings and output profiles, and export the scene |
 | [Scene settings](./scene-settings.md) | Configure the scene's size, start time, length, layer count, frame rate, sample rate, audio channels, and master volume |
 | [Graph Editor](./graph-editor.md) | Edit time curves of animations |
 | [Node Graph](./node-graph.md) | Place and connect nodes to edit a processing graph |

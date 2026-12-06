@@ -43,7 +43,9 @@ sidebar_position: 1
 ### 選択
 
 - 要素のクリックで単一選択、`Ctrl` (macOS では `Cmd`) + クリックで選択の追加/解除
-- 何もない場所を `Ctrl` (`Cmd`) + ドラッグで矩形範囲選択
+- 複数選択している要素の 1 つをクリックすると、ボタンを離したときにその要素だけが選択されます。ドラッグした場合は選択中の要素全体が移動します。ポインターが 3 ピクセル動くまではドラッグにならないため、クリックで要素がずれることはありません
+- `Shift` + クリックで、最後にクリックした要素からクリックした要素までの範囲と、その間のレイヤーにあるすべての要素を選択。`Ctrl + Shift` + クリック (macOS では `Cmd + Shift`) でその範囲を選択に追加
+- 何もない場所を `Ctrl` (`Cmd`) + ドラッグで矩形範囲選択。`Shift` + ドラッグで矩形内の要素を現在の選択に追加
 - `Ctrl + A` (`Cmd + A`) ですべての要素を選択、`Ctrl + Shift + A` (`Cmd + Shift + A`) で選択を解除
 
 [エディターの設定](../../settings/editor.md#タイムラインのクリックで再生位置を移動)で **タイムラインのクリックで再生位置を移動** をオフにすると、タイムラインをクリックしても再生位置は動かず、何もない場所をそのままドラッグすると要素を範囲選択します。このとき再生位置は、目盛りの操作か、再生位置のバーのドラッグで動かします。バーの上では、掴めることがカーソルで示されます。
@@ -173,6 +175,8 @@ sidebar_position: 1
 
 **テンプレートから追加**、ライブラリ、またはテンプレートファイルのドロップで追加できます。Beutl はすべての要素を新しい ID で作り直し、相対的な開始時間、レイヤー、名前、長さ、グループを保ったまま 1 回の取り消し単位で追加します。指定した場所が使われている場合は、要素全体を最も近い空き位置に置きます。指定したレイヤーがロックされている場合、テンプレートは追加できません。同じレイヤーで重なっている要素は重なったままです。ソースレイヤーを指定したマットはセットと一緒に移動するので、同じソースを保ちます。
 
+**テンプレートから追加** では、テンプレートが `templates` フォルダー内のフォルダーごとにサブメニューにまとめられます。[パッケージ](../../get-started/packages.md)がインストールしたフォルダーはパッケージ名で表示されます。`templates` の直下に保存したテンプレートはサブメニューの後に並び、すべてのテンプレートが同じフォルダーにある場合はサブメニューに分かれません。プロパティエディターの **テンプレートを適用** と **テンプレートから追加** も同じようにまとめられます。コマンドパレットではすべてのテンプレートが 1 つの一覧に並び、それぞれのフォルダーが横に表示されます。
+
 ## 編集モード
 
 レイヤーヘッダーの上のボタン、何もない場所の右クリックメニューにある **「編集モード」** サブメニュー、または上記のキーボードショートカットからツールモードを選びます。複数のツールモードを同時には有効にできません。有効な間はボタンが点灯し、タイムラインに同じ色の枠が表示されます。ボタンをもう一度クリックするか、`V` または `Esc` を押すと通常の選択ツールに戻ります。ボタンにポインターを乗せると、名前、現在のキー、機能の説明が表示されます。
@@ -295,6 +299,7 @@ sidebar_position: 1
   - **×（閉じる）** ボタン
   - **開く** ボタン: 同じアニメーションをグラフエディタタブで開く
   - プロパティ名のテキストボックス（読み取り専用）
+  - レイヤーヘッダーの列が狭いときは、段階的に表示を省きます。160 ピクセル未満でインデント、146 ピクセル未満で **開く**、116 ピクセル未満で **×**、80 ピクセル未満で名前が消えます。並び替えハンドルは常に表示され、右クリックすると隠れた操作（**閉じる** と **タブで開く**）を選べます。
 - **タイムライン側**
   - 要素の枠を示すボーダー
   - 要素の範囲にわたる **値のグラフ**。キーフレームとイージングが到達する最小値から最大値の間で描きます。最初のキーフレームより前と最後のキーフレームより後は、値を保持します。点・サイズ・ベクトル・色のように複数の成分を持つ値は、成分ごとにグラフエディタと同じ色の線を描きます。グラフエディタで描けない値では、代わりに隣接キーフレーム間の **イージング曲線**（値が大きい/小さい/同じに応じて上下方向に描画）を表示します。
@@ -402,6 +407,8 @@ macOS のトラックパッドでは、ドラッグが揃える対象に達す�
 - [`TemplateSaving.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/Helpers/TemplateSaving.cs) / [`ElementSet.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.ProjectSystem/ProjectSystem/ElementSet.cs)
 - [`NativeHapticFeedback.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Controls/Helpers/NativeHapticFeedback.cs)
 - [`FileDropLayout.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/TimelineTab/FileDropLayout.cs) / [`CaptionFileDrop.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/TimelineTab/CaptionFileDrop.cs)（ドロップしたファイルと字幕ファイル）
+- [`ElementView.SelectBehavior.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/TimelineTab/Views/ElementView.SelectBehavior.cs) / [`TimelineTabViewModel.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/TimelineTab/ViewModels/TimelineTabViewModel.cs) / [`TimelineTabView.PointerInput.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/TimelineTab/Views/TimelineTabView.PointerInput.cs)（選択）
+- [`TemplateMenu.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/Helpers/TemplateMenu.cs)（テンプレートのサブメニュー） / [`InlineAnimationLayerHeader.axaml.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/TimelineTab/Views/InlineAnimationLayerHeader.axaml.cs)（狭いインラインヘッダー）
 - [`ElementCaptionTemplateAdapter.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor/Services/Captions/ElementCaptionTemplateAdapter.cs)（要素のテンプレートを字幕に使う処理）
 - [`TimelineSelectionMenu.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/TimelineTab/Views/TimelineSelectionMenu.cs) / [`TimelineTabViewModel.Selection.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/TimelineTab/ViewModels/TimelineTabViewModel.Selection.cs)（まとめて選択）
 - [`GotoTimecodeParser.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.ProjectSystem/GotoTimecodeParser.cs) / [`TimeDisplayFormatter.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.ProjectSystem/TimeDisplayFormatter.cs) / [`TimelineScale.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/Views/TimelineScale.cs)（時刻とスケール）

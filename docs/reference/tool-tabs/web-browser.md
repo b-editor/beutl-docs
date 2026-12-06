@@ -32,6 +32,8 @@ A page's `window.open()` and links that open a new window open in a new tab. Tha
 
 Downloads offer a destination in the project (`resources/downloads`) or the shared **Materials** folder. Any file can be saved, such as a ZIP of sound effects, fonts, or LUTs. The one exception is a web page served in place of the file, for example a sign-in page. Supported image, video, and audio files can also be added to the timeline.
 
+The **Download** button can also be dragged: dragging it starts the download into the chosen folder, and dropping it on the timeline or the preview adds the file there once it is saved.
+
 A download that a page asks for, such as a click on a download link, opens the download options at once. It waits in a notification on the bar instead while another browser panel is open, such as bookmark editing, and when an extension takes the file over (see below). Files a page sends while the options are open wait in the notification after you cancel or close them. While a file downloads or waits in the notification, a click on another download link can be ignored. If you cancel the options a page opened twice in a row, Beutl ignores that page's download requests, along with the files it queued, until the page reloads. **Ignore download requests until this page is reloaded** in the notification does the same, except that while more files wait, it moves on to the next one. Until the page reloads or you close it, the notification says **Ignoring download requests from this page until it is reloaded**.
 
 On Windows and macOS, every file the tab saves is marked as downloaded from the internet before it appears: a `Zone.Identifier` stream on Windows, with the address it came from, and the `com.apple.quarantine` attribute on macOS. SmartScreen, Protected View, and Gatekeeper then check it as they check a file a web browser downloaded. A volume that cannot hold the mark, such as FAT, leaves the file unmarked, and Linux has no such mark.
@@ -44,7 +46,7 @@ An installed extension can take over a file that a page offers, such as speech g
 
 **Download File…** in the tab menu downloads the current page. On a web page, an installed extension that downloads media, such as a video downloader, gets the page first, at the address the page shows at that moment. While the extension downloads, the bar shows it, and you can cancel it there. When no extension takes the page, the download options open for it as usual.
 
-Open **Download History** from the tab menu to open a downloaded media file or the folder of any file, import supported media, retry a download, or remove a history entry. Only media files can be opened from the history, because opening other files could run a downloaded program. A generated file, or a file saved from a form's response on Windows or macOS, cannot be retried, because a retry would request the address again without the form's data. Removing an entry leaves the downloaded file on disk.
+Open **Download History** from the tab menu to open a downloaded media file or the folder of any file, import supported media, retry a download, or remove a history entry. Only media files can be opened from the history, because opening other files could run a downloaded program. A generated file, or a file saved from a form's response on Windows or macOS, cannot be retried, because a retry would request the address again without the form's data. Removing an entry leaves the downloaded file on disk. Files in the history can be dragged like any file, onto the timeline or the preview, or into another application.
 
 ## Search and privacy
 
@@ -57,10 +59,25 @@ Open **Search and Privacy…** from the tab menu, or open the browser settings p
 | Keep download history | On |
 | Block ads | Off |
 | Filter list | EasyList |
+| Let agents use the browser | Off |
 
 For ad blocking, enter HTTPS filter URLs, one per line, then use **Update filters**. EasyList is supported with some rule limitations; updates are manual.
 
 You can clear local download history and delete browser cookies. Cookie deletion asks for confirmation because it signs you out of websites, and is available while a **Browser** tab is open, on Linux as well.
+
+## Agents in the browser {/* #agents */}
+
+[AI agents](../../advanced/ai-agents.md#browser-tab) connected to Beutl can open, read, and act on pages in Browser tabs, for example to find a sound effect or a stock clip, and save files to the project's `resources/downloads` folder. Because the tab shares your sign-ins, it asks **Let agents use the browser?** the first time an agent uses it:
+
+- **Don't Allow**: Refuses.
+- **Allow Once**: Allows until Beutl closes.
+- **Always Allow**: Allows from now on.
+
+One answer covers every site, for reading and acting alike. **Let agents use the browser** on the browser settings page is on while either allow is in effect, and turning it off takes both back.
+
+While an agent works in a tab, the tab says **An agent is operating this tab.** and offers **Stop**. After **Stop**, the agent's next call asks again. An agent can work in a tab that is behind other tabs without bringing it to the front. The tools that type and fill in forms refuse password, sign-in code, and payment card fields, so that an agent does not type a secret by mistake. This is no protection from an agent that means to: a script it runs in the page can still read and fill those fields, and a screenshot of the page shows a card number or sign-in code in full. Its clicks and keys are script events, which a few sites ignore. On macOS, your typing stays in the editor while an agent works in a tab.
+
+Before an agent gives files to a page, such as for an upload, the tab asks **Let the agent send files to (site)?** and lists the full path of every file. **Send** gives that site those files only, and there is no way to allow it always. Images, videos, and sounds in the project's `resources` folder go without a question and are not listed, also when the agent sends them together with files that are.
 
 ## Related documents
 
@@ -84,3 +101,5 @@ You can clear local download history and delete browser cookies. Cookie deletion
 - [`BeutlToolDockable.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl/ViewModels/Dock/BeutlToolDockable.cs) (the loading indicator) / [`BrowserMediaDownload.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.Editor.Components/WebBrowserTab/BrowserMediaDownload.cs) (referrer policies)
 - [`WindowsBrowserDownloadHandler.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/WebBrowserTab/WindowsBrowserDownloadHandler.cs) / [`BrowserProfile.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/WebBrowserTab/BrowserProfile.cs) (form responses on Windows)
 - [`BrowserWebViewRegistry.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/WebBrowserTab/BrowserWebViewRegistry.cs) / [`LinuxWebKitCookies.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/WebBrowserTab/LinuxWebKitCookies.cs) (cookie deletion)
+- [`BrowserDownloadDragBehavior.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/WebBrowserTab/Views/BrowserDownloadDragBehavior.cs) (dragging downloads)
+- [`WebBrowserTabView.Agent.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/WebBrowserTab/Views/WebBrowserTabView.Agent.cs) / [`BrowserTabAgent.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/WebBrowserTab/BrowserTabAgent.cs) / [`BrowserAgentUpload.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/WebBrowserTab/BrowserAgentUpload.cs) / [`BrowserSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Pages/SettingsPages/BrowserSettingsPage.axaml) (agents)

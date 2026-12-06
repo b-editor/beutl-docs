@@ -1,13 +1,13 @@
 ---
-title: "Output"
-description: "Describes the role of the Output tab and its main usage."
+title: "Export"
+description: "Describes the role of the Export tab and its main usage."
 sidebar_position: 5
 ---
 
-# Output
+# Export
 
-This tab handles the settings and presets used to **encode the scene as a video file**.
-You add, select, and edit output profiles and start encoding from here.
+This tab handles the settings and presets used to **export the scene as a video file**.
+You add, select, and edit output profiles and start exporting from here. Versions before preview.18 called this tab **Output** and its **Export** button **Encode**.
 
 ## Tab characteristics
 
@@ -16,7 +16,7 @@ You add, select, and edit output profiles and start encoding from here.
 
 ## How to open
 
-Open it from the menu bar via **View → Tools → Output**.
+Open it from the menu bar via **View → Tools → Export**.
 
 ## Layout
 
@@ -32,7 +32,7 @@ The first time you open the tab, if the scene has no existing profile and only o
 
 ## Profiles and presets
 
-The Output tab manages encoding settings in two forms: **profiles** and **presets**.
+The Export tab manages encoding settings in two forms: **profiles** and **presets**.
 
 - **Profile**: A set of settings saved per scene. It is stored in the Beutl folder created next to the scene and is restored the next time you open the same scene, including after you move or rename the project.
 - **Preset**: A settings template shared across all of your work. It is stored in the application's home directory and can be applied to any scene.
@@ -155,22 +155,24 @@ BT.709 video is written with the curve QuickTime uses to show it, so an export p
 
 With FFmpeg too, an audio-only destination such as `.wav` or `.mp3` renders no frames, and a missing video file does not stop the export.
 
-## Running an encode
+## Running an export {/* #running-an-encode */}
 
 ### Starting
 
-Press the **Encode** button at the top of the editing area to start encoding. The button is disabled until both the destination and the encoder are set.
-When encoding starts, the render cache and frame cache are cleared up front to save memory.
+Press the **Export** button at the top of the editing area to start exporting. The button is disabled until both the destination and the encoder are set.
+When an export starts, the render cache and frame cache are cleared up front to save memory.
 
-You can continue editing while the encode runs. Export uses a snapshot of the scene and settings taken when you start it; subsequent edits apply to future exports, not the running one.
+You can continue editing while the export runs. Export uses a snapshot of the scene and settings taken when you start it; subsequent edits apply to future exports, not the running one.
+
+An export does not start while another export is writing to the same file, whether that export belongs to another profile, scene, or project, or to an agent. A warning names the file: wait for the other export to finish, or stop it from the [title bar](#title-bar). Exports to different files can run at the same time.
 
 If the scene has 3D content that cannot be rendered, because Vulkan is unavailable or a 3D scene needs a larger buffer than the GPU allows, the export fails with an error that gives the reason instead of writing frames without the 3D content.
 
 ### Progress
 
-The progress shows in the tab rather than in a dialog, so nothing covers the editor. When encoding starts, **Cancel** takes the place of **Encode**, and the following appear below it:
+The progress shows in the tab rather than in a dialog, so nothing covers the editor. When the export starts, **Cancel** takes the place of **Export**, and the following appear below it:
 
-- **Status text** ("Encoding...", "Completed", "Canceled.", and so on)
+- **Status text** ("Exporting...", "Completed", "Canceled.", and so on)
 - **Progress bar**
 - **Elapsed time**
 - **Remaining** time (estimated from the elapsed time and the progress)
@@ -179,13 +181,25 @@ The progress shows in the tab rather than in a dialog, so nothing covers the edi
 
 The figures stay in the tab after the run. When an encoder writes several files, such as an image sequence, **Size** counts all of them.
 
+### Following exports in the title bar {/* #title-bar */}
+
+Every running export has a row in the [Status](../index.md#application-status) popup of the title bar: exports of other scenes and projects and those an agent started as well. The row shows the export's name, a progress bar, how much is done and the time left, and a **Stop Exporting** button. The status of an export that an agent runs begins with **Agent**. Stopping a profile of a [checked-profiles run](#export-checked) there ends the whole run.
+
+Closing the Export tab or the scene does not stop an export. It goes on in the title bar until it finishes or you stop it there.
+
 ### Cancelling
 
-You can stop the encode with the **Cancel** button, which takes the place of **Encode** while the encode runs. Beutl writes to a temporary file and publishes it only after encoding succeeds. Cancelling or failing an encode leaves an existing destination file intact and cleans up the temporary output.
+You can stop the export with the **Cancel** button, which takes the place of **Export** while the export runs. Beutl writes to a temporary file and publishes it only after the export succeeds. Cancelling or failing an export leaves an existing destination file intact and cleans up the temporary output.
 
 ### Completion notification
 
-When encoding finishes successfully a notification is shown, and its **Open Folder** button opens the destination folder.
+When an export finishes successfully a notification is shown, and its **Open Folder** button opens the destination folder.
+
+### Exiting while exporting {/* #exiting */}
+
+Exiting Beutl while exports run asks first and lists them. **Cancel**, the default button, keeps Beutl open and the exports running. **Stop and Exit** stops them and then exits; a stopped export has to start over. Beutl asks when you choose **Exit** in the **File** menu, close the window, quit the app on macOS, or let an update or a restart for extensions close Beutl. When the system shuts down or you sign out, Beutl stops the exports without asking.
+
+While any export runs, Beutl keeps the computer from going to sleep for lack of input. The display can still turn off, and you can still put the computer to sleep yourself.
 
 ### Exporting checked profiles {/* #export-checked */}
 
@@ -194,7 +208,7 @@ To export several profiles of the scene in one go, check them in the [profile pi
 - The profiles export one after another, in the order the picker lists them: pinned profiles first, then by name.
 - A profile that fails does not stop the run. When the run ends, one notification reports how many checked profiles were exported and how many failed.
 - **Stop Exporting** cancels the profile exporting now and ends the run. **Stop After Current Profile** in the **...** menu lets that profile finish first. A profile's own **Cancel** skips only that profile.
-- Closing the scene or the Output tab ends the run after the current profile.
+- Closing the scene or the Export tab ends the run after the current profile.
 - A checked profile without a destination or an encoder fails with a message that names what is missing.
 
 ## Presets
@@ -250,3 +264,6 @@ These are reasonable starting points. Adjust bitrate, length, and other paramete
 - [`CodecEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Extensions.FFmpeg/PropertyEditors/CodecEditorViewModel.cs) / [`CodecPickerViewModel.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Extensions.FFmpeg/PropertyEditors/CodecPickerViewModel.cs)
 - [`VideoColorDefaults.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Media/VideoColorDefaults.cs)
 - [`BitmapColorSpaceMapping.cs`](https://github.com/b-editor/beutl/blob/9953a97c9925706428da0095756c4736f216cd76/src/Beutl.Engine/Media/BitmapColorSpaceMapping.cs)
+- [`OutputProfileItem.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/OutputTab/OutputProfileItem.cs) / [`EditorWorkspace.RunningOutputs.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Services/EditorWorkspace.RunningOutputs.cs) (one export per file)
+- [`RunningOutputViewModel.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/OutputTab/ViewModels/RunningOutputViewModel.cs) / [`TitleBarStatusView.axaml`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Views/TitleBarStatusView.axaml) (exports in the title bar)
+- [`RunningOutputsExitPrompt.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Services/RunningOutputsExitPrompt.cs) / [`OutputSleepBlocker.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Services/SleepPrevention/OutputSleepBlocker.cs) (exiting and sleep)
