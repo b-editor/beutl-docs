@@ -111,7 +111,7 @@ The view is for watching: it shows the output without handles, guides, or the on
 
 **Compare Filter Effect**, a button in the column right of the frame (**`Alt + C`**), shows the frame with and without one filter effect. When the preview asks, click the effect's header in the property editor; an effect inside an effect group works too. The preview then splits at a divider that you can drag. The left side, **Before:** and the effect's name, is drawn with only that effect turned off; the right side, **After**, is drawn as it is. Editing the effect updates both sides, also during playback.
 
-The comparison affects only the preview: the effect stays on in the project and in exports. Press the button or **`Esc`** to end it. Deleting the effect also ends it.
+The comparison affects only the preview: the effect stays on in the project and in exports. The onion skin is not drawn while it is shown. Press the button or **`Esc`** to end it. Deleting the effect also ends it.
 
 ### Seek bar and time
 

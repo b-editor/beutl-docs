@@ -8,7 +8,7 @@ sidebar_position: 8
 
 ## Prerequisites
 
-- An AI coding agent installed on your computer (such as [Claude Code](https://code.claude.com/docs/) or Codex).
+- An AI coding agent installed on your computer (such as [Claude Code](https://code.claude.com/docs/) or Codex). To talk to it in Beutl's Agent tab instead of a terminal, add it as a [provider](../advanced/ai-agents.md#providers).
 - A Beutl project. If you do not have one yet, see [Creating a Project](./create-project.md).
 
 ## 1. Install the integration
@@ -43,7 +43,7 @@ Enable **Follow live MCP edits (experimental)** in **Settings → AI Agents** to
 ## 3. Review the result
 
 - Every agent edit is recorded in the **undo history**—press `Ctrl + Z` (`Cmd + Z` on macOS) to undo any unwanted changes.
-- Although agents can render stills and storyboards to inspect their work, always play back the scene yourself before [encoding](./encode.md).
+- Although agents can render stills and storyboards to inspect their work, always play back the scene yourself before [exporting](./encode.md).
 
 ## Learn more
 

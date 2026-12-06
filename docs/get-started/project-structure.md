@@ -45,8 +45,9 @@ The local UI state in `.beutl` is excluded from project history. See [Version Co
 
 ## Version compatibility {/* #version-compatibility */}
 
-**Projects saved in 2.0.0-preview.17 require 2.0.0-preview.17 or later.** If you need to open a project in preview.16 or earlier, back up the entire project folder before upgrading.
+**Projects saved in 2.0.0-preview.17 or later require 2.0.0-preview.17 or later.** If you need to open a project in preview.16 or earlier, back up the entire project folder before upgrading.
 
+- **preview.18 (minimum: 2.0.0-preview.17)**: The minimum version did not change, so preview.17 opens projects saved in preview.18. It ignores the new bevel and 2D drawing settings of an [Extrusion](../reference/library/3d-objects/extrusion.md), and cannot draw a scene that [shows itself](../reference/library/references/scene-reference-video.md#referenced-scene-referencedscene).
 - **preview.17 (minimum: 2.0.0-preview.17)**: Frame rate, sample rate, and speaker layout moved from the project level to individual scenes. The minimum version was raised because preview.16 and earlier read these from the project file and would otherwise play all scenes at 30 fps, 44.1 kHz, and stereo. When preview.17 opens an older project, scenes without their own settings inherit the project's values, and the first save updates the project file's version fields.
 - **preview.16 (minimum: 2.0.0-preview.15)**: Expressions on separated components can now reference `Value` and `ValueAtTime`, which preview.14 and earlier would discard on save. See [Separate components](./keyframe.md#separate-components).
 - **preview.11 – preview.15 (minimum: 2.0.0-preview.11)**: Joined property rows (such as Translate X and Y) save their expression in a new format that older versions would lose on save. Project, scene, and element files record the minimum required version so older builds refuse to open them, even if no joined expression is used. See [Values shown in one row](./keyframe.md#joined-rows).

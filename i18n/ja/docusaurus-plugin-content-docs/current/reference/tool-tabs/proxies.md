@@ -60,7 +60,7 @@ sidebar_position: 17
 
 - [パフォーマンスの設定](../../settings/performance.md#プロキシメディア)
 - [タイムライン](./timeline.md)
-- [出力](./output.md)
+- [書き出し](./output.md)
 
 ## ソース
 

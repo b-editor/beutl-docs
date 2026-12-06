@@ -46,7 +46,7 @@ Dragging a handle automatically adds the matching transform if the object does n
 
 ## Choosing reference targets {/* #reference-targets */}
 
-Properties that reference an existing scene, drawable, effect, transform, or brush display a target picker. Click the target field and pick a compatible object from the list, or click the field again to close the list without making changes. Scene references list other scenes in the project, while object references list compatible targets within the current scene. Targets that would cause a circular reference are automatically excluded.
+Properties that reference an existing scene, drawable, effect, transform, or brush display a target picker. Click the target field and pick a compatible object from the list, or click the field again to close the list without making changes. Scene references list every scene in the project, including the one you are editing; a scene that shows itself draws [one copy of itself](../reference/library/references/scene-reference-video.md#referenced-scene-referencedscene). Object references list compatible targets within the current scene, and targets that would cause a circular reference are automatically excluded.
 
 The field displays the referenced target's name. To clear it, open the three-dot menu and choose **Clear Reference**. Selecting a target links to the existing object rather than copying it.
 

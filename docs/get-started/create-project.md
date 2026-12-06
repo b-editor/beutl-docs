@@ -51,10 +51,10 @@ Click the **⋯** button on any custom template to rename it, reveal it in your 
 
 **Dock layout** determines how editor tabs are arranged when the new project opens:
 
-- **Landscape** and **Portrait**: Standard layouts. Until you explicitly pick one, Beutl selects **Portrait** if height exceeds width, and **Landscape** otherwise.
+- **Landscape** and **Portrait**: Standard layouts, with the [project list](#project-list) closed. Until you explicitly pick one, Beutl selects **Portrait** if height exceeds width, and **Landscape** otherwise.
 - **Agent**: Places the Agent tab on the left, stacks the preview above the timeline, and opens the project list beside the editor.
-- **Saved layouts**: Custom layouts saved in the [Dock layout](../reference/tool-tabs/dock-layout.md) tab appear under their saved names.
-- **Template**: Appears and is automatically selected when the chosen template includes its own saved layout.
+- **Saved layouts**: Custom layouts saved in the [Dock layout](../reference/tool-tabs/dock-layout.md) tab appear under their saved names. A layout saved in preview.18 or later also opens or closes the project list as it was when you saved it.
+- **Template**: Appears and is automatically selected when the chosen template includes its own saved layout. The project list stays as you last used it.
 
 ## The start screen and recent projects
 
@@ -66,13 +66,22 @@ The start screen provides **Create new project**, **Open Project**, **Clone Repo
 
 To open other file types, select **File > Open > File…**. To add a scene to an open project, select **File > Create New > Scene…** or **Scene > Create New…** and specify its size, frame rate, sample rate, and audio channels.
 
-Right-clicking a project offers **Open**, **Open in Finder** (**Open in File Explorer** on Windows, **Open in File Manager** on Linux), **Remove**, and **Delete from Disk…**.
+Right-clicking a project offers **Open**, **Rename…**, **Open in Finder** (**Open in File Explorer** on Windows, **Open in File Manager** on Linux), **Remove**, and **Delete from Disk…**.
 
+- **Rename…**: Renames the project. See [Renaming projects and scenes](#renaming).
 - **Remove**: Removes the project from the recent list while keeping its files on disk. If the project is currently loaded, Beutl saves its changes and closes it first.
 - **Delete from Disk…**: Permanently deletes the project. The confirmation dialog indicates whether Beutl will delete the entire project folder or only the project file (when stored in a shared directory). If the project is loaded, confirming closes it and discards unsaved changes.
 - **Delete Remote Repository…** (on **Cloud** repositories and **Local copy** projects): Deletes the repository from Beutl after you confirm its name. Any local copy remains intact on your computer.
 
 For **Cloud** repositories, the context menu contains only **Clone…** and **Delete Remote Repository…**.
+
+## Renaming projects and scenes {/* #renaming */}
+
+To rename the open project, choose **File > Rename Project…**, or right-click the project's name in the title bar and choose **Rename…**. **Rename…** in the right-click menu of the start screen and of the [project list](#project-list) renames any project in the list.
+
+The dialog shows the path the project will have. When the project lies in a folder of its own with the same name, such as `MyProject/MyProject.bep`, the folder and the project file are renamed together; otherwise only the project file is. The files beside it, such as the [palette file](./project-structure.md#palettes-file), the start screen thumbnail, and the view state, move along, and the recent lists follow. A loaded project is saved, closed, renamed, and opened again. Renaming is refused while an export, a save, or a version control operation uses the project's files.
+
+To rename a scene, choose **Scene > Rename Scene…**, or click the scene's name in the title bar and press the **Rename** button beside the scene. In the same way, a scene in a folder of its own is renamed with its folder, and otherwise only its scene file is. The project file is updated to point at the renamed scene.
 
 ## Switching between projects {/* #project-list */}
 
@@ -80,7 +89,9 @@ Opening or creating another project does not close your current one. It stays lo
 
 The **Projects** sidebar mirrors the start screen's project list. Toggle it with the **Expand project list** / **Collapse project list** button in the title bar and click any project to switch to it (unloaded projects appear dimmed). The sidebar does not appear alongside the start screen, and in windows narrower than 1024 pixels it stays hidden until opened as an overlay from the title bar.
 
-Right-clicking a project in the sidebar offers **Open**, **Close project**, **Open in Finder** (**Open in File Explorer** on Windows, **Open in File Manager** on Linux), **Copy path**, **Remove from list**, **Delete from Disk…**, and (for Beutl repositories) **Delete Remote Repository…**. **Close project** unloads the project from memory while keeping it in the list. When **Unload idle projects** is enabled in [editor settings](../settings/editor.md), Beutl also saves and unloads background projects automatically after a period of inactivity.
+Drag the sidebar's right edge to resize it between 180 and 512 pixels. Beside the editor, it stops where the editor would become narrower than 768 pixels. Dragging the edge below 90 pixels closes the sidebar, and the title bar button opens it again at its earlier width. The width applies to every project and is not synced between computers. A [dock layout](../reference/tool-tabs/dock-layout.md) can also open or close the sidebar.
+
+Right-clicking a project in the sidebar offers **Open**, **Close project**, **Rename…**, **Open in Finder** (**Open in File Explorer** on Windows, **Open in File Manager** on Linux), **Copy path**, **Remove from list**, **Delete from Disk…**, and (for Beutl repositories) **Delete Remote Repository…**. **Close project** unloads the project from memory while keeping it in the list. When **Unload idle projects** is enabled in [editor settings](../settings/editor.md), Beutl also saves and unloads background projects automatically after a period of inactivity.
 
 ## Source
 
@@ -94,4 +105,6 @@ Right-clicking a project in the sidebar offers **Open**, **Close project**, **Op
 - [`BuiltInDockLayout.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/DockLayoutTab/BuiltInDockLayout.cs) (dock layouts)
 - [`EditViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl/ViewModels/EditViewModel.cs)
 - [`OutputViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/ViewModels/Tools/OutputViewModel.cs)
+- [`ProjectDiskRename.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Services/ProjectDiskRename.cs) / [`SceneDiskRename.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Services/SceneDiskRename.cs) / [`WindowCommands.Menu.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/ViewModels/WindowCommands.Menu.cs) (renaming)
+- [`ProjectListViewModel.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/ViewModels/ProjectListViewModel.cs) (the sidebar's width) / [`BuiltInDockLayout.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/DockLayoutTab/BuiltInDockLayout.cs) (layouts and the project list)
 - [`EditorHostFallback.Repositories.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/Views/EditorHostFallback.Repositories.cs) / [`RecentProjectItem.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/ViewModels/RecentProjectItem.cs) (Beutl repositories on the start screen)

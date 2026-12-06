@@ -16,7 +16,7 @@ Library → Scene Reference (Video)
 
 ### Referenced Scene (ReferencedScene)
 
-The scene whose rendered output is composited. Use the [reference target picker](../../../get-started/edit-element.md#reference-targets) to select an existing scene in the project. Scenes that would create a reference cycle are excluded.
+The scene whose rendered output is composited. Use the [reference target picker](../../../get-started/edit-element.md#reference-targets) to select any scene in the project, including the scene this reference is in. A scene that shows itself draws one copy of itself, and the reference inside that copy draws nothing. Scenes that show each other end the same way, so each scene appears at most twice along a chain of references.
 
 - **Type:** `Scene?`
 - **Default:** `null`
@@ -43,3 +43,4 @@ Use to compose multi-scene projects: render reusable elements (logos, lower-thir
 [`src/Beutl.ProjectSystem/ProjectSystem/SceneDrawable.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.ProjectSystem/ProjectSystem/SceneDrawable.cs)
 
 - [`ReferencePropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/ViewModels/ReferencePropertyEditorViewModel.cs)
+- [`SceneDrawable.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.ProjectSystem/ProjectSystem/SceneDrawable.cs) / [`SceneEvaluationGuard.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.ProjectSystem/ProjectSystem/SceneEvaluationGuard.cs) (a scene that shows itself)

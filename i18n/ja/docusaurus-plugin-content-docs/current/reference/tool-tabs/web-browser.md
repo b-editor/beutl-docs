@@ -32,6 +32,8 @@ Web ページを表示しているときは、タブのメニューの **ブッ�
 
 保存先としてプロジェクト内の `resources/downloads` または共有の **素材** フォルダーを選択できます。効果音やフォント、LUT をまとめた ZIP など、どのファイルも保存できます。例外は、サインインページなどファイルの代わりに返された Web ページだけです。対応する画像・動画・音声ファイルはタイムラインにも追加できます。
 
+**ダウンロード** ボタンはドラッグすることもできます。ドラッグすると選んだフォルダーへのダウンロードが始まり、タイムラインやプレビューにドロップすると、保存が終わったところでその位置にファイルが追加されます。
+
 ダウンロードリンクのクリックなど、ページが要求したダウンロードでは、すぐにダウンロード方法の選択が開きます。ブックマークの編集など別のブラウザーのパネルを開いているときと、拡張機能がファイルを引き受けるとき（後述）は、代わりにバーの通知で待ちます。ダウンロード方法の選択を開いている間にページが送ったファイルは、選択をキャンセルするか閉じた後、通知で待ちます。ファイルのダウンロード中や、通知でファイルが待っている間は、別のダウンロードリンクをクリックしても無視されることがあります。ページが開いたダウンロード方法の選択を 2 回続けてキャンセルすると、ページを再読み込みするまで、そのページのダウンロード要求と、それまでに待っていたファイルを無視します。通知の **ページを再読み込みするまでダウンロード要求を無視** でも同じようになります。ただし、ほかにもファイルが待っているときは、次のファイルに進みます。ページを再読み込みするか通知を閉じるまで、通知に **このページを再読み込みするまでダウンロード要求を無視しています** と表示されます。
 
 Windows と macOS では、タブが保存するすべてのファイルに、表示される前にインターネットからダウンロードした印を付けます。Windows では取得元のアドレスを含む `Zone.Identifier` ストリーム、macOS では `com.apple.quarantine` 属性です。これにより SmartScreen、保護ビュー、Gatekeeper が、Web ブラウザーでダウンロードしたファイルと同じように確認します。FAT など印を保持できないボリュームではファイルに印が付かず、Linux にはこの印がありません。
@@ -44,7 +46,7 @@ macOS では、送信したフォームの応答がファイルだったとき�
 
 タブのメニューの **ファイルをダウンロード…** は、現在のページをダウンロードします。Web ページでは、動画のダウンローダーなど、メディアをダウンロードする拡張機能がインストールされていれば、そのときページが示しているアドレスで、先に拡張機能がページを受け取ります。拡張機能がダウンロードしている間はバーに表示され、そこからキャンセルできます。ページを受け取る拡張機能がないときは、通常どおりダウンロード方法の選択が開きます。
 
-タブのメニューから **ダウンロード履歴** を開くと、ダウンロードしたメディアファイルや各ファイルの保存フォルダーを開く、対応素材を取り込む、再試行する、履歴の項目を削除する操作ができます。ほかのファイルを開くとダウンロードしたプログラムが実行されるおそれがあるため、履歴から開けるのはメディアファイルだけです。生成されたファイルと、Windows と macOS でフォームの応答から保存したファイルは、再試行するとフォームの内容なしでアドレスを要求し直すことになるため、再試行できません。項目の削除ではダウンロード済みファイルは残ります。
+タブのメニューから **ダウンロード履歴** を開くと、ダウンロードしたメディアファイルや各ファイルの保存フォルダーを開く、対応素材を取り込む、再試行する、履歴の項目を削除する操作ができます。ほかのファイルを開くとダウンロードしたプログラムが実行されるおそれがあるため、履歴から開けるのはメディアファイルだけです。生成されたファイルと、Windows と macOS でフォームの応答から保存したファイルは、再試行するとフォームの内容なしでアドレスを要求し直すことになるため、再試行できません。項目の削除ではダウンロード済みファイルは残ります。履歴のファイルは通常のファイルと同じように、タイムラインやプレビュー、ほかのアプリケーションへドラッグできます。
 
 ## 検索・プライバシー
 
@@ -57,10 +59,25 @@ macOS では、送信したフォームの応答がファイルだったとき�
 | ダウンロード履歴を記録する | オン |
 | 広告をブロック | オフ |
 | フィルターリスト | EasyList |
+| エージェントのブラウザ操作を許可 | オフ |
 
 広告ブロックにはHTTPSのフィルターURLを1行に1件入力し、**フィルターを更新** を実行します。EasyListに対応しますが、一部のルールに制限があり、更新は手動です。
 
 ローカルのダウンロード履歴やブラウザーのCookieを削除できます。Cookieの削除はWebサイトからのログアウトを伴うため確認が表示され、**ブラウザ** タブを開いている間に利用できます。Linux でも利用できます。
+
+## ブラウザでのエージェント {/* #agents */}
+
+Beutl に接続した [AI エージェント](../../advanced/ai-agents.md#browser-tab)は、ブラウザタブでページを開いて読み、操作できます。たとえば効果音やストック素材を探したり、プロジェクトの `resources/downloads` フォルダーにファイルを保存したりします。タブはあなたのログイン状態を共有しているため、エージェントが初めて使うときに **エージェントのブラウザ操作を許可しますか？** と確認します。
+
+- **許可しない**: 拒否します。
+- **今回のみ**: Beutl を閉じるまで許可します。
+- **常に許可**: 以後ずっと許可します。
+
+1 回の回答で、すべてのサイトの読み取りと操作の両方に適用されます。ブラウザの設定ページの **エージェントのブラウザ操作を許可** は、どちらかの許可が有効な間はオンになり、オフにすると両方の許可を取り消します。
+
+エージェントがタブで作業している間は、**エージェントがこのタブを操作しています。** と表示され、**停止** ボタンで止められます。停止したあと、エージェントが次にブラウザを使うときは再び確認します。エージェントはほかのタブの後ろにあるタブでも、前面に出さずに作業できます。パスワード、サインインのコード、支払いカードの欄には入力しません。クリックやキー入力はスクリプトのイベントとして送られるため、一部のサイトでは反応しません。macOS では、エージェントがタブで作業している間も、キーボード入力はエディターに残ります。
+
+エージェントがアップロードなどでページにファイルを渡す前に、タブは **エージェントが（サイト）にファイルを送ることを許可しますか？** と確認し、すべてのファイルのフルパスを表示します。**送る** を押すと、そのサイトにそのファイルだけを渡します。常に許可する方法はありません。プロジェクトの `resources` フォルダーにある画像・動画・音声は、確認なしで渡されます。
 
 ## 関連ドキュメント
 
@@ -84,3 +101,5 @@ macOS では、送信したフォームの応答がファイルだったとき�
 - [`BeutlToolDockable.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl/ViewModels/Dock/BeutlToolDockable.cs)（読み込み中の表示） / [`BrowserMediaDownload.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.Editor.Components/WebBrowserTab/BrowserMediaDownload.cs)（リファラーポリシー）
 - [`WindowsBrowserDownloadHandler.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/WebBrowserTab/WindowsBrowserDownloadHandler.cs) / [`BrowserProfile.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/WebBrowserTab/BrowserProfile.cs)（Windows でのフォームの応答）
 - [`BrowserWebViewRegistry.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/WebBrowserTab/BrowserWebViewRegistry.cs) / [`LinuxWebKitCookies.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/WebBrowserTab/LinuxWebKitCookies.cs)（Cookie の削除）
+- [`BrowserDownloadDragBehavior.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/WebBrowserTab/Views/BrowserDownloadDragBehavior.cs)（ダウンロードのドラッグ）
+- [`WebBrowserTabView.Agent.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/WebBrowserTab/Views/WebBrowserTabView.Agent.cs) / [`BrowserTabAgent.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/WebBrowserTab/BrowserTabAgent.cs) / [`BrowserAgentUpload.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/WebBrowserTab/BrowserAgentUpload.cs) / [`BrowserSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Pages/SettingsPages/BrowserSettingsPage.axaml)（エージェント）

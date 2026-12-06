@@ -41,8 +41,17 @@ UI に適用する任意のアクセントカラーを設定できます。
 
 macOS のみ表示。既定値: **オン**
 
+## モーションを減らす
+
+**モーションを減らす** をオンにすると、画面の要素が時間をかけてスライドしたり、大きくなったり、まわりを押しのけたりしなくなります。表示されたり消えたりするパネル・カード・行はその場でフェードし、それ以外はすぐに新しい位置と大きさになります。対象は、エキスパンダー、プロジェクト一覧、バージョン管理タブのページ、エージェントタブ、ポインターを合わせると大きさが変わる要素、タイムラインのクリップ・インラインレーン・クリップへのスクロール・全体表示へのズームです。設定は再起動しなくてもすぐに反映されます。
+
+すべてのアニメーションが対象ではありません。スイッチのつまみ、選択を示すインジケーター、タイトルバーのステータスのアイコンのように処理中を示す表示は、これまでどおり動きます。OS のアニメーションを減らす設定には従いません。
+
+既定値: **オフ**
+
 ## ソース
 
 - [`LocalizeService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Language/LocalizeService.cs)
 - [`ViewSettingsPageViewModel.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl/ViewModels/SettingsPages/ViewSettingsPageViewModel.cs)
 - [`NativeContextMenus.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Controls/NativeContextMenu/NativeContextMenus.cs)
+- [`ViewSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Pages/SettingsPages/ViewSettingsPage.axaml) / [`ViewConfig.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Configuration/ViewConfig.cs) / [`UiMotion.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Controls/UiMotion.cs)（モーションを減らす）

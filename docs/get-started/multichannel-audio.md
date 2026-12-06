@@ -65,7 +65,7 @@ In surround scenes, the [Audio Visualizer](../reference/tool-tabs/audio-visualiz
 
 ## Export it
 
-Use **Channels** in the [Output](../reference/tool-tabs/output.md#audio-channels) tab to choose the exported layout (mono, stereo, 5.1 surround, or 7.1 surround). New exports default to the scene's layout; selecting a different layout applies the same downmix used during playback (allowing, for example, a 5.1 scene to be exported as stereo).
+Use **Channels** in the [Export](../reference/tool-tabs/output.md#audio-channels) tab to choose the exported layout (mono, stereo, 5.1 surround, or 7.1 surround). New exports default to the scene's layout; selecting a different layout applies the same downmix used during playback (allowing, for example, a 5.1 scene to be exported as stereo).
 
 Some encoders and containers restrict supported channel counts:
 
@@ -81,7 +81,7 @@ If an export exceeds these limits, Beutl stops with an error message rather than
 
 - [Creating a Project](./create-project.md)
 - [Scene settings](../reference/tool-tabs/scene-settings.md)
-- [Output](../reference/tool-tabs/output.md)
+- [Export](../reference/tool-tabs/output.md)
 - [Audio Visualizer](../reference/tool-tabs/audio-visualizer.md)
 - [Common properties](../reference/library/common-properties.md#sound)
 

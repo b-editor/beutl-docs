@@ -41,8 +41,17 @@ Native menus follow the macOS light or dark appearance instead of Beutl's theme 
 
 macOS only. Default: **On**
 
+## Reduce Motion
+
+With **Reduce motion** on, nothing in the interface slides, grows, or pushes its neighbors aside over time. Panels, cards, and rows that appear or leave fade in place, and everything else takes its new place and size at once: expanders, the project list, the pages of the Version Control tab, the Agent tab, sizes that change when you point at them, and on the timeline, clips, inline lanes, scrolling to a clip, and zoom to fit. The change applies at once, without a restart.
+
+It does not reach every animation: the knob of a switch, selection indicators, and indicators that show work in progress, such as the title bar's status icon, keep moving. Beutl does not follow the operating system's reduce motion preference.
+
+Default: **Off**
+
 ## Source
 
 - [`LocalizeService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Language/LocalizeService.cs)
 - [`ViewSettingsPageViewModel.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl/ViewModels/SettingsPages/ViewSettingsPageViewModel.cs)
 - [`NativeContextMenus.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Controls/NativeContextMenu/NativeContextMenus.cs)
+- [`ViewSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Pages/SettingsPages/ViewSettingsPage.axaml) / [`ViewConfig.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Configuration/ViewConfig.cs) / [`UiMotion.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Controls/UiMotion.cs) (Reduce motion)
