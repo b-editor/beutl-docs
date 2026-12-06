@@ -77,7 +77,7 @@ For **Cloud** repositories, the context menu contains only **Clone…** and **De
 
 ## Renaming projects and scenes {/* #renaming */}
 
-To rename the open project, choose **File > Rename Project…**, or right-click the project's name in the title bar and choose **Rename…**. **Rename…** in the right-click menu of the start screen and of the [project list](#project-list) renames any project in the list.
+To rename the open project, choose **File > Rename Project…**, or right-click the project's name in the title bar and choose **Rename…**. **Rename…** in the right-click menu of the start screen and of the [project list](#project-list) renames any project in the list that is on your computer; **Cloud** repositories cannot be renamed there.
 
 The dialog shows the path the project will have. When the project lies in a folder of its own with the same name, such as `MyProject/MyProject.bep`, the folder and the project file are renamed together; otherwise only the project file is. The files beside it, such as the [palette file](./project-structure.md#palettes-file), the start screen thumbnail, and the view state, move along, and the recent lists follow. A loaded project is saved, closed, renamed, and opened again. Renaming is refused while an export, a save, or a version control operation uses the project's files.
 
