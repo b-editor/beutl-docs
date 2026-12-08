@@ -102,8 +102,8 @@ const config: Config = {
       title: 'Beutl',
       logo: {
         alt: 'Beutl',
-        src: 'img/logo.svg',
-        srcDark: 'img/logo-dark.svg',
+        src: 'img/logo.png',
+        srcDark: 'img/logo-dark.png',
       },
       items: [
         {

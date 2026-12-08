@@ -7,10 +7,10 @@
   --home-text: var(--ifm-font-color-base);
   --home-muted: var(--ifm-color-emphasis-700);
   --home-faint: var(--ifm-color-emphasis-600);
-  --home-border: hsl(260 20% 10% / 0.1);
-  --home-border-strong: hsl(260 20% 10% / 0.16);
-  --home-panel: hsl(270 10% 98%);
-  --home-hover: hsl(260 20% 10% / 0.05);
+  --home-border: hsl(228 7% 10% / 0.1);
+  --home-border-strong: hsl(228 7% 10% / 0.16);
+  --home-panel: hsl(225 10% 98%);
+  --home-hover: hsl(228 7% 10% / 0.05);
   --home-wrap: 1120px;
   --home-gutter: clamp(20px, 5cqi, 56px);
 
@@ -20,12 +20,12 @@
 
 /* The landing page palette, which is dark-only. */
 :global([data-theme='dark']) .home {
-  --home-text: #ededf0;
-  --home-muted: #acaab5;
-  --home-faint: #85818f;
+  --home-text: #eaebed;
+  --home-muted: #9fa0a4;
+  --home-faint: #84868b;
   --home-border: rgb(255 255 255 / 0.09);
   --home-border-strong: rgb(255 255 255 / 0.16);
-  --home-panel: #111116;
+  --home-panel: #0e0e0f;
   --home-hover: rgb(255 255 255 / 0.06);
 }
 
