@@ -197,7 +197,7 @@ h3 {
 
 .menu__link--active:not(.menu__link--sublist) {
   background: color-mix(in oklab, var(--ifm-color-primary) 14%, transparent);
-  color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary-dark);
 }
 
 [data-theme='dark'] .menu__link--active:not(.menu__link--sublist) {

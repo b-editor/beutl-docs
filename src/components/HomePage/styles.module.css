@@ -127,7 +127,17 @@
 }
 
 .buttonPrimary:hover {
-  background: color-mix(in oklab, var(--ifm-color-primary) 90%, transparent);
+  background: var(--ifm-color-primary-dark);
+}
+
+/* The dark theme's primary is lightened for link text; the button keeps the
+   Beutl accent so its white label stays above 4.5:1. */
+:global([data-theme='dark']) .buttonPrimary {
+  background: hsl(221 83% 53%);
+}
+
+:global([data-theme='dark']) .buttonPrimary:hover {
+  background: hsl(221 83% 48%);
 }
 
 .buttonGhost,
