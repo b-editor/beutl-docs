@@ -133,7 +133,8 @@ internal static class Scenarios
             {
                 using var model = new ViewSettingsPageViewModel(ScreenshotApp.Instance.Configuration.ViewConfig);
                 var view = new ViewSettingsPage { DataContext = model };
-                using var host = new CaptureHost(view, 960, 760);
+                // The accent row sits lower since the page gained rows above it, so its capture needs a taller window.
+                using var host = new CaptureHost(view, 960, id == "accent-color" ? 900 : 760);
                 if (id == "accent-color")
                 {
                     var accent = view.GetVisualDescendants().OfType<OptionsDisplayItem>()
