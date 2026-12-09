@@ -1,13 +1,13 @@
 {
   "desktop": {
     "repository": "https://github.com/b-editor/beutl",
-    "commit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+    "commit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
     "dirty": false
   },
   "profile": {
     "platform": "linux",
     "architecture": "x64",
-    "dotnetSdk": "11.0.100",
+    "dotnetSdk": "11.0.101",
     "theme": "beutl.dark.border",
     "scale": 1
   },
@@ -17,10 +17,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "docs/get-started/_images/2.create-project/menu.png",
-      "sha256": "68be63865c3555c03bf93fcd50d04f2f1ab82eb302e76705987c00828b44939e",
+      "sha256": "9ec2708f54c7426d8b1580febda8ebf5c05e18a4ac856b4a7ffe380df3017542",
       "width": 700,
       "height": 360,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -31,7 +31,7 @@
       "sha256": "542abe5877e6217435d82dc5740afdb043c39aec1d496a26209b872f28b6fab2",
       "width": 1100,
       "height": 310,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -42,7 +42,7 @@
       "sha256": "e003b3196479a722568d611b53dc751a541563c7f72a62c49364d66972dfddb6",
       "width": 944,
       "height": 704,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -53,7 +53,7 @@
       "sha256": "8cbd0b80459fd560849d06a4b38c8269e1edd6094558e417f811451349690c18",
       "width": 372,
       "height": 323,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -61,10 +61,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "docs/settings/_images/view-settings.png",
-      "sha256": "58d6509b9b22f99bf7724452ec3af62759676884a3be26db977dd0dceeb23aef",
+      "sha256": "1f8d1cd324b9a4fcb296d27e20f44bd78c1e5997d6569071b6894029df9e052d",
       "width": 960,
-      "height": 360,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "height": 438,
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -75,7 +75,7 @@
       "sha256": "7bc2e5c7af9d25ae3eecb02c1932b04b11c499c2f213e7b50c1b306268cf7fd1",
       "width": 902,
       "height": 522,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -86,7 +86,7 @@
       "sha256": "ea721eff162b2c77ad1ca51bd653fbacc16192120896c9d8a916d577de6d81fb",
       "width": 904,
       "height": 584,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -97,7 +97,7 @@
       "sha256": "56e2c71b337b75fdec35ec3d8c5535d1a0f210712a542814534a6f455e1cedcc",
       "width": 904,
       "height": 285,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -108,7 +108,7 @@
       "sha256": "6032ad55625d76768b03fa6f144bacdb3f23087d96b2de85ca7b90516f1164ab",
       "width": 904,
       "height": 221,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -119,7 +119,7 @@
       "sha256": "00a7179a70b6d5537bf2825b51830562256c55429336f652f012d51595b98993",
       "width": 904,
       "height": 90,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -130,7 +130,7 @@
       "sha256": "c0a059abf494d6d70a9d8dd0a0760a0c063108ec97447cdaa3759190550f4cb6",
       "width": 960,
       "height": 220,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -141,7 +141,7 @@
       "sha256": "4e160df4ab26d9684c1fdca7109799ee0ae95b1d3391fd02c7a42278f2c1fba1",
       "width": 960,
       "height": 220,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -152,7 +152,7 @@
       "sha256": "8da497f45a6230a08410604bfd390ee9cb62c4708e45eaa68198f5f952743820",
       "width": 960,
       "height": 396,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -163,7 +163,7 @@
       "sha256": "4ee30df3c6f8b1ad9e84cdeeaf599b929496b3dd91b62c34dd23f775245585b6",
       "width": 960,
       "height": 433,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -174,7 +174,7 @@
       "sha256": "d9177495c4254143bb5e603b6ae52909cad8dcdd2c51783ab7e8f7e15a70c076",
       "width": 960,
       "height": 219,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -196,7 +196,7 @@
       "sha256": "d43dd1fb0286db826738023a42f63c52e5a415f393a2953306e8997ff37bbbc1",
       "width": 620,
       "height": 650,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -207,7 +207,7 @@
       "sha256": "909cb27e02398498303a909ff1ef923df3272ceb79d423ac42535c918a75517f",
       "width": 620,
       "height": 650,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -218,7 +218,7 @@
       "sha256": "ec84731e83fa1698bb401bcfeb1fb4f30caafb95f510009aee864e945dac13fc",
       "width": 1200,
       "height": 430,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -229,7 +229,7 @@
       "sha256": "5f153c3e4969d3bd341560516bef104f8243f05005687d6d6e460df5473c33e8",
       "width": 520,
       "height": 850,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -240,7 +240,7 @@
       "sha256": "38319ad809d65a85767f848dc33b7c39ac633a08ea996d9443c56c2c1a2a4709",
       "width": 520,
       "height": 601,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -251,7 +251,7 @@
       "sha256": "b0f9061e7ab49822913572ca911761c9f20a0eb4b7401afb2bfce400d55e3325",
       "width": 620,
       "height": 1000,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -262,7 +262,7 @@
       "sha256": "92e21a2bcccc398efbad40a3d7d97e9dee877052b5eb331bfe60180c1adb5e9c",
       "width": 1120,
       "height": 650,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -273,7 +273,7 @@
       "sha256": "6936f36e65c5f23e1587a9d2edc8c86b520a263341be9911e23bd4ced7740759",
       "width": 940,
       "height": 600,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -284,7 +284,7 @@
       "sha256": "c0389ee00ec4fc4724483578962804f0949289be0f8baf8857b8fe6e4fc2dce3",
       "width": 960,
       "height": 496,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -295,7 +295,7 @@
       "sha256": "fc744d0126ddb026c6770cadd3a293d2d6c36ed9400791e26e0dde9bd33d9b17",
       "width": 520,
       "height": 88,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -303,10 +303,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/get-started/_images/2.create-project/menu.png",
-      "sha256": "d327ccb2f578e072212a3ae37527d75403b93234165a2999058b7c79848fc376",
-      "width": 703,
+      "sha256": "2a2408c9c699b979d3f376f3018497aeaf53d67eb5eab7ecbc6ee28d062d344e",
+      "width": 700,
       "height": 360,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -317,7 +317,7 @@
       "sha256": "374e70e77e67fbe0f7ac30d5d772d6eefc7d41cff8a5956480e914faf22ef248",
       "width": 1100,
       "height": 310,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -325,10 +325,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/get-started/_images/2.create-project/name-location.png",
-      "sha256": "0763d3e39846b6e3654774002133947557bbe4d22f84a0624343e7781a63683e",
+      "sha256": "aee5b651759687535628563fb73ec65c25f4cf6404008a34f943c17ed9680b0a",
       "width": 944,
       "height": 704,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -336,10 +336,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/get-started/_images/2.create-project/options.png",
-      "sha256": "05f5489cf45d66d8bea79f5dd5afbeb4dcca1b61bd9d12671bc22af6fbcd2ba3",
+      "sha256": "8b244a580c8776411efb2102a5a7781f1485f94c5bf4a62d1be44ed686437f3b",
       "width": 372,
-      "height": 327,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "height": 326,
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -347,10 +347,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/settings/_images/view-settings.png",
-      "sha256": "661c7fade5b6cbe8b6ccfd01c5c8bc1e6d85f326a7add4a1229ac29ddc41d5fa",
+      "sha256": "d7ad2f1046016dbed3d12a2d3246bd1a34b0ff5c865cb765fb5e2903c10b2805",
       "width": 960,
-      "height": 362,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "height": 443,
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -361,7 +361,7 @@
       "sha256": "de1aace4ecfe1031987ea332243a5834a3f673f0974769934fb574eedcc16470",
       "width": 902,
       "height": 523,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -369,10 +369,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/settings/_images/editor-settings.png",
-      "sha256": "54510634ecdbaf0923e900ba09be45f374f3ac095fd6aad14b1eab120e849438",
+      "sha256": "e118e56b8cbf1512b5ca5a12eaa3c2305cc2ba686e47391630a7ea2a3d977bf3",
       "width": 904,
       "height": 594,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -380,10 +380,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/settings/_images/frame-cache.png",
-      "sha256": "439f8f530abd792cefd270cc3e78fb66e03d79bb2ae8fc69358363c76f5482f9",
+      "sha256": "4204ae8d84c3d8ad3601b439dbd1870e62d72add14977c8c0bbdd306a35b3efc",
       "width": 904,
-      "height": 287,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "height": 286,
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -391,10 +391,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/settings/_images/node-cache.png",
-      "sha256": "1c54ce42c45ceefc75c2ea88f5c44c5f96c0865216c3a7bf111fb6bba698fdaf",
+      "sha256": "f9d9f33dc05fdee7ec91b3a729054726bc45e2ba7e362e50de34bbdecf2d8a71",
       "width": 904,
-      "height": 224,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "height": 222,
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -402,10 +402,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/settings/_images/property-editor.png",
-      "sha256": "1a96d3fb52a9ce127d1c76e203d4dca2960e6bbe8cbefb86ec899a843523e2f7",
+      "sha256": "118d34f37588386b8f8e44d05fd2476c7d277dfe57db0cf12e0b6dfcac8dac7c",
       "width": 904,
       "height": 91,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -413,10 +413,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/settings/_images/font-settings-on-linux.png",
-      "sha256": "e030cf0d5d4718226c29b753f92b34fd0e8965d4ab9fbbe2cc5d6f936d57830b",
+      "sha256": "9bd975da3b81b81480f7af6e1b2562f8dbca43a4cb65808bc8fa1a4bef77c704",
       "width": 960,
       "height": 220,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -424,10 +424,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/settings/_images/font-settings-on-windows.png",
-      "sha256": "27abcd77b4bb125062658369d7d9526422d4a9be6f2e941d87b4c8c07870921c",
+      "sha256": "f231923cf54c70d0a7484ea628e6b5452e5b29e81f17e747ac33eaa3cdfb7184",
       "width": 960,
       "height": 220,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -435,10 +435,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/settings/_images/extension-settings.png",
-      "sha256": "b7c9d6bbbfd9144e0e7694c514484f39dd0cf00c0cf8fefade88e6468580ce49",
+      "sha256": "bf245d36ac4299f9faff434951c33c53617e4b92432f430c1a655e9b5d17311e",
       "width": 960,
       "height": 399,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -446,10 +446,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/settings/_images/decoder-priority-settings.png",
-      "sha256": "18c0ca528b42afdf39f262dafe2e0f294a8c5d382713d9b5776d97f28c9fc100",
+      "sha256": "9f2a50e4256ecd567b139613f9c7193169c3ad367baea71f48243d812c51df87",
       "width": 960,
-      "height": 448,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "height": 444,
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -457,10 +457,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/settings/_images/ffmpeg-decoder-settings.png",
-      "sha256": "fdfdb125895a3b1a7a48b4fafde6f2d71db3b2e7255b0bdc9ccb0ad14f69d9d1",
+      "sha256": "af80fefe2e703539e2556c4530191e7a1b0eeb89cc4e25021dcfab2636e5c33f",
       "width": 960,
-      "height": 223,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "height": 221,
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -468,10 +468,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/get-started/_images/editor-overview.png",
-      "sha256": "18adafcb2d6797577bd51f779f2a2a9a01dc2e7d13818aad2713849a91f9eed1",
+      "sha256": "a1c624753f8a7ec00eb9b7735d43af5258cfff9c9e2d44230fae3b23272c154a",
       "width": 1500,
       "height": 900,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -479,10 +479,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/reference/tool-tabs/_images/library.png",
-      "sha256": "845ee3ce21bef43d0bcaea46371f008d3562d4952fb8d6435a9287c9e38b0baa",
+      "sha256": "a58d9c1f3ba3aafb8b112d6e121052b9bc26430e7e264c36b05666bd3fecdd33",
       "width": 620,
       "height": 650,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -493,7 +493,7 @@
       "sha256": "ea21717030a083c1a286ae6d4d1196d895c6f899cee57a82f834cc0f66eae020",
       "width": 620,
       "height": 650,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -501,10 +501,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/reference/tool-tabs/_images/timeline.png",
-      "sha256": "599aeec35f2d3571e51606d6e44b4a398690b678b5971cab8dd72740d30ef0b9",
+      "sha256": "59835c3552215579158aef63c724be156e3f2603bc6ccbc6160e5d2f2edefc8c",
       "width": 1200,
       "height": 430,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -512,10 +512,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/reference/tool-tabs/_images/element-properties.png",
-      "sha256": "1f3a5a65bca4a4841a94593b61612e2895334d4dce020efd3c44b1bc2b9bb852",
+      "sha256": "c905a4c4765144846a86b08b692cc50345edd9cf681e39066ea42bb51ec28524",
       "width": 520,
       "height": 850,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -523,10 +523,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/reference/tool-tabs/_images/scene-settings.png",
-      "sha256": "597642f1c1c3e23a850d498efc683b45eb000b97749a325ccb234e7e17fecac7",
+      "sha256": "4d3fc3c721c2ab03394fd4d6d001977f78f1af8e1fa6a9f67e22b3f4d5a345c9",
       "width": 520,
-      "height": 614,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "height": 609,
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -534,10 +534,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/reference/tool-tabs/_images/preview-settings.png",
-      "sha256": "a03a06ba7afa42c9a8e8dcd290e682b3f7b12da788cc2fb1c0d455ff9e492b44",
+      "sha256": "caf829c649daf55d4ee72aae010b03cfbbc575a7b8fedd19889e24f943cbb532",
       "width": 620,
       "height": 1000,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -545,10 +545,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/reference/tool-tabs/_images/graph-editor.png",
-      "sha256": "2de762f78af8290c2be10bec9628239048bdeef95ab2cf62d6a1ded891789890",
+      "sha256": "8cf6bd3c9372844c58cb7a418bb36a25778cc8a856d8e8a7bad555d87f67e809",
       "width": 1120,
       "height": 650,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -556,10 +556,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/reference/tool-tabs/_images/node-graph.png",
-      "sha256": "54b4da99d403d9b6406a2be342422f0ab1b1cb14be0f05232d099aa0e0e867aa",
+      "sha256": "1992e817e1ff08db42c7f3cc50b928a122ee19860f08cdbe7a5ddcef2947c401",
       "width": 940,
       "height": 600,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -567,10 +567,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/settings/_images/telemetry-settings.png",
-      "sha256": "6ab3df2de764f7998abffff9f426a429160458c71c8d09cf08662f28935334c5",
+      "sha256": "9f3667af9bba2c69f52e15c45274bdc64418b66a412f9e41b6783b72a1fe8aec",
       "width": 960,
       "height": 506,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     },
     {
@@ -578,10 +578,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "i18n/ja/docusaurus-plugin-content-docs/current/get-started/_images/6.keyframe/property.png",
-      "sha256": "2264c9030e81fa71430c3cc418792fb646de77135520e8642ae136eac427caa1",
+      "sha256": "3582c05bd238e045fcef0d93ea83412f07ce43b2f3566a3da67ea7fdfb5ae8ed",
       "width": 520,
       "height": 88,
-      "desktopCommit": "ad47b2bf9c8ac2281839c681a65b3dbe57d44388",
+      "desktopCommit": "043b8ec4842660e3dc0cc40e64d20c1cb0083023",
       "desktopDirty": false
     }
   ]
