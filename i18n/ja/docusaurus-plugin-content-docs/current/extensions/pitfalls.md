@@ -11,8 +11,8 @@ preview.18 の拡張機能を移行するときは、次の変更を確認して
 
 - **開発ビルドを実行中のエディターで再読み込みできます**: Beutl は、ビルドの出力フォルダーから拡張機能を読み込み、再ビルドのたびに、プロジェクトを開いたまま読み込み直せます。エディターを開いたまま拡張機能のアセンブリがアンロードされるようになったため、static なキャッシュやホストのオブジェクトへのイベント購読が残っていると、古いビルドがメモリに残ります。[開発ビルドの再読み込み](#reloading-a-development-build)を参照してください。
 - **エンコーダー**: `EncodingController.PreferredSdrFrameColorSpace` が追加されました。省略できます。8 ビットの BGRA フレームをそのまま扱うエンコーダーは、これで色空間を返すと、変換済みの SDR フレームを受け取れます。[メディアプロバイダー](media-providers.md#preferred-sdr-frame-color-space)を参照してください。
-- **複数のウィンドウ**: シーンを専用のウィンドウで開けるようになり、Beutl をもう一度起動すると、実行中の Beutl にウィンドウが開きます。メインウィンドウが 1 つ、またはシーンごとにエディターが 1 つだと仮定している拡張機能は、2 つ目に出会うことがあります。最初のエディターを保持せず、Beutl が渡すコンテキストからエディターを取得してください。
-- **既定のテキストフォント**: 日本語・中国語・韓国語の UI 言語でも、ラテン文字は英語のときと同じ Noto Sans のままで、CJK の文字だけがその言語のフォントにフォールバックします。既定のフォントを使う拡張機能の UI もこれに従います。
+- **複数のウィンドウ**: シーンを専用のウィンドウで開けるようになり、Beutl をもう一度起動すると、実行中の Beutl にウィンドウが開きます。メインウィンドウが 1 つ、またはシーンごとにエディターが 1 つだと仮定している拡張機能は、2 つ目に出会うことがあります。
+- **既定のテキストフォント**: 日本語や中国語などの CJK の UI 言語でも、ラテン文字は英語のときと同じ Noto Sans のままで、CJK の文字だけがその言語のフォントにフォールバックします。既定のフォントを使う拡張機能の UI もこれに従います。
 - **ランタイムエフェクトの uniform（任意）**: `SKRuntimeEffectUniforms` を受け取る `SKRuntimeEffect.ToShader`、`ToColorFilter`、`ToBlender` のオーバーロードは、呼び出すたびに uniform のコピーをファイナライザーに任せます。Beutl は自身のコードでこれらのオーバーロードを禁止し、もう呼びません。これを避ける公開オーバーロードは SkiaSharp にないため、フレームごとにランタイムシェーダーを作っている拡張機能は、uniform が変わらない間は一度だけ作って使い回せます。
 
 ## preview.17 からの移行 {/* #migrating-from-preview-17 */}
@@ -239,7 +239,7 @@ public sealed class ShapesExtension : Extension
 
 ### 開発ビルドの再読み込み {/* #reloading-a-development-build */}
 
-preview.19 以降、拡張機能のビルドを、プロジェクトを閉じたり、エディターを再起動したりせずに、実行中の Beutl で試せます。Beutl のエージェント、または Beutl に接続した任意の MCP クライアントが、ビルドの出力フォルダー（`bin/Debug/net11.0` など）の絶対パスを渡して `reload_extension` ツールを呼び出します。フォルダーを見ても拡張機能のアセンブリが分からないときは、`assemblyName` も渡してください。結果の `status` は、初回は `loaded`、それ以降は `reloaded`、新しいビルドを読み込めなかったときは `load_failed` になり、理由は `loadError` に入ります。
+preview.19 以降、拡張機能のビルドを、プロジェクトを閉じたり、エディターを再起動したりせずに、実行中の Beutl で試せます。Beutl に接続した AI エージェント（エージェントタブのものなど）が、ビルドの出力フォルダー（`bin/Debug/net11.0` など）の絶対パスを渡して `reload_extension` ツールを呼び出します。フォルダーを見ても拡張機能のアセンブリが分からないときは、`assemblyName` も渡してください。結果の `status` は、初回は `loaded`、それ以降は `reloaded`、新しいビルドを読み込めなかったときは `load_failed` になり、理由は `loadError` に入ります。
 
 再読み込みは次の順に進みます。
 
@@ -247,9 +247,10 @@ preview.19 以降、拡張機能のビルドを、プロジェクトを閉じた
 1. パッケージをアンロードします。開いているシーンにある拡張機能のオブジェクトは、JSON を保ったままプレースホルダーになり、そのオブジェクトを保持していたシーンの元に戻す履歴は消去されます。
 1. 新しいコピーを読み込み、オブジェクトを値ごと新しいビルドの型として戻し、ツールタブを元の位置で開き直します。ツールタブは、コンテキストが `WriteToJson` で書き出した内容を引き継いで戻ります。
 
-ツールの結果には、処理の件数が入ります。`objectsTakenOut`、`objectsPutBack`、`tabsReopened` と、新しいビルドにもうない型とタブの名前である `objectsNotPutBack`、`tabsMissing` です。読み込みに失敗したときは、オブジェクトはプレースホルダーのまま残り、次の再読み込みで戻ります。
+ツールの結果には、処理の件数が入ります。`objectsTakenOut`、`objectsPutBack`、`tabsReopened` と、新しいビルドにもうない型とタブの名前である `objectsNotPutBack`、`tabsMissing` です。読み込みに失敗したときは、拡張機能のツールタブは閉じたままで `tabsMissing` に挙がり、オブジェクトはプレースホルダーのまま残ります。修正したビルドで次に再読み込みすると、戻ります。Beutl は、失敗したビルドがいくつ続いても、最後に読み込めたコピーを保持します。
 
 - **アンロードを前提に書く**: 入れ替えたオブジェクトとタブ以外のものが古いビルドを参照し続けていると、古いビルドは Beutl を再起動するまで新しいビルドと並んでメモリに残り、結果は `oldBuildCollected: false` になります。よくある原因は、自分の型を保持する static なキャッシュ、`Unload` で解除していないホストのシングルトンへのイベント購読、動き続けているタイマーやスレッドです。`Unload` と、コンテキストの `Dispose` で取り除いてください。
+- **保存できるオブジェクトだけが入れ替わる**: オブジェクトは、JSON に書き出して取り出され、新しいビルドの型として読み直して戻されます。対象はプロパティの値とリストの項目にあるものです。キーフレームの値や式の中にあるオブジェクト、スロットの型にフォールバックがないもの、拡張機能が書き出せないものは入れ替わらず、`objectsNotTakenOut` にその名前が挙がります。それらが原因で、古いビルドがメモリに残ることがあります。拡張機能のオブジェクトをクロージャーに保持する独自の元に戻す操作（`CustomOperation` など）も、中を調べられません。
 - **`DebugApplication` はオフにする**: 開発ビルドは、ストアからインストールしたパッケージやサイドロードと同じ名前を使えず、再読み込みは `extension_version_conflict` で失敗します。`DebugApplication` をオフにすると、SDK はビルドをサイドロードのフォルダーにコピーしません。
 - **実行中の Beutl の SDK を参照する**: `list_installed_extensions` が返す `beutlVersion` は、この Beutl 向けにビルドする拡張機能が参照する `Beutl.Extensibility.Sdk` のバージョンです。Beutl の開発ビルドでは、それより前で最も新しいリリースを使ってください。
 - **開発ビルドは起動のたびに読み込まれる**: 最後に読み込めたビルドが、削除するまで Beutl の起動時に読み込まれます。**「設定」→「拡張機能」** の **「開発ビルド」** に、ビルドのフォルダーと **「削除」** ボタンとともに一覧されます。削除すると、そのビルドはアンロードされ、ツールタブは閉じ、オブジェクトはプレースホルダーになります。
@@ -559,7 +560,7 @@ preview.11 以降の macOS では、**「設定」→「表示」→「ネイテ
 - [`FontManager.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Font/FontManager.cs) and [`CompositionContext.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Composition/CompositionContext.cs)
 - [`FormattedText.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/TextFormatting/FormattedText.cs)
 - [`TextElements.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Graphics/Shapes/TextElements.cs)
-- [`DevelopmentExtensions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/DevelopmentExtensions.cs)、[`DevelopmentExtensionReloader.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/Services/DevelopmentExtensionReloader.cs)、[`LoadedToolTabSwap.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/Services/LoadedToolTabSwap.cs)、[`AgentHostExtensionTools.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/AgentHost/AgentHostExtensionTools.cs)
+- [`DevelopmentExtensions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/DevelopmentExtensions.cs), [`DevelopmentExtensionReloader.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/Services/DevelopmentExtensionReloader.cs), [`LoadedToolTabSwap.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/Services/LoadedToolTabSwap.cs) and [`AgentHostExtensionTools.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/AgentHost/AgentHostExtensionTools.cs)
 - [`ILayerAttributeService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/ILayerAttributeService.cs)
 - [`SceneRenderServices.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/SceneRenderServices.cs) and [`SpeedIntegrator.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/SpeedIntegrator.cs)
 - [`IProxyStore.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Proxy/IProxyStore.cs), [`IProxyJobQueue.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Proxy/IProxyJobQueue.cs) and [`ProxyStoreIndex.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Proxy/ProxyStoreIndex.cs)

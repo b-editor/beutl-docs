@@ -54,11 +54,11 @@ Click **[Publish]**.
 
 ## Publishing from the agent {/* #publishing-from-the-agent */}
 
-Since preview.19, Beutl's agent, or any MCP client that is connected to Beutl, can publish a release for you with the `publish_extension` tool. Pack the extension first with `dotnet pack -c Release`, then pass the absolute path of the `.nupkg` file. Beutl shows what it is about to publish in a dialog, and nothing is sent until you approve it; if you decline, the tool returns `publish_declined`.
+Since preview.19, An AI agent that is connected to Beutl, such as the one in the Agent tab, can publish a release for you with the `publish_extension` tool. Pack the extension first with `dotnet pack -c Release`, then pass the absolute path of the `.nupkg` file. Beutl shows what it is about to publish in a dialog with the package ID, version, release title, target Beutl version and release notes, and the account that will publish. Nothing is sent until you approve it, and Cancel is the default button; if you decline, the tool returns `publish_declined`. Beutl reads the archive before it asks, so a file that changes while the dialog is open does not change the release, and if another account signs in meanwhile the tool returns `account_changed`.
 
 - The release is added with the account that is signed in to Beutl, and only to a project that you already created on the [Developer](https://beutl.beditor.net/en/developer) page under the same package ID. Create the project there first, as in [Creating a New Package](#creating-a-new-package); otherwise the tool returns `extension_not_in_store`.
 - The release takes its title from `Title` and its notes from `PackageReleaseNotes` in the project file, and its version from `Version`. A version that already exists returns `version_exists`, so raise `Version` and pack again. An archive larger than 90 MB is refused.
-- The tool adds the release only. It does not create the project, and whether the project is public is still set on the developer page.
+- The tool adds the release only. It does not create the project.
 
 ## Target version and automatic updates {/* #target-version-and-automatic-updates */}
 

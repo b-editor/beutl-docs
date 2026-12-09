@@ -45,7 +45,7 @@ public override BitmapColorSpace? PreferredSdrFrameColorSpace
 }
 ```
 
-An encoder that returns a space must read `Bgra8888` bitmaps, and must write the tags of that space into the stream.
+Return `null` whenever the encoder cannot take that frame format: the conversion is for SDR frames only, so an encoder that can write HDR returns `null` while its settings are HDR, as the built-in FFmpeg encoder does for the PQ and HLG transfers and for RGB and JPEG codecs. An encoder that returns a space receives `Bgra8888` bitmaps in it and writes the tags of that space into the stream. Check `bitmap.ColorType` and convert when a bitmap arrives in another format, as the Media Foundation encoder does, since a caller that builds its own providers does not have to ask for the conversion.
 
 The caller of `EncodingController.Encode` owns both providers and disposes them after encoding returns or throws. An encoder must **not dispose the providers**. It owns each returned `Bitmap` or `AudioBuffer` and disposes it after consumption. A custom provider's `Dispose` must observe any in-flight prefetch it started.
 
