@@ -1,33 +1,34 @@
 /* ───────────────────────────────────────────────────────────────────────────
  * Beutl Docs — global theme
- * HSL tokens lifted from beutl-web-docs (shadcn/ui-derived palette).
+ * HSL tokens follow beutl-web, which takes the Beutl editor's default theme
+ * (beutl.dark.border): neutral surfaces and the #2563EB accent.
  * ─────────────────────────────────────────────────────────────────────────── */
 
 :root {
   /* Brand */
-  --ifm-color-primary: hsl(259 100% 56%);
-  --ifm-color-primary-dark: hsl(259 100% 50%);
-  --ifm-color-primary-darker: hsl(259 100% 47%);
-  --ifm-color-primary-darkest: hsl(259 100% 39%);
-  --ifm-color-primary-light: hsl(259 100% 62%);
-  --ifm-color-primary-lighter: hsl(259 100% 65%);
-  --ifm-color-primary-lightest: hsl(259 100% 73%);
-  --ifm-color-primary-contrast-foreground: hsl(300 9% 98%);
+  --ifm-color-primary: hsl(221 83% 53%);
+  --ifm-color-primary-dark: hsl(221 83% 48%);
+  --ifm-color-primary-darker: hsl(221 83% 45%);
+  --ifm-color-primary-darkest: hsl(221 83% 37%);
+  --ifm-color-primary-light: hsl(221 83% 58%);
+  --ifm-color-primary-lighter: hsl(221 83% 62%);
+  --ifm-color-primary-lightest: hsl(221 83% 70%);
+  --ifm-color-primary-contrast-foreground: hsl(0 0% 100%);
 
   /* Surfaces (card == popover == background per source) */
-  --ifm-background-color: hsl(270 8% 95%);
-  --ifm-background-surface-color: hsl(270 8% 95%);
-  --ifm-color-emphasis-100: hsl(264 11% 91%);
+  --ifm-background-color: hsl(225 6% 95%);
+  --ifm-background-surface-color: hsl(225 6% 95%);
+  --ifm-color-emphasis-100: hsl(225 7% 91%);
   /* secondary / accent */
-  --ifm-color-emphasis-200: hsl(260 9% 87%);
+  --ifm-color-emphasis-200: hsl(225 6% 87%);
   /* border */
-  --ifm-color-emphasis-300: hsl(253 9% 81%);
+  --ifm-color-emphasis-300: hsl(225 5% 81%);
   /* input */
-  --ifm-color-emphasis-600: hsl(260 9% 45%);
+  --ifm-color-emphasis-600: hsl(225 4% 42%);
   /* muted-foreground */
-  --ifm-color-emphasis-700: hsl(260 9% 35%);
-  --ifm-color-emphasis-800: hsl(240 8% 18%);
-  --ifm-font-color-base: hsl(240 8% 5%);
+  --ifm-color-emphasis-700: hsl(225 4% 33%);
+  --ifm-color-emphasis-800: hsl(228 6% 18%);
+  --ifm-font-color-base: hsl(240 3% 6%);
 
   /* Typography — the system stacks beutl-web renders with, so the docs read
      in the same type as the landing page. No web fonts are loaded. */
@@ -50,47 +51,47 @@
   --ifm-code-font-size: 92%;
   --ifm-code-padding-horizontal: 0.45rem;
   --ifm-code-padding-vertical: 0.18rem;
-  --ifm-code-background: hsl(264 11% 91%);
+  --ifm-code-background: hsl(225 7% 91%);
   --ifm-pre-padding: 1.1rem;
-  --docusaurus-highlighted-code-line-bg: hsla(259, 100%, 56%, 0.12);
+  --docusaurus-highlighted-code-line-bg: hsla(221, 83%, 53%, 0.12);
 
   /* Layout */
   --ifm-navbar-height: 4rem;
   --ifm-navbar-shadow: none;
-  --ifm-toc-border-color: hsl(260 9% 87%);
-  --ifm-link-color: hsl(259 100% 56%);
-  --ifm-link-hover-color: hsl(259 100% 47%);
+  --ifm-toc-border-color: hsl(225 6% 87%);
+  --ifm-link-color: hsl(221 83% 53%);
+  --ifm-link-hover-color: hsl(221 83% 45%);
 }
 
 [data-theme='dark'] {
-  --ifm-color-primary: hsl(244 100% 67%);
-  --ifm-color-primary-dark: hsl(244 100% 60%);
-  --ifm-color-primary-darker: hsl(244 100% 55%);
-  --ifm-color-primary-darkest: hsl(244 100% 47%);
-  --ifm-color-primary-light: hsl(244 100% 73%);
-  --ifm-color-primary-lighter: hsl(244 100% 78%);
-  --ifm-color-primary-lightest: hsl(244 100% 84%);
-  --ifm-color-primary-contrast-foreground: hsl(0 0% 98%);
+  --ifm-color-primary: hsl(217 91% 60%);
+  --ifm-color-primary-dark: hsl(217 91% 54%);
+  --ifm-color-primary-darker: hsl(217 91% 50%);
+  --ifm-color-primary-darkest: hsl(221 83% 43%);
+  --ifm-color-primary-light: hsl(214 93% 66%);
+  --ifm-color-primary-lighter: hsl(213 94% 71%);
+  --ifm-color-primary-lightest: hsl(213 94% 80%);
+  --ifm-color-primary-contrast-foreground: hsl(0 0% 100%);
 
   --ifm-background-color: hsl(240 3% 6%);
-  --ifm-background-surface-color: hsl(270 6% 7%);
+  --ifm-background-surface-color: hsl(228 7% 10%);
   --ifm-color-emphasis-100: hsl(240 5% 15%);
   /* secondary */
   --ifm-color-emphasis-200: hsl(240 5% 12%);
   /* border */
   --ifm-color-emphasis-300: hsl(240 4% 18%);
   /* input */
-  --ifm-color-emphasis-600: hsl(245 5% 49%);
+  --ifm-color-emphasis-600: hsl(228 3% 50%);
   /* muted-foreground */
-  --ifm-color-emphasis-700: hsl(245 5% 60%);
-  --ifm-color-emphasis-800: hsl(245 5% 80%);
-  --ifm-font-color-base: hsl(0 0% 98%);
+  --ifm-color-emphasis-700: hsl(228 3% 63%);
+  --ifm-color-emphasis-800: hsl(225 4% 80%);
+  --ifm-font-color-base: hsl(220 8% 92%);
 
-  --ifm-code-background: hsl(245 6% 13%);
+  --ifm-code-background: hsl(228 7% 12%);
   --ifm-toc-border-color: hsl(240 5% 12%);
-  --docusaurus-highlighted-code-line-bg: hsla(244, 100%, 67%, 0.18);
-  --ifm-link-color: hsl(244 100% 75%);
-  --ifm-link-hover-color: hsl(244 100% 82%);
+  --docusaurus-highlighted-code-line-bg: hsla(217, 91%, 60%, 0.18);
+  --ifm-link-color: hsl(213 94% 68%);
+  --ifm-link-hover-color: hsl(213 97% 78%);
 }
 
 /* Body refinements */
@@ -196,12 +197,12 @@ h3 {
 
 .menu__link--active:not(.menu__link--sublist) {
   background: color-mix(in oklab, var(--ifm-color-primary) 14%, transparent);
-  color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary-dark);
 }
 
 [data-theme='dark'] .menu__link--active:not(.menu__link--sublist) {
   background: color-mix(in oklab, var(--ifm-color-primary) 22%, transparent);
-  color: hsl(244 100% 80%);
+  color: hsl(213 94% 78%);
 }
 
 /* Doc content — tasteful link underlines, balanced lists */
