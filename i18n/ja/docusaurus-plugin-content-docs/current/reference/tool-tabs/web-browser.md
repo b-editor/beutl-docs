@@ -30,7 +30,9 @@ Web ページを表示しているときは、タブのメニューの **ブッ�
 
 ## ダウンロード
 
-保存先としてプロジェクト内の `resources/downloads` または共有の **素材** フォルダーを選択できます。効果音やフォント、LUT をまとめた ZIP など、どのファイルも保存できます。例外は、サインインページなどファイルの代わりに返された Web ページだけです。対応する画像・動画・音声ファイルはタイムラインにも追加できます。
+ダウンロード方法の選択は、アドレスバーの下にポップアップとして開きます。幅は最大 600 ピクセルで中央に表示され、ページが置き換わったり大きさが変わったりすることはありません。エラー、エージェントの通知、ダウンロードの進行状況、ページ内検索のバナーも同じようにポップアップで表示されます。`Esc` か外側のクリックで、ダウンロードを断ったものとして閉じます。別のタブに切り替えたときは断らずに隠れるだけで、元のタブに戻ると再び表示されます。
+
+保存先としてプロジェクト内の `resources/downloads`、共有の **素材** フォルダー、または **その他のフォルダー** を選択できます。**その他のフォルダー** では **参照...** からフォルダーの選択ダイアログを開き、選んだフォルダーがカードに表示されます。タイムラインへの追加や **ダウンロード** ボタンのドラッグでも、そのフォルダーに保存されます。フォルダーを選ばないまま **その他のフォルダー** で確定すると、先にフォルダーの選択ダイアログが開き、キャンセルすると選択は開いたままで何もダウンロードされません。最後に選んだフォルダーは同じ起動中の次のダウンロードでも候補として表示されますが、最初の選択はこれまでどおりプロジェクトまたは共有フォルダーです。効果音やフォント、LUT をまとめた ZIP など、どのファイルも保存できます。例外は、サインインページなどファイルの代わりに返された Web ページだけです。対応する画像・動画・音声ファイルはタイムラインにも追加できます。
 
 **ダウンロード** ボタンはドラッグすることもできます。ドラッグすると選んだフォルダーへのダウンロードが始まり、タイムラインやプレビューにドロップすると、保存が終わったところでその位置にファイルが追加されます。
 
@@ -61,7 +63,7 @@ macOS では、送信したフォームの応答がファイルだったとき�
 | フィルターリスト | EasyList |
 | エージェントのブラウザ操作を許可 | オフ |
 
-広告ブロックにはHTTPSのフィルターURLを1行に1件入力し、**フィルターを更新** を実行します。EasyListに対応しますが、一部のルールに制限があり、更新は手動です。
+広告ブロックにはHTTPSのフィルターURLを1行に1件入力し、**フィルターを更新** を実行します。EasyListに対応しますが、一部のルールに制限があります。1 日以上前にダウンロードしたリストはそのまま使われ、タブを開いたときや広告ブロックを切り替えたときなどフィルターを読み込むタイミングでバックグラウンドで更新されるため、ページの読み込みが更新を待つことはありません。更新に失敗してもキャッシュ済みのルールで引き続きブロックし、次の読み込み時に再試行します。**フィルターを更新** はこれまでどおり即座に更新します。
 
 ローカルのダウンロード履歴やブラウザーのCookieを削除できます。Cookieの削除はWebサイトからのログアウトを伴うため確認が表示され、**ブラウザ** タブを開いている間に利用できます。Linux でも利用できます。
 
@@ -97,6 +99,7 @@ Beutl に接続した [AI エージェント](../../advanced/ai-agents.md#browse
 - [`BrowserDownloadProvenance.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/WebBrowserTab/BrowserDownloadProvenance.cs)
 - [`BrowserDownloadExtension.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Extensibility/BrowserDownloadExtension.cs) / [`WebBrowserTabView.Downloads.cs`](https://github.com/b-editor/beutl/blob/9953a97c9925706428da0095756c4736f216cd76/src/Beutl.Editor.Components/WebBrowserTab/Views/WebBrowserTabView.Downloads.cs)
 - [`WebBrowserTabView.Downloads.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.Editor.Components/WebBrowserTab/Views/WebBrowserTabView.Downloads.cs) / [`BrowserDownloadExtension.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.Extensibility/BrowserDownloadExtension.cs)（**ファイルをダウンロード…** と拡張機能）
+- [`BrowserDownloadOptionsView.axaml`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl.Editor.Components/WebBrowserTab/Views/BrowserDownloadOptionsView.axaml) / [`Strings.resx`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl.Language/Strings.resx)（**その他のフォルダー**、広告ブロックの更新の説明）
 - [`BrowserDownloadNavigation.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.Editor.Components/WebBrowserTab/BrowserDownloadNavigation.cs) / [`BrowserDownloadHistoryItem.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.Editor.Components/WebBrowserTab/Views/BrowserDownloadHistoryItem.cs)（macOS でのフォームの応答）
 - [`BeutlToolDockable.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl/ViewModels/Dock/BeutlToolDockable.cs)（読み込み中の表示） / [`BrowserMediaDownload.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.Editor.Components/WebBrowserTab/BrowserMediaDownload.cs)（リファラーポリシー）
 - [`WindowsBrowserDownloadHandler.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/WebBrowserTab/WindowsBrowserDownloadHandler.cs) / [`BrowserProfile.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/WebBrowserTab/BrowserProfile.cs)（Windows でのフォームの応答）

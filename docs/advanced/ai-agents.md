@@ -86,7 +86,7 @@ Call `get_started` first. The tool returns a compact usage guide.
 | Templates | `list_templates`, `save_object_template`, `apply_object_template`, `list_element_templates`, `save_element_template`, `add_element_from_template` |
 | Node graphs | `get_node_graph_guide`, `list_node_types`, `read_node_graph`, `edit_node_graph` |
 | History | `undo`, `redo`, `read_history` |
-| Render / inspection | `render_still`, `render_storyboard`, `measure_frame_differences`, `analyze_audio_rhythm`, `measure_audio_loudness`, `export_video`, `read_render_job`, `cancel_render_job` |
+| Render / inspection | `render_still`, `render_storyboard`, `measure_frame_differences`, `check_scene`, `analyze_audio_rhythm`, `measure_audio_loudness`, `export_video`, `read_render_job`, `cancel_render_job` |
 | Media and assets | `scan_missing_media`, `relink_missing_media`, `inspect_project_assets`, `organize_project_assets` |
 | Subtitles | `import_subtitles`, `list_subtitles`, `export_subtitles` |
 | Version control | `read_version_control_status`, `read_version_control_history`, `commit_project` |
@@ -99,6 +99,8 @@ Call `get_started` first. The tool returns a compact usage guide.
 AI generation uses the account signed in to the running Beutl app and its AI credits, and each call is a paid request. Generated media is saved next to the target scene and can be placed with `apply_edit`. After a timeout, poll the existing job with `read_ai_job` or locate it with `list_ai_jobs` instead of repeating the generation request. Loaded extensions can also contribute tools.
 
 The marker tools read and leave notes on the scene's timeline, at a point of the preview frame, on an element, or on a property of an object inside an element. `measure_audio_loudness` measures the loudness (BS.1770), loudness range, sample and true peaks, clipping, and silence of the scene's mix or of a media file, and reports numbers only, with no pass or fail. `export_video` reports the integrated loudness and true peak of the file it wrote. `read_scene3d` describes the 3D scenes in the scene, with their cameras, lights, objects, materials, and bounds, without a GPU.
+
+`check_scene` sweeps a scene, or a time window of it, and reports objective findings without a score or a pass or fail verdict. Each finding carries a code, the time range, and the measured value beside its reference, plus the element or object ID for findings about one element or object (scene-wide findings such as `first_frame_empty`, `blank_span`, and `static_stretch` have none). It covers six categories, which `checks` can narrow: `text_bounds` (text outside the frame or outside the title-safe area, which is 90% of the frame by default), `text_overlap`, `reading_time` (text visible for less time than its length needs), `blank_frames`, `static_stretches` (an unchanged stretch of at least 3 seconds by default), and `audio` (missing or unreadable audio, and silent clips). `ignoreIds` lists element or object IDs (GUIDs) that are intended, such as an overlap or off-frame text on purpose.
 
 An export that an agent starts with `export_video` in a running editor appears with your own exports in the title bar and can be stopped there, as described in [Export](../reference/tool-tabs/output.md#title-bar).
 
@@ -134,6 +136,7 @@ The browser tools open, read, and act on the [Browser](../reference/tool-tabs/we
 - [`AiAgentSettingsPageViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl/ViewModels/SettingsPages/AiAgentSettingsPageViewModel.cs)
 - [`AgentToolkitInstallModels.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.AgentToolkit/Installation/AgentToolkitInstallModels.cs)
 - [`ToolPaths.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.AgentToolkit/Common/ToolPaths.cs)
+- [`RenderTools.CheckScene.cs`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl.AgentToolkit/Tools/RenderTools.CheckScene.cs) (`check_scene`)
 - [`AgentHostAiTools.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl/AgentHost/AgentHostAiTools.cs)
 - [`AgentEditFollower.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl/AgentHost/AgentEditFollower.cs)
 - [`NodeGraphTools.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.AgentToolkit/Tools/NodeGraphTools.cs) / [`StillRenderer.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.AgentToolkit/Rendering/StillRenderer.cs)

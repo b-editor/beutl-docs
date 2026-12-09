@@ -86,7 +86,7 @@ Beutl の更新後に連携を再インストールしてください。従来�
 | テンプレート | `list_templates`, `save_object_template`, `apply_object_template`, `list_element_templates`, `save_element_template`, `add_element_from_template` |
 | ノードグラフ | `get_node_graph_guide`, `list_node_types`, `read_node_graph`, `edit_node_graph` |
 | 履歴 | `undo`, `redo`, `read_history` |
-| レンダー / 確認 | `render_still`, `render_storyboard`, `measure_frame_differences`, `analyze_audio_rhythm`, `measure_audio_loudness`, `export_video`, `read_render_job`, `cancel_render_job` |
+| レンダー / 確認 | `render_still`, `render_storyboard`, `measure_frame_differences`, `check_scene`, `analyze_audio_rhythm`, `measure_audio_loudness`, `export_video`, `read_render_job`, `cancel_render_job` |
 | メディアとアセット | `scan_missing_media`, `relink_missing_media`, `inspect_project_assets`, `organize_project_assets` |
 | 字幕 | `import_subtitles`, `list_subtitles`, `export_subtitles` |
 | バージョン管理 | `read_version_control_status`, `read_version_control_history`, `commit_project` |
@@ -99,6 +99,8 @@ Beutl の更新後に連携を再インストールしてください。従来�
 AI生成は、起動中の Beutl にサインインしているアカウントとその AI クレジットを使用します。生成の呼び出しごとに課金対象のリクエストが発生します。生成メディアは対象シーンの隣に保存され、`apply_edit` で配置できます。タイムアウトした場合は生成を繰り返さず、`read_ai_job` で既存ジョブを確認するか `list_ai_jobs` で探してください。読み込んだ拡張機能が独自のツールを追加することもあります。
 
 マーカーのツールでは、シーンのタイムライン、プレビューのフレーム上の位置、要素、要素内のオブジェクトのプロパティにメモを残し、読み取れます。`measure_audio_loudness` は、シーンのミックスまたはメディアファイルのラウドネス（BS.1770）、ラウドネスレンジ、サンプルピークとトゥルーピーク、クリッピング、無音区間を測定し、合否の判定はせず数値だけを返します。`export_video` は、書き出したファイルの統合ラウドネスとトゥルーピークを返します。`read_scene3d` は、シーン内の 3D シーンのカメラ・ライト・オブジェクト・マテリアル・バウンディングボックスを、GPU を使わずに返します。
+
+`check_scene` は、シーンまたはその一部の時間範囲を調べ、点数や合否の判定はせずに客観的な検出結果を返します。各結果にはコード、時間範囲、測定値とその基準値が含まれ、特定の要素やオブジェクトに関する結果にはその ID も含まれます（`first_frame_empty`、`blank_span`、`static_stretch` のようにシーン全体に関する結果には ID がありません）。調べる項目は 6 つで、`checks` で絞り込めます。`text_bounds`（フレーム外やタイトルセーフ領域外のテキスト。タイトルセーフ領域は既定でフレームの 90%）、`text_overlap`、`reading_time`（文字数に対して表示時間が短いテキスト）、`blank_frames`、`static_stretches`（既定で 3 秒以上変化しない区間）、`audio`（見つからない・読み込めない音声と、無音のクリップ）です。`ignoreIds` には、意図した重なりやフレーム外のテキストなど、検出から外す要素またはオブジェクトの ID（GUID）を指定します。
 
 起動中のエディターでエージェントが `export_video` で始めた書き出しは、自分の書き出しと一緒にタイトルバーに表示され、そこから停止できます。[書き出し](../reference/tool-tabs/output.md#title-bar)を参照してください。
 
@@ -134,6 +136,7 @@ AI生成は、起動中の Beutl にサインインしているアカウント�
 - [`AiAgentSettingsPageViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl/ViewModels/SettingsPages/AiAgentSettingsPageViewModel.cs)
 - [`AgentToolkitInstallModels.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.AgentToolkit/Installation/AgentToolkitInstallModels.cs)
 - [`ToolPaths.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.AgentToolkit/Common/ToolPaths.cs)
+- [`RenderTools.CheckScene.cs`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl.AgentToolkit/Tools/RenderTools.CheckScene.cs)（`check_scene`）
 - [`AgentHostAiTools.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl/AgentHost/AgentHostAiTools.cs)
 - [`AgentEditFollower.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl/AgentHost/AgentEditFollower.cs)
 - [`NodeGraphTools.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.AgentToolkit/Tools/NodeGraphTools.cs) / [`StillRenderer.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.AgentToolkit/Rendering/StillRenderer.cs)

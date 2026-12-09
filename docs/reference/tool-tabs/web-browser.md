@@ -30,7 +30,9 @@ A page's `window.open()` and links that open a new window open in a new tab. Tha
 
 ## Downloads
 
-Downloads offer a destination in the project (`resources/downloads`) or the shared **Materials** folder. Any file can be saved, such as a ZIP of sound effects, fonts, or LUTs. The one exception is a web page served in place of the file, for example a sign-in page. Supported image, video, and audio files can also be added to the timeline.
+The download options open as a popup below the address bar, centered and up to 600 pixels wide, so the page is neither replaced nor resized. Banners such as errors, agent notices, download progress, and find float in the same way. `Esc` or a click outside dismisses the options as a decline. Switching to another tab only hides them without declining, and they reappear when you return to the tab.
+
+Downloads offer a destination in the project (`resources/downloads`), the shared **Materials** folder, or **Other folder**. **Other folder** opens the folder picker from **Browse…**, and the folder you chose is shown in the card; it also receives the file when you add it to the timeline or drag the **Download** button out. Confirming with **Other folder** selected and no folder chosen opens the picker first, and canceling the picker leaves the options open and downloads nothing. Beutl offers the last folder you chose again for the next download in the same session, but the selection itself still starts on the project or the shared folder. Any file can be saved, such as a ZIP of sound effects, fonts, or LUTs. The one exception is a web page served in place of the file, for example a sign-in page. Supported image, video, and audio files can also be added to the timeline.
 
 The **Download** button can also be dragged: dragging it starts the download into the chosen folder, and dropping it on the timeline or the preview adds the file there once it is saved.
 
@@ -61,7 +63,7 @@ Open **Search and Privacy…** from the tab menu, or open the browser settings p
 | Filter list | EasyList |
 | Let agents use the browser | Off |
 
-For ad blocking, enter HTTPS filter URLs, one per line, then use **Update filters**. EasyList is supported with some rule limitations; updates are manual.
+For ad blocking, enter HTTPS filter URLs, one per line, then use **Update filters**. EasyList is supported with some rule limitations. A list that was downloaded more than a day ago is used as it is and refreshed in the background when filters load, such as when you open a tab or toggle ad blocking, so loading a page never waits for it. If a refresh fails, the cached rules keep blocking and a later load tries again. **Update filters** still updates at once.
 
 You can clear local download history and delete browser cookies. Cookie deletion asks for confirmation because it signs you out of websites, and is available while a **Browser** tab is open, on Linux as well.
 
@@ -97,6 +99,7 @@ Before an agent gives files to a page, such as for an upload, the tab asks **Let
 - [`BrowserDownloadProvenance.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/WebBrowserTab/BrowserDownloadProvenance.cs)
 - [`BrowserDownloadExtension.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Extensibility/BrowserDownloadExtension.cs) / [`WebBrowserTabView.Downloads.cs`](https://github.com/b-editor/beutl/blob/9953a97c9925706428da0095756c4736f216cd76/src/Beutl.Editor.Components/WebBrowserTab/Views/WebBrowserTabView.Downloads.cs)
 - [`WebBrowserTabView.Downloads.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.Editor.Components/WebBrowserTab/Views/WebBrowserTabView.Downloads.cs) / [`BrowserDownloadExtension.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.Extensibility/BrowserDownloadExtension.cs) (**Download File…** and extensions)
+- [`BrowserDownloadOptionsView.axaml`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl.Editor.Components/WebBrowserTab/Views/BrowserDownloadOptionsView.axaml) / [`Strings.resx`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl.Language/Strings.resx) (**Other folder**, ad-block refresh note)
 - [`BrowserDownloadNavigation.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.Editor.Components/WebBrowserTab/BrowserDownloadNavigation.cs) / [`BrowserDownloadHistoryItem.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.Editor.Components/WebBrowserTab/Views/BrowserDownloadHistoryItem.cs) (form responses on macOS)
 - [`BeutlToolDockable.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl/ViewModels/Dock/BeutlToolDockable.cs) (the loading indicator) / [`BrowserMediaDownload.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.Editor.Components/WebBrowserTab/BrowserMediaDownload.cs) (referrer policies)
 - [`WindowsBrowserDownloadHandler.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/WebBrowserTab/WindowsBrowserDownloadHandler.cs) / [`BrowserProfile.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/WebBrowserTab/BrowserProfile.cs) (form responses on Windows)

@@ -18,6 +18,10 @@ Extensions only update to releases compatible with your Beutl version, and every
 
 Reorder decoders to change their priority—decoders higher in the list are tried first.
 
+## Development builds {/* #development-builds */}
+
+Extensions that an agent or a developer loaded from their build folders while making them are listed under **Development builds**. The section is shown only when there is such a build, and only for settings of this computer. Each row shows the extension's name and the folder it was built in. A development build loads every time Beutl starts, until you remove it with **Remove**. Removing it unloads the build if it is loaded, leaves its objects in open scenes as placeholders, clears the undo history of the scenes that used it, and deletes the copies Beutl made. Nothing asks for confirmation, because the next `reload_extension` call brings the extension back; rebuilding alone does not load it again.
+
 ## Extension Settings
 
 Configure settings for individual extensions.
@@ -85,6 +89,7 @@ Default: **`20`**
 
 ## Source
 
+- [`ExtensionsSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl/Pages/SettingsPages/ExtensionsSettingsPage.axaml) / [`ExtensionsStrings.resx`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl.Language/ExtensionsStrings.resx) (**Development builds**)
 - [`FFmpegDecodingSettings.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Extensions.FFmpeg.Core/Decoding/FFmpegDecodingSettings.cs)
 - [`UpdateConfig.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.Configuration/UpdateConfig.cs) / [`ExtensionsSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl/Pages/SettingsPages/ExtensionsSettingsPage.axaml)
 - [`CheckForPackageUpdatesTask.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl/Services/StartupTasks/CheckForPackageUpdatesTask.cs) / [`LoadInstalledExtensionTask.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl/Services/StartupTasks/LoadInstalledExtensionTask.cs)
