@@ -30,7 +30,7 @@ A page's `window.open()` and links that open a new window open in a new tab. Tha
 
 ## Downloads
 
-The download options open as a popup below the address bar, centered and up to 600 pixels wide, so the page is neither replaced nor resized. Banners such as errors, agent notices, download progress, and find float in the same way. `Esc`, a click outside, or leaving the tab dismisses the options as a decline.
+The download options open as a popup below the address bar, centered and up to 600 pixels wide, so the page is neither replaced nor resized. Banners such as errors, agent notices, download progress, and find float in the same way. `Esc` or a click outside dismisses the options as a decline. Switching to another tab only hides them without declining, and they reappear when you return to the tab.
 
 Downloads offer a destination in the project (`resources/downloads`), the shared **Materials** folder, or **Other folder**. **Other folder** opens the folder picker from **Browse…**, and the folder you chose is shown in the card; it also receives the file when you add it to the timeline or drag the **Download** button out. Confirming with **Other folder** selected and no folder chosen opens the picker first, and canceling the picker leaves the options open and downloads nothing. Beutl offers the last folder you chose again for the next download in the same session, but the selection itself still starts on the project or the shared folder. Any file can be saved, such as a ZIP of sound effects, fonts, or LUTs. The one exception is a web page served in place of the file, for example a sign-in page. Supported image, video, and audio files can also be added to the timeline.
 

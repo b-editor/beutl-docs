@@ -20,7 +20,7 @@ Reorder decoders to change their priority—decoders higher in the list are trie
 
 ## Development builds {/* #development-builds */}
 
-Extensions that an agent or a developer loaded from their build folders while making them are listed under **Development builds**. The section is shown only when there is such a build, and only for settings of this computer. Each row shows the extension's name and the folder it was built in. A development build loads every time Beutl starts, until you remove it with **Remove**. Removing it unloads the build if it is loaded, leaves its objects in open scenes as placeholders, clears the undo history of the scenes that used it, and deletes the copies Beutl made. Nothing asks for confirmation, because the next reload or build brings the extension back.
+Extensions that an agent or a developer loaded from their build folders while making them are listed under **Development builds**. The section is shown only when there is such a build, and only for settings of this computer. Each row shows the extension's name and the folder it was built in. A development build loads every time Beutl starts, until you remove it with **Remove**. Removing it unloads the build if it is loaded, leaves its objects in open scenes as placeholders, clears the undo history of the scenes that used it, and deletes the copies Beutl made. Nothing asks for confirmation, because the next `reload_extension` call brings the extension back; rebuilding alone does not load it again.
 
 ## Extension Settings
 

@@ -25,9 +25,9 @@ Choose the icon Beutl shows for itself.
 
 - **Dark** **(default)**
 - **Light**
-- **Follow theme**: the light icon while the application's theme is light, and the dark icon otherwise. With **Follow System**, the system's appearance decides.
+- **Follow theme**: the light icon while the application's theme is light, and the dark icon otherwise. With **Follow System**, the system's appearance decides; on macOS, a change that happens while Beutl is closed shows in the Dock icon only after you start Beutl again.
 
-The icon appears on every Beutl window, in the title bar, and on the **Information** page. Beutl also applies it where the operating system shows it: on Windows, shortcuts to the running `Beutl.exe` in the Start menu, on the desktop, and pinned to the taskbar, except a shortcut whose icon you chose yourself; on macOS, the Dock icon, also while Beutl is not running (tiles pinned before preview.19 need pinning again); and on Linux, the launcher of the Flatpak or `.deb` install. On GNOME the new icon in the launcher can appear only after the shell redraws its icons, at the next sign-in.
+The icon appears on every Beutl window, in the title bar, and on the **Information** page. Beutl also applies it where the operating system shows it: on Windows, shortcuts to the running `Beutl.exe` in the Start menu, on the desktop, and pinned to the taskbar, except a shortcut whose icon you chose yourself and shortcuts in shared folders that an all-users install created, which keep their original icon; on macOS, the Dock icon, also while Beutl is not running (tiles pinned before preview.19 need pinning again); and on Linux, the launcher of the Flatpak or `.deb` install. On GNOME the new icon in the launcher can appear only after the shell redraws its icons, at the next sign-in.
 
 ## Language
 
