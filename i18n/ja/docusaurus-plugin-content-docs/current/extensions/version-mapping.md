@@ -7,6 +7,7 @@ Beutlのバージョンとその依存フレームワーク、ライブラリの
 
 | Beutl            | .NET | [Avalonia](https://github.com/AvaloniaUI/Avalonia) | FFmpeg |
 | ---------------- | ---- | -------------------------------------------------- | ------ |
+| 2.0.0-preview.19 | 11.0 | 12.2.1                                             | 8.x    |
 | 2.0.0-preview.18 | 11.0 | 12.2.1                                             | 8.x    |
 | 2.0.0-preview.17 | 11.0 | 12.2.0                                             | 8.x    |
 | 2.0.0-preview.16 | 11.0 | 12.2.0                                             | 8.x    |
@@ -42,11 +43,11 @@ Beutlのバージョンとその依存フレームワーク、ライブラリの
 | 1.0.0-preview.2  | 7.0  | 11.0.4                                             | 6.0    |
 | 1.0.0-preview.1  | 7.0  | 11.0.4                                             | 6.0    |
 
-preview.9 から preview.18 は FFmpeg 8 系を使用します。`FFmpeg.AutoGen.Bindings.DynamicallyLoaded` のバージョンは `8.1.0` で、インストーラーは FFmpeg 8 系の共有ライブラリを選びます。
+preview.9 から preview.19 は FFmpeg 8 系を使用します。`FFmpeg.AutoGen.Bindings.DynamicallyLoaded` のバージョンは `8.1.0` で、インストーラーは FFmpeg 8 系の共有ライブラリを選びます。
 
 `FileFormat.Floor` は、Beutl が書き出したファイルを読み込める最も古いバージョンを示します。
 
-- **preview.17〜preview.18（下限: `2.0.0-preview.17`）**: preview.17 以降で保存したプロジェクトは preview.17 以降でのみ開け、preview.16 以前では開けません。preview.17 ではフレームレート・サンプルレート・チャンネル構成がプロジェクトから各シーンへ移動したため、以前のバージョンではすべてのシーンが 30 fps、44.1 kHz、ステレオで再生されてしまいます。
+- **preview.17〜preview.19（下限: `2.0.0-preview.17`）**: preview.17 以降で保存したプロジェクトは preview.17 以降でのみ開け、preview.16 以前では開けません。preview.17 ではフレームレート・サンプルレート・チャンネル構成がプロジェクトから各シーンへ移動したため、以前のバージョンではすべてのシーンが 30 fps、44.1 kHz、ステレオで再生されてしまいます。
 - **preview.16（下限: `2.0.0-preview.15`）**: preview.16 で保存したプロジェクトは preview.15 以降で開けます。preview.15 以降、1 行にまとめたプロパティの一部（移動の X など）の式を編集すると `CombinedValueExpression` が保存されることがあり、preview.14 以前は保存時にこれを失うため下限を引き上げました。
 - **preview.11〜preview.15（下限: `2.0.0-preview.11`）**: preview.11 以降で保存したプロジェクトは preview.10 以前では開けません。preview.11 で 1 行にまとめたプロパティを 1 つの式で駆動できるようになり、古いバージョンでは保存時にその式が失われるため下限を引き上げました。
 

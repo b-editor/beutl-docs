@@ -25,6 +25,28 @@ A read returns `null` after the stream ends. Sample counts and the requested `le
 
 For video color settings the user leaves unspecified, `VideoColorDefaults.Get(target, hdr, recordsColor)` returns the tags the built-in encoders write. Keep the values that were set, and translate the rest to your encoder's own tags.
 
+### Preferred SDR frame color space {/* #preferred-sdr-frame-color-space */}
+
+By default, frames reach the encoder as linear `RgbaF16` bitmaps. An encoder that consumes 8-bit BGRA frames can ask Beutl to convert them first by overriding `EncodingController.PreferredSdrFrameColorSpace`, new in preview.19, and returning the `BitmapColorSpace` that it wants. Beutl then draws each SDR frame into a premultiplied `Bgra8888` bitmap in that color space, on the GPU when there is one, with dithering, before it reads the frame back. The readback is half the size, and the encoder does not need to convert the frames itself. If Beutl cannot allocate the GPU surface for the export, it reads back the full frame and converts it on the CPU instead, without the half-size readback or the GPU dithering, so the encoder still receives frames in the requested format. The property returns `null` by default, which keeps the `RgbaF16` frames.
+
+Beutl reads the property once, before it starts the export, so return a value that follows the selected settings and container, as `IsVideoEnabled` does, and return `null` when the video pass is off. The built-in Media Foundation encoder builds the space from the color tags that `VideoColorDefaults.Get` returns for its codec, with `BitmapColorSpaceMapping.BuildTargetColorSpace`:
+
+```csharp
+public override BitmapColorSpace? PreferredSdrFrameColorSpace
+{
+    get
+    {
+        if (!IsVideoEnabled)
+            return null;
+
+        VideoColorTags color = VideoColorDefaults.Get(VideoColorTarget.YCbCr, hdr: false, recordsColor: true);
+        return BitmapColorSpaceMapping.BuildTargetColorSpace(color.Transfer, color.Primaries);
+    }
+}
+```
+
+Return `null` whenever the encoder cannot take that frame format: the conversion is for SDR frames only, so an encoder that can write HDR returns `null` while its settings are HDR, as the built-in FFmpeg encoder does for the PQ and HLG transfers and for RGB and JPEG codecs. An encoder that returns a space receives `Bgra8888` bitmaps in it and writes the tags of that space into the stream. Check `bitmap.ColorType` and convert when a bitmap arrives in another format, as the Media Foundation encoder does, since a caller that builds its own providers does not have to ask for the conversion.
+
 The caller of `EncodingController.Encode` owns both providers and disposes them after encoding returns or throws. An encoder must **not dispose the providers**. It owns each returned `Bitmap` or `AudioBuffer` and disposes it after consumption. A custom provider's `Dispose` must observe any in-flight prefetch it started.
 
 These consumer helpers accept synchronous callbacks that finish using each buffer before returning:
@@ -281,6 +303,7 @@ public static class EditorTimes
 - [`IFrameProvider.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/IFrameProvider.cs)
 - [`ISampleProvider.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ISampleProvider.cs)
 - [`EncodingController.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/EncodingController.cs)
+- [`ExportMediaProviders.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Models/ExportMediaProviders.cs) and [`FrameProviderImpl.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Models/FrameProviderImpl.cs)
 - [`StagedOutputFile.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/IO/StagedOutputFile.cs)
 - [`AudioEncoderSettings.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Encoding/AudioEncoderSettings.cs)
 - [`VideoColorDefaults.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/VideoColorDefaults.cs)

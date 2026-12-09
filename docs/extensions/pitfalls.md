@@ -3,7 +3,17 @@ title: Pitfalls in Extension Development
 description: Behaviors of Beutl 2.x that are easy to miss when building, packaging and testing an extension, and how to work with them.
 ---
 
-This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.18; rebuild extensions against its SDK after migrating the APIs below.
+This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.19; rebuild extensions against its SDK after migrating the APIs below.
+
+## Migrating from preview.18 {/* #migrating-from-preview-18 */}
+
+Check these changes when you move an extension from preview.18. Most extensions only need a rebuild against the preview.19 SDK. No public API was removed or changed, the target framework stays `net11.0`, Avalonia stays at 12.2.1 and the file format floor stays at preview.17, so test projects need no change either.
+
+- **Development builds reload in the running editor:** Beutl can load an extension from its build output folder and load it again after each rebuild, while the project stays open. Because an extension's assembly can now be unloaded while the editor is open, static caches and event subscriptions to host objects keep the old build in memory. See [reloading a development build](#reloading-a-development-build).
+- **Encoders:** `EncodingController.PreferredSdrFrameColorSpace` is new and optional. An encoder that consumes 8-bit BGRA frames can return a color space from it and receive SDR frames already converted. See [media providers](media-providers.md#preferred-sdr-frame-color-space).
+- **More than one window:** A scene can open in a window of its own, and starting Beutl again opens a window in the running one. An extension that assumes one main window, or one editor for each scene, can meet a second one.
+- **Default text font:** In the CJK UI languages, such as Japanese and Chinese, Latin text stays in Noto Sans, as in English; only the CJK characters fall back to the language's own fonts. Extension UI that uses the default font follows it.
+- **Runtime effect uniforms (optional):** Each call of the `SKRuntimeEffect.ToShader`, `ToColorFilter` or `ToBlender` overload that takes `SKRuntimeEffectUniforms` leaves a copy of the uniforms to the finalizer. Beutl bans these overloads in its own code and no longer calls them. SkiaSharp offers no public overload that avoids it, so an extension that makes a runtime shader for every frame can instead make it once and reuse it while its uniforms do not change.
 
 ## Migrating from preview.17 {/* #migrating-from-preview-17 */}
 
@@ -226,6 +236,27 @@ public sealed class ShapesExtension : Extension
 ### Sideloads
 
 `DebugApplication` builds go to `~/.beutl/sideloads/<AssemblyName>`. Beutl only picks up a folder that contains a DLL with the folder's own name (`<name>/<name>.dll`), so keep that naming if you copy files there yourself.
+
+### Reloading a development build {/* #reloading-a-development-build */}
+
+Since preview.19, you can try a build of your extension in the running Beutl without closing the project or restarting the editor. An AI agent that is connected to Beutl, such as the one in the Agent tab, calls the `reload_extension` tool with the absolute path of the build output folder, such as `D:/src/MyExtension/bin/Debug/net11.0`. A relative path is rejected. Pass `assemblyName` as well when the folder does not show which assembly is the extension's. The result's `status` is `loaded` the first time, `reloaded` after that (`loaded` again if an earlier reload failed after unloading the old build) and `load_failed` when the new build cannot load, with the reason in `loadError`.
+
+A reload goes in this order:
+
+1. Beutl copies the build to a new folder under `sideloads/.development/<AssemblyName>`, because the loaded files cannot be overwritten, and closes the extension's tool tabs.
+1. It unloads the package. The extension's objects in the open scenes become placeholders that keep their JSON, and the undo history of every scene that held such an object is cleared.
+1. It loads the new copy, puts the objects back as the new build's types with their values, and opens the tool tabs again in place. A tool tab comes back with what its context writes in `WriteToJson`.
+
+The tool's result counts what it did: `objectsTakenOut`, `objectsPutBack`, `tabsReopened` and the names in `objectsNotPutBack` and `tabsMissing`, which are the types and tabs that the new build no longer has; `tabsMissing` also lists a tab whose extension the build still has when its context cannot be created or its tab cannot be reopened. After a failed load, the extension's tool tabs stay closed and are listed in `tabsMissing`, and its objects stay as placeholders; the next reload with a fixed build puts them back. Beutl keeps the last copy that loaded, however many builds failed since.
+
+- **Write for unloading.** The old build stays in memory next to the new one until Beutl restarts when something outside the swapped objects and tabs still refers to it, and the result says `oldBuildCollected: false`. The usual causes are a static cache that holds your types, an event subscription on a host singleton that `Unload` does not remove, and a timer or a thread that is still running. Remove them in `Unload` and in the `Dispose` of your contexts.
+- **Only objects that can be saved are swapped.** An object is taken out by writing it to JSON and put back by reading it again as the new build's type, in a property value or a list item. An object in a keyframe value or an expression, one whose slot type has no fallback, and one that your extension fails to write are not swapped; `objectsNotTakenOut` names them, and the old build can stay in memory because of them. An undo operation of your own that keeps an object of the extension in a closure, such as a `CustomOperation`, cannot be looked into either.
+- **Leave `DebugApplication` off.** A development build cannot take the name of a package installed from the store or of a sideload; the reload fails with `extension_version_conflict`. Without `DebugApplication`, the SDK does not copy the build to the sideload folder. If you already built with it on, the copy in `~/.beutl/sideloads/<AssemblyName>` keeps blocking the reload: quit Beutl, delete that folder, and start Beutl again.
+- **Reference the SDK of the running Beutl.** `list_installed_extensions` returns `beutlVersion`, the version of `Beutl.Extensibility.Sdk` that an extension built for this Beutl references. On a development build of Beutl, use the newest release before it.
+- **A development build loads at every start.** The last build that loaded is loaded again when Beutl starts, until you remove it. **Settings → Extensions** lists each one under **Development builds**, with its build folder and a **Remove** button. Removing a build unloads it, closes its tool tabs and turns its objects into placeholders.
+- **A restricted start loads nothing.** After a crash, Beutl can start without extensions; `reload_extension` then fails with `extension_restricted_mode` until the next normal start.
+
+To release what you built, see [publishing from the agent](publish.md#publishing-from-the-agent).
 
 ### Version numbers and icons
 
@@ -529,6 +560,7 @@ Since preview.11, on macOS a `ContextMenu`, or a `ContextFlyout` that is a `Menu
 - [`FontManager.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Font/FontManager.cs) and [`CompositionContext.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Composition/CompositionContext.cs)
 - [`FormattedText.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/TextFormatting/FormattedText.cs)
 - [`TextElements.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Graphics/Shapes/TextElements.cs)
+- [`DevelopmentExtensions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/DevelopmentExtensions.cs), [`DevelopmentExtensionReloader.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/Services/DevelopmentExtensionReloader.cs), [`LoadedToolTabSwap.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/Services/LoadedToolTabSwap.cs) and [`AgentHostExtensionTools.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/AgentHost/AgentHostExtensionTools.cs)
 - [`ILayerAttributeService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/ILayerAttributeService.cs)
 - [`SceneRenderServices.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/SceneRenderServices.cs) and [`SpeedIntegrator.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/SpeedIntegrator.cs)
 - [`IProxyStore.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Proxy/IProxyStore.cs), [`IProxyJobQueue.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Proxy/IProxyJobQueue.cs) and [`ProxyStoreIndex.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Proxy/ProxyStoreIndex.cs)
