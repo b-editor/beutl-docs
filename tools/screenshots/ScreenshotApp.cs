@@ -44,8 +44,13 @@ public sealed class ScreenshotApp : Application
         Templates = new ObjectTemplateService(new SceneRenderServices(Fonts, Decoders, Configuration.EditorConfig,
             Configuration.ProxyStoreConfig));
         _thumbnails = new FileThumbnailService(Decoders, Templates);
+        // The controller asks for the runtime when an update starts. No runtime exists here.
+        Type runtimeType = DesktopInternals.Type("Beutl.Services.AppRuntime");
+        Delegate findRuntime = System.Linq.Expressions.Expression.Lambda(
+            typeof(Func<>).MakeGenericType(runtimeType),
+            System.Linq.Expressions.Expression.Constant(null, runtimeType)).Compile();
         object updates = DesktopInternals.Create(DesktopInternals.Type("Beutl.Services.AppUpdateController"),
-            Configuration.UpdateConfig, Notifications);
+            Configuration.UpdateConfig, Notifications, findRuntime);
         object palettes = DesktopInternals.Method(
             DesktopInternals.Type(typeof(Beutl.Controls.ControlFonts).Assembly, "Beutl.Controls.PropertyEditors.ColorPaletteService"),
             "CreateDefault").Invoke(null, null)!;
