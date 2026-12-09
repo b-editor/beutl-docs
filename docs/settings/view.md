@@ -19,6 +19,16 @@ Extensions can also register custom themes, which appear in this list alongside 
 Settings from Beutl 1.x migrate automatically: profiles set to **Light**, **High Contrast**, or **Follow System** keep their choice, while profiles using the old default switch to the new **Dark** theme.
 :::
 
+## App Icon
+
+Choose the icon Beutl shows for itself.
+
+- **Dark** **(default)**
+- **Light**
+- **Follow theme**: the light icon while the application's theme is light, and the dark icon otherwise. With **Follow System**, the system's appearance decides.
+
+The icon appears on every Beutl window, in the title bar, and on the **Information** page. Beutl also applies it where the operating system shows it: on Windows, shortcuts to the running `Beutl.exe` in the Start menu, on the desktop, and pinned to the taskbar, except a shortcut whose icon you chose yourself; on macOS, the Dock icon, also while Beutl is not running (tiles pinned before preview.19 need pinning again); and on Linux, the launcher of the Flatpak or `.deb` install. On GNOME the new icon in the launcher can appear only after the shell redraws its icons, at the next sign-in.
+
 ## Language
 
 - Japanese
@@ -53,5 +63,6 @@ Default: **Off**
 
 - [`LocalizeService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Language/LocalizeService.cs)
 - [`ViewSettingsPageViewModel.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl/ViewModels/SettingsPages/ViewSettingsPageViewModel.cs)
+- [`ViewConfig.cs`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl.Configuration/ViewConfig.cs) / [`ViewSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl/Pages/SettingsPages/ViewSettingsPage.axaml) / [`SettingsStrings.resx`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl.Language/SettingsStrings.resx) (**App Icon**)
 - [`NativeContextMenus.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Controls/NativeContextMenu/NativeContextMenus.cs)
 - [`ViewSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Pages/SettingsPages/ViewSettingsPage.axaml) / [`ViewConfig.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Configuration/ViewConfig.cs) / [`UiMotion.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Controls/UiMotion.cs) (Reduce motion)

@@ -18,6 +18,10 @@ description: 拡張機能の設定
 
 デコーダーの優先順位を変更します。リストの上にあるデコーダーほど優先されます。
 
+## 開発ビルド {/* #development-builds */}
+
+エージェントや開発者が、拡張機能の開発中にビルドフォルダーから読み込んだものは **開発ビルド** に一覧表示されます。このセクションは該当するビルドがあるときだけ、このコンピューターの設定でのみ表示されます。各行に拡張機能の名前とビルドしたフォルダーが表示され、**削除** するまで Beutl の起動のたびに読み込まれます。削除すると、読み込まれているビルドはアンロードされ、開いているシーン内のオブジェクトはプレースホルダーとして残り、それを使っていたシーンの元に戻す履歴は消去され、Beutl が作ったコピーは削除されます。次回の再読み込みやビルドで拡張機能は戻るため、確認は表示されません。
+
 ## 拡張機能の設定
 
 各拡張機能の個別設定を変更します。
@@ -85,6 +89,7 @@ DirectX Video Acceleration 2.0 を使用して動画を高速にデコードし�
 
 ## ソース
 
+- [`ExtensionsSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl/Pages/SettingsPages/ExtensionsSettingsPage.axaml) / [`ExtensionsStrings.resx`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl.Language/ExtensionsStrings.resx)（**開発ビルド**）
 - [`FFmpegDecodingSettings.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Extensions.FFmpeg.Core/Decoding/FFmpegDecodingSettings.cs)
 - [`UpdateConfig.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl.Configuration/UpdateConfig.cs) / [`ExtensionsSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl/Pages/SettingsPages/ExtensionsSettingsPage.axaml)
 - [`CheckForPackageUpdatesTask.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl/Services/StartupTasks/CheckForPackageUpdatesTask.cs) / [`LoadInstalledExtensionTask.cs`](https://github.com/b-editor/beutl/blob/4ca0cc18507a50d94678d11a386fd477dd75125e/src/Beutl/Services/StartupTasks/LoadInstalledExtensionTask.cs)

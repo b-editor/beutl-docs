@@ -19,6 +19,16 @@ description: Beutlの言語、テーマなどの設定を説明します。
 Beutl 1.x からの設定は自動で移行されます。**ライト**・**ハイコントラスト**・**システムに従う** を選択していた場合はそのまま引き継がれ、旧既定値だった場合は新しい **ダーク** テーマに切り替わります。
 :::
 
+## アプリのアイコン
+
+Beutl 自身が表示するアイコンを選びます。
+
+- **ダーク** **（既定）**
+- **ライト**
+- **テーマに合わせる**: アプリケーションのテーマがライトのときはライトのアイコン、それ以外のときはダークのアイコンを使います。**システムに従う** の場合は、システムの外観で決まります。
+
+アイコンはすべての Beutl のウィンドウ、タイトルバー、**情報** ページに表示されます。OS がアイコンを表示する場所にも反映されます。Windows では、スタートメニュー・デスクトップ・タスクバーにある実行中の `Beutl.exe` へのショートカット（自分で選んだアイコンのショートカットを除く）、macOS では Dock のアイコン（Beutl が起動していないときも。preview.19 より前にピン留めしたタイルはピン留めし直してください）、Linux では Flatpak または `.deb` でインストールした Beutl のランチャーです。GNOME では、ランチャーの新しいアイコンはシェルがアイコンを描き直す次回のサインイン後に表示されることがあります。
+
 ## 言語
 
 - 日本語
@@ -53,5 +63,6 @@ macOS のみ表示。既定値: **オン**
 
 - [`LocalizeService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Language/LocalizeService.cs)
 - [`ViewSettingsPageViewModel.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl/ViewModels/SettingsPages/ViewSettingsPageViewModel.cs)
+- [`ViewConfig.cs`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl.Configuration/ViewConfig.cs) / [`ViewSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl/Pages/SettingsPages/ViewSettingsPage.axaml) / [`SettingsStrings.resx`](https://github.com/b-editor/beutl/blob/043b8ec4842660e3dc0cc40e64d20c1cb0083023/src/Beutl.Language/SettingsStrings.resx)（**アプリのアイコン**）
 - [`NativeContextMenus.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Controls/NativeContextMenu/NativeContextMenus.cs)
 - [`ViewSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Pages/SettingsPages/ViewSettingsPage.axaml) / [`ViewConfig.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Configuration/ViewConfig.cs) / [`UiMotion.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Controls/UiMotion.cs)（モーションを減らす）
