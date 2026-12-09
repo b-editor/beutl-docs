@@ -27,7 +27,7 @@ sidebar_position: 6
 
 ### 推奨する SDR フレームの色空間 {/* #preferred-sdr-frame-color-space */}
 
-既定では、フレームはリニアな `RgbaF16` のビットマップとしてエンコーダーに届きます。8 ビットの BGRA フレームをそのまま扱うエンコーダーは、preview.19 で追加された `EncodingController.PreferredSdrFrameColorSpace` をオーバーライドして、必要な `BitmapColorSpace` を返すと、Beutl にフレームを先に変換させられます。Beutl は SDR のフレームを、その色空間のプリマルチプライ済み `Bgra8888` のビットマップに、GPU があれば GPU 上でディザリングしながら描画してから、フレームを読み戻します。読み戻すデータは半分の大きさになり、エンコーダーが自分でフレームを変換する必要もなくなります。既定の戻り値は `null` で、`RgbaF16` のフレームのままです。
+既定では、フレームはリニアな `RgbaF16` のビットマップとしてエンコーダーに届きます。8 ビットの BGRA フレームをそのまま扱うエンコーダーは、preview.19 で追加された `EncodingController.PreferredSdrFrameColorSpace` をオーバーライドして、必要な `BitmapColorSpace` を返すと、Beutl にフレームを先に変換させられます。Beutl は SDR のフレームを、その色空間のプリマルチプライ済み `Bgra8888` のビットマップに、GPU があれば GPU 上でディザリングしながら描画してから、フレームを読み戻します。読み戻すデータは半分の大きさになり、エンコーダーが自分でフレームを変換する必要もなくなります。ただし、エクスポート用の GPU サーフェスを確保できないときは、Beutl はフレーム全体を読み戻して CPU で変換します。この場合は半分の大きさの読み戻しも GPU でのディザリングも行われませんが、エンコーダーには要求した形式のフレームが届きます。既定の戻り値は `null` で、`RgbaF16` のフレームのままです。
 
 Beutl はこのプロパティを、書き出しを始める前に一度だけ読みます。`IsVideoEnabled` と同じように、選択中の設定とコンテナーに従う値を返し、映像のパスがオフのときは `null` を返してください。組み込みの Media Foundation エンコーダーは、コーデックに対して `VideoColorDefaults.Get` が返す色タグから、`BitmapColorSpaceMapping.BuildTargetColorSpace` で色空間を作っています。
 
