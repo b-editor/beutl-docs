@@ -25,6 +25,28 @@ sidebar_position: 6
 
 ユーザーが指定しなかった映像の色設定については、`VideoColorDefaults.Get(target, hdr, recordsColor)` が組み込みのエンコーダーの書き込むタグを返します。指定された値はそのまま保ち、残りをエンコーダー固有のタグに変換してください。
 
+### 推奨する SDR フレームの色空間 {/* #preferred-sdr-frame-color-space */}
+
+既定では、フレームはリニアな `RgbaF16` のビットマップとしてエンコーダーに届きます。8 ビットの BGRA フレームをそのまま扱うエンコーダーは、preview.19 で追加された `EncodingController.PreferredSdrFrameColorSpace` をオーバーライドして、必要な `BitmapColorSpace` を返すと、Beutl にフレームを先に変換させられます。Beutl は SDR のフレームを、その色空間のプリマルチプライ済み `Bgra8888` のビットマップに、GPU があれば GPU 上でディザリングしながら描画してから、フレームを読み戻します。読み戻すデータは半分の大きさになり、エンコーダーが自分でフレームを変換する必要もなくなります。既定の戻り値は `null` で、`RgbaF16` のフレームのままです。
+
+Beutl はこのプロパティを、書き出しを始める前に一度だけ読みます。`IsVideoEnabled` と同じように、選択中の設定とコンテナーに従う値を返し、映像のパスがオフのときは `null` を返してください。組み込みの Media Foundation エンコーダーは、コーデックに対して `VideoColorDefaults.Get` が返す色タグから、`BitmapColorSpaceMapping.BuildTargetColorSpace` で色空間を作っています。
+
+```csharp
+public override BitmapColorSpace? PreferredSdrFrameColorSpace
+{
+    get
+    {
+        if (!IsVideoEnabled)
+            return null;
+
+        VideoColorTags color = VideoColorDefaults.Get(VideoColorTarget.YCbCr, hdr: false, recordsColor: true);
+        return BitmapColorSpaceMapping.BuildTargetColorSpace(color.Transfer, color.Primaries);
+    }
+}
+```
+
+色空間を返すエンコーダーは、`Bgra8888` のビットマップを読めるようにし、その色空間のタグをストリームに書き込む必要があります。
+
 `EncodingController.Encode` の呼び出し元が両プロバイダーを所有し、エンコードの終了後または例外発生後に破棄します。エンコーダーは**プロバイダーを破棄してはいけません**。返された `Bitmap` と `AudioBuffer` はエンコーダーが所有するので、使用後に破棄してください。独自のプロバイダーの `Dispose` は、自身が開始した実行中の先読み処理の完了・例外を観測する必要があります。
 
 次のヘルパーは同期コールバックを受け取り、コールバックが戻るまでにバッファの使用を終えることを前提にしています。
@@ -281,6 +303,7 @@ public static class EditorTimes
 - [`IFrameProvider.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/IFrameProvider.cs)
 - [`ISampleProvider.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ISampleProvider.cs)
 - [`EncodingController.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/EncodingController.cs)
+- [`ExportMediaProviders.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Models/ExportMediaProviders.cs) and [`FrameProviderImpl.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Models/FrameProviderImpl.cs)
 - [`StagedOutputFile.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/IO/StagedOutputFile.cs)
 - [`AudioEncoderSettings.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Encoding/AudioEncoderSettings.cs)
 - [`VideoColorDefaults.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/VideoColorDefaults.cs)

@@ -9,7 +9,7 @@ This guide explains how to create an empty C# project for Beutl extensions using
 Beutl 2.0 ships an MSBuild SDK called `Beutl.Extensibility.Sdk` that configures the target framework, language defaults, standard package references (`Beutl.Api`, `Beutl.Extensibility`, `Beutl.ProjectSystem`, `Beutl.NodeGraph`, `Beutl.Editor`, `Beutl.Controls`, `Beutl.Engine.SourceGenerators`), and sideload output path automatically, keeping your `.csproj` minimal.
 
 :::tip
-Pick the SDK version that matches the Beutl release you target. The SDK and the Beutl runtime packages are versioned together (for example, `2.0.0-preview.18`). You can override the resolved package versions with the `BeutlPackagesVersion` property if you need a different combination.
+Pick the SDK version that matches the Beutl release you target. The SDK and the Beutl runtime packages are versioned together (for example, `2.0.0-preview.19`). You can override the resolved package versions with the `BeutlPackagesVersion` property if you need a different combination.
 :::
 
 ## Visual Studio Code
@@ -35,7 +35,7 @@ dotnet nuget add source "https://nuget.beditor.net/v3/index.json" --name nuget.b
 
 3. Edit the generated `MyBeutlExtension.csproj` as follows:
 ```xml
-<Project Sdk="Beutl.Extensibility.Sdk/2.0.0-preview.18">
+<Project Sdk="Beutl.Extensibility.Sdk/2.0.0-preview.19">
   <PropertyGroup>
     <PackageId>MyBeutlExtension</PackageId>
     <Title>Sample Extension</Title>
@@ -79,6 +79,8 @@ Set any of these properties to `false` if you want to opt out of a specific auto
 - `BeutlAutoReferenceSourceGenerators`
 
 Override `BeutlSideloadPath` to choose the sideload directory. Otherwise, the SDK uses `sideloads/<AssemblyName>` under `BEUTL_HOME`, or under `~/.beutl` when that environment variable is unset.
+
+Since preview.19, a running Beutl can also load a build from its output folder, and load it again after each rebuild, without closing the project. That does not go through `DebugApplication`: leave it off while you use it, because a sideload with the same name stops the reload. See [reloading a development build](pitfalls.md#reloading-a-development-build).
 
 ### Libraries Beutl ships {/* #libraries-beutl-ships */}
 
@@ -133,7 +135,7 @@ dotnet nuget add source "https://nuget.beditor.net/v3/index.json" --name nuget.b
 
 7. Edit the generated `MyBeutlExtension.csproj` as follows:
 ```xml
-<Project Sdk="Beutl.Extensibility.Sdk/2.0.0-preview.18">
+<Project Sdk="Beutl.Extensibility.Sdk/2.0.0-preview.19">
   <PropertyGroup>
     <PackageId>MyBeutlExtension</PackageId>
     <Title>Sample Extension</Title>

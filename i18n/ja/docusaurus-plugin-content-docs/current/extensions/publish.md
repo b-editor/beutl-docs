@@ -53,9 +53,17 @@ YOUR_PROJECT
 ![パッケージ公開](_images/4.publish/package-publish-button.png)
 **[公開する]** をクリックします。
 
+## エージェントから公開する {/* #publishing-from-the-agent */}
+
+preview.19 以降、Beutl のエージェント、または Beutl に接続した任意の MCP クライアントが、`publish_extension` ツールでリリースを公開できます。先に `dotnet pack -c Release` で拡張機能をパックし、`.nupkg` ファイルの絶対パスを渡してください。Beutl は公開しようとする内容をダイアログに表示し、承認するまで何も送信しません。拒否すると、ツールは `publish_declined` を返します。
+
+- リリースは、Beutl にサインインしているアカウントで、同じパッケージ ID で[デベロッパー](https://beutl.beditor.net/ja/developer)ページにすでに作成してあるプロジェクトにだけ追加されます。先に[パッケージを新規作成](#パッケージを新規作成)の手順でプロジェクトを作成してください。作成していないと、ツールは `extension_not_in_store` を返します。
+- リリースのタイトルはプロジェクトファイルの `Title`、リリースノートは `PackageReleaseNotes`、バージョンは `Version` から取られます。すでにあるバージョンだと `version_exists` が返るため、`Version` を上げてもう一度パックしてください。90 MB を超えるアーカイブは受け付けられません。
+- ツールが追加するのはリリースだけです。プロジェクトは作成されず、プロジェクトを公開するかどうかは、これまでどおり開発者ページで設定します。
+
 ## ターゲットバージョンと自動更新 {/* #target-version-and-automatic-updates */}
 
-各リリースには、対応する Beutl のバージョンを示す **「ターゲットバージョン」** を設定します。`2.0.0-preview.18` のような最小バージョン（そのバージョン以降）または `[2.0.0-preview.18, 2.0.0-preview.19)` のような NuGet のバージョン範囲で指定でき、Beutl はこの範囲に含まれるバージョンに対してのみリリースを提示・インストールします。
+各リリースには、対応する Beutl のバージョンを示す **「ターゲットバージョン」** を設定します。`2.0.0-preview.19` のような最小バージョン（そのバージョン以降）または `[2.0.0-preview.19, 2.0.0-preview.20)` のような NuGet のバージョン範囲で指定でき、Beutl はこの範囲に含まれるバージョンに対してのみリリースを提示・インストールします。
 
 preview.14 以降、**「設定」→「拡張機能」→「更新のタイミング」** の既定値が **「常に自動更新」** となり、ストアからインストールした拡張機能は自動で更新されます。
 
@@ -73,6 +81,7 @@ preview.14 以降、**「設定」→「拡張機能」→「更新のタイミ�
 
 ## ソース
 
+- [`PackagePublisher.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackagePublisher.cs) and [`AgentHostExtensionTools.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/AgentHost/AgentHostExtensionTools.cs)
 - [`PackageInstaller.Data.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Api/Services/PackageInstaller.Data.cs)
 - [`PackageDisplayNames.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackageDisplayNames.cs) and [`ObjectTemplateFolder.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/ObjectTemplateFolder.cs)
 - [`UpdateConfig.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/UpdateConfig.cs), [`CheckForPackageUpdatesTask.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/Services/StartupTasks/CheckForPackageUpdatesTask.cs) and [`PackageCompatibility.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackageCompatibility.cs)

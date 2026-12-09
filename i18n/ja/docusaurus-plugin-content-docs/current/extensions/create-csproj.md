@@ -9,7 +9,7 @@ Beutl 拡張機能用の空の C# プロジェクトを、**Visual Studio Code**
 Beutl 2.0 では `Beutl.Extensibility.Sdk` という MSBuild SDK が用意されており、ターゲットフレームワーク、言語の既定設定、標準パッケージ参照（`Beutl.Api`、`Beutl.Extensibility`、`Beutl.ProjectSystem`、`Beutl.NodeGraph`、`Beutl.Editor`、`Beutl.Controls`、`Beutl.Engine.SourceGenerators`）、およびサイドロード時の出力先を自動で設定します。これにより `.csproj` を最小構成で記述できます。
 
 :::tip
-ターゲットにする Beutl のリリースに合わせて SDK のバージョンを選択してください。SDK と Beutl ランタイムパッケージは同じバージョン体系で配布されます（例: `2.0.0-preview.18`）。別の組み合わせを使いたい場合は `BeutlPackagesVersion` プロパティで参照パッケージのバージョンを上書きできます。
+ターゲットにする Beutl のリリースに合わせて SDK のバージョンを選択してください。SDK と Beutl ランタイムパッケージは同じバージョン体系で配布されます（例: `2.0.0-preview.19`）。別の組み合わせを使いたい場合は `BeutlPackagesVersion` プロパティで参照パッケージのバージョンを上書きできます。
 :::
 
 ## Visual Studio Code
@@ -35,7 +35,7 @@ dotnet nuget add source "https://nuget.beditor.net/v3/index.json" --name nuget.b
 
 3. 生成された `MyBeutlExtension.csproj` を以下のように編集します。
 ```xml
-<Project Sdk="Beutl.Extensibility.Sdk/2.0.0-preview.18">
+<Project Sdk="Beutl.Extensibility.Sdk/2.0.0-preview.19">
   <PropertyGroup>
     <PackageId>MyBeutlExtension</PackageId>
     <Title>拡張機能のサンプル</Title>
@@ -79,6 +79,8 @@ preview.9 以降の SDK は `Beutl.Engine.SourceGenerators` を `PrivateAssets="
 - `BeutlAutoReferenceSourceGenerators`
 
 `BeutlSideloadPath` でサイドロード先を上書きできます。指定しない場合は、`BEUTL_HOME`（未設定なら `~/.beutl`）の `sideloads/<AssemblyName>` が使われます。
+
+preview.19 以降、起動中の Beutl は、ビルドの出力フォルダーから拡張機能を読み込み、再ビルドのたびに、プロジェクトを閉じずに読み込み直せます。この方法は `DebugApplication` を使いません。同じ名前のサイドロードがあると再読み込みが止まるため、使っている間はオフにしておいてください。[開発ビルドの再読み込み](pitfalls.md#reloading-a-development-build)を参照してください。
 
 ### Beutl が同梱しているライブラリ {/* #libraries-beutl-ships */}
 
@@ -133,7 +135,7 @@ dotnet nuget add source "https://nuget.beditor.net/v3/index.json" --name nuget.b
 
 7. 生成された `MyBeutlExtension.csproj` を以下のように編集します。
 ```xml
-<Project Sdk="Beutl.Extensibility.Sdk/2.0.0-preview.18">
+<Project Sdk="Beutl.Extensibility.Sdk/2.0.0-preview.19">
   <PropertyGroup>
     <PackageId>MyBeutlExtension</PackageId>
     <Title>拡張機能のサンプル</Title>

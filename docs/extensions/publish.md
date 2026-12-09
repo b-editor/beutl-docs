@@ -52,9 +52,17 @@ YOUR_PROJECT
 Click **[Publish]**.
 ![Publish Package](_images/4.publish/package-publish-button.png)
 
+## Publishing from the agent {/* #publishing-from-the-agent */}
+
+Since preview.19, Beutl's agent, or any MCP client that is connected to Beutl, can publish a release for you with the `publish_extension` tool. Pack the extension first with `dotnet pack -c Release`, then pass the absolute path of the `.nupkg` file. Beutl shows what it is about to publish in a dialog, and nothing is sent until you approve it; if you decline, the tool returns `publish_declined`.
+
+- The release is added with the account that is signed in to Beutl, and only to a project that you already created on the [Developer](https://beutl.beditor.net/en/developer) page under the same package ID. Create the project there first, as in [Creating a New Package](#creating-a-new-package); otherwise the tool returns `extension_not_in_store`.
+- The release takes its title from `Title` and its notes from `PackageReleaseNotes` in the project file, and its version from `Version`. A version that already exists returns `version_exists`, so raise `Version` and pack again. An archive larger than 90 MB is refused.
+- The tool adds the release only. It does not create the project, and whether the project is public is still set on the developer page.
+
 ## Target version and automatic updates {/* #target-version-and-automatic-updates */}
 
-Each release specifies a **Target version** indicating which Beutl versions it supports: either a minimum version such as `2.0.0-preview.18` (meaning that version and later) or a NuGet version range such as `[2.0.0-preview.18, 2.0.0-preview.19)`. Beutl only offers or installs a release on Beutl versions matched by its target version.
+Each release specifies a **Target version** indicating which Beutl versions it supports: either a minimum version such as `2.0.0-preview.19` (meaning that version and later) or a NuGet version range such as `[2.0.0-preview.19, 2.0.0-preview.20)`. Beutl only offers or installs a release on Beutl versions matched by its target version.
 
 Since preview.14, Beutl automatically updates store-installed extensions by default (**Settings → Extensions → Update timing** defaults to **Always update automatically**):
 
@@ -72,6 +80,7 @@ See [Materials and Templates](../get-started/packages.md) for the user workflow.
 
 ## Source
 
+- [`PackagePublisher.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackagePublisher.cs) and [`AgentHostExtensionTools.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/AgentHost/AgentHostExtensionTools.cs)
 - [`PackageInstaller.Data.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Api/Services/PackageInstaller.Data.cs)
 - [`PackageDisplayNames.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackageDisplayNames.cs) and [`ObjectTemplateFolder.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/ObjectTemplateFolder.cs)
 - [`UpdateConfig.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/UpdateConfig.cs), [`CheckForPackageUpdatesTask.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/Services/StartupTasks/CheckForPackageUpdatesTask.cs) and [`PackageCompatibility.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackageCompatibility.cs)
