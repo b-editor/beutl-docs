@@ -37,6 +37,8 @@ The Export tab manages encoding settings in two forms: **profiles** and **preset
 - **Profile**: A set of settings saved per scene. It is stored in the Beutl folder created next to the scene and is restored the next time you open the same scene, including after you move or rename the project.
 - **Preset**: A settings template shared across all of your work. It is stored in the application's home directory and can be applied to any scene.
 
+If Beutl cannot read a scene's profile file, `output-profile.json`, a warning names the file. Changes to the profiles are not saved until you fix the file and reopen the scene, or press **Reset** in the warning. **Reset** keeps the unreadable file under a new name ending in `.corrupt-…` and saves the profiles the tab shows.
+
 A profile includes the destination path and the full encoder state, while a preset only carries **items that make sense to share** — the encoder type and the video/audio settings. Applying a preset does not overwrite values that belong to the current profile, such as the destination and the audio channels. Resolution, frame rate, and sample rate also stay as they are, except with the built-in platform presets, which apply the ones they are named after.
 
 ## Profile picker
@@ -267,3 +269,4 @@ These are reasonable starting points. Adjust bitrate, length, and other paramete
 - [`OutputProfileItem.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/OutputTab/OutputProfileItem.cs) / [`EditorWorkspace.RunningOutputs.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Services/EditorWorkspace.RunningOutputs.cs) (one export per file)
 - [`RunningOutputViewModel.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/OutputTab/ViewModels/RunningOutputViewModel.cs) / [`TitleBarStatusView.axaml`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Views/TitleBarStatusView.axaml) (exports in the title bar)
 - [`RunningOutputsExitPrompt.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Services/RunningOutputsExitPrompt.cs) / [`OutputSleepBlocker.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Services/SleepPrevention/OutputSleepBlocker.cs) (exiting and sleep)
+- [`OutputService.cs`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/src/Beutl.Editor.Components/OutputTab/OutputService.cs) (unreadable profile file)

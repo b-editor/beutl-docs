@@ -37,6 +37,8 @@ sidebar_position: 5
 - **プロファイル**: シーンごとに保存される設定セットです。シーンの隣に作られる Beutl 用フォルダに保存され、同じシーンを次回開いたときに復元されます。プロジェクトを移動したり名前を変更したりしても復元されます。
 - **プリセット**: ユーザー全体で共有される設定テンプレートです。アプリのホームディレクトリに保存され、どのシーンからでも呼び出して適用できます。
 
+シーンのプロファイルのファイル `output-profile.json` を読み込めない場合は、そのファイル名を示す警告が表示されます。ファイルを直してシーンを開き直すか、警告の **リセット** を押すまで、プロファイルの変更は保存されません。**リセット** は、読み込めなかったファイルを末尾が `.corrupt-…` の別名で残し、タブに表示しているプロファイルを保存します。
+
 プロファイルは保存先パスやエンコーダーの状態を含むのに対して、プリセットはエンコーダーの種類・動画/音声設定など **共有しても意味のある項目だけ** を持ちます。プリセットを適用しても、保存先や音声チャンネルなど現在のプロファイル固有の値は上書きされません。解像度・フレームレート・サンプリングレートもそのままですが、組み込みのプラットフォーム向けプリセットは、その名前が示す値を適用します。
 
 ## プロファイルピッカー
@@ -267,3 +269,4 @@ FFmpeg でも、`.wav` や `.mp3` のような音声専用の保存先ではフ�
 - [`OutputProfileItem.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/OutputTab/OutputProfileItem.cs) / [`EditorWorkspace.RunningOutputs.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Services/EditorWorkspace.RunningOutputs.cs)（1 つのファイルへの書き出しは 1 つまで）
 - [`RunningOutputViewModel.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Editor.Components/OutputTab/ViewModels/RunningOutputViewModel.cs) / [`TitleBarStatusView.axaml`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Views/TitleBarStatusView.axaml)（タイトルバーの書き出し）
 - [`RunningOutputsExitPrompt.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Services/RunningOutputsExitPrompt.cs) / [`OutputSleepBlocker.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Services/SleepPrevention/OutputSleepBlocker.cs)（終了とスリープ）
+- [`OutputService.cs`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/src/Beutl.Editor.Components/OutputTab/OutputService.cs)（読み込めないプロファイルのファイル）

@@ -56,7 +56,7 @@ sudo apt install ./beutl_{version}_amd64.deb
 Flatpak を利用すると、ディストリビューション固有のパッケージを用意せずに、幅広い Linux 環境へ Beutl をインストールできます。
 
 :::note
-Flathub リモートが設定された `flatpak` が必要です。初回インストール時に、Flathub から `org.freedesktop.Platform` ランタイムが自動的に取得されます。
+Flathub リモートが設定された `flatpak` が必要です。初回インストール時に、Flathub から `org.gnome.Platform` 51 ランタイムが自動的に取得されます。
 :::
 
 1. リリースページから、x64 環境では `Beutl-{version}.flatpak`、ARM64 環境では `Beutl-arm64-{version}.flatpak` をダウンロードします。以下のコマンドのファイル名はダウンロードしたものに合わせてください。
@@ -73,7 +73,7 @@ flatpak run net.beditor.Beutl
 
 ### Flatpak の更新
 
-Beutl 内蔵の更新機能は、新しい Flatpak バンドルをダウンロードし、実行中のアーキテクチャおよび既存のインストール先（ユーザーまたはシステム）へ適用します。ほかの形式と同じくバックグラウンドでダウンロードされ（[Beutl を更新する](#beutl-を更新する)を参照）、準備完了の通知または更新ダイアログで **インストール** を選ぶと適用が始まります。ダイアログで **後で** を選んだ場合、ダウンロード済みのバンドルは Beutl を終了するまで保持され、[ステータス](../reference/index.md#アプリの状態)のポップアップから開く更新ダイアログで後からインストールできます。完了後、Beutl を再起動すると新しいバージョンが有効になります。
+Beutl 内蔵の更新機能は、新しい Flatpak バンドルをダウンロードし、実行中のアーキテクチャおよび既存のインストール先（ユーザーまたはシステム）へ適用します。ほかの形式と同じくバックグラウンドでダウンロードされ（[Beutl を更新する](#beutl-を更新する)を参照）、準備完了の通知または更新ダイアログで **インストール** を選ぶと適用が始まります。ダイアログで **後で** を選んだ場合、ダウンロード済みのバンドルは Beutl を終了するまで保持され、[ステータス](../reference/index.md#アプリの状態)のポップアップから開く更新ダイアログで後からインストールできます。完了後、Beutl を再起動すると新しいバージョンが有効になります。preview.20 への更新では、GNOME 51 ランタイムも一度だけダウンロードします（インストール済みの場合を除き、約 166 MB）。
 
 `flatpak install` や GNOME Software の既定である「すべてのユーザー向け」のインストールを更新する場合は、管理者認証が必要です。**インストール** を選ぶとパスワード入力画面が一度だけ表示されます。キャンセルまたは認証失敗となった場合は、**再試行** を選ぶか、**リリースノート** からバンドルをダウンロードして手動でインストールしてください。
 
@@ -149,3 +149,4 @@ AI コーディングエージェントを利用している場合は、更新�
 - [`beutl-setup.iss`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/nukebuild/beutl-setup.iss) / [`UpdateDialogViewModel.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl/ViewModels/Dialogs/UpdateDialogViewModel.cs) / [`DebianPackageInstaller.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl/Services/DebianPackageInstaller.cs)
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Core/Serialization/FileFormat.cs) / [`ElementTransitions.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.ProjectSystem/ProjectSystem/ElementTransitions.cs) / [`NativeScrollInput.Windows.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/Helpers/NativeScrollInput.Windows.cs)
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Core/Serialization/FileFormat.cs)
+- [`net.beditor.Beutl.yml`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/packages/flatpak/net.beditor.Beutl.yml)

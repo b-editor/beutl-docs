@@ -19,7 +19,7 @@ Open it from the menu bar via **View → Tools → History**.
 
 ## Layout
 
-- **Undo / Redo buttons (top)**: Step one entry back or forward, the same as `Ctrl + Z` / `Ctrl + Y`.
+- **Undo / Redo buttons (top)**: Step one entry back or forward, the same as `Ctrl + Z` and `Ctrl + Y` or `Ctrl + Shift + Z` (`Cmd + Z` and `Cmd + Shift + Z` on macOS).
 - **Current index (top)**: Shows the position of the current state in the history as `#N`.
 - **Entry list**: Each entry shows a label describing the operation and the time it was recorded (`HH:mm:ss`).
 

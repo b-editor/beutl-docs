@@ -48,7 +48,7 @@ Beutl repositories need you to be signed in to Beutl; otherwise the dialog offer
 
 **Push** sends local versions; **Pull** brings in fast-forward updates and reopens the project. For a Beutl repository, **Open on Web** in the action button's menu and in the branch selector opens the repository in your browser, and **Open Commit on Web** in a version's right-click menu opens that version.
 
-For a Beutl repository, Beutl issues an access token and saves it with a secure Git credential helper, so you do not set up credentials yourself. If authentication to the repository fails while you are signed in to Beutl, the error notification offers **Reconnect Beutl remote**, which issues a new token; then try the operation again. For other remotes, configure authentication through Git's credential helper or SSH agent. Resolve diverged histories or unresolved conflicts with an external Git tool before continuing in Beutl.
+For a Beutl repository, Beutl issues an access token and saves it with a secure Git credential helper, so you do not set up credentials yourself. If authentication to the repository fails while you are signed in to Beutl, the error notification offers **Reconnect Beutl remote**, which issues a new token; then try the operation again. For other remotes, configure authentication through Git's credential helper or SSH agent. Resolve diverged histories or unresolved conflicts with an external Git tool before continuing in Beutl. A history that was [combined on another copy](#adopt-combined-history) is the exception: Beutl follows it for you.
 
 When you push to a Beutl repository while signed in, Beutl also uploads the project's thumbnail to it. The start screen shows that thumbnail for a repository that is not on this computer.
 
@@ -57,6 +57,26 @@ When you push to a Beutl repository while signed in, Beutl also uploads the proj
 While Beutl pushes, pulls, or publishes a branch, the area under the action button shows the current step and a progress bar. The bar shows a percentage when Git reports one, and moves without one while Beutl waits, such as for the remote. Git LFS transfers also show the amount transferred and the speed. The action button reads **Cancel** until the operation ends.
 
 While Beutl creates a commit, restores a version, switches branches, or applies pulled changes and reopens the project, the editor area shows what it is doing: **Creating commit…**, **Restoring version…**, **Switching branch…**, or **Applying remote changes…**.
+
+## Combine old versions to free storage {/* #combine-history */}
+
+A Beutl repository keeps every Git LFS file that any version refers to, so removing media from a project does not free storage. Right-click a version in **Version History** and choose **Combine up to here** to turn that version and everything before it into a single version with the same project state. Picking the newest version combines the whole history.
+
+The history then shows the versions to be combined in a frame, and you can click another version to move the boundary. The bar at the bottom estimates the storage that will be freed and lists the tags that will be deleted. Press **Combine** to proceed, or **Cancel** or `Esc` to leave.
+
+Combining rewrites history and cannot be undone from Beutl. Beutl records pending changes first, closes the project, rewrites the branches and tags that include the combined versions, and reopens the project. When the project has a remote, it then force-pushes them. The current undo history is cleared. If sending to the remote does not finish, run **Combine** again to send the rest.
+
+Beutl Hosted Git deletes media that no version uses any more about 7 days later. With another hosting service, whether storage is freed depends on that service; a force push does not free Git LFS storage on GitHub. Combining is unavailable when the project is inside a repository that also contains other files, or when a branch it would rewrite is checked out in another worktree.
+
+### A history combined on another copy {/* #adopt-combined-history */}
+
+When you **Pull** or **Push** on another copy of the project, Beutl recognizes the combined history, switches to it, and carries over the versions that you have not pushed yet. The project closes and reopens. A push that would send the history from before the combine back to the remote is stopped.
+
+## Clean up the local Git LFS cache {/* #clean-up-lfs-cache */}
+
+**Clean up local Git LFS cache…** in the action button's menu deletes older cached media from this computer, after checking that `origin` has a copy. It does not change project files, history, or remote storage. Git LFS keeps recent and unpushed files, and opening an older version may download files again. If the remote cannot confirm every file to be deleted, nothing is deleted.
+
+The cleanup needs Git LFS 3.5 or later, an `origin` remote with an HTTP(S) Git LFS endpoint, and Git LFS enabled for the repository. It is unavailable when Git LFS uses a custom or shared storage folder, or when the project is inside another repository.
 
 ## Cloning a repository {/* #cloning-a-repository */}
 
@@ -105,3 +125,4 @@ Git LFS stores large media separately from ordinary Git objects. Remote LFS stor
 - [`EditorHostViewModel.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/ViewModels/EditorHostViewModel.cs) (progress in the editor area) / [`ProjectThumbnailService.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/Services/ProjectThumbnailService.cs) (thumbnails)
 - [`VersionChangeListView.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/VersionControlTab/Views/VersionChangeListView.axaml) / [`VersionControlChangesView.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/VersionControlTab/Views/VersionControlChangesView.axaml) (the change list)
 - [`VersionControlSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/Pages/SettingsPages/VersionControlSettingsPage.axaml) (settings)
+- [`VersionControlTabViewModel.CombineMode.cs`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/src/Beutl.Editor.Components/VersionControlTab/ViewModels/VersionControlTabViewModel.CombineMode.cs) / [`GitCliVersionControlService.CombineHistory.cs`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/src/Beutl.Editor/VersionControl/GitCliVersionControlService.CombineHistory.cs) / [`GitCliVersionControlService.CombinedHistoryAdoption.cs`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/src/Beutl.Editor/VersionControl/GitCliVersionControlService.CombinedHistoryAdoption.cs) / [`GitCliVersionControlService.PruneLfs.cs`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/src/Beutl.Editor/VersionControl/GitCliVersionControlService.PruneLfs.cs)

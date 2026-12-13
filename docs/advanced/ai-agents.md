@@ -43,7 +43,11 @@ Each provider shows its own mark here and in the Agent tab. The tab's model pick
 2. Pass its `instanceId` to `list_scenes` and choose a returned `sceneId`.
 3. Include `instanceId` on every subsequent live call, including job polling. Include `sceneId` on scene reads, edits, history operations, and renders. Catalog queries and job polling do not need `sceneId`.
 
-There is no attach step or shared selected scene. Scene calls normally preserve the visible editor selection. Enable **Follow live MCP edits (experimental)** in **Settings → AI Agents** to follow edits and still renders in the scene tab, selection, playhead, and property editor.
+There is no attach step or shared selected scene. Scene calls normally preserve the visible editor selection. Enable **Follow live MCP edits (experimental)** in **Settings → AI Agents** to follow edits and still renders in the scene tab, selection, playhead, and property editor. Follow mode does not move into a project kept in the background.
+
+Live tools reach the scenes of every project loaded in a window, not only the one on screen, and `list_scenes` lists them with each scene's project path. `open_project` and `create_project` show the project only while the window shows none; otherwise they load it in the background and leave your view as it is. A call from an Agent tab thread that has no `sceneId`, such as AI generation or opening a browser tab, works in the thread's own project.
+
+After an agent or another program writes a loaded scene's files, `reload_from_disk` reads them again as one undoable edit.
 
 If an instance becomes unavailable, rediscover it with `list_instances`. Omitting `instanceId` switches to headless file editing; it does not select the active editor.
 
@@ -78,7 +82,7 @@ Call `get_started` first. The tool returns a compact usage guide.
 | Group | Tools |
 |-------|-------|
 | Live discovery | `list_instances`, `list_scenes` |
-| Session | `open_project`, `create_project`, `add_scene`, `remove_scene`, `save_project`, `read_operation_status` |
+| Session | `open_project`, `create_project`, `add_scene`, `remove_scene`, `save_project`, `reload_from_disk`, `read_operation_status` |
 | Query / schema | `get_started`, `get_schema`, `read_document_summary`, `read_document`, `list_examples`, `get_examples`, `list_fonts`, `list_effects`, `list_effect_recipes`, `get_effect_recipe`, `list_compositions`, `get_composition`, `render_composition_patch`, `validate_shader`, `measure_object_bounds`, `read_scene3d` |
 | Edit | `apply_edit`, `duplicate_object`, `plan_composition`, `apply_composition` |
 | Timeline edits | `split_elements`, `slip_elements`, `ripple_delete`, `ripple_trim`, `roll_elements`, `slide_elements`, `close_gap`, `find_gaps`, `close_all_gaps`, `duplicate_elements`, `split_on_silence` |
@@ -94,9 +98,12 @@ Call `get_started` first. The tool returns a compact usage guide.
 | AI generation (running editor) | `list_ai_models`, `generate_image`, `edit_image`, `generate_video`, `edit_video`, `transcribe_audio`, `list_ai_jobs`, `read_ai_job`, `cancel_ai_job` |
 | Browser tab (running editor) | `list_browser_tabs`, `open_browser_tab`, `close_browser_tab`, `browser_navigate`, `browser_read_page`, `browser_find`, `browser_click`, `browser_hover`, `browser_type`, `browser_press_key`, `browser_scroll`, `browser_fill_form`, `browser_wait_for`, `browser_handle_dialog`, `browser_console_messages`, `browser_evaluate`, `browser_screenshot`, `browser_network_requests`, `browser_download`, `browser_upload_file` |
 | Extensions (running editor) | `search_extensions`, `list_store_extensions`, `install_extension`, `list_installed_extensions` |
+| Store publishing (running editor) | `publish_extension`, `list_store_projects`, `read_store_project`, `update_store_project`, `update_store_release`, `delete_store_release`, `delete_store_project` |
 | Feedback | `send_feedback` |
 
 AI generation uses the account signed in to the running Beutl app and its AI credits, and each call is a paid request. Generated media is saved next to the target scene and can be placed with `apply_edit`. After a timeout, poll the existing job with `read_ai_job` or locate it with `list_ai_jobs` instead of repeating the generation request. Loaded extensions can also contribute tools.
+
+The Store publishing tools act with the account signed in to Beutl and **do not ask for your approval**. An agent can publish a release, creating a hidden Store project first when there is none, and can edit, make public, hide, or delete your Store projects and releases. Deletion takes effect at once. The version of a deleted release cannot be published to that project again, and the package ID of a deleted project that was ever published stays reserved. Beutl shows a notification for each change. See [Publishing packages](../extensions/publish.md).
 
 The marker tools read and leave notes on the scene's timeline, at a point of the preview frame, on an element, or on a property of an object inside an element. `measure_audio_loudness` measures the loudness (BS.1770), loudness range, sample and true peaks, clipping, and silence of the scene's mix or of a media file, and reports numbers only, with no pass or fail. `export_video` reports the integrated loudness and true peak of the file it wrote. `read_scene3d` describes the 3D scenes in the scene, with their cameras, lights, objects, materials, and bounds, without a GPU.
 
@@ -144,3 +151,4 @@ The browser tools open, read, and act on the [Browser](../reference/tool-tabs/we
 - [`AgentProviders.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Agents/AgentProviders.cs) / [`AiAgentSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Pages/SettingsPages/AiAgentSettingsPage.axaml) (providers)
 - [`mcp-tool-coverage.md`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/docs/agents/mcp-tool-coverage.md) (every built-in tool) / [`BrowserTools.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.AgentToolkit/Browser/BrowserTools.cs) / [`FeedbackTools.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.AgentToolkit/Tools/FeedbackTools.cs)
 - [`RenderTools.Storyboard.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.AgentToolkit/Tools/RenderTools.Storyboard.cs) / [`VideoExporter.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.AgentToolkit/Rendering/VideoExporter.cs) (node failures in storyboards and exports)
+- [`mcp-tool-coverage.md`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/docs/agents/mcp-tool-coverage.md) (background projects, `reload_from_disk`, Store tools)

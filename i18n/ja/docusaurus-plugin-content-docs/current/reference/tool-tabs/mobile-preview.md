@@ -53,6 +53,7 @@ sidebar_position: 24
 ## 関連ドキュメント
 
 - [プレビュー設定](./preview-settings.md)
+- [スマホからの操作](../../settings/remote-control.md)
 - [マルチチャンネル音声](../../get-started/multichannel-audio.md)
 
 ## ソース

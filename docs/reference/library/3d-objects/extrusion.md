@@ -1,6 +1,6 @@
 ---
 title: "Extrusion"
-description: "Extrudes the outline of 2D shapes and text into a solid with depth."
+description: "Extrudes the outline of 2D shapes, text, and other drawables into a solid with depth."
 sidebar_position: 14
 ---
 
@@ -12,9 +12,9 @@ This 3D feature is under development and the API may change without notice.
 
 :::
 
-Turns the outline of 2D shapes and text into a solid with depth, for 3D titles and logos. Like [2D Drawable](./2d-drawable.md), it takes the 2D drawables that come before it in the flow, or its own `Children`, and lays them out on a canvas the size of the 3D scene. With the default camera, the front face lies where the drawables would be drawn in 2D, and the solid extends `Depth` away from the viewer. Position, rotation, and scale act about the solid's center.
+Turns the outline of 2D shapes, text, and other drawables into a solid with depth, for 3D titles and logos. Like [2D Drawable](./2d-drawable.md), it takes the 2D drawables that come before it in the flow, or its own `Children`, and lays them out on a canvas the size of the 3D scene. With the default camera, the front face lies where the drawables would be drawn in 2D, and the solid extends `Depth` away from the viewer. Position, rotation, and scale act about the solid's center.
 
-The outline is the area the drawables fill and stroke, taken before their filter effects, and overlapping drawables are joined. Images, videos, backdrops, color emoji, clips, and masks add nothing to it.
+By default, the outline is the area that shapes and text fill and stroke, taken before their filter effects, and overlapping drawables are joined. Images, videos, backdrops, color emoji, clips, and masks add nothing to it. To extrude those too, set [**Outline Source**](#outline-source) to **Pixels**.
 
 ## Library location
 
@@ -30,6 +30,19 @@ How far the solid extends along Z.
 - **Default:** `40`
 - **Animatable:** Yes
 - **Range:** `[0.001, ∞)`
+
+### Outline Source (OutlineSource) {/* #outline-source */}
+
+What the outline is taken from.
+
+- **Shapes** (`Shapes`): the outlines of shapes and text as exact curves, before filter effects.
+- **Pixels** (`Pixels`): the opaque part of what the drawables draw in 2D, so images, videos, filter effects, and masks shape the solid too. Beutl traces a render at one pixel per canvas unit, so the preview and the export build the same solid at any preview resolution. What the drawables draw past the canvas edges is included. A render longer than 8192 pixels, or larger than 4096 × 4096 pixels, is scaled down before tracing, and islands and holes smaller than 4 × 4 units are left out.
+
+- **Type:** `ExtrusionOutlineSource`
+- **Default:** `Shapes`
+- **Animatable:** No
+
+With **Pixels**, Beutl reads the render back from the GPU whenever the drawables change, which is slow for videos and animated effects.
 
 ### Bevel Size (BevelSize)
 
@@ -101,3 +114,4 @@ Inherits the [Object3D common properties](../common-properties.md#object3d). Unl
 ## Source
 
 - [`Extrusion3D.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Engine/Graphics3D/Extrusion3D.cs) / [`ExtrusionBevelProfile.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Engine/Graphics3D/ExtrusionBevelProfile.cs)
+- [`Extrusion3D.cs`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/src/Beutl.Engine/Graphics3D/Extrusion3D.cs) / [`TracedArea.cs`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/src/Beutl.Engine/Graphics3D/Meshes/Extrusion/TracedArea.cs) (**Outline Source**)

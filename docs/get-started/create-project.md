@@ -85,7 +85,7 @@ To rename a scene, choose **Scene > Rename Scene…**, or click the scene's name
 
 ## Switching between projects {/* #project-list */}
 
-Opening or creating another project does not close your current one. It stays loaded in the background with its tabs, unsaved edits, and undo history preserved.
+Opening or creating another project does not close your current one. It stays loaded in the background with its tabs, unsaved edits, and undo history preserved. A turn running in the Agent tab also goes on while its project is in the background. It stops when you close that project, open it in another window, or rename it, and the thread notes why.
 
 The **Projects** sidebar mirrors the start screen's project list. Toggle it with the **Expand project list** / **Collapse project list** button in the title bar and click any project to switch to it (unloaded projects appear dimmed). The sidebar does not appear alongside the start screen, and in windows narrower than 1024 pixels it stays hidden until opened as an overlay from the title bar.
 
