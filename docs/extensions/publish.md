@@ -54,15 +54,32 @@ Click **[Publish]**.
 
 ## Publishing from the agent {/* #publishing-from-the-agent */}
 
-Since preview.19, An AI agent that is connected to Beutl, such as the one in the Agent tab, can publish a release for you with the `publish_extension` tool. Pack the extension first with `dotnet pack -c Release`, then pass the absolute path of the `.nupkg` file. Beutl shows what it is about to publish in a dialog with the package ID, version, release title, target Beutl version and release notes, and the account that will publish. Before the dialog opens, Beutl only sends lookup requests with the package ID and version to the store to check the project and the version; the archive is not uploaded until you approve it, and Cancel is the default button; if you decline, the tool returns `publish_declined`. Beutl reads the archive before it asks, so a file that changes while the dialog is open does not change the release, and if another account signs in meanwhile the tool returns `account_changed`.
+Since preview.19, an AI agent that is connected to Beutl, such as the one in the Agent tab, can publish a release for you with the `publish_extension` tool. Pack the extension first with `dotnet pack -c Release`, then pass the absolute path of the `.nupkg` file.
 
-- The release is added with the account that is signed in to Beutl, and only to a project that you already created on the [Developer](https://beutl.beditor.net/en/developer) page under the same package ID. Create the project there first, as in [Creating a New Package](#creating-a-new-package); otherwise the tool returns `extension_not_in_store`.
-- The release takes its title from `Title` and its notes from `PackageReleaseNotes` in the project file, and its version from `Version`. A version that already exists returns `version_exists`, so raise `Version` and pack again. An archive larger than 90 MB is refused.
-- The tool adds the release only. It does not create the project.
+Since preview.20, Beutl publishes without asking you to approve it: the release is checked and sent at once, and a notification tells you what was published. In preview.19, a confirmation dialog appeared first.
+
+- The release is added with the account that is signed in to Beutl, to your project with the same package ID. When you have no project with that ID, the tool creates one, which stays hidden. In preview.19, you had to create the project on the [Developer](https://beutl.beditor.net/en/developer) page first.
+- The release takes its title from `Title` and its notes from `PackageReleaseNotes` in the project file, and its version from `Version`. A version that already exists returns `version_exists`, so raise `Version` and pack again. An archive larger than 90 MiB is refused.
+- The result's `listed` is `true` only while the project and this release are both public. `projectCreated` tells whether the tool created the project, and `project.missing` names what the listing still lacks.
+
+### Managing Store projects from the agent {/* #managing-store-projects */}
+
+Since preview.20, the agent can also manage your Store projects. None of these tools asks for confirmation, including the two that delete, so say what you want changed and what you want kept.
+
+| Tool | What it does |
+| --- | --- |
+| `list_store_projects` | Lists your projects, hidden ones included |
+| `read_store_project` | Shows one project with its listing and releases |
+| `update_store_project` | Changes the display name, descriptions and their `ja` and `en` translations, tags, package type, icon, screenshots and visibility |
+| `update_store_release` | Changes a release's title, notes, target version and visibility |
+| `delete_store_release` | Deletes a release with its file. That version cannot be published to the project again |
+| `delete_store_project` | Deletes a project with all its releases. A package ID that was ever published stays reserved |
+
+To list a project that `publish_extension` created, have the agent fill in the listing with `update_store_project` and then make the project public. Icons and screenshots are PNG, JPEG, GIF or WebP files of at most 10 MiB, passed as absolute paths. `screenshots` is the whole list to keep, in order, with an ID from `read_store_project` for each screenshot that stays and a path for each new one, so a screenshot that is left out is deleted.
 
 ## Target version and automatic updates {/* #target-version-and-automatic-updates */}
 
-Each release specifies a **Target version** indicating which Beutl versions it supports: either a minimum version such as `2.0.0-preview.19` (meaning that version and later) or a NuGet version range such as `[2.0.0-preview.19, 2.0.0-preview.20)`. Beutl only offers or installs a release on Beutl versions matched by its target version.
+Each release specifies a **Target version** indicating which Beutl versions it supports: either a minimum version such as `2.0.0-preview.20` (meaning that version and later) or a NuGet version range such as `[2.0.0-preview.20, 2.0.0-preview.21)`. Beutl only offers or installs a release on Beutl versions matched by its target version.
 
 Since preview.14, Beutl automatically updates store-installed extensions by default (**Settings → Extensions → Update timing** defaults to **Always update automatically**):
 
@@ -81,6 +98,7 @@ See [Materials and Templates](../get-started/packages.md) for the user workflow.
 ## Source
 
 - [`PackagePublisher.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackagePublisher.cs) and [`AgentHostExtensionTools.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/AgentHost/AgentHostExtensionTools.cs)
+- [`AgentHostStoreTools.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/AgentHost/AgentHostStoreTools.cs) and [`StoreProjects.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/StoreProjects.cs)
 - [`PackageInstaller.Data.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Api/Services/PackageInstaller.Data.cs)
 - [`PackageDisplayNames.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackageDisplayNames.cs) and [`ObjectTemplateFolder.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/ObjectTemplateFolder.cs)
 - [`UpdateConfig.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/UpdateConfig.cs), [`CheckForPackageUpdatesTask.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/Services/StartupTasks/CheckForPackageUpdatesTask.cs) and [`PackageCompatibility.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackageCompatibility.cs)

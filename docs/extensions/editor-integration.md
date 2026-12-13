@@ -4,7 +4,7 @@ description: Register commands, property editors, MCP tools and element sources,
 sidebar_position: 7
 ---
 
-Beutl 2.0.0-preview.19 exposes these contracts through `Beutl.Extensibility`. Use the [preview.19 SDK](create-csproj.md) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
+Beutl 2.0.0-preview.20 exposes these contracts through `Beutl.Extensibility`. Use the [preview.20 SDK](create-csproj.md) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
 
 ## Commands {/* #commands */}
 
@@ -166,6 +166,8 @@ Derive from `McpToolExtension` to contribute a tool to Beutl's live MCP endpoint
 Keep `Tools` stable and independent of UI state: the host can read it from a background thread. Prefix tool names to avoid collisions. A tool name accepts 1–128 ASCII letters, digits, `_`, `-` or `.`. An argument schema must be a JSON object whose `type` is `object`; `instanceId` is reserved by the host.
 
 `InvokeAsync` runs on the UI thread. Move expensive work away from it, observe cancellation, and resolve editor services again after an `await` because the editor may have closed. Return `McpToolResult.Error(...)` for a failure the caller can act on. `McpToolResult.Json(value)` returns a JSON value as text, and also as structured content when the value is an object; since preview.18, the text is written on one line, with non-ASCII text as it is.
+
+`McpToolCall.EditorContext` is the editor the call works in, or `null` when there is none. Since preview.20, a call made by an Agent tab thread gets the editor of that thread's tab, whose project may be loaded in the background while the window shows another one. Calls from other clients get the editor of the tab selected in Beutl when the call started. An editor of a project in the background is not on screen: work through its services, and do not count on the user seeing it.
 
 ```csharp
 using Beutl.Editor.Services;

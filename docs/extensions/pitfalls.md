@@ -3,7 +3,19 @@ title: Pitfalls in Extension Development
 description: Behaviors of Beutl 2.x that are easy to miss when building, packaging and testing an extension, and how to work with them.
 ---
 
-This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.19; rebuild extensions against its SDK after migrating the APIs below.
+This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.20; rebuild extensions against its SDK after migrating the APIs below.
+
+## Migrating from preview.19 {/* #migrating-from-preview-19 */}
+
+Check these changes when you move an extension from preview.19. Most extensions only need a rebuild against the preview.20 SDK. No public API was removed or changed apart from six resource strings, the target framework stays `net11.0`, Avalonia stays at 12.2.1 and the file format floor stays at preview.17.
+
+- **Refit:** Beutl now ships Refit and Refit.Reflection 18.2.0 instead of 17.1.0, so rebuild an extension that uses Refit against that version with a `BeutlHostPackageReference`, and check Refit's [18.0.0 release notes](https://github.com/reactiveui/refit/releases/tag/v18.0.0). See [libraries that Beutl already ships](#libraries-that-beutl-already-ships).
+- **Resource strings:** `ExtensionsStrings.Publish_Message`, `Publish_Version`, `Publish_ReleaseTitle`, `Publish_ReleaseNotes`, `Publish_Publish` and `Publish_Publishing` are gone with the publish dialog. Provide your own strings.
+- **MCP tools:** `McpToolCall.EditorContext` of a call from an Agent tab thread can be the editor of a project loaded in the background, which is not on screen. See [MCP tools](editor-integration.md#mcp-tools).
+- **Projects in the background:** Agents now open and edit the scenes of every loaded project without switching the view, so an editor that Beutl makes for a scene need not be on screen, and its project need not be `BeutlApplication.ActiveProject`.
+- **Fonts:** `FontManager.Revision` is now public, so a cache of text layout can tell when to build again. See [drawing text and pixels](#drawing-text-and-pixels).
+- **Rendering comparisons:** Strokes aligned inside or outside text, and the inside and outside pens of the stroke effect, are now cut with Clipper2. They are whole where Skia's cut broke them and otherwise differ in edge pixels, and some extrusion bevels are fixed too. Update the expected images of pixel tests that draw these.
+- **Publishing:** `publish_extension` no longer asks for approval, and it creates a missing Store project. See [publishing from the agent](publish.md#publishing-from-the-agent).
 
 ## Migrating from preview.18 {/* #migrating-from-preview-18 */}
 
@@ -518,6 +530,7 @@ Since preview.11, on macOS a `ContextMenu`, or a `ContextFlyout` that is a `Menu
 
 - Since preview.14, `FormattedText`, `TextElements` and `TextElementsBuilder` take the `FontManager` that resolves their fonts. A resource takes it from `CompositionContext.Fonts` when it reconciles, as [`TextBlock`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Graphics/Shapes/TextBlock.cs) does: while Beutl renders a scene, it is the font manager of the scene's editor. Outside rendering, take the `FontManager` of the editor whose scene the text belongs to, or the host's for text outside a project.
 - Since preview.15, the editor's font manager is a fork. `FontManager.Fork()` makes a manager that resolves the fonts that `LoadProjectFonts` loads into it ahead of its parent's, and asks its parent for the rest. Those fonts never reach the parent, while `AddFont` adds to the installed fonts that every fork shares. Beutl forks the host's fonts for the open project, and that fork again for each of its scene editors. A fork that you hand to controls with `ControlFonts.SetFonts` is let go with `ControlFonts.Release` once they no longer show it.
+- Since preview.20, `FontManager.Revision` tells a cache of text layout or measurements when the fonts may have changed, for example when a font file changes on disk, a project's fonts are loaded or cleared, or the fallback order changes. It never decreases for one manager, counts the changes of the managers it was forked from, and can change when nothing visible did. It means nothing across managers, so keep the manager along with the number and compare both. Read it before resolving fonts, so that a change made meanwhile is seen the next time. It can be read from any thread.
 - `context.DrawText(text, fill, pen)` draws an outline only when `FormattedText.Pen` is set. The pen argument alone draws no outline.
 - `FormattedText.Bounds` includes text advance and spacing; `ActualBounds` includes stroke ink and `RasterBounds` covers rasterized glyph masks. None is a line height. Size lines with `Metrics.Ascent`, which is negative, and `Metrics.Descent`, and put the baseline at `top - Ascent`.
 - Choose a registered font that covers your text instead of assuming a platform-specific default. The font manager provides fallback families; measure with the actual typeface used for rendering.
