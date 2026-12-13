@@ -56,9 +56,9 @@ Click **[Publish]**.
 
 Since preview.19, an AI agent that is connected to Beutl, such as the one in the Agent tab, can publish a release for you with the `publish_extension` tool. Pack the extension first with `dotnet pack -c Release`, then pass the absolute path of the `.nupkg` file.
 
-Since preview.20, Beutl publishes without asking you to approve it: the release is checked and sent at once, and a notification tells you what was published. Preview.19 showed a confirmation dialog instead.
+Since preview.20, Beutl publishes without asking you to approve it: the release is checked and sent at once, and a notification tells you what was published. In preview.19, a confirmation dialog appeared first.
 
-- The release is added with the account that is signed in to Beutl, to your project with the same package ID. When you have no project with that ID, the tool creates one, which stays hidden. Preview.19 required you to create the project on the [Developer](https://beutl.beditor.net/en/developer) page first.
+- The release is added with the account that is signed in to Beutl, to your project with the same package ID. When you have no project with that ID, the tool creates one, which stays hidden. In preview.19, you had to create the project on the [Developer](https://beutl.beditor.net/en/developer) page first.
 - The release takes its title from `Title` and its notes from `PackageReleaseNotes` in the project file, and its version from `Version`. A version that already exists returns `version_exists`, so raise `Version` and pack again. An archive larger than 90 MiB is refused.
 - The result's `listed` is `true` only while the project and this release are both public. `projectCreated` tells whether the tool created the project, and `project.missing` names what the listing still lacks.
 
@@ -75,7 +75,7 @@ Since preview.20, the agent can also manage your Store projects. None of these t
 | `delete_store_release` | Deletes a release with its file. That version cannot be published to the project again |
 | `delete_store_project` | Deletes a project with all its releases. A package ID that was ever published stays reserved |
 
-To list a project that `publish_extension` created, have the agent fill in the listing with `update_store_project` and then make the project public. Icons and screenshots are PNG, JPEG, GIF or WebP files of at most 10 MiB, passed as absolute paths. `screenshots` is the whole list to keep, in order, so a screenshot that is left out is deleted.
+To list a project that `publish_extension` created, have the agent fill in the listing with `update_store_project` and then make the project public. Icons and screenshots are PNG, JPEG, GIF or WebP files of at most 10 MiB, passed as absolute paths. `screenshots` is the whole list to keep, in order, with an ID from `read_store_project` for each screenshot that stays and a path for each new one, so a screenshot that is left out is deleted.
 
 ## Target version and automatic updates {/* #target-version-and-automatic-updates */}
 

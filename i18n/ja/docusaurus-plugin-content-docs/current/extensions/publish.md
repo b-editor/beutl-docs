@@ -76,7 +76,7 @@ preview.20 以降、エージェントはストアのプロジェクトも管理
 | `delete_store_release` | リリースをファイルごと削除する。そのバージョンは、このプロジェクトに再び公開できない |
 | `delete_store_project` | プロジェクトをすべてのリリースごと削除する。一度でも公開したパッケージ ID は予約されたままになる |
 
-`publish_extension` が作成したプロジェクトをストアに掲載するには、エージェントに `update_store_project` で掲載情報を入力させてから、プロジェクトを公開させます。アイコンとスクリーンショットは、10 MiB 以下の PNG、JPEG、GIF、WebP ファイルを絶対パスで指定します。`screenshots` は残すスクリーンショット全体を順番に並べたもので、含めなかったものは削除されます。
+`publish_extension` が作成したプロジェクトをストアに掲載するには、エージェントに `update_store_project` で掲載情報を入力させてから、プロジェクトを公開させます。アイコンとスクリーンショットは、10 MiB 以下の PNG、JPEG、GIF、WebP ファイルを絶対パスで指定します。`screenshots` は残すスクリーンショット全体を順番に並べたものです。残すものは `read_store_project` が返す ID で、追加するものはパスで指定します。含めなかったものは削除されます。
 
 ## ターゲットバージョンと自動更新 {/* #target-version-and-automatic-updates */}
 
