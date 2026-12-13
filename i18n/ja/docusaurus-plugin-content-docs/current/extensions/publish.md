@@ -55,15 +55,32 @@ YOUR_PROJECT
 
 ## エージェントから公開する {/* #publishing-from-the-agent */}
 
-preview.19 以降、Beutl に接続した AI エージェント（エージェントタブのものなど）が、`publish_extension` ツールでリリースを公開できます。先に `dotnet pack -c Release` で拡張機能をパックし、`.nupkg` ファイルの絶対パスを渡してください。Beutl は、パッケージ ID、バージョン、リリースのタイトル、対象の Beutl バージョン、リリースノート、公開するアカウントをダイアログに表示します。ダイアログを開く前に Beutl がストアへ送るのは、プロジェクトとバージョンを確認するための、パッケージ ID とバージョンの問い合わせだけです。アーカイブは承認するまでアップロードされず、既定のボタンは「キャンセル」です。拒否すると、ツールは `publish_declined` を返します。Beutl は確認を求める前にアーカイブを読み込むため、ダイアログを開いている間にファイルが変わってもリリースは変わりません。その間に別のアカウントでサインインすると、ツールは `account_changed` を返します。
+preview.19 以降、Beutl に接続した AI エージェント（エージェントタブのものなど）が、`publish_extension` ツールでリリースを公開できます。先に `dotnet pack -c Release` で拡張機能をパックし、`.nupkg` ファイルの絶対パスを渡してください。
 
-- リリースは、Beutl にサインインしているアカウントで、同じパッケージ ID で[デベロッパー](https://beutl.beditor.net/ja/developer)ページにすでに作成してあるプロジェクトにだけ追加されます。先に[パッケージを新規作成](#パッケージを新規作成)の手順でプロジェクトを作成してください。作成していないと、ツールは `extension_not_in_store` を返します。
-- リリースのタイトルはプロジェクトファイルの `Title`、リリースノートは `PackageReleaseNotes`、バージョンは `Version` から取られます。すでにあるバージョンだと `version_exists` が返るため、`Version` を上げてもう一度パックしてください。90 MB を超えるアーカイブは受け付けられません。
-- ツールが追加するのはリリースだけです。プロジェクトは作成されません。
+preview.20 以降、Beutl は承認を求めずに公開します。リリースは確認されるとすぐに送信され、公開した内容は通知で知らされます。preview.19 では、代わりに確認のダイアログが表示されました。
+
+- リリースは、Beutl にサインインしているアカウントで、同じパッケージ ID を持つ自分のプロジェクトに追加されます。その ID のプロジェクトがないときは、ツールが非公開のプロジェクトを作成します。preview.19 では、先に[デベロッパー](https://beutl.beditor.net/ja/developer)ページでプロジェクトを作成する必要がありました。
+- リリースのタイトルはプロジェクトファイルの `Title`、リリースノートは `PackageReleaseNotes`、バージョンは `Version` から取られます。すでにあるバージョンだと `version_exists` が返るため、`Version` を上げてもう一度パックしてください。90 MiB を超えるアーカイブは受け付けられません。
+- 結果の `listed` が `true` になるのは、プロジェクトとこのリリースの両方が公開されている間だけです。`projectCreated` はツールがプロジェクトを作成したかどうかを示し、`project.missing` はストアの掲載情報でまだ足りない項目を挙げます。
+
+### エージェントでストアのプロジェクトを管理する {/* #managing-store-projects */}
+
+preview.20 以降、エージェントはストアのプロジェクトも管理できます。削除する 2 つを含め、どのツールも確認を求めないため、何を変更し、何を残すかを指示してください。
+
+| ツール | できること |
+| --- | --- |
+| `list_store_projects` | 非公開のものも含め、自分のプロジェクトを一覧する |
+| `read_store_project` | 1 つのプロジェクトの掲載情報とリリースを表示する |
+| `update_store_project` | 表示名、説明とその `ja`・`en` の翻訳、タグ、パッケージの種類、アイコン、スクリーンショット、公開状態を変更する |
+| `update_store_release` | リリースのタイトル、ノート、ターゲットバージョン、公開状態を変更する |
+| `delete_store_release` | リリースをファイルごと削除する。そのバージョンは、このプロジェクトに再び公開できない |
+| `delete_store_project` | プロジェクトをすべてのリリースごと削除する。一度でも公開したパッケージ ID は予約されたままになる |
+
+`publish_extension` が作成したプロジェクトをストアに掲載するには、エージェントに `update_store_project` で掲載情報を入力させてから、プロジェクトを公開させます。アイコンとスクリーンショットは、10 MiB 以下の PNG、JPEG、GIF、WebP ファイルを絶対パスで指定します。`screenshots` は残すスクリーンショット全体を順番に並べたもので、含めなかったものは削除されます。
 
 ## ターゲットバージョンと自動更新 {/* #target-version-and-automatic-updates */}
 
-各リリースには、対応する Beutl のバージョンを示す **「ターゲットバージョン」** を設定します。`2.0.0-preview.19` のような最小バージョン（そのバージョン以降）または `[2.0.0-preview.19, 2.0.0-preview.20)` のような NuGet のバージョン範囲で指定でき、Beutl はこの範囲に含まれるバージョンに対してのみリリースを提示・インストールします。
+各リリースには、対応する Beutl のバージョンを示す **「ターゲットバージョン」** を設定します。`2.0.0-preview.20` のような最小バージョン（そのバージョン以降）または `[2.0.0-preview.20, 2.0.0-preview.21)` のような NuGet のバージョン範囲で指定でき、Beutl はこの範囲に含まれるバージョンに対してのみリリースを提示・インストールします。
 
 preview.14 以降、**「設定」→「拡張機能」→「更新のタイミング」** の既定値が **「常に自動更新」** となり、ストアからインストールした拡張機能は自動で更新されます。
 
@@ -82,6 +99,7 @@ preview.14 以降、**「設定」→「拡張機能」→「更新のタイミ�
 ## ソース
 
 - [`PackagePublisher.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackagePublisher.cs) and [`AgentHostExtensionTools.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/AgentHost/AgentHostExtensionTools.cs)
+- [`AgentHostStoreTools.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/AgentHost/AgentHostStoreTools.cs) and [`StoreProjects.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/StoreProjects.cs)
 - [`PackageInstaller.Data.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Api/Services/PackageInstaller.Data.cs)
 - [`PackageDisplayNames.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackageDisplayNames.cs) and [`ObjectTemplateFolder.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/ObjectTemplateFolder.cs)
 - [`UpdateConfig.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/UpdateConfig.cs), [`CheckForPackageUpdatesTask.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl/Services/StartupTasks/CheckForPackageUpdatesTask.cs) and [`PackageCompatibility.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/PackageCompatibility.cs)

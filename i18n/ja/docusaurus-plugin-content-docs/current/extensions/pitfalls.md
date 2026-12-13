@@ -3,7 +3,19 @@ title: 拡張機能開発の注意点
 description: 拡張機能のビルド・パッケージ作成・テストで見落としやすい Beutl 2.x の動作と、その対処方法をまとめます。
 ---
 
-API からは読み取りにくく、拡張機能の作者が実際につまずいた動作をまとめたページです。Beutl 本体で直すべきものには、対応する Issue へのリンクを付けています。対象は Beutl 2.0.0-preview.19 です。以下の API を移行してから、対応する SDK で拡張機能を再ビルドしてください。
+API からは読み取りにくく、拡張機能の作者が実際につまずいた動作をまとめたページです。Beutl 本体で直すべきものには、対応する Issue へのリンクを付けています。対象は Beutl 2.0.0-preview.20 です。以下の API を移行してから、対応する SDK で拡張機能を再ビルドしてください。
+
+## preview.19 からの移行 {/* #migrating-from-preview-19 */}
+
+preview.19 の拡張機能を移行するときは、次の変更を確認してください。ほとんどの拡張機能は、preview.20 の SDK で再ビルドするだけで済みます。6 つのリソース文字列のほかに、削除または変更された公開 API はありません。ターゲットフレームワークは `net11.0`、Avalonia は 12.2.1、ファイル形式の下限は preview.17 のままです。
+
+- **Refit**: Beutl が同梱する Refit と Refit.Reflection は、17.1.0 から 18.2.0 になりました。Refit を使う拡張機能は、`BeutlHostPackageReference` でこのバージョンに対して再ビルドし、Refit の [18.0.0 のリリースノート](https://github.com/reactiveui/refit/releases/tag/v18.0.0)を確認してください。[Beutl が同梱しているライブラリ](#libraries-that-beutl-already-ships)を参照してください。
+- **リソース文字列**: 公開ダイアログの削除に伴い、`ExtensionsStrings.Publish_Message`、`Publish_Version`、`Publish_ReleaseTitle`、`Publish_ReleaseNotes`、`Publish_Publish`、`Publish_Publishing` がなくなりました。独自の文字列を用意してください。
+- **MCP ツール**: エージェントタブのスレッドからの呼び出しでは、`McpToolCall.EditorContext` が、バックグラウンドで読み込まれていて画面に表示されていないプロジェクトのエディターになることがあります。[MCP ツール](editor-integration.md#mcp-tools)を参照してください。
+- **バックグラウンドのプロジェクト**: エージェントは、表示を切り替えずに、読み込まれているすべてのプロジェクトのシーンを開いて編集するようになりました。そのため、Beutl がシーン用に作るエディターが画面に表示されているとは限らず、そのプロジェクトが `BeutlApplication.ActiveProject` であるとも限りません。
+- **フォント**: `FontManager.Revision` が公開されました。テキストのレイアウトをキャッシュしている場合、作り直すタイミングを判断できます。[テキストと画素の描画](#drawing-text-and-pixels)を参照してください。
+- **描画結果の比較**: テキストの内側・外側に揃えたストロークと、縁取りエフェクトの内側・外側のペンは、Clipper2 で切り抜くようになりました。Skia の切り抜きで欠けていた箇所は欠けなくなり、それ以外は縁の画素だけが異なります。押し出しの一部のベベルも修正されています。これらを描画する画素テストは、期待画像を更新してください。
+- **公開**: `publish_extension` は承認を求めなくなり、ストアにプロジェクトがなければ作成します。[エージェントから公開する](publish.md#publishing-from-the-agent)を参照してください。
 
 ## preview.18 からの移行 {/* #migrating-from-preview-18 */}
 
@@ -518,6 +530,7 @@ preview.11 以降の macOS では、**「設定」→「表示」→「ネイテ
 
 - preview.14 以降、`FormattedText`、`TextElements`、`TextElementsBuilder` は、フォントを解決する `FontManager` を受け取ります。リソースでは、[`TextBlock`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Graphics/Shapes/TextBlock.cs) と同じように、`Reconcile` のときに `CompositionContext.Fonts` から取得します。Beutl がシーンを描画している間、これはそのシーンのエディタのフォントマネージャーです。描画の外では、テキストが属するシーンのエディタの `FontManager` を使い、プロジェクトに属さないテキストにはホストのものを使ってください。
 - preview.15 以降、エディタのフォントマネージャーはフォークです。`FontManager.Fork()` が作るマネージャーは、`LoadProjectFonts` で読み込んだフォントを親のフォントより優先して解決し、それ以外は親に問い合わせます。これらのフォントは親には届きませんが、`AddFont` で追加したフォントは、すべてのフォークが共有するインストール済みのフォントに加わります。Beutl は、開いているプロジェクトのためにホストのフォントをフォークし、そのプロジェクトのシーンエディタごとにそれをさらにフォークします。`ControlFonts.SetFonts` でコントロールに渡したフォークは、コントロールが表示しなくなったら `ControlFonts.Release` で解放してください。
+- preview.20 以降、テキストのレイアウトや測定結果のキャッシュは、`FontManager.Revision` でフォントが変わった可能性を検知できます。たとえば、ディスク上のフォントファイルが変わったとき、プロジェクトのフォントを読み込んだり消去したりしたとき、フォールバックの順序が変わったときです。この値は、同じマネージャーでは減ることがなく、フォーク元のマネージャーの変更も数え、見た目に変化がなくても変わることがあります。異なるマネージャー同士の値には意味がないため、マネージャーと値の両方を保持して比較してください。解決中に起きた変更を次回に検知できるように、フォントを解決する前に読み取ってください。どのスレッドからでも読み取れます。
 - `context.DrawText(text, fill, pen)` が縁取りを描くのは、`FormattedText.Pen` が設定されているときだけです。引数の pen だけでは縁取りは描かれません。
 - `FormattedText.Bounds` は文字の送り幅と文字間隔を含み、`ActualBounds` は縁取りを含むインクの範囲、`RasterBounds` はラスタライズされるグリフのマスクの範囲です。いずれも行の高さではありません。行の高さは負の値の `Metrics.Ascent` と `Metrics.Descent` から求め、ベースラインを `top - Ascent` に置いてください。
 - OS ごとの既定フォントを決め打ちせず、文字を表示できる登録済みのフォントを選んでください。フォントマネージャーにはフォールバックの仕組みがあります。描画に使う実際の書体で測定してください。
