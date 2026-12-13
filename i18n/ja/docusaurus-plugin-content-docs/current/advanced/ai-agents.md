@@ -43,7 +43,11 @@ Beutl の更新後に連携を再インストールしてください。従来�
 2. その `instanceId` を `list_scenes` に渡し、返された `sceneId` を選びます。
 3. 以降の Live 呼び出しには、ジョブの状態確認も含めて毎回 `instanceId` を渡します。シーンの読み取り、編集、履歴操作、レンダリングには `sceneId` も渡します。カタログの問い合わせとジョブの状態確認には `sceneId` は不要です。
 
-アタッチ操作や共有のシーン選択状態はありません。通常、シーン操作は画面で選択中のエディターを切り替えません。**設定 → AI エージェント**の **Live MCP の編集を追跡（実験的）** を有効にすると、編集や静止画のレンダリングに合わせて、シーンタブ、選択、再生位置、プロパティエディターを表示します。
+アタッチ操作や共有のシーン選択状態はありません。通常、シーン操作は画面で選択中のエディターを切り替えません。**設定 → AI エージェント**の **Live MCP の編集を追跡（実験的）** を有効にすると、編集や静止画のレンダリングに合わせて、シーンタブ、選択、再生位置、プロパティエディターを表示します。追跡は、バックグラウンドのプロジェクトには移動しません。
+
+Live のツールは、画面に表示中のプロジェクトだけでなく、ウィンドウに読み込まれているすべてのプロジェクトのシーンを扱えます。`list_scenes` は各シーンのプロジェクトのパスと一緒に一覧表示します。`open_project` と `create_project` がプロジェクトを表示するのは、ウィンドウに何も表示していないときだけで、それ以外はバックグラウンドで読み込み、画面はそのままです。エージェントタブのスレッドが `sceneId` なしで呼び出す操作（AI 生成やブラウザタブを開くなど）は、そのスレッドのプロジェクトで実行されます。
+
+エージェントやほかのプログラムが読み込み済みシーンのファイルを書き換えた後は、`reload_from_disk` で1回の取り消し単位として読み直せます。
 
 インスタンスが利用できなくなった場合は、`list_instances` で検出し直してください。`instanceId` を省略するとヘッドレスのファイル編集になり、アクティブなエディターへの接続にはなりません。
 
@@ -78,7 +82,7 @@ Beutl の更新後に連携を再インストールしてください。従来�
 | グループ | ツール |
 |---------|-------|
 | Live 対象の検出 | `list_instances`, `list_scenes` |
-| セッション | `open_project`, `create_project`, `add_scene`, `remove_scene`, `save_project`, `read_operation_status` |
+| セッション | `open_project`, `create_project`, `add_scene`, `remove_scene`, `save_project`, `reload_from_disk`, `read_operation_status` |
 | クエリ / スキーマ | `get_started`, `get_schema`, `read_document_summary`, `read_document`, `list_examples`, `get_examples`, `list_fonts`, `list_effects`, `list_effect_recipes`, `get_effect_recipe`, `list_compositions`, `get_composition`, `render_composition_patch`, `validate_shader`, `measure_object_bounds`, `read_scene3d` |
 | 編集 | `apply_edit`, `duplicate_object`, `plan_composition`, `apply_composition` |
 | タイムラインの編集 | `split_elements`, `slip_elements`, `ripple_delete`, `ripple_trim`, `roll_elements`, `slide_elements`, `close_gap`, `find_gaps`, `close_all_gaps`, `duplicate_elements`, `split_on_silence` |
@@ -94,9 +98,12 @@ Beutl の更新後に連携を再インストールしてください。従来�
 | AI生成（起動中のエディター） | `list_ai_models`, `generate_image`, `edit_image`, `generate_video`, `edit_video`, `transcribe_audio`, `list_ai_jobs`, `read_ai_job`, `cancel_ai_job` |
 | ブラウザタブ（起動中のエディター） | `list_browser_tabs`, `open_browser_tab`, `close_browser_tab`, `browser_navigate`, `browser_read_page`, `browser_find`, `browser_click`, `browser_hover`, `browser_type`, `browser_press_key`, `browser_scroll`, `browser_fill_form`, `browser_wait_for`, `browser_handle_dialog`, `browser_console_messages`, `browser_evaluate`, `browser_screenshot`, `browser_network_requests`, `browser_download`, `browser_upload_file` |
 | 拡張機能（起動中のエディター） | `search_extensions`, `list_store_extensions`, `install_extension`, `list_installed_extensions` |
+| ストアへの公開（起動中のエディター） | `publish_extension`, `list_store_projects`, `read_store_project`, `update_store_project`, `update_store_release`, `delete_store_release`, `delete_store_project` |
 | フィードバック | `send_feedback` |
 
 AI生成は、起動中の Beutl にサインインしているアカウントとその AI クレジットを使用します。生成の呼び出しごとに課金対象のリクエストが発生します。生成メディアは対象シーンの隣に保存され、`apply_edit` で配置できます。タイムアウトした場合は生成を繰り返さず、`read_ai_job` で既存ジョブを確認するか `list_ai_jobs` で探してください。読み込んだ拡張機能が独自のツールを追加することもあります。
+
+ストアへの公開のツールは、Beutl にサインインしているアカウントで実行され、**承認を求めません**。エージェントはリリースを公開でき（ストアのプロジェクトがなければ、非公開のプロジェクトを先に作成します）、ストアのプロジェクトとリリースの編集、公開と非公開の切り替え、削除もできます。削除はすぐに反映されます。削除したリリースのバージョンは同じプロジェクトに再び公開できず、一度でも公開したことのあるプロジェクトを削除すると、そのパッケージ ID は予約されたままになります。変更のたびに Beutl が通知を表示します。[パッケージの公開](../extensions/publish.md)を参照してください。
 
 マーカーのツールでは、シーンのタイムライン、プレビューのフレーム上の位置、要素、要素内のオブジェクトのプロパティにメモを残し、読み取れます。`measure_audio_loudness` は、シーンのミックスまたはメディアファイルのラウドネス（BS.1770）、ラウドネスレンジ、サンプルピークとトゥルーピーク、クリッピング、無音区間を測定し、合否の判定はせず数値だけを返します。`export_video` は、書き出したファイルの統合ラウドネスとトゥルーピークを返します。`read_scene3d` は、シーン内の 3D シーンのカメラ・ライト・オブジェクト・マテリアル・バウンディングボックスを、GPU を使わずに返します。
 
@@ -144,3 +151,4 @@ AI生成は、起動中の Beutl にサインインしているアカウント�
 - [`AgentProviders.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.Agents/AgentProviders.cs) / [`AiAgentSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl/Pages/SettingsPages/AiAgentSettingsPage.axaml)（プロバイダー）
 - [`mcp-tool-coverage.md`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/docs/agents/mcp-tool-coverage.md)（組み込みのすべてのツール） / [`BrowserTools.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.AgentToolkit/Browser/BrowserTools.cs) / [`FeedbackTools.cs`](https://github.com/b-editor/beutl/blob/ad47b2bf9c8ac2281839c681a65b3dbe57d44388/src/Beutl.AgentToolkit/Tools/FeedbackTools.cs)
 - [`RenderTools.Storyboard.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.AgentToolkit/Tools/RenderTools.Storyboard.cs) / [`VideoExporter.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.AgentToolkit/Rendering/VideoExporter.cs)（ストーリーボードと書き出しでのノードの失敗）
+- [`mcp-tool-coverage.md`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/docs/agents/mcp-tool-coverage.md)（バックグラウンドのプロジェクト、`reload_from_disk`、ストアのツール）

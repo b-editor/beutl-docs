@@ -43,10 +43,20 @@ MyProject/
 
 `.beutl` に保存されるローカルのUI状態は、プロジェクトの履歴から除外されます。バージョンの記録と復元については[バージョン管理](../reference/tool-tabs/version-control.md)を参照してください。
 
+## Beutl の外で変更されたファイル {/* #changed-on-disk */}
+
+プロジェクトを読み込んでいる間に、Git、同期ツール、AI エージェント自身のツールなど、ほかのプログラムがシーンや要素のファイルを書き換えることがあります。Beutlは、プロジェクトを再び表示するときと、自動保存を含む保存の前にこれを確認します。
+
+- プロジェクトを再び表示したときに、シーンに未保存の編集がなければ、ファイルを読み直して通知します。この読み直しは1回の操作で取り消せます。
+- シーンに未保存の編集がある場合、ファイルを読み込めない場合、変更がロックされた要素に及ぶ場合は、**ディスク上で変更されました** の警告で **読み直す** か **上書きする** を選びます。ほかの変更を上書きすることになる保存は行われず、同じ警告が表示されます。
+
+プロジェクトファイル（`.bep`）とそのシーンの一覧は読み直しません。
+
 ## バージョン間の互換性 {/* #version-compatibility */}
 
 **2.0.0-preview.17 以降で保存したプロジェクトを開くには、2.0.0-preview.17 以降が必要です。** preview.16 以前で開く必要がある場合は、更新前にプロジェクトフォルダー全体をバックアップしてください。
 
+- **preview.20（最低対応バージョン: 2.0.0-preview.17）**: 最低対応バージョンは変わっていないため、preview.20 で保存したプロジェクトも preview.17 で開けます。preview.20 より前のバージョンでは、[押し出し](../reference/library/3d-objects/extrusion.md)の **輪郭の取得方法** は無視され、図形とテキストだけが押し出されます。
 - **preview.18（最低対応バージョン: 2.0.0-preview.17）**: 最低対応バージョンは変わっていないため、preview.18 で保存したプロジェクトも preview.17 で開けます。ただし preview.17 では、[押し出し](../reference/library/3d-objects/extrusion.md)の新しいベベルと 2D の描画の設定は無視され、[自分自身を表示する](../reference/library/references/scene-reference-video.md#参照するシーン-referencedscene)シーンは描画できません。
 - **preview.17（最低対応バージョン: 2.0.0-preview.17）**: フレームレート・サンプルレート・スピーカー配置がプロジェクト単位からシーン単位へ移行しました。preview.16 以前はこれらをプロジェクトファイルから読み込む仕様のため、preview.17 以降のプロジェクトをそのまま開くと全シーンが 30 fps・44.1 kHz・ステレオで再生されてしまうことから、最低対応バージョンが引き上げられています。旧バージョンのプロジェクトを preview.17 で開くと独自設定のないシーンがプロジェクト設定を引き継ぎ、初回保存時にプロジェクトファイルのバージョン情報が更新されます。
 - **preview.16（最低対応バージョン: 2.0.0-preview.15）**: 分離した成分の式で `Value` や `ValueAtTime` を使用できるようになり、preview.14 以前では保存時にそれらの式が失われるため最低対応バージョンが引き上げられました。詳しくは[成分ごとにアニメーションする](./keyframe.md#separate-components)を参照してください。
@@ -75,3 +85,4 @@ MyProject/
 - [`MediaTimeJsonConverter.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Core/JsonConverters/MediaTimeJsonConverter.cs)
 - [`StrokeEffect.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Graphics/FilterEffects/StrokeEffect.cs)
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Core/Serialization/FileFormat.cs)
+- [`EditViewModel.DiskChanges.cs`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/src/Beutl/ViewModels/EditViewModel.DiskChanges.cs)

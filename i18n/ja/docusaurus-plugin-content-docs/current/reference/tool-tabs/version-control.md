@@ -48,7 +48,7 @@ Beutlリポジトリを使うにはBeutlにサインインしている必要が�
 
 **プッシュ** はローカルのバージョンを送信し、**プル** はfast-forward更新を取り込んでプロジェクトを開き直します。Beutlリポジトリでは、操作ボタンのメニューとブランチ表示の **Web で開く** でリポジトリをブラウザーで開き、バージョンの右クリックメニューの **Web でこのコミットを表示** でそのバージョンを開きます。
 
-Beutlリポジトリでは、Beutlがアクセストークンを発行して安全なGitの資格情報ヘルパーに保存するので、認証を自分で設定する必要はありません。Beutlにサインインしている間にリポジトリの認証に失敗した場合は、エラー通知の **Beutl リモートに再接続** で新しいトークンを発行してから、操作をもう一度実行します。そのほかのリモートの認証は、Gitの資格情報ヘルパーまたはSSHエージェントで設定します。履歴の分岐や未解決の競合は、外部のGitツールで解決してからBeutlでの操作を続けてください。
+Beutlリポジトリでは、Beutlがアクセストークンを発行して安全なGitの資格情報ヘルパーに保存するので、認証を自分で設定する必要はありません。Beutlにサインインしている間にリポジトリの認証に失敗した場合は、エラー通知の **Beutl リモートに再接続** で新しいトークンを発行してから、操作をもう一度実行します。そのほかのリモートの認証は、Gitの資格情報ヘルパーまたはSSHエージェントで設定します。履歴の分岐や未解決の競合は、外部のGitツールで解決してからBeutlでの操作を続けてください。ただし、[別のコピーでまとめられた履歴](#adopt-combined-history)には Beutl が自動で合わせます。
 
 サインインした状態でBeutlリポジトリにプッシュすると、プロジェクトのサムネイルもアップロードされます。このコンピューターにないリポジトリには、スタート画面でそのサムネイルが表示されます。
 
@@ -57,6 +57,26 @@ Beutlリポジトリでは、Beutlがアクセストークンを発行して安�
 プッシュ、プル、ブランチの公開の間は、操作ボタンの下に現在の段階と進捗バーが表示されます。Gitが割合を報告するときは割合が表示され、リモートを待っているときなどはバーが割合なしで動きます。Git LFSの転送では、転送量と速度も表示されます。操作が終わるまで、操作ボタンは **キャンセル** になります。
 
 コミットの作成、バージョンの復元、ブランチの切り替え、プルした変更の適用とプロジェクトの開き直しの間は、エディターの領域に **コミットを作成中…**、**バージョンを復元中…**、**ブランチを切り替え中…**、**リモートの変更を適用中…** のように処理の内容が表示されます。
+
+## 古いバージョンをまとめて容量を空ける {/* #combine-history */}
+
+Beutlリポジトリは、いずれかのバージョンが参照しているGit LFSファイルをすべて保持するため、プロジェクトからメディアを削除しても容量は空きません。**バージョン履歴** のバージョンを右クリックして **ここより前をまとめる** を選ぶと、そのバージョンとそれより前の履歴が、同じプロジェクト状態を持つ1つのバージョンになります。最新のバージョンを選ぶと、履歴全体がまとまります。
+
+まとめる対象のバージョンは枠で囲んで表示され、別のバージョンをクリックすると境界を移動できます。下部のバーには、解放される容量の見積もりと、削除されるタグが表示されます。**まとめる** で実行し、**キャンセル** または `Esc` でやめます。
+
+まとめると履歴が書き換わり、Beutlからは元に戻せません。Beutlは未記録の変更を先に記録し、プロジェクトを閉じて、対象のバージョンを含むブランチとタグを書き換えてから、プロジェクトを開き直します。リモートがある場合は、その後で強制プッシュします。現在の取り消し履歴は消去されます。リモートへの送信が完了しなかった場合は、もう一度 **まとめる** を実行すると残りを送信します。
+
+どのバージョンからも使われなくなったメディアは、約7日後にBeutl Hosted Gitから削除されます。ほかのホスティングサービスでは、容量が解放されるかどうかはサービスによって異なります。GitHubでは、強制プッシュしてもGit LFSの容量は解放されません。プロジェクトがほかのファイルも含むリポジトリ内にある場合や、書き換えるブランチが別のワークツリーでチェックアウトされている場合は、まとめられません。
+
+### 別のコピーでまとめた履歴に合わせる {/* #adopt-combined-history */}
+
+プロジェクトの別のコピーで **プル** または **プッシュ** すると、Beutlはまとめられた履歴を認識してそちらに切り替え、まだプッシュしていないバージョンを引き継ぎます。このときプロジェクトは一度閉じて開き直されます。まとめる前の履歴をリモートに送り返すことになるプッシュは中止されます。
+
+## ローカルの Git LFS キャッシュを整理する {/* #clean-up-lfs-cache */}
+
+操作ボタンのメニューの **ローカルの Git LFS キャッシュを整理…** は、`origin` にコピーがあることを確認してから、このコンピューターの古いメディアのキャッシュを削除します。プロジェクトのファイル、履歴、リモートの容量は変わりません。最近のファイルと未プッシュのファイルはGit LFSが保持します。古いバージョンを開くときは、ファイルを再ダウンロードすることがあります。削除対象のすべてをリモートで確認できない場合は、何も削除しません。
+
+整理には、Git LFS 3.5以降、HTTP(S) の Git LFS 接続先を持つ `origin` リモート、リポジトリでの Git LFS の有効化が必要です。Git LFSが独自または共有の保存先を使っている場合や、プロジェクトが別のリポジトリの中にある場合は使えません。
 
 ## リポジトリをクローンする {/* #cloning-a-repository */}
 
@@ -105,3 +125,4 @@ Git LFSは大きなメディアを通常のGitオブジェクトとは別に保�
 - [`EditorHostViewModel.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/ViewModels/EditorHostViewModel.cs)（エディターの領域の進捗表示） / [`ProjectThumbnailService.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/Services/ProjectThumbnailService.cs)（サムネイル）
 - [`VersionChangeListView.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/VersionControlTab/Views/VersionChangeListView.axaml) / [`VersionControlChangesView.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Editor.Components/VersionControlTab/Views/VersionControlChangesView.axaml)（変更の一覧）
 - [`VersionControlSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/Pages/SettingsPages/VersionControlSettingsPage.axaml)（設定）
+- [`VersionControlTabViewModel.CombineMode.cs`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/src/Beutl.Editor.Components/VersionControlTab/ViewModels/VersionControlTabViewModel.CombineMode.cs) / [`GitCliVersionControlService.CombineHistory.cs`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/src/Beutl.Editor/VersionControl/GitCliVersionControlService.CombineHistory.cs) / [`GitCliVersionControlService.CombinedHistoryAdoption.cs`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/src/Beutl.Editor/VersionControl/GitCliVersionControlService.CombinedHistoryAdoption.cs) / [`GitCliVersionControlService.PruneLfs.cs`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/src/Beutl.Editor/VersionControl/GitCliVersionControlService.PruneLfs.cs)

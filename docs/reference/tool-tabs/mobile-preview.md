@@ -53,6 +53,7 @@ The connection tries the local network first, then STUN, then TURN. Beutl needs 
 ## Related documents
 
 - [Preview Settings](./preview-settings.md)
+- [Control from a phone](../../settings/remote-control.md)
 - [Multichannel Audio](../../get-started/multichannel-audio.md)
 
 ## Source

@@ -56,7 +56,7 @@ sudo apt install ./beutl_{version}_amd64.deb
 Flatpak lets you install Beutl on any Linux distribution without relying on a distribution-specific package.
 
 :::note
-Requires `flatpak` with the Flathub remote configured. On first install, the bundle downloads the `org.freedesktop.Platform` runtime from Flathub.
+Requires `flatpak` with the Flathub remote configured. On first install, the bundle downloads the `org.gnome.Platform` 51 runtime from Flathub.
 :::
 
 1. Download `Beutl-{version}.flatpak` for x64 or `Beutl-arm64-{version}.flatpak` for ARM64 from the release page. Adjust the filename in the command below to match your download.
@@ -73,7 +73,7 @@ After installation, Beutl also appears in your desktop environment's application
 
 ### Updating a Flatpak installation
 
-Beutl's built-in updater downloads the new Flatpak bundle and installs it into your existing user or system installation for the current architecture. Like other updates (see [Updating Beutl](#updating-beutl)), the bundle downloads in the background, and installation waits for your confirmation: click **Install** in the ready notification or in the update dialog. Choosing **Later** keeps the downloaded bundle until you quit Beutl, allowing you to install it later from the update dialog (accessible via the [Status](../reference/index.md#application-status) popup). Once the update finishes, restart Beutl to use the new version.
+Beutl's built-in updater downloads the new Flatpak bundle and installs it into your existing user or system installation for the current architecture. Like other updates (see [Updating Beutl](#updating-beutl)), the bundle downloads in the background, and installation waits for your confirmation: click **Install** in the ready notification or in the update dialog. Choosing **Later** keeps the downloaded bundle until you quit Beutl, allowing you to install it later from the update dialog (accessible via the [Status](../reference/index.md#application-status) popup). Once the update finishes, restart Beutl to use the new version. The update to preview.20 also downloads the GNOME 51 runtime once (about 166 MB), unless it is already installed.
 
 System-wide installations (the default for `flatpak install` and GNOME Software) require administrator privileges. After you click **Install**, your desktop environment prompts for your password once. If you cancel or authentication fails, click **Retry**, or open **Release notes** to download and install the update manually.
 
@@ -149,3 +149,4 @@ If you use an AI coding agent, [reinstall its Beutl integration](../advanced/ai-
 - [`beutl-setup.iss`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/nukebuild/beutl-setup.iss) / [`UpdateDialogViewModel.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl/ViewModels/Dialogs/UpdateDialogViewModel.cs) / [`DebianPackageInstaller.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl/Services/DebianPackageInstaller.cs)
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Core/Serialization/FileFormat.cs) / [`ElementTransitions.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.ProjectSystem/ProjectSystem/ElementTransitions.cs) / [`NativeScrollInput.Windows.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/Helpers/NativeScrollInput.Windows.cs)
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Core/Serialization/FileFormat.cs)
+- [`net.beditor.Beutl.yml`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/packages/flatpak/net.beditor.Beutl.yml)
