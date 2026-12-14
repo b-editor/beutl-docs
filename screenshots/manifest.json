@@ -1,7 +1,7 @@
 {
   "locales": {
-    "en": { "culture": "en-US", "root": "docs" },
-    "ja": { "culture": "ja-JP", "root": "i18n/ja/docusaurus-plugin-content-docs/current" }
+    "en": { "culture": "en-US", "root": "content/docs/en" },
+    "ja": { "culture": "ja-JP", "root": "content/docs/ja" }
   },
   "scenarios": [
     { "id": "create-project-menu", "path": "get-started/_images/2.create-project/menu.png" },

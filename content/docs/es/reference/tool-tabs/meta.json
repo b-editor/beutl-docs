@@ -1,0 +1,31 @@
+{
+  "title": "Pestañas de herramientas",
+  "pages": [
+    "timeline",
+    "library",
+    "file-browser",
+    "element-property",
+    "output",
+    "scene-settings",
+    "graph-editor",
+    "node-graph",
+    "color-scopes",
+    "color-grading",
+    "curves",
+    "audio-visualizer",
+    "path-editor",
+    "preview-settings",
+    "history",
+    "terminal",
+    "proxies",
+    "dock-layout",
+    "version-control",
+    "web-browser",
+    "ai-workspace",
+    "missing-media",
+    "transition",
+    "mobile-preview",
+    "silence-split",
+    "undisplayable-data"
+  ]
+}

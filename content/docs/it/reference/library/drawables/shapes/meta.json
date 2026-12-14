@@ -1,0 +1,10 @@
+{
+  "title": "Forme",
+  "pages": [
+    "ellipse",
+    "rectangle",
+    "rounded-rectangle",
+    "geometry",
+    "text"
+  ]
+}

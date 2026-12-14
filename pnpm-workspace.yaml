@@ -1,2 +1,4 @@
-patchedDependencies:
-  lunr-languages@1.14.0: patches/lunr-languages@1.14.0.patch
+onlyBuiltDependencies:
+  # wrangler dev runs the Workers runtime locally.
+  - esbuild
+  - workerd

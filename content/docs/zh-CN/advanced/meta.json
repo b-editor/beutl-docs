@@ -1,0 +1,9 @@
+{
+  "title": "进阶文档",
+  "pages": [
+    "rendering-process",
+    "render-cache",
+    "supported-types-by-property-editor",
+    "ai-agents"
+  ]
+}

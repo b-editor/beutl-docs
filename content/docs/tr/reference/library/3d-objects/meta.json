@@ -1,0 +1,19 @@
+{
+  "title": "3B (Deneysel)",
+  "pages": [
+    "3d-scene",
+    "cube",
+    "sphere",
+    "plane",
+    "model",
+    "directional-light",
+    "point-light",
+    "spot-light",
+    "2d-drawable",
+    "cylinder",
+    "cone",
+    "torus",
+    "capsule",
+    "extrusion"
+  ]
+}

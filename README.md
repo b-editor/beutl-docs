@@ -1,36 +1,39 @@
 # Beutl Documentation
 
-Documentation site for [Beutl](https://beutl.beditor.net), built with [Docusaurus](https://docusaurus.io) v3 and deployed to Cloudflare Workers (Static Assets).
+Documentation site for [Beutl](https://beutl.beditor.net), built with [Fumadocs](https://fumadocs.dev) on Next.js and deployed to Cloudflare Workers (Static Assets) as a static export.
 
-- Default locale: English (`/`)
-- Additional locale: Japanese (`/ja`)
+- Default language: English (`/`)
+- Other languages: `/ja`, `/zh-CN`, `/ko`, `/es`, `/de`, `/fr`, `/it`, `/pl`, `/pt-BR`, `/ru`, `/tr`, `/vi`. A page a language has not translated is served in English.
 
 ## Layout
 
 ```
-docs/                                              # English content (default locale)
-i18n/ja/docusaurus-plugin-content-docs/current/    # Japanese content
-i18n/ja/docusaurus-theme-classic/                  # Localized footer/navbar strings
-src/css/custom.css                                 # Brand color overrides
-static/img/                                        # Logos, favicon
-scripts/migrate-content.mjs                        # One-shot migration from ../beutl-docs
-redirects.generated.json                           # Output of migration; consumed by docusaurus.config.ts
-wrangler.toml                                      # Cloudflare Workers Static Assets
-.github/workflows/deploy.yml                       # Build + deploy on push to main
+content/docs/<lang>/                 # Pages (.mdx), meta.json (sidebar titles and order), _images/
+app/[lang]/                          # Root layout and the page route
+app/search-index/[file]/route.ts     # Static search index per language (/search-index/<lang>.json)
+components/                          # Home page, category index, MDX components, search dialog
+lib/                                 # i18n, content source, UI translations, remark plugin for videos
+public/_redirects                    # Cloudflare redirects (old URLs, retired 1.x docs)
+scripts/sync-media.mjs               # Copies videos from content/docs to public/media before a build
+scripts/postbuild.mjs                # Moves out/en to out/ so English is served without a prefix
+scripts/migrate-from-docusaurus.mjs  # Converts the former Docusaurus layout (docs/, i18n/) to content/docs
+wrangler.toml                        # Cloudflare Workers Static Assets
+.github/workflows/deploy.yml         # Build + deploy on push to main
 ```
 
 ## Development
 
 ```bash
-pnpm install
-pnpm start              # English at http://localhost:3000
-pnpm start --locale ja  # Japanese at http://localhost:3000
+vp install
+vp run dev     # http://localhost:3000 (English) and http://localhost:3000/ja etc.
 ```
+
+The dev server serves the same URLs as the site; English pages are rendered under `/en` and reached through rewrites in `next.config.mjs`.
 
 Desktop UI screenshots can be regenerated without a display:
 
 ```bash
-pnpm screenshots:update --beutl-source ../beutl
+vp run screenshots:update --beutl-source ../beutl
 ```
 
 See [Headless screenshots](screenshots/README.md) for previewing changes, selecting scenarios/locales, and generating artifacts through GitHub Actions.
@@ -38,8 +41,8 @@ See [Headless screenshots](screenshots/README.md) for previewing changes, select
 ## Build & local Workers preview
 
 ```bash
-pnpm run build
-pnpm exec wrangler dev  # http://localhost:8787
+vp run build             # Static export to out/
+vp exec wrangler dev     # http://localhost:8787
 ```
 
 ## Deployment
@@ -49,18 +52,13 @@ GitHub Actions runs `pnpm install`, `pnpm run build`, then `wrangler deploy` on 
 - `CLOUDFLARE_API_TOKEN` — minimum scope: `Account.Workers Scripts: Edit`
 - `CLOUDFLARE_ACCOUNT_ID`
 
-## Content migration
+## Migrating a branch from Docusaurus
 
-The initial content was migrated from [b-editor/beutl-docs](https://github.com/b-editor/beutl-docs) using `scripts/migrate-content.mjs`. The script:
-
-- Strips the leading `1.` numeric prefix from filenames and writes `sidebar_position` to frontmatter
-- Converts GFM admonitions (`> [!NOTE]`) to Docusaurus admonitions (`:::note`)
-- Generates `_category_.json` from each section's `README.md`
-- Resolves `type: ignore` stub files into client-side redirects
-- Promotes `![](*.mp4)` references to inline `<video>` tags
-
-The migration is idempotent and can be re-run if the upstream `../beutl-docs` repo is updated:
+A branch that still edits `docs/` or `i18n/` can be converted with:
 
 ```bash
-node scripts/migrate-content.mjs --src ../beutl-docs
+node scripts/migrate-from-docusaurus.mjs              # reads docs/ and i18n/ in this checkout
+node scripts/migrate-from-docusaurus.mjs --src ../dir # reads them from another checkout
 ```
+
+The script replaces `content/docs/` entirely.

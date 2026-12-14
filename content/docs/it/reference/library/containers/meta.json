@@ -1,0 +1,9 @@
+{
+  "title": "Contenitori",
+  "pages": [
+    "decorator",
+    "group",
+    "sound-group",
+    "time-controller-video"
+  ]
+}

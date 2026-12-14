@@ -2,84 +2,96 @@
 
 ## デスクトップのスクリーンショット
 
-現行 UI の画像は [Headless スクリーンショット](screenshots/README.md) の手順で再生成できます。`pnpm screenshots:update --beutl-source ../beutl` を実行し、英語・日本語の画像を確認してからコミットしてください。過去バージョンのドキュメントは更新対象に含まれません。
+現行 UI の画像は [Headless スクリーンショット](screenshots/README.md) の手順で再生成できます。`vp run screenshots:update --beutl-source ../beutl` を実行し、英語・日本語の画像を確認してからコミットしてください。
 
-## マークダウン
+## ページの書き方
 
-### ファイル名 / ディレクトリ名
+このサイトは [Fumadocs](https://fumadocs.dev) で構築しています。ページは MDX で書きます。
 
-- `/{locale}/**/*.md` にマッチするファイルがドキュメントとして使用されます。
+### ファイルの置き場所と URL
 
-- パスに`_`アンダーバーから始まるセグメントがある場合、それ以下のファイルは目次に表示されません。
+- `content/docs/<言語>/**/*.mdx` がページになります。英語が `en`、日本語が `ja` です。
+- 英語は接頭辞なし、それ以外の言語は言語コード付きの URL で公開されます。
 
-- `*.md` ファイルが `1.document.md` のように数字から始まる場合、その数字と直後のドットを無視します。
-
-例
 ```
-GitHub: /ja/get-started/1.install.md
-Beutl Docs: /get-started/install
-
-GitHub: /ja/_noindex/abcdefg.md
-Beutl Docs: /_noindex/abcdefg
-URLから直接アクセスできるがサイドメニューには表示されない。
-通常、画像ファイルなどを置く
-
-GitHub: /ja/get-started/README.md
-Beutl Docs: /get-started
+content/docs/en/get-started/install.mdx  → /get-started/install
+content/docs/ja/get-started/install.mdx  → /ja/get-started/install
+content/docs/en/get-started/index.mdx    → /get-started
 ```
+
+- 翻訳がないページは英語版が表示されます。一部のページだけを翻訳してもかまいません。
+- 画像と動画はページの近くの `_images/` に置き、相対パスで参照します。翻訳版で画像を差し替えない場合は、英語版の画像を `../../en/...` のように参照します。
 
 ### Frontmatter
-Frontmatterには以下の値を指定できます。
-
-- title: タイトル
-- description: 説明
-- type: `auto`, `ignore`
-
-#### typeにautoを指定した場合
-以下のようなマークダウンを生成します。
-```md
-## タイトル
-
-説明
-
-&lt;!-- 以下はREADME.mdの場合 --&gt;
-- [Article 1](1.article-1.md)
-- [Article 2](2.article-2.md)
-- [Article 3](3.article-3.md)
-- [Article 3](4.article-4.md)
-
-```
-
-#### typeにignoreを指定した場合
-
-パスに`_`から始まるセグメントを含める方法とは違って、URLからもアクセスできないようにします。
-
-### GitHub Flavored Markdown (GFM)
-
-テーブル、自動リンクなどの機能を利用できます。
-
-詳しくは[こちら](https://mdxjs.com/guides/gfm/)をご覧ください。
-
-### アラート
-
-以下のようなアラートを表示できます
 
 ```md
-> [!NOTE]
-> Highlights information that users should take into account, even when skimming.
-
-> [!TIP]
-> Optional information to help a user be more successful.
-
-> [!IMPORTANT]
-> Crucial information necessary for users to succeed.
-
-> [!WARNING]
-> Critical content demanding immediate user attention due to potential risks.
-
-> [!CAUTION]
-> Negative potential consequences of an action.
+---
+title: "Installation"
+description: "How to install and update Beutl"
+---
 ```
 
-https://github.com/myl7/remark-github-beta-blockquote-admonitions
+- `title` はページの見出しとサイドバーの表示名になります。本文に `# 見出し` は書きません。
+- `description` はタイトルの下と検索結果、カテゴリ一覧に表示されます。
 
+### サイドバーの順序とフォルダー名
+
+各フォルダーの `meta.json` で決めます。ページを追加したら `pages` に追記してください。`pages` に載っていないページはサイドバーに表示されません。
+
+```json
+{
+  "title": "Start",
+  "pages": ["install", "create-project", "project-structure"]
+}
+```
+
+- `title` はフォルダーの表示名です。言語ごとの `meta.json` に訳を書きます。
+- フォルダーの `index.mdx` がフォルダーのページになります。本文を `<CategoryIndex />` にすると、フォルダー内のページをカード形式で一覧にします。
+
+### リンク
+
+他のページへは `.mdx` ファイルへの相対パスでリンクします。`./` か `../` で始めてください。
+
+```md
+[インストール](../get-started/install.mdx)
+[動作環境](./install.mdx#system-requirements)
+```
+
+### 見出しの ID
+
+見出しの末尾に `[#id]` を書くと ID を固定できます。翻訳版でも英語版と同じ ID にしておくと、言語をまたいだリンクが切れません。
+
+```md
+## 動作環境 [#system-requirements]
+```
+
+### 注意書き
+
+```mdx
+<Callout type="info">
+補足情報
+</Callout>
+
+<Callout type="idea" title="ヒント">
+役に立つ情報
+</Callout>
+
+<Callout type="warning">
+注意が必要な情報
+</Callout>
+```
+
+`type` には `info`、`idea`、`warning`、`error`、`success` を指定できます。
+
+### 動画
+
+```mdx
+<video controls muted playsInline src="_images/clip.mp4" />
+```
+
+ビルド時に `scripts/sync-media.mjs` が `public/media` へコピーし、`src` もそのパスに書き換わります。
+
+### MDX の注意点
+
+- コメントは `<!-- -->` ではなく `{/* */}` で書きます。
+- コードブロックの外で `<` や `{` をそのまま書くと JSX として解釈されます。`` `List<T>` `` のようにインラインコードで囲んでください。

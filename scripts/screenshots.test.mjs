@@ -7,8 +7,8 @@ import { PNG } from 'pngjs';
 import { planCaptures, prepareAppXaml, publishCaptures } from './screenshots.mjs';
 
 const manifest = {
-  locales: { en: { culture: 'en-US', root: 'docs' },
-    ja: { culture: 'ja-JP', root: 'i18n/ja/docusaurus-plugin-content-docs/current' } },
+  locales: { en: { culture: 'en-US', root: 'content/docs/en' },
+    ja: { culture: 'ja-JP', root: 'content/docs/ja' } },
   scenarios: [{ id: 'view-settings', path: 'settings/_images/view-settings.png' }]
 };
 const png = PNG.sync.write({ width: 1, height: 1, data: Buffer.from([255, 255, 255, 255]) });
@@ -16,14 +16,14 @@ const png = PNG.sync.write({ width: 1, height: 1, data: Buffer.from([255, 255, 2
 test('both locales target current documentation and filters reject typos', () => {
   const captures = planCaptures(manifest);
   assert.equal(captures.length, 2);
-  assert.equal(captures[1].path, 'i18n/ja/docusaurus-plugin-content-docs/current/settings/_images/view-settings.png');
+  assert.equal(captures[1].path, 'content/docs/ja/settings/_images/view-settings.png');
   assert.equal(planCaptures(manifest, { locale: 'ja', scenario: 'view-settings' }).length, 1);
   assert.throws(() => planCaptures(manifest, { locale: 'jp' }), /Unknown locale/);
   assert.throws(() => planCaptures(manifest, { scenario: 'view-setting' }), /Unknown scenario/);
 });
 
 test('invalid manifests cannot overwrite historical docs or unrelated files', () => {
-  for (const root of ['versioned_docs/version-1', 'i18n/ja/docusaurus-plugin-content-docs/version-1', '../docs']) {
+  for (const root of ['versioned_docs/version-1', 'content/docs', 'content/docs/en/../../../docs', '../docs']) {
     assert.throws(() => planCaptures({ ...manifest, locales: { en: { culture: 'en-US', root } } }));
   }
   for (const image of ['../README.md', 'settings/_images/../../README.png', '/tmp/_images/image.png']) {

@@ -1,0 +1,17 @@
+{
+  "title": "Аудиоэффекты",
+  "pages": [
+    "delay",
+    "equalizer",
+    "compressor",
+    "limiter",
+    "gate",
+    "time-stretch",
+    "noise-reduction",
+    "pitch-shift",
+    "vibrato",
+    "ring-modulator",
+    "resampling",
+    "ducking"
+  ]
+}

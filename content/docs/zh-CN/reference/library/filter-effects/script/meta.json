@@ -1,0 +1,8 @@
+{
+  "title": "脚本",
+  "pages": [
+    "csharp-script",
+    "sksl-script",
+    "glsl-script"
+  ]
+}

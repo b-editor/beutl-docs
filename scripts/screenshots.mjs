@@ -33,7 +33,7 @@ export function planCaptures(manifest, { locale, scenario } = {}) {
   for (const [name, entry] of Object.entries(manifest.locales)) {
     if (!safeRelative(entry.root) || !/^[a-z]{2}(?:-[A-Z]{2})?$/.test(entry.culture))
       throw new Error(`Invalid locale: ${name}`);
-    if (entry.root !== 'docs' && !/^i18n\/[^/]+\/docusaurus-plugin-content-docs\/current$/.test(entry.root))
+    if (!/^content\/docs\/[A-Za-z]{2}(?:-[A-Za-z]{2})?$/.test(entry.root))
       throw new Error(`Screenshots can only update current documentation: ${entry.root}`);
   }
   if (locale && !manifest.locales[locale]) throw new Error(`Unknown locale: ${locale}`);

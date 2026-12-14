@@ -1,0 +1,8 @@
+{
+  "title": "Skript",
+  "pages": [
+    "csharp-script",
+    "sksl-script",
+    "glsl-script"
+  ]
+}

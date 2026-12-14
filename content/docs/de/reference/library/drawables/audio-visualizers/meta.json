@@ -1,0 +1,8 @@
+{
+  "title": "Audio-Visualisierung",
+  "pages": [
+    "audio-waveform",
+    "audio-spectrum",
+    "audio-spectrogram"
+  ]
+}

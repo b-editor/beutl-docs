@@ -1,0 +1,10 @@
+{
+  "title": "도형",
+  "pages": [
+    "ellipse",
+    "rectangle",
+    "rounded-rectangle",
+    "geometry",
+    "text"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Hình",
+  "pages": [
+    "ellipse",
+    "rectangle",
+    "rounded-rectangle",
+    "geometry",
+    "text"
+  ]
+}

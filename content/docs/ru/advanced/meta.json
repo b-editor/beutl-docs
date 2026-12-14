@@ -1,0 +1,9 @@
+{
+  "title": "Расширенные материалы",
+  "pages": [
+    "rendering-process",
+    "render-cache",
+    "supported-types-by-property-editor",
+    "ai-agents"
+  ]
+}

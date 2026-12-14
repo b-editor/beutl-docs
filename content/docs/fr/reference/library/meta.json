@@ -1,0 +1,16 @@
+{
+  "title": "Bibliothèque",
+  "pages": [
+    "3d-objects",
+    "audio-effects",
+    "common-properties",
+    "containers",
+    "filter-effects",
+    "portal",
+    "references",
+    "sounds",
+    "transforms",
+    "drawables",
+    "transitions"
+  ]
+}

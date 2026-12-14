@@ -1,0 +1,24 @@
+---
+title: "拡張機能のサンプル"
+description: "拡張機能のサンプルを紹介します"
+---
+
+外部のサンプルを移植するときは、[EngineObject](./engine-object.mdx)、[描画オブジェクト](./implement-drawing-object.mdx)、[エフェクト](./implement-effect.mdx)、[エディタとの連携](./editor-integration.mdx)、[メディアのプロバイダー](./media-providers.mdx)の preview.20 向け API と照合してください。描画やフィルターのオーバーライドは入れ子の `Resource` に、ツールタブのタイトルは `IToolContext.Header` に配置し、コマンドは ID とハンドラーを持つ定義で登録します。また、`Load` は `LibraryService.Current` や static だった `DecoderRegistry` などのシングルトンの代わりに、ホストのサービスを提供する `IExtensionContext` を受け取ります。
+
+## [SugarShaker](https://github.com/b-editor/SugarShaker)
+Beutl をより手軽に使うための拡張機能集です。キーフレームを使わずに、フェードイン・フェードアウトなどのアニメーション効果を追加できます。
+
+エフェクト開発の参考にしてください。
+
+**フェードインアウト**
+
+![sugar-shaker-fade](https://github.com/indigo-san/SugarShaker/assets/66758394/eac847f1-9c17-4ab6-bb5a-cfc7ddd8e695)
+
+**ワイプ**
+
+![sugar-shaker-wipe](https://github.com/indigo-san/SugarShaker/assets/66758394/ab8510bc-b03d-44ee-a71f-0a13209826d7)
+
+## [ToolTabExtension](https://github.com/b-editor/Beutl.Sample.Extension/tree/main/Beutl.CustomTabSample)
+ToolTabExtensionを使用して、ツールタブにメーターを追加するサンプルです。
+
+![sample-tab-tool](https://github.com/b-editor/beutl-docs/assets/66758394/81d153f3-64ef-4420-b65d-75ddf283fbfe)
