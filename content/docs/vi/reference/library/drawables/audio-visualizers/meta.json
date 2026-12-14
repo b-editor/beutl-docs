@@ -1,0 +1,8 @@
+{
+  "title": "Trực quan hóa âm thanh",
+  "pages": [
+    "audio-waveform",
+    "audio-spectrum",
+    "audio-spectrogram"
+  ]
+}

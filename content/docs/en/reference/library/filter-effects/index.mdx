@@ -1,0 +1,95 @@
+---
+title: "Filter Effects"
+description: "Filter effects that post-process a drawable's rendered output, grouped by purpose as in the library. Effects can be chained and animated, and the Scripts & Nodes group adds custom shaders."
+---
+
+Filter effects that post-process a drawable's rendered output. Effects can be chained and animated, and the **Scripts & Nodes** group adds custom shaders. The library groups the effects by purpose, in the groups below. The **Filter Effect** tab of the [Library](../../tool-tabs/library.mdx#filter-effect-and-transition) shows each one as a moving thumbnail, under the same group headings.
+
+## Blur & Sharpen
+
+- [**Blur**](./blur.mdx) — Applies a Gaussian blur to the layer.
+- [**Sharpen**](./sharpen.mdx) — Makes details stand out by strengthening the difference between each pixel and its surroundings.
+- [**Radial Blur**](./radial-blur.mdx) — Blurs outward from, or around, a center point.
+- [**Motion Blur**](./motion-blur.mdx) — Averages the drawable at several times within a shutter interval to blur its motion.
+- [**Bokeh**](./bokeh.mdx) — Blurs the layer into the shape of a lens aperture, so bright points stand out as circles or polygons.
+
+## Color Correction
+
+- [**Brightness**](./brightness.mdx) — Adjusts overall brightness.
+- [**High Contrast**](./high-contrast.mdx) — Increases contrast with optional grayscale or invert modes.
+- [**Lighting**](./lighting.mdx) — Adjusts brightness using a multiplier and an additive term.
+- [**Gamma**](./gamma.mdx) — Applies gamma correction to the layer.
+- [**Hue Rotate**](./hue-rotate.mdx) — Rotates the colors of the layer in hue space.
+- [**Saturate**](./saturate.mdx) — Adjusts color saturation.
+- [**Luma Color**](./lumacolor.mdx) — Maps the layer's luminance to alpha to produce a luma matte.
+- [**Threshold**](./threshold.mdx) — Converts the layer to two tones based on luminance threshold.
+- [**Color Grading**](./color-grading.mdx) — Performs professional color grading with curves, lift/gamma/gain, temperature and tint.
+- [**Curves**](./curves.mdx) — Adjusts tone with master, RGB and HSV curves.
+- [**LUT (Cube File)**](./lut-cube-file.mdx) — Applies a 3D LUT loaded from a .cube file.
+- [**Invert**](./invert.mdx) — Inverts the colors of the layer.
+- [**Negaposi**](./negaposi.mdx) — Selectively inverts individual color channels.
+
+## Light & Shadow
+
+- [**Bloom**](./bloom.mdx) — Adds a linear-light glow around the bright parts of the layer.
+- [**Light Rays**](./light-rays.mdx) — Stretches the layer's highlights away from a center point.
+- [**Drop Shadow**](./drop-shadow.mdx) — Casts a shadow behind the layer.
+- [**Inner Shadow**](./inner-shadow.mdx) — Adds a shadow inside the edges of the layer.
+- [**Flat Shadow**](./flat-shadow.mdx) — Projects a flat (long) shadow from the layer.
+- [**Vignette**](./vignette.mdx) — Darkens or lightens the layer toward its edges.
+
+## Masking & Keying
+
+- [**Clipping**](./clipping.mdx) — Clips the layer to a rectangular region.
+- [**Diagonal Clipping**](./diagonal-clipping.mdx) — Clips the layer along an angled line or band.
+- [**Chroma Key**](./chroma-key.mdx) — Removes a hue range to perform green/blue screen keying.
+- [**Color Key**](./color-key.mdx) — Removes a specific color range based on RGB distance.
+- [**Luma Key**](./luma-key.mdx) — Keeps the parts of the layer whose brightness lies between two limits and makes the rest transparent.
+
+## Transform & Distort
+
+- [**Transform**](./transform.mdx) — Applies a 2D transform as a filter effect (separately from the layer's own Transform).
+- [**Split Equally**](./split-equally.mdx) — Splits the layer into a regular grid of tiles with spacing.
+- [**Split by Parts**](./split-by-parts.mdx) — Splits the layer into separate sub-targets per connected part.
+- [**Repeat**](./repeat.mdx) — Repeats the layer in a grid of copies, with spacing, an offset, and flipping every other copy.
+- [**Wave Refraction**](./wave-refraction.mdx) — Refracts the layer through a wave field.
+- [**Polar Coordinates**](./polar-coordinates.mdx) — Bends the layer's horizontal bands into rings around its center, or unrolls rings into bands.
+- [**Displacement Map**](./displacement-map.mdx) — Distorts the layer using another layer as a displacement map.
+- [**Mesh Warp**](./mesh-warp.mdx) — Deforms the layer by dragging the control points of a grid in the preview.
+- [**Corner Pin**](./corner-pin.mdx) — Moves the layer's four corners and stretches the picture between them in perspective.
+- [**Puppet**](./puppet.mdx) — Bends the layer around pins that you place and drag in the preview.
+
+## Time & Animation
+
+- [**Echo**](./echo.mdx) — Draws fading copies of the layer from earlier or later moments together with the current one.
+- [**Stepped Motion**](./stepped-motion.mdx) — Holds each picture of the layer for a while, so it moves in steps like stop-motion.
+- [**Shake**](./shake.mdx) — Applies a randomized shake / jitter to the layer.
+- [**Path Follow**](./path-follow.mdx) — Warps the layer so that it follows a path geometry.
+- [**Text on Path**](./text-on-path.mdx) — Lays out the characters of a split text along a path.
+- [**Delay Animation**](./delay-animation.mdx) — Runs an effect chain on each part of the layer in turn, each part later than the one before.
+- [**Range Animator**](./range-animator.mdx) — Moves, scales, rotates, fades, blurs or tints a selected range of the layer's parts, such as the characters of a split text.
+
+## Stylize
+
+- [**Outline**](./stroke.mdx) — Draws an outline (stroke) around the layer.
+- [**Dilate**](./dilate.mdx) — Expands opaque regions (morphological dilation).
+- [**Erode**](./erode.mdx) — Shrinks opaque regions (morphological erosion).
+- [**Edge Detection**](./edge-detection.mdx) — Draws lines where the layer's lightness, color, or transparency changes, for line art and masks.
+- [**Film Grain**](./film-grain.mdx) — Adds film-like grain that shows most in the midtones.
+- [**Mosaic**](./mosaic.mdx) — Pixelates the layer into mosaic blocks.
+- [**Color Shift**](./color-shift.mdx) — Shifts each RGB and alpha channel independently to create a chromatic aberration look.
+- [**Lens Chromatic Aberration**](./lens-chromatic-aberration.mdx) — Separates the red and blue channels around a center, like the color fringes of a lens.
+- [**Pixel Sort**](./pixel-sort.mdx) — Sorts pixels by brightness or hue along a specified direction.
+
+## Compositing
+
+- [**Opacity**](./opacity.mdx) — Makes the layer more transparent, as a filter effect that can fade each part on its own.
+- [**Blend**](./blend.mdx) — Composites the layer with a configurable blend mode.
+- [**Layer**](./layer.mdx) — Applies a chain of filter effects to a referenced layer instead of the current one.
+
+## Scripts & Nodes
+
+- [**Node Graph (Effect)**](./node-graph-effect.mdx) — Uses a node graph as a custom filter effect.
+- [**C# Script**](./script/csharp-script.mdx) — Defines a custom filter effect in C#.
+- [**SKSL Script**](./script/sksl-script.mdx) — Defines a custom filter effect with a SkiaSharp Shading Language (SKSL) shader.
+- [**GLSL Script**](./script/glsl-script.mdx) — Defines a custom filter effect with a GLSL shader.

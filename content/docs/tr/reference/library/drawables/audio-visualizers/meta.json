@@ -1,0 +1,8 @@
+{
+  "title": "Ses görselleştirici",
+  "pages": [
+    "audio-waveform",
+    "audio-spectrum",
+    "audio-spectrogram"
+  ]
+}

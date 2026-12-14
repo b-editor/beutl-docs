@@ -2,63 +2,45 @@
   "name": "beutl-docs",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@10.33.0",
   "scripts": {
-    "docusaurus": "docusaurus",
-    "start": "docusaurus start",
-    "build": "docusaurus build",
-    "swizzle": "docusaurus swizzle",
-    "clear": "docusaurus clear",
-    "serve": "docusaurus serve",
-    "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc",
-    "migrate": "node scripts/migrate-content.mjs",
+    "dev": "node scripts/sync-media.mjs && next dev",
+    "build": "node scripts/sync-media.mjs && next build && node scripts/postbuild.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "migrate": "node scripts/migrate-from-docusaurus.mjs",
     "screenshots:list": "node scripts/screenshots.mjs list",
     "screenshots:render": "node scripts/screenshots.mjs render",
     "screenshots:update": "node scripts/screenshots.mjs update",
     "screenshots:check": "node scripts/screenshots.mjs check",
     "screenshots:test": "node --test scripts/screenshots.test.mjs",
-    "test:remark": "node --test scripts/remark-locale-fallback.test.mjs",
     "preview": "wrangler dev",
     "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "@docusaurus/core": "3.10.0",
-    "@docusaurus/faster": "3.10.0",
-    "@docusaurus/plugin-client-redirects": "^3.10.0",
-    "@docusaurus/plugin-content-docs": "3.10.0",
-    "@docusaurus/preset-classic": "3.10.0",
-    "@easyops-cn/docusaurus-search-local": "^0.55.1",
-    "@mdx-js/react": "^3.0.0",
-    "clsx": "^2.0.0",
-    "prism-react-renderer": "^2.3.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "fumadocs-core": "^16.19.0",
+    "fumadocs-mdx": "^16.0.0",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@^16.19.0",
+    "next": "^16.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "3.10.0",
-    "@docusaurus/tsconfig": "3.10.0",
-    "@docusaurus/types": "3.10.0",
-    "@types/react": "^19.0.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/mdast": "^4.0.4",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "gray-matter": "^4.0.3",
     "pngjs": "7.0.0",
-    "typescript": "~6.0.2",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "unist-util-visit": "^5.2.0",
     "wrangler": "^4.85.0"
   },
-  "browserslist": {
-    "production": [
-      ">0.5%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 3 chrome version",
-      "last 3 firefox version",
-      "last 5 safari version"
-    ]
-  },
   "engines": {
-    "node": ">=20.0"
+    "node": "^22.15.0 || >=23.5.0"
   }
 }

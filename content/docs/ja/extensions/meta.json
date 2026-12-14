@@ -1,0 +1,19 @@
+{
+  "title": "拡張機能開発",
+  "pages": [
+    "environment",
+    "create-csproj",
+    "available-extensions",
+    "engine-object",
+    "publish",
+    "audio-effects",
+    "media-providers",
+    "editor-integration",
+    "implement-drawing-object",
+    "implement-effect",
+    "implement-theme",
+    "pitfalls",
+    "sample-extensions",
+    "version-mapping"
+  ]
+}

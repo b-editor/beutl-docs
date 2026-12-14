@@ -30,12 +30,26 @@ jobs:
 
       - name: Verify build output
         run: |
-          test -f build/index.html
-          test -f build/404.html
-          count=$(find build -type f | wc -l)
+          test -f out/index.html
+          test -f out/404.html
+          test -f out/ja.html
+          test -f out/search-index/en.json
+          # scripts/postbuild.mjs moves English to the root: client-side navigation
+          # reads these RSC payloads, so check they moved with the HTML.
+          test -f out/index.txt
+          test -f out/get-started/install.html
+          test -f out/get-started/install.txt
+          test ! -e out/en
+          count=$(find out -type f | wc -l)
           echo "build file count: $count"
-          if [ "$count" -lt 100 ]; then
-            echo "::error::build/ has fewer files than expected ($count)"
+          if [ "$count" -lt 1000 ]; then
+            echo "::error::out/ has fewer files than expected ($count)"
+            exit 1
+          fi
+          # Cloudflare Workers Static Assets rejects files over 25 MiB.
+          large=$(find out -type f -size +25M)
+          if [ -n "$large" ]; then
+            echo "::error::files over 25 MiB: $large"
             exit 1
           fi
 

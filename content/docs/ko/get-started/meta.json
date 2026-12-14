@@ -1,0 +1,16 @@
+{
+  "title": "시작하기",
+  "pages": [
+    "install",
+    "create-project",
+    "project-structure",
+    "add-element",
+    "edit-element",
+    "keyframe",
+    "encode",
+    "ai-editing",
+    "notes",
+    "packages",
+    "multichannel-audio"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "title": "오디오 비주얼라이저",
+  "pages": [
+    "audio-waveform",
+    "audio-spectrum",
+    "audio-spectrogram"
+  ]
+}

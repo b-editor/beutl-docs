@@ -1,0 +1,10 @@
+{
+  "title": "シェイプ",
+  "pages": [
+    "ellipse",
+    "rectangle",
+    "rounded-rectangle",
+    "geometry",
+    "text"
+  ]
+}

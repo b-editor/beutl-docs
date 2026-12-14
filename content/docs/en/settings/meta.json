@@ -1,0 +1,14 @@
+{
+  "title": "Settings",
+  "pages": [
+    "editor",
+    "extension",
+    "font",
+    "performance",
+    "preview",
+    "remote-control",
+    "settings-sync",
+    "telemetry",
+    "view"
+  ]
+}

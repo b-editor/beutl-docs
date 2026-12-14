@@ -1,0 +1,10 @@
+{
+  "title": "Şekiller",
+  "pages": [
+    "ellipse",
+    "rectangle",
+    "rounded-rectangle",
+    "geometry",
+    "text"
+  ]
+}

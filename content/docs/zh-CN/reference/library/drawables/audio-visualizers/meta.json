@@ -1,0 +1,8 @@
+{
+  "title": "音频可视化",
+  "pages": [
+    "audio-waveform",
+    "audio-spectrum",
+    "audio-spectrogram"
+  ]
+}

@@ -35,9 +35,9 @@ pnpm screenshots:test
 
 ## GitHub Actions
 
-**Desktop screenshots** ワークフローを手動実行し、`desktop_ref` にデスクトップのブランチ・タグ・コミットを指定します。コミットを指定すると生成元を固定できます。生成された `desktop-screenshots` artifact には `docs/`、`i18n/`、`generated.json` が入ります。
+**Desktop screenshots** ワークフローを手動実行し、`desktop_ref` にデスクトップのブランチ・タグ・コミットを指定します。コミットを指定すると生成元を固定できます。生成された `desktop-screenshots` artifact には `content/docs/`、`generated.json` が入ります。
 
-画像を確認した後、artifact 内の `docs/` と `i18n/` をリポジトリにコピーし、`generated.json` を `screenshots/generated.json` に保存してコミットしてください。サイトは通常のデプロイワークフローで更新されます。
+画像を確認した後、artifact 内の `content/docs/` をリポジトリにコピーし、`generated.json` を `screenshots/generated.json` に保存してコミットしてください。サイトは通常のデプロイワークフローで更新されます。
 
 デスクトップ側の CI から連携する場合、docs リポジトリに `repository_dispatch` を送れます。
 
@@ -73,4 +73,4 @@ pnpm screenshots:test
 
 編集画面は一時ディレクトリに作成したサンプルプロジェクトを使います。長方形とタイトル、幅のキーフレーム、接続済みのノードを実際の編集コンテキストに設定し、撮影後にエディタとプロジェクトを閉じます。個人のプロジェクトは開きません。
 
-Media Foundation の Windows 専用画面、要素分割の操作例、パッケージ公開画面、OS や Visual Studio など外部アプリの画面、動画はまだ自動生成対象に含めていません。`versioned_docs/` と日本語の過去バージョンの画像も更新しません。
+Media Foundation の Windows 専用画面、要素分割の操作例、パッケージ公開画面、OS や Visual Studio など外部アプリの画面、動画はまだ自動生成対象に含めていません。1.x のドキュメントは Fumadocs への移行時に廃止しました。
