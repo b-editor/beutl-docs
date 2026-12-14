@@ -1,0 +1,2 @@
+patchedDependencies:
+  lunr-languages@1.14.0: patches/lunr-languages@1.14.0.patch

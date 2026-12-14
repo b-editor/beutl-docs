@@ -1,0 +1,98 @@
+{
+  "version.label": {
+    "message": "2.0.0-preview",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Start": {
+    "message": "Başlarken",
+    "description": "The label for category 'Start' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Advanced Documents": {
+    "message": "İleri düzey belgeler",
+    "description": "The label for category 'Advanced Documents' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Extension Development": {
+    "message": "Eklenti geliştirme",
+    "description": "The label for category 'Extension Development' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Extension Development.link.generated-index.description": {
+    "message": "Eklentilerin nasıl geliştirileceğini açıklar.",
+    "description": "The generated-index page description for category 'Extension Development' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Reference": {
+    "message": "Başvuru",
+    "description": "The label for category 'Reference' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Library": {
+    "message": "Kitaplık",
+    "description": "The label for category 'Library' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.3D (Experimental)": {
+    "message": "3B (Deneysel)",
+    "description": "The label for category '3D (Experimental)' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Audio Effects": {
+    "message": "Ses efektleri",
+    "description": "The label for category 'Audio Effects' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Containers": {
+    "message": "Kapsayıcılar",
+    "description": "The label for category 'Containers' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Filter Effects": {
+    "message": "Filtre efektleri",
+    "description": "The label for category 'Filter Effects' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Script": {
+    "message": "Betik",
+    "description": "The label for category 'Script' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Portal": {
+    "message": "Portal",
+    "description": "The label for category 'Portal' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Scene References": {
+    "message": "Sahne başvuruları",
+    "description": "The label for category 'Scene References' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Sounds": {
+    "message": "Sesler",
+    "description": "The label for category 'Sounds' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Transforms": {
+    "message": "Dönüşümler",
+    "description": "The label for category 'Transforms' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Drawables": {
+    "message": "Çizim nesneleri",
+    "description": "The label for category 'Drawables' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Audio Visualizer": {
+    "message": "Ses görselleştirici",
+    "description": "The label for category 'Audio Visualizer' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Node-based": {
+    "message": "Düğüm tabanlı",
+    "description": "The label for category 'Node-based' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Particles": {
+    "message": "Parçacıklar",
+    "description": "The label for category 'Particles' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Shapes": {
+    "message": "Şekiller",
+    "description": "The label for category 'Shapes' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Sources": {
+    "message": "Kaynaklar",
+    "description": "The label for category 'Sources' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Tool Tabs": {
+    "message": "Araç sekmeleri",
+    "description": "The label for category 'Tool Tabs' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Settings": {
+    "message": "Ayarlar",
+    "description": "The label for category 'Settings' in sidebar 'docsSidebar'"
+  }
+}

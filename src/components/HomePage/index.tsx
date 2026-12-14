@@ -24,7 +24,30 @@ type Copy = {
   pageCount: (count: number) => string;
 };
 
-const COPY: Record<'en' | 'ja', Copy> = {
+type Templates = {
+  title: string;
+  /** "{label}" stands for the version label. */
+  version: string;
+  otherPages: string;
+  /** One "{count}" template per plural category the language uses. */
+  pageCount: Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
+};
+
+function fromTemplates(locale: string, templates: Templates): Copy {
+  const plural = new Intl.PluralRules(locale);
+  return {
+    title: templates.title,
+    version: (label) => templates.version.replace('{label}', label),
+    otherPages: templates.otherPages,
+    pageCount: (count) =>
+      (templates.pageCount[plural.select(count)] ?? templates.pageCount.other).replace(
+        '{count}',
+        String(count),
+      ),
+  };
+}
+
+const COPY: Record<string, Copy> = {
   en: {
     title: 'Beutl Documentation',
     version: (label) => `Version ${label}`,
@@ -37,6 +60,72 @@ const COPY: Record<'en' | 'ja', Copy> = {
     otherPages: 'その他のページ',
     pageCount: (count) => `${count} ページ`,
   },
+  'zh-CN': fromTemplates('zh-CN', {
+    title: 'Beutl 文档',
+    version: '版本 {label}',
+    otherPages: '其他页面',
+    pageCount: { other: '{count} 个页面' },
+  }),
+  ko: fromTemplates('ko', {
+    title: 'Beutl 문서',
+    version: '버전 {label}',
+    otherPages: '그 밖의 페이지',
+    pageCount: { other: '{count}개 페이지' },
+  }),
+  es: fromTemplates('es', {
+    title: 'Documentación de Beutl',
+    version: 'Versión {label}',
+    otherPages: 'Otras páginas',
+    pageCount: { one: '{count} página', many: '{count} de páginas', other: '{count} páginas' },
+  }),
+  de: fromTemplates('de', {
+    title: 'Beutl-Dokumentation',
+    version: 'Version {label}',
+    otherPages: 'Weitere Seiten',
+    pageCount: { one: '{count} Seite', other: '{count} Seiten' },
+  }),
+  fr: fromTemplates('fr', {
+    title: 'Documentation de Beutl',
+    version: 'Version {label}',
+    otherPages: 'Autres pages',
+    pageCount: { one: '{count} page', many: '{count} de pages', other: '{count} pages' },
+  }),
+  it: fromTemplates('it', {
+    title: 'Documentazione di Beutl',
+    version: 'Versione {label}',
+    otherPages: 'Altre pagine',
+    pageCount: { one: '{count} pagina', many: '{count} di pagine', other: '{count} pagine' },
+  }),
+  pl: fromTemplates('pl', {
+    title: 'Dokumentacja Beutl',
+    version: 'Wersja {label}',
+    otherPages: 'Inne strony',
+    pageCount: { one: '{count} strona', few: '{count} strony', many: '{count} stron', other: '{count} strony' },
+  }),
+  'pt-BR': fromTemplates('pt-BR', {
+    title: 'Documentação do Beutl',
+    version: 'Versão {label}',
+    otherPages: 'Outras páginas',
+    pageCount: { one: '{count} página', many: '{count} páginas', other: '{count} páginas' },
+  }),
+  ru: fromTemplates('ru', {
+    title: 'Документация Beutl',
+    version: 'Версия {label}',
+    otherPages: 'Другие страницы',
+    pageCount: { one: '{count} страница', few: '{count} страницы', many: '{count} страниц', other: '{count} страницы' },
+  }),
+  tr: fromTemplates('tr', {
+    title: 'Beutl Dokümantasyonu',
+    version: 'Sürüm {label}',
+    otherPages: 'Diğer sayfalar',
+    pageCount: { one: '{count} sayfa', other: '{count} sayfa' },
+  }),
+  vi: fromTemplates('vi', {
+    title: 'Tài liệu Beutl',
+    version: 'Phiên bản {label}',
+    otherPages: 'Các trang khác',
+    pageCount: { other: '{count} trang' },
+  }),
 };
 
 /** These sections are read in order, so their pages are numbered. */
@@ -138,11 +227,11 @@ function Section({
 }
 
 type Props = {
-  locale?: 'en' | 'ja';
+  locale?: string;
 };
 
 export default function HomePage({ locale = 'en' }: Props): ReactNode {
-  const t = COPY[locale];
+  const t = COPY[locale] ?? COPY.en;
   const version = useDocsVersion();
   const { metadata } = useDoc();
   const sidebarItems = useDocsSidebar()?.items ?? [];

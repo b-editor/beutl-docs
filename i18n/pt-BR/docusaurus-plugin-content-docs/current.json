@@ -1,0 +1,98 @@
+{
+  "version.label": {
+    "message": "2.0.0-preview",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Start": {
+    "message": "Primeiros passos",
+    "description": "The label for category 'Start' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Advanced Documents": {
+    "message": "Documentos avançados",
+    "description": "The label for category 'Advanced Documents' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Extension Development": {
+    "message": "Desenvolvimento de extensões",
+    "description": "The label for category 'Extension Development' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Extension Development.link.generated-index.description": {
+    "message": "Explicação de como desenvolver extensões.",
+    "description": "The generated-index page description for category 'Extension Development' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Reference": {
+    "message": "Referência",
+    "description": "The label for category 'Reference' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Library": {
+    "message": "Biblioteca",
+    "description": "The label for category 'Library' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.3D (Experimental)": {
+    "message": "3D (experimental)",
+    "description": "The label for category '3D (Experimental)' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Audio Effects": {
+    "message": "Efeitos de áudio",
+    "description": "The label for category 'Audio Effects' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Containers": {
+    "message": "Contêineres",
+    "description": "The label for category 'Containers' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Filter Effects": {
+    "message": "Efeitos de filtro",
+    "description": "The label for category 'Filter Effects' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Script": {
+    "message": "Script",
+    "description": "The label for category 'Script' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Portal": {
+    "message": "Portal",
+    "description": "The label for category 'Portal' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Scene References": {
+    "message": "Referências de cena",
+    "description": "The label for category 'Scene References' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Sounds": {
+    "message": "Sons",
+    "description": "The label for category 'Sounds' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Transforms": {
+    "message": "Transformações",
+    "description": "The label for category 'Transforms' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Drawables": {
+    "message": "Drawables",
+    "description": "The label for category 'Drawables' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Audio Visualizer": {
+    "message": "Visualizador de áudio",
+    "description": "The label for category 'Audio Visualizer' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Node-based": {
+    "message": "Baseado em nós",
+    "description": "The label for category 'Node-based' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Particles": {
+    "message": "Partículas",
+    "description": "The label for category 'Particles' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Shapes": {
+    "message": "Formas",
+    "description": "The label for category 'Shapes' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Sources": {
+    "message": "Origens",
+    "description": "The label for category 'Sources' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Tool Tabs": {
+    "message": "Abas de ferramentas",
+    "description": "The label for category 'Tool Tabs' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Settings": {
+    "message": "Configurações",
+    "description": "The label for category 'Settings' in sidebar 'docsSidebar'"
+  }
+}
