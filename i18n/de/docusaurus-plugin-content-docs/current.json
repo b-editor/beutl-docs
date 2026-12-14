@@ -1,0 +1,98 @@
+{
+  "version.label": {
+    "message": "2.0.0-preview",
+    "description": "The label for version current"
+  },
+  "sidebar.docsSidebar.category.Start": {
+    "message": "Erste Schritte",
+    "description": "The label for category 'Start' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Advanced Documents": {
+    "message": "Fortgeschritten",
+    "description": "The label for category 'Advanced Documents' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Extension Development": {
+    "message": "Erweiterungsentwicklung",
+    "description": "The label for category 'Extension Development' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Extension Development.link.generated-index.description": {
+    "message": "So entwickeln Sie eigene Erweiterungen für Beutl.",
+    "description": "The generated-index page description for category 'Extension Development' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Reference": {
+    "message": "Referenz",
+    "description": "The label for category 'Reference' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Library": {
+    "message": "Bibliothek",
+    "description": "The label for category 'Library' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.3D (Experimental)": {
+    "message": "3D (experimentell)",
+    "description": "The label for category '3D (Experimental)' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Audio Effects": {
+    "message": "Audioeffekte",
+    "description": "The label for category 'Audio Effects' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Containers": {
+    "message": "Container",
+    "description": "The label for category 'Containers' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Filter Effects": {
+    "message": "Filtereffekte",
+    "description": "The label for category 'Filter Effects' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Script": {
+    "message": "Skript",
+    "description": "The label for category 'Script' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Portal": {
+    "message": "Portal",
+    "description": "The label for category 'Portal' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Scene References": {
+    "message": "Szenenreferenzen",
+    "description": "The label for category 'Scene References' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Sounds": {
+    "message": "Sounds",
+    "description": "The label for category 'Sounds' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Transforms": {
+    "message": "Transformationen",
+    "description": "The label for category 'Transforms' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Drawables": {
+    "message": "Drawables",
+    "description": "The label for category 'Drawables' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Audio Visualizer": {
+    "message": "Audio-Visualisierung",
+    "description": "The label for category 'Audio Visualizer' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Node-based": {
+    "message": "Knotenbasiert",
+    "description": "The label for category 'Node-based' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Particles": {
+    "message": "Partikel",
+    "description": "The label for category 'Particles' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Shapes": {
+    "message": "Formen",
+    "description": "The label for category 'Shapes' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Sources": {
+    "message": "Quellen",
+    "description": "The label for category 'Sources' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Tool Tabs": {
+    "message": "Werkzeug-Tabs",
+    "description": "The label for category 'Tool Tabs' in sidebar 'docsSidebar'"
+  },
+  "sidebar.docsSidebar.category.Settings": {
+    "message": "Einstellungen",
+    "description": "The label for category 'Settings' in sidebar 'docsSidebar'"
+  }
+}

@@ -5,6 +5,7 @@ import path from 'node:path';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import remarkVideoAssets from './scripts/remark-video-assets.mjs';
+import remarkLocaleFallback from './scripts/remark-locale-fallback.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -42,7 +43,13 @@ const config: Config = {
 
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'ja'],
+    // The same languages as Beutl's UI. Pages a locale has not translated are served in English.
+    locales: ['en', 'ja', 'zh-CN', 'ko', 'es', 'de', 'fr', 'it', 'pl', 'pt-BR', 'ru', 'tr', 'vi'],
+    localeConfigs: {
+      'zh-CN': { label: '简体中文', htmlLang: 'zh-CN' },
+      ko: { label: '한국어', htmlLang: 'ko' },
+      'pt-BR': { label: 'Português (Brasil)', htmlLang: 'pt-BR' },
+    },
   },
 
   presets: [
@@ -55,7 +62,8 @@ const config: Config = {
           editUrl: 'https://github.com/b-editor/beutl-docs/edit/main/',
           editLocalizedFiles: true,
           lastVersion: 'current',
-          beforeDefaultRemarkPlugins: [remarkVideoAssets],
+          // The fallback runs first, so the video plugin sees the paths it rewrites.
+          beforeDefaultRemarkPlugins: [remarkLocaleFallback, remarkVideoAssets],
           versions: {
             current: {
               label: '2.0.0-preview',
@@ -79,7 +87,8 @@ const config: Config = {
       require.resolve('@easyops-cn/docusaurus-search-local'),
       {
         hashed: true,
-        language: ['en', 'ja'],
+        // lunr has no Polish stemmer; Polish pages are indexed with the English one.
+        language: ['en', 'ja', 'zh', 'ko', 'es', 'de', 'fr', 'it', 'pt', 'ru', 'tr', 'vi'],
         indexBlog: false,
         docsRouteBasePath: '/',
         highlightSearchTermsOnTargetPage: true,

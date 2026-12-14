@@ -1,0 +1,39 @@
+diff --git a/lunr.ko.js b/lunr.ko.js
+index 508f53e5a787cb891e105e050b07717b2030fa7f..5a78d494ed336707370d09e25c834cf2a1a071df 100644
+--- a/lunr.ko.js
++++ b/lunr.ko.js
+@@ -80,10 +80,10 @@
+     };
+ 
+     /* lunr trimmer function */
+-    lunr.ko.wordCharacters = "[" +
++    lunr.ko.wordCharacters = "" +
+       "A-Za-z" +
+       "\uac00-\ud7a3" +
+-      "]";
++      "";
+     lunr.ko.trimmer = lunr.trimmerSupport.generateTrimmer(lunr.ko.wordCharacters);
+ 
+     lunr.Pipeline.registerFunction(lunr.ko.trimmer, 'trimmer-ko');
+diff --git a/lunr.vi.js b/lunr.vi.js
+index e7a65b2345d6f4e705c72cf49b3610aa2d0f4e5b..6b985594726651a02e420d8c6d15edbe1009fc83 100644
+--- a/lunr.vi.js
++++ b/lunr.vi.js
+@@ -62,7 +62,7 @@
+     };
+ 
+     /* lunr trimmer function */
+-    lunr.vi.wordCharacters = "[" +
++    lunr.vi.wordCharacters = "" +
+       "A-Za-z" +
+       "\u0300\u0350" + // dấu huyền
+       "\u0301\u0351" + // dấu sắc
+@@ -76,7 +76,7 @@
+       "\u0110-\u0111" + // Đ
+       "\u01A0-\u01A1" + // Ơ
+       "\u01AF-\u01B0" + // Ư
+-      "]";
++      "";
+     lunr.vi.trimmer = lunr.trimmerSupport.generateTrimmer(lunr.vi.wordCharacters);
+     lunr.Pipeline.registerFunction(lunr.vi.trimmer, 'trimmer-vi');
+     lunr.vi.stopWordFilter = lunr.generateStopWordFilter('là cái nhưng mà'.split(' '));

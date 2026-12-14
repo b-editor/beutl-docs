@@ -19,6 +19,7 @@
     "screenshots:update": "node scripts/screenshots.mjs update",
     "screenshots:check": "node scripts/screenshots.mjs check",
     "screenshots:test": "node --test scripts/screenshots.test.mjs",
+    "test:remark": "node --test scripts/remark-locale-fallback.test.mjs",
     "preview": "wrangler dev",
     "deploy": "wrangler deploy"
   },
