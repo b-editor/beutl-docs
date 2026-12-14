@@ -34,6 +34,12 @@ jobs:
           test -f out/404.html
           test -f out/ja.html
           test -f out/search-index/en.json
+          # scripts/postbuild.mjs moves English to the root: client-side navigation
+          # reads these RSC payloads, so check they moved with the HTML.
+          test -f out/index.txt
+          test -f out/get-started/install.html
+          test -f out/get-started/install.txt
+          test ! -e out/en
           count=$(find out -type f | wc -l)
           echo "build file count: $count"
           if [ "$count" -lt 1000 ]; then
