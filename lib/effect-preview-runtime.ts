@@ -244,6 +244,7 @@ export class EffectPreviewRenderer {
   private usingWebGpu = false;
   private webgpuHealthy = false;
   private backendGeneration = 0;
+  private backendFailed: Error | null = null;
   private image: string | null = null;
   private appliedImage: string | null = null;
   private imageSync: Promise<void> = Promise.resolve();
@@ -259,10 +260,13 @@ export class EffectPreviewRenderer {
   ): Promise<void> {
     this.statusListener = onStatus;
     this.webgpuHealthy = false;
+    this.backendFailed = null;
     try {
       await this.boot(onStatus, options, true);
     } catch (error) {
-      this.rejectReadyWaiters(error instanceof Error ? error : new Error(String(error)));
+      const failure = error instanceof Error ? error : new Error(String(error));
+      this.backendFailed = failure;
+      this.rejectReadyWaiters(failure);
       throw error;
     }
   }
@@ -482,6 +486,7 @@ export class EffectPreviewRenderer {
       if (!this.ready) {
         throw this.exitReason ?? new Error('The guest renderer stopped before it was ready.');
       }
+      this.backendFailed = null;
       this.resolveReadyWaiters();
     } catch (error) {
       if (useWebGpu && !this.disposed && generation === this.backendGeneration) {
@@ -534,6 +539,7 @@ export class EffectPreviewRenderer {
   private waitUntilReady(): Promise<void> {
     if (this.disposed) return Promise.reject(new Error('The preview renderer was stopped.'));
     if (this.ready) return Promise.resolve();
+    if (this.backendFailed) return Promise.reject(this.backendFailed);
     return new Promise((resolve, reject) => {
       this.readyWaiters.push({ resolve, reject });
     });
@@ -565,7 +571,9 @@ export class EffectPreviewRenderer {
         try {
           await this.boot(listener, { gpu: this.gpu, scene: this.scene, time: this.time, frameRate: this.frameRate }, false);
         } catch (fallbackError) {
-          this.rejectReadyWaiters(fallbackError instanceof Error ? fallbackError : new Error(String(fallbackError)));
+          const failure = fallbackError instanceof Error ? fallbackError : new Error(String(fallbackError));
+          this.backendFailed = failure;
+          this.rejectReadyWaiters(failure);
           throw fallbackError;
         }
         await this.syncImageToBackend();
@@ -626,6 +634,7 @@ export class EffectPreviewRenderer {
     this.buffer = new Uint8Array(0);
     this.stderrText = '';
     this.exitReason = null;
+    this.backendFailed = null;
     const restarting = new Error('The preview renderer is restarting.') as Error & { code?: string };
     restarting.code = 'RESTARTING';
     this.failAll(restarting);
@@ -739,14 +748,18 @@ export class EffectPreviewRenderer {
       );
       this.exitReason = error;
       this.ready = false;
+      this.backendFailed = error;
       this.readyReject?.(error);
+      this.rejectReadyWaiters(error);
       this.failAll(error);
     } catch (error) {
       if (generation !== this.backendGeneration) return;
       const failure = error instanceof Error ? error : new Error(String(error));
       this.exitReason = failure;
       this.ready = false;
+      this.backendFailed = failure;
       this.readyReject?.(failure);
+      this.rejectReadyWaiters(failure);
       this.failAll(failure);
     } finally {
       reader.releaseLock?.();
