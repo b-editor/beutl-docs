@@ -16,6 +16,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="$(BeutlSource)/src/Beutl.Engine/Beutl.Engine.csproj" />
+    <ProjectReference Include="$(BeutlSource)/src/Beutl.NodeGraph/Beutl.NodeGraph.csproj" />
   </ItemGroup>
   <Target Name="ValidateBeutlSource" BeforeTargets="PrepareForBuild">
     <Error Condition="!Exists('$(BeutlSource)/src/Beutl.Engine/Beutl.Engine.csproj')" Text="Set BeutlSource to a Beutl checkout." />

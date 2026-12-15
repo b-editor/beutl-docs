@@ -239,10 +239,19 @@ export class EffectPreviewRenderer {
   private disposed = false;
   private ready = false;
   private gpu = false;
+  private scene = 'default';
+  private time = 0;
+  private frameRate = 24;
   private exitReason: Error | null = null;
 
-  async start(onStatus: (status: RendererStatus) => void, options?: { gpu?: boolean }): Promise<void> {
+  async start(
+    onStatus: (status: RendererStatus) => void,
+    options?: { gpu?: boolean; scene?: string; time?: number; frameRate?: number },
+  ): Promise<void> {
     this.gpu = options?.gpu === true;
+    this.scene = options?.scene ?? 'default';
+    this.time = options?.time ?? 0;
+    this.frameRate = options?.frameRate ?? 24;
     onStatus({ phase: 'loading' });
     const module = await this.loadModule();
     const support = await module.checkSupport();
@@ -317,6 +326,9 @@ export class EffectPreviewRenderer {
     const skiaBytesPromise = fetcher('libSkiaSharp.so.gz', true);
     const harfbuzzBytesPromise = fetcher('libHarfBuzzSharp.so.gz', true);
     const rootfsBytesPromise = fetcher('rootfs.erofs');
+    const fontBytesPromise = this.scene === 'text'
+      ? fetcher('fonts/Roboto-Regular.ttf')
+      : Promise.resolve(null);
     const gpuAssetsPromise = this.gpu
       ? Promise.all([
           fetcher('libvulkan.so.gz', true),
@@ -326,11 +338,12 @@ export class EffectPreviewRenderer {
         ])
       : Promise.resolve(null);
 
-    const [rendererBytes, skiaBytes, harfbuzzBytes, rootfsBytes, gpuAssets] = await Promise.all([
+    const [rendererBytes, skiaBytes, harfbuzzBytes, rootfsBytes, fontBytes, gpuAssets] = await Promise.all([
       rendererBytesPromise,
       skiaBytesPromise,
       harfbuzzBytesPromise,
       rootfsBytesPromise,
+      fontBytesPromise,
       gpuAssetsPromise,
     ]);
     if (this.disposed) return;
@@ -341,6 +354,9 @@ export class EffectPreviewRenderer {
       '/libSkiaSharp.so': { bytes: skiaBytes, mode: 0o644 },
       '/libHarfBuzzSharp.so': { bytes: harfbuzzBytes, mode: 0o644 },
     };
+    if (fontBytes) {
+      files['/Roboto-Regular.ttf'] = { bytes: fontBytes, mode: 0o644 };
+    }
     if (gpuAssets) {
       const [vulkanBytes, shadercBytes, swiftshaderBytes, icdBytes] = gpuAssets;
       files['/libvulkan.so'] = { bytes: vulkanBytes, mode: 0o644 };
@@ -422,7 +438,7 @@ export class EffectPreviewRenderer {
     const promise = new Promise<PreviewFrame>((resolve, reject) => {
       this.pending.set(id, { resolve, reject });
     });
-    await this.writer.write(`${JSON.stringify({ id, effect, params, gpu: this.gpu })}\n`);
+    await this.writer.write(`${JSON.stringify({ id, effect, params, gpu: this.gpu, scene: this.scene, time: this.time, frameRate: this.frameRate })}\n`);
     try {
       const frame = await promise;
       onStatus?.({ phase: 'ready', ms: Math.round(performance.now() - startedAt) });

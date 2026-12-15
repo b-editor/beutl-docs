@@ -340,7 +340,7 @@ function EffectPreviewWidget({
           if (runIdRef.current !== runId) return;
           updateStatus(next);
         },
-        { gpu: spec.gpu === true },
+        { gpu: spec.gpu === true, scene: spec.scene, time: spec.time, frameRate: spec.frameRate },
       );
       if (!mountedRef.current || runIdRef.current !== runId) {
         renderer.dispose();

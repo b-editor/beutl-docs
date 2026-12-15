@@ -16,6 +16,11 @@ test('effect preview manifest is well formed', () => {
     assert.match(slug, /^[a-z0-9-]+$/, slug);
     assert.equal(typeof spec.effect, 'string', slug);
     if (spec.gpu !== undefined) assert.equal(typeof spec.gpu, 'boolean', `${slug}.gpu`);
+    if (spec.scene !== undefined) {
+      assert.ok(['default', 'motion', 'parts', 'text'].includes(spec.scene), `${slug}.scene`);
+    }
+    if (spec.time !== undefined) assert.ok(Number.isFinite(spec.time) && spec.time >= 0, `${slug}.time`);
+    if (spec.frameRate !== undefined) assert.ok(Number.isFinite(spec.frameRate) && spec.frameRate > 0, `${slug}.frameRate`);
     assert.ok(Array.isArray(spec.params), slug);
     const properties = new Set();
     for (const param of spec.params) {
@@ -51,16 +56,31 @@ test('every preview has posters and English and Japanese documentation entries',
     assert.ok(fs.existsSync(poster), `missing poster ${poster}`);
 
     for (const lang of ['en', 'ja']) {
-      const mdx = path.join(
-        root,
-        'content/docs',
-        lang,
-        'reference/library/filter-effects',
-        `${slug}.mdx`,
-      );
-      assert.ok(fs.existsSync(mdx), `missing page ${mdx}`);
+      const base = path.join(root, 'content/docs', lang, 'reference/library/filter-effects');
+      const candidates = [path.join(base, `${slug}.mdx`), path.join(base, 'script', `${slug}.mdx`)];
+      const mdx = candidates.find((candidate) => fs.existsSync(candidate));
+      assert.ok(mdx, `missing page for ${lang}/${slug}`);
       const source = fs.readFileSync(mdx, 'utf8');
       assert.match(source, /^<EffectPreview \/>$/m, `${lang}/${slug}.mdx has no <EffectPreview />`);
+    }
+  }
+});
+
+test('every filter effect reference page has a live preview', () => {
+  const walk = (dir) =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const full = path.join(dir, entry.name);
+      return entry.isDirectory() ? walk(full) : [full];
+    });
+
+  for (const lang of ['en', 'ja']) {
+    const base = path.join(root, 'content/docs', lang, 'reference/library/filter-effects');
+    const pages = walk(base).filter((file) => file.endsWith('.mdx') && !file.endsWith(`${path.sep}index.mdx`));
+    for (const page of pages) {
+      const slug = path.basename(page, '.mdx');
+      assert.ok(slug in manifest, `${lang} page ${path.relative(base, page)} is missing from the manifest`);
+      const source = fs.readFileSync(page, 'utf8');
+      assert.match(source, /^<EffectPreview \/>$/m, `${lang} page ${path.relative(base, page)} has no <EffectPreview />`);
     }
   }
 });
@@ -75,6 +95,7 @@ test('preview assets are committed and fit Cloudflare static asset limits', () =
     'public/preview/libshaderc_shared.so.gz',
     'public/preview/libvk_swiftshader.so.gz',
     'public/preview/vk_swiftshader_icd.json',
+    'public/preview/fonts/Roboto-Regular.ttf',
   ];
   for (const relative of required) {
     const file = path.join(root, relative);

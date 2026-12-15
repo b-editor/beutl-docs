@@ -263,6 +263,10 @@ async function generatePosters() {
     }
     const icd = path.join(previewDir, 'vk_swiftshader_icd.json');
     if (fs.existsSync(icd)) fs.copyFileSync(icd, path.join(stage, 'vk_swiftshader_icd.json'));
+    fs.copyFileSync(
+      path.join(previewDir, 'fonts', 'Roboto-Regular.ttf'),
+      path.join(stage, 'Roboto-Regular.ttf'),
+    );
 
     const vm = await unkernel.createKernel({
       distro: path.join(previewDir, 'rootfs.erofs'),
@@ -338,7 +342,7 @@ async function generatePosters() {
       void proc.stderr.pipeTo(new WritableStream({ write() {} })).catch(() => {});
 
       const writer = proc.stdin.getWriter();
-      const render = (effect, params, gpu) =>
+      const render = (effect, params, gpu, scene, time, frameRate) =>
         new Promise((resolve, reject) => {
           if (closedError) {
             reject(closedError);
@@ -361,7 +365,7 @@ async function generatePosters() {
           });
           (async () => {
             try {
-              await writer.write(`${JSON.stringify({ id, effect, params, gpu })}\n`);
+              await writer.write(`${JSON.stringify({ id, effect, params, gpu, scene, time, frameRate })}\n`);
             } catch (error) {
               const entry = pending.get(id);
               pending.delete(id);
@@ -370,9 +374,19 @@ async function generatePosters() {
             }
           })();
         });
+      const only = option('only');
+      const onlySlugs = only ? new Set(only.split(',')) : null;
       for (const [slug, spec] of Object.entries(manifest)) {
+        if (onlySlugs && !onlySlugs.has(slug)) continue;
         const startedAt = Date.now();
-        const pixels = await render(spec.effect, defaultParams(spec), spec.gpu === true);
+        const pixels = await render(
+          spec.effect,
+          defaultParams(spec),
+          spec.gpu === true,
+          spec.scene ?? 'default',
+          spec.time ?? 0,
+          spec.frameRate ?? 24,
+        );
         const png = new PNG({ width: 480, height: 270 });
         png.data.set(pixels);
         const pngBytes = PNG.sync.write(png, { colorType: 6, inputColorType: 6 });

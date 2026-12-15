@@ -46,6 +46,12 @@ export type EffectPreviewSpec = {
   effect: string;
   /** Whether the effect needs Beutl's GPU (Vulkan / SwiftShader) rendering path. */
   gpu?: boolean;
+  /** Sample scene used by effects that need multiple parts, moving artwork, or text. */
+  scene?: 'default' | 'motion' | 'parts' | 'text';
+  /** Sample time in seconds for time-based effects. */
+  time?: number;
+  /** Sample frame rate for time-based effects. */
+  frameRate?: number;
   params: EffectPreviewParam[];
 };
 

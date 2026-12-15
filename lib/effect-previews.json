@@ -1538,5 +1538,1073 @@
         "unit": "°"
       }
     ]
+  },
+  "blend": {
+    "effect": "BlendEffect",
+    "params": [
+      {
+        "kind": "color",
+        "label": "Brush",
+        "property": "Brush",
+        "default": "#FF6C7BFF"
+      },
+      {
+        "kind": "enum",
+        "label": "Blend mode",
+        "property": "BlendMode",
+        "default": "Multiply",
+        "options": [
+          {
+            "value": "SrcOver",
+            "label": "Source over"
+          },
+          {
+            "value": "Multiply",
+            "label": "Multiply"
+          },
+          {
+            "value": "Screen",
+            "label": "Screen"
+          },
+          {
+            "value": "Overlay",
+            "label": "Overlay"
+          },
+          {
+            "value": "Darken",
+            "label": "Darken"
+          },
+          {
+            "value": "Lighten",
+            "label": "Lighten"
+          },
+          {
+            "value": "Plus",
+            "label": "Plus"
+          },
+          {
+            "value": "ColorDodge",
+            "label": "Color dodge"
+          },
+          {
+            "value": "ColorBurn",
+            "label": "Color burn"
+          },
+          {
+            "value": "Difference",
+            "label": "Difference"
+          },
+          {
+            "value": "Exclusion",
+            "label": "Exclusion"
+          },
+          {
+            "value": "Hue",
+            "label": "Hue"
+          },
+          {
+            "value": "Saturation",
+            "label": "Saturation"
+          },
+          {
+            "value": "Color",
+            "label": "Color"
+          },
+          {
+            "value": "Luminosity",
+            "label": "Luminosity"
+          }
+        ]
+      }
+    ]
+  },
+  "corner-pin": {
+    "effect": "CornerPin",
+    "params": [
+      {
+        "kind": "relativePoint",
+        "label": "Top left",
+        "property": "TopLeft",
+        "min": -10,
+        "max": 110,
+        "step": 1,
+        "default": [
+          8,
+          4
+        ]
+      },
+      {
+        "kind": "relativePoint",
+        "label": "Top right",
+        "property": "TopRight",
+        "min": -10,
+        "max": 110,
+        "step": 1,
+        "default": [
+          92,
+          8
+        ]
+      },
+      {
+        "kind": "relativePoint",
+        "label": "Bottom right",
+        "property": "BottomRight",
+        "min": -10,
+        "max": 110,
+        "step": 1,
+        "default": [
+          98,
+          94
+        ]
+      },
+      {
+        "kind": "relativePoint",
+        "label": "Bottom left",
+        "property": "BottomLeft",
+        "min": -10,
+        "max": 110,
+        "step": 1,
+        "default": [
+          4,
+          90
+        ]
+      }
+    ]
+  },
+  "curves": {
+    "effect": "Curves",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Master curve",
+        "property": "MasterCurve",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": 50
+      },
+      {
+        "kind": "number",
+        "label": "Red curve",
+        "property": "RedCurve",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": 20
+      },
+      {
+        "kind": "number",
+        "label": "Green curve",
+        "property": "GreenCurve",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "number",
+        "label": "Blue curve",
+        "property": "BlueCurve",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": -20
+      },
+      {
+        "kind": "number",
+        "label": "Hue shift",
+        "property": "HueVsHue",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "number",
+        "label": "Hue saturation",
+        "property": "HueVsSaturation",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": 10
+      }
+    ]
+  },
+  "delay-animation": {
+    "effect": "DelayAnimationEffect",
+    "scene": "parts",
+    "time": 0.8,
+    "frameRate": 24,
+    "params": [
+      {
+        "kind": "number",
+        "label": "Delay",
+        "property": "Delay",
+        "min": 0,
+        "max": 1000,
+        "step": 10,
+        "default": 100,
+        "unit": "ms"
+      },
+      {
+        "kind": "enum",
+        "label": "Delay mode",
+        "property": "DelayMode",
+        "default": "PerStep",
+        "options": [
+          {
+            "value": "PerStep",
+            "label": "Per step"
+          },
+          {
+            "value": "Total",
+            "label": "Total"
+          }
+        ]
+      },
+      {
+        "kind": "enum",
+        "label": "Order",
+        "property": "Order",
+        "default": "Forward",
+        "options": [
+          {
+            "value": "Forward",
+            "label": "Forward"
+          },
+          {
+            "value": "Reverse",
+            "label": "Reverse"
+          },
+          {
+            "value": "FromCenter",
+            "label": "From center"
+          },
+          {
+            "value": "Random",
+            "label": "Random"
+          },
+          {
+            "value": "LeftToRight",
+            "label": "Left to right"
+          },
+          {
+            "value": "RightToLeft",
+            "label": "Right to left"
+          },
+          {
+            "value": "TopToBottom",
+            "label": "Top to bottom"
+          },
+          {
+            "value": "BottomToTop",
+            "label": "Bottom to top"
+          }
+        ]
+      }
+    ]
+  },
+  "displacement-map": {
+    "effect": "DisplacementMapEffect",
+    "params": [
+      {
+        "kind": "vec2",
+        "label": "Translation",
+        "property": "Transform",
+        "labels": [
+          "X",
+          "Y"
+        ],
+        "min": -80,
+        "max": 80,
+        "step": 1,
+        "default": [
+          26,
+          -14
+        ],
+        "unit": "px"
+      },
+      {
+        "kind": "enum",
+        "label": "Channel",
+        "property": "Channel",
+        "default": "Alpha",
+        "options": [
+          {
+            "value": "Alpha",
+            "label": "Alpha"
+          },
+          {
+            "value": "Luminance",
+            "label": "Luminance"
+          },
+          {
+            "value": "Red",
+            "label": "Red"
+          },
+          {
+            "value": "Green",
+            "label": "Green"
+          },
+          {
+            "value": "Blue",
+            "label": "Blue"
+          }
+        ]
+      },
+      {
+        "kind": "bool",
+        "label": "Signed",
+        "property": "Signed",
+        "default": false
+      },
+      {
+        "kind": "enum",
+        "label": "Spread method",
+        "property": "SpreadMethod",
+        "default": "Pad",
+        "options": [
+          {
+            "value": "Pad",
+            "label": "Pad"
+          },
+          {
+            "value": "Reflect",
+            "label": "Reflect"
+          },
+          {
+            "value": "Repeat",
+            "label": "Repeat"
+          },
+          {
+            "value": "Decal",
+            "label": "Decal"
+          }
+        ]
+      },
+      {
+        "kind": "bool",
+        "label": "Show displacement map",
+        "property": "ShowDisplacementMap",
+        "default": false
+      }
+    ]
+  },
+  "echo": {
+    "effect": "Echo",
+    "scene": "motion",
+    "time": 0.6,
+    "frameRate": 24,
+    "params": [
+      {
+        "kind": "number",
+        "label": "Interval (s)",
+        "property": "Interval",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.01,
+        "default": -0.12,
+        "unit": "s"
+      },
+      {
+        "kind": "number",
+        "label": "Count",
+        "property": "Count",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "default": 5
+      },
+      {
+        "kind": "number",
+        "label": "Start intensity",
+        "property": "StartingIntensity",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 90,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Decay",
+        "property": "Decay",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 75,
+        "unit": "%"
+      },
+      {
+        "kind": "enum",
+        "label": "Blend mode",
+        "property": "BlendMode",
+        "default": "Add",
+        "options": [
+          {
+            "value": "NewestOnTop",
+            "label": "Newest on top"
+          },
+          {
+            "value": "Add",
+            "label": "Add"
+          }
+        ]
+      }
+    ]
+  },
+  "flat-shadow": {
+    "effect": "FlatShadow",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Angle",
+        "property": "Angle",
+        "min": 0,
+        "max": 360,
+        "step": 1,
+        "default": 45,
+        "unit": "°"
+      },
+      {
+        "kind": "number",
+        "label": "Length",
+        "property": "Length",
+        "min": 0,
+        "max": 120,
+        "step": 1,
+        "default": 55,
+        "unit": "px"
+      },
+      {
+        "kind": "color",
+        "label": "Brush",
+        "property": "Brush",
+        "default": "#CC5B5F92"
+      },
+      {
+        "kind": "bool",
+        "label": "Shadow only",
+        "property": "ShadowOnly",
+        "default": false
+      }
+    ]
+  },
+  "layer": {
+    "effect": "LayerEffect",
+    "params": []
+  },
+  "lut-cube-file": {
+    "effect": "LutEffect",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Strength",
+        "property": "Strength",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 100,
+        "unit": "%"
+      }
+    ]
+  },
+  "mesh-warp": {
+    "effect": "MeshWarp",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Rows",
+        "property": "Rows",
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "kind": "number",
+        "label": "Columns",
+        "property": "Columns",
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "kind": "number",
+        "label": "Strength",
+        "property": "Strength",
+        "min": 0,
+        "max": 150,
+        "step": 1,
+        "default": 100,
+        "unit": "%"
+      },
+      {
+        "kind": "enum",
+        "label": "Interpolation",
+        "property": "Interpolation",
+        "default": "Smooth",
+        "options": [
+          {
+            "value": "Linear",
+            "label": "Linear"
+          },
+          {
+            "value": "Smooth",
+            "label": "Smooth"
+          }
+        ]
+      },
+      {
+        "kind": "number",
+        "label": "Warp",
+        "property": "Deform",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": 55,
+        "unit": "%"
+      }
+    ]
+  },
+  "motion-blur": {
+    "effect": "MotionBlur",
+    "scene": "motion",
+    "time": 0.6,
+    "frameRate": 24,
+    "params": [
+      {
+        "kind": "number",
+        "label": "Shutter angle",
+        "property": "ShutterAngle",
+        "min": 0,
+        "max": 1440,
+        "step": 10,
+        "default": 1440,
+        "unit": "°"
+      },
+      {
+        "kind": "enum",
+        "label": "Shutter position",
+        "property": "ShutterPosition",
+        "default": "Center",
+        "options": [
+          {
+            "value": "Center",
+            "label": "Center"
+          },
+          {
+            "value": "Start",
+            "label": "Start"
+          },
+          {
+            "value": "End",
+            "label": "End"
+          }
+        ]
+      },
+      {
+        "kind": "number",
+        "label": "Samples",
+        "property": "Samples",
+        "min": 1,
+        "max": 24,
+        "step": 1,
+        "default": 8
+      },
+      {
+        "kind": "number",
+        "label": "Source mix",
+        "property": "SourceMix",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 0,
+        "unit": "%"
+      }
+    ]
+  },
+  "node-graph-effect": {
+    "effect": "NodeGraphFilterEffect",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Blur",
+        "property": "Blur",
+        "min": 0,
+        "max": 20,
+        "step": 0.5,
+        "default": 6,
+        "unit": "px"
+      }
+    ]
+  },
+  "path-follow": {
+    "effect": "PathFollowEffect",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Progress",
+        "property": "Progress",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 65,
+        "unit": "%"
+      },
+      {
+        "kind": "bool",
+        "label": "Follow rotation",
+        "property": "FollowRotation",
+        "default": false
+      }
+    ]
+  },
+  "puppet": {
+    "effect": "Puppet",
+    "params": [
+      {
+        "kind": "relativePoint",
+        "label": "Pin 1",
+        "property": "Pin1",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": [
+          43,
+          63
+        ]
+      },
+      {
+        "kind": "relativePoint",
+        "label": "Pin 2",
+        "property": "Pin2",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": [
+          57,
+          37
+        ]
+      }
+    ]
+  },
+  "range-animator": {
+    "effect": "RangeAnimatorEffect",
+    "scene": "parts",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Start",
+        "property": "RangeStart",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 0,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "End",
+        "property": "RangeEnd",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 55,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Offset",
+        "property": "RangeOffset",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": 0,
+        "unit": "%"
+      },
+      {
+        "kind": "enum",
+        "label": "Shape",
+        "property": "Shape",
+        "default": "Smooth",
+        "options": [
+          {
+            "value": "Square",
+            "label": "Square"
+          },
+          {
+            "value": "RampUp",
+            "label": "Ramp up"
+          },
+          {
+            "value": "RampDown",
+            "label": "Ramp down"
+          },
+          {
+            "value": "Triangle",
+            "label": "Triangle"
+          },
+          {
+            "value": "Round",
+            "label": "Round"
+          },
+          {
+            "value": "Smooth",
+            "label": "Smooth"
+          }
+        ]
+      },
+      {
+        "kind": "number",
+        "label": "Smoothness",
+        "property": "Smoothness",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 100,
+        "unit": "%"
+      },
+      {
+        "kind": "vec2",
+        "label": "Position",
+        "property": "Position",
+        "labels": [
+          "X",
+          "Y"
+        ],
+        "min": -80,
+        "max": 80,
+        "step": 1,
+        "default": [
+          0,
+          22
+        ],
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Scale",
+        "property": "Scale",
+        "min": 0,
+        "max": 250,
+        "step": 1,
+        "default": 75,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Rotation",
+        "property": "Rotation",
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "default": 15,
+        "unit": "°"
+      },
+      {
+        "kind": "number",
+        "label": "Opacity",
+        "property": "Opacity",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 65,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Blur",
+        "property": "Blur",
+        "min": 0,
+        "max": 20,
+        "step": 0.5,
+        "default": 2,
+        "unit": "px"
+      },
+      {
+        "kind": "color",
+        "label": "Color",
+        "property": "Color",
+        "default": "#FFFFD166"
+      },
+      {
+        "kind": "number",
+        "label": "Color amount",
+        "property": "ColorAmount",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 35,
+        "unit": "%"
+      }
+    ]
+  },
+  "shake": {
+    "effect": "ShakeEffect",
+    "time": 0.35,
+    "params": [
+      {
+        "kind": "number",
+        "label": "Strength X",
+        "property": "StrengthX",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 35,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Strength Y",
+        "property": "StrengthY",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 35,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Speed",
+        "property": "Speed",
+        "min": 0,
+        "max": 300,
+        "step": 1,
+        "default": 100
+      }
+    ]
+  },
+  "split-by-parts": {
+    "effect": "PartsSplitEffect",
+    "params": []
+  },
+  "stepped-motion": {
+    "effect": "SteppedMotion",
+    "scene": "motion",
+    "time": 0.62,
+    "frameRate": 24,
+    "params": [
+      {
+        "kind": "number",
+        "label": "Rate",
+        "property": "FrameRate",
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "default": 6,
+        "unit": "fps"
+      }
+    ]
+  },
+  "stroke": {
+    "effect": "StrokeEffect",
+    "params": [
+      {
+        "kind": "color",
+        "label": "Color",
+        "property": "PenColor",
+        "default": "#FFFFD166"
+      },
+      {
+        "kind": "number",
+        "label": "Thickness",
+        "property": "PenThickness",
+        "min": 1,
+        "max": 30,
+        "step": 0.5,
+        "default": 5,
+        "unit": "px"
+      },
+      {
+        "kind": "vec2",
+        "label": "Offset",
+        "property": "Offset",
+        "labels": [
+          "X",
+          "Y"
+        ],
+        "min": -20,
+        "max": 20,
+        "step": 1,
+        "default": [
+          0,
+          0
+        ],
+        "unit": "px"
+      },
+      {
+        "kind": "enum",
+        "label": "Stroke order",
+        "property": "PenOrder",
+        "default": "AboveFill",
+        "options": [
+          {
+            "value": "AboveFill",
+            "label": "Above fill"
+          },
+          {
+            "value": "BelowFill",
+            "label": "Below fill"
+          }
+        ]
+      }
+    ]
+  },
+  "text-on-path": {
+    "effect": "TextOnPathEffect",
+    "scene": "text",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Path offset",
+        "property": "PathOffset",
+        "min": -160,
+        "max": 160,
+        "step": 1,
+        "default": -20,
+        "unit": "px"
+      },
+      {
+        "kind": "bool",
+        "label": "Follow rotation",
+        "property": "FollowRotation",
+        "default": true
+      }
+    ]
+  },
+  "transform": {
+    "effect": "TransformEffect",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Translate X",
+        "property": "TranslateX",
+        "min": -120,
+        "max": 120,
+        "step": 1,
+        "default": 18,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Translate Y",
+        "property": "TranslateY",
+        "min": -120,
+        "max": 120,
+        "step": 1,
+        "default": -8,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Rotation",
+        "property": "Rotation",
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "default": 12,
+        "unit": "°"
+      },
+      {
+        "kind": "number",
+        "label": "Scale",
+        "property": "Scale",
+        "min": 0,
+        "max": 200,
+        "step": 1,
+        "default": 85,
+        "unit": "%"
+      },
+      {
+        "kind": "relativePoint",
+        "label": "Origin",
+        "property": "TransformOrigin",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": [
+          50,
+          50
+        ]
+      },
+      {
+        "kind": "enum",
+        "label": "Sampling",
+        "property": "BitmapInterpolationMode",
+        "default": "HighQuality",
+        "options": [
+          {
+            "value": "Default",
+            "label": "Default"
+          },
+          {
+            "value": "LowQuality",
+            "label": "Low quality"
+          },
+          {
+            "value": "MediumQuality",
+            "label": "Medium quality"
+          },
+          {
+            "value": "HighQuality",
+            "label": "High quality"
+          }
+        ]
+      },
+      {
+        "kind": "bool",
+        "label": "Apply to target",
+        "property": "ApplyToTarget",
+        "default": true
+      }
+    ]
+  },
+  "csharp-script": {
+    "effect": "CSharpScriptEffect",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Blur",
+        "property": "Amount",
+        "min": 0,
+        "max": 20,
+        "step": 0.5,
+        "default": 6,
+        "unit": "px"
+      }
+    ]
+  },
+  "sksl-script": {
+    "effect": "SKSLScriptEffect",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Amount",
+        "property": "Amount",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 80,
+        "unit": "%"
+      }
+    ]
+  },
+  "glsl-script": {
+    "effect": "GLSLScriptEffect",
+    "gpu": true,
+    "params": [
+      {
+        "kind": "number",
+        "label": "Amount",
+        "property": "Amount",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 80,
+        "unit": "%"
+      }
+    ]
   }
 }
