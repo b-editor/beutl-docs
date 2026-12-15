@@ -1,0 +1,80 @@
+name: Desktop videos
+
+on:
+  workflow_dispatch:
+    inputs:
+      desktop_ref:
+        description: Beutl desktop branch, tag, or commit to record
+        required: true
+        default: main
+        type: string
+  repository_dispatch:
+    types: [desktop-ui-changed]
+  pull_request:
+    paths:
+      - .github/workflows/videos.yml
+      - scripts/videos*
+      - scripts/screenshots.mjs
+      - videos/**
+      - tools/screenshots/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: videos-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: pnpm
+
+      - name: Install video dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify video updater
+        run: node --test scripts/videos.test.mjs
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Checkout desktop source
+        uses: actions/checkout@v4
+        with:
+          repository: b-editor/beutl
+          ref: ${{ github.event.client_payload.desktop_ref || inputs.desktop_ref || 'main' }}
+          path: .cache/videos/desktop
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: .cache/videos/desktop/global.json
+
+      - name: Record English and Japanese videos
+        run: node scripts/videos.mjs render --beutl-source .cache/videos/desktop --output .cache/videos/artifact
+
+      - name: Upload videos and desktop revision report
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-videos
+          path: .cache/videos/artifact/
+          if-no-files-found: error
+
+      - name: Upload recording diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-diagnostics
+          path: .cache/videos/run-*/
+          if-no-files-found: ignore

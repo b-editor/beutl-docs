@@ -1,0 +1,670 @@
+using System.Diagnostics;
+using System.Numerics;
+using System.Reactive.Linq;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Headless;
+using Avalonia.Input;
+using Avalonia.Input.Raw;
+using Avalonia.Platform;
+using Avalonia.Platform.Storage;
+using Avalonia.Styling;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using Beutl.Animation;
+using Beutl.Animation.Easings;
+using Beutl.Controls.PropertyEditors;
+using Beutl.Editor.Components.GraphEditorTab.ViewModels;
+using Beutl.Editor.Components.GraphEditorTab.Views;
+using Beutl.Editor.Components.Helpers;
+using Beutl.Editor.Components.LibraryTab.ViewModels;
+using Beutl.Editor.Components.LibraryTab.Views;
+using Beutl.Editor.Components.LibraryTab.Views.LibraryViews;
+using Beutl.Editor.Components.PropertyEditors.ViewModels;
+using Beutl.Editor.Components.PropertyEditors.Views;
+using Beutl.Editor.Components.TimelineTab.ViewModels;
+using Beutl.Editor.Components.TimelineTab.Views;
+using Beutl.Editor.PropertyEditors;
+using Beutl.Editor.Services;
+using Beutl.Graphics.Effects;
+using Beutl.Graphics.Shapes;
+using Beutl.Graphics.Transformation;
+using Beutl.Language;
+using Beutl.ProjectSystem;
+using Beutl.Services;
+using Beutl.Testing.Headless;
+using Beutl.ViewModels;
+using Beutl.ViewModels.Dock;
+using Beutl.Views;
+using Beutl.Extensibility;
+using FluentAvalonia.UI.Controls;
+using SkiaSharp;
+using static Beutl.Docs.Screenshots.Scenarios;
+using Path = Avalonia.Controls.Shapes.Path;
+
+namespace Beutl.Docs.Screenshots;
+
+// The ten get-started operation videos. Each scenario starts from the sample project in a prepared
+// state, then performs the documented operation with real pointer input on the actual editor window
+// (frame-counted, see VideoRecorder), so a UI change breaks the scenario instead of silently
+// recording something else. The one exception is file-drag-and-drop: there is no OS file manager in
+// a headless window, so the drop is delivered through Avalonia's own DragDrop API with a real local
+// file, which is the same entry point an OS drag uses.
+internal static class VideoScenarios
+{
+    public static async Task Record(string id, string output)
+    {
+        switch (id)
+        {
+            case "timeline-drag-and-drop": await TimelineDragAndDrop(output); break;
+            case "timeline-right-click": await TimelineRightClick(output); break;
+            case "file-drag-and-drop": await FileDragAndDrop(output); break;
+            case "add-effect-in-property-editor": await AddEffectInPropertyEditor(output); break;
+            case "add-effect-via-library": await AddEffectViaLibrary(output); break;
+            case "add-transform": await AddTransform(output); break;
+            case "move-element": await MoveElement(output); break;
+            case "enable-animation": await EnableAnimation(output); break;
+            case "edit-keyframe": await EditKeyframe(output); break;
+            case "easing": await Easing(output); break;
+            default: throw new ArgumentException($"Unknown video scenario: {id}");
+        }
+    }
+
+    private static async Task TimelineDragAndDrop(string output)
+    {
+        await using var fixture = await EditorFixture.Create(includeElements: false);
+        await using var session = new VideoSession(fixture, output);
+        session.SetTimelineScale();
+        await session.PrepareLibrarySearchAsync(typeof(RectShape));
+        var target = session.TimelinePoint(2, 1);
+        await session.HoldAsync(0.8);
+        // The search list recycles its containers while it settles; drag the container bound now.
+        var item = session.FindSearchItem(typeof(RectShape))
+            ?? throw new InvalidOperationException("Rectangle disappeared from the library search results.");
+        await session.DragControlAsync(item, null, target, 1.8);
+        await session.WaitUntilAsync(() => fixture.Scene.Children.Count == 1, "The dropped rectangle was not added to the scene.");
+        await session.SeekPreviewAsync(3);
+        await session.HoldAsync(1.6);
+        var element = fixture.Scene.Children.Single();
+        if (element.Objects.OfType<RectShape>().SingleOrDefault() == null
+            || element.Start.Value != MediaTime.FromSeconds(2))
+            throw new InvalidOperationException("The library drop did not create the rectangle element at 2s.");
+    }
+
+    private static async Task TimelineRightClick(string output)
+    {
+        await using var fixture = await EditorFixture.Create(includeElements: false);
+        await using var session = new VideoSession(fixture, output);
+        session.SetTimelineScale();
+        var panel = session.TimelinePanel;
+        if (panel.ContextFlyout is FAMenuFlyout flyout) flyout.Popup.ShouldUseOverlayLayer = true;
+        var target = session.TimelinePoint(2, 1);
+        await session.HoldAsync(0.8);
+        await session.ClickPointAsync(target, MouseButton.Right, 0.7, 0.9);
+        await session.WaitUntilAsync(() =>
+            session.Window.GetVisualDescendants().OfType<FAMenuFlyoutSubItem>()
+                .Any(item => item.IsEffectivelyVisible && item.Text == Strings.AddElement),
+            "The timeline context menu did not open.");
+        var addElement = session.Window.GetVisualDescendants().OfType<FAMenuFlyoutSubItem>()
+            .Single(item => item.IsEffectivelyVisible && item.Text == Strings.AddElement);
+        await session.ClickControlAsync(addElement, seconds: 0.6);
+        await session.WaitUntilAsync(() =>
+            session.Window.GetVisualDescendants().OfType<FAMenuFlyoutItem>()
+                .Any(item => item.IsEffectivelyVisible && item.Tag is Type type && type == typeof(RectShape)),
+            "The Add Element submenu did not list Rectangle.");
+        var rectangle = session.Window.GetVisualDescendants().OfType<FAMenuFlyoutItem>()
+            .Single(item => item.IsEffectivelyVisible && item.Tag is Type type && type == typeof(RectShape));
+        await session.ClickControlAsync(rectangle, seconds: 0.6);
+        await session.WaitUntilAsync(() => fixture.Scene.Children.Count == 1, "The menu did not create an element.");
+        await session.SeekPreviewAsync(3);
+        await session.HoldAsync(1.6);
+        var element = fixture.Scene.Children.Single();
+        if (element.Objects.OfType<RectShape>().SingleOrDefault() == null
+            || element.Start.Value != MediaTime.FromSeconds(2))
+            throw new InvalidOperationException("The context menu did not create the rectangle element at 2s.");
+    }
+
+    private static async Task FileDragAndDrop(string output)
+    {
+        await using var fixture = await EditorFixture.Create(includeElements: false);
+        await using var session = new VideoSession(fixture, output);
+        session.SetTimelineScale();
+        string file = CreateSampleImage();
+        var target = session.TimelinePoint(2, 1);
+        await session.HoldAsync(0.8);
+        await session.MoveToAsync(new Point(500, 300), 0.8);
+        await session.MoveToAsync(target, 1.6);
+        await session.HoldAsync(0.5);
+
+        // Avalonia's headless DragDrop entry point: the same DragOver/Drop routing an OS file drag
+        // takes, with a real local PNG as the dragged file.
+        using var storageFile = await session.Window.StorageProvider.TryGetFileFromPathAsync(file)
+            ?? throw new InvalidOperationException($"The headless storage provider did not resolve '{file}'.");
+        using var transfer = new DataTransfer();
+        transfer.Add(DataTransferItem.CreateFile(storageFile));
+        session.Window.DragDrop(target, RawDragEventType.DragOver, transfer, DragDropEffects.Copy);
+        Settle();
+        await session.HoldAsync(0.6);
+        session.Window.DragDrop(target, RawDragEventType.Drop, transfer, DragDropEffects.Copy);
+        await session.WaitUntilAsync(() => fixture.Scene.Children.Count == 1, "The dropped file was not added to the scene.", realSeconds: 30);
+        await session.SeekPreviewAsync(3);
+        await session.HoldAsync(1.6);
+        var element = fixture.Scene.Children.Single();
+        if (element.Start.Value != MediaTime.FromSeconds(2))
+            throw new InvalidOperationException("The file drop did not create the element at 2s.");
+    }
+
+    private static async Task AddEffectInPropertyEditor(string output)
+    {
+        await using var fixture = await EditorFixture.Create();
+        await using var session = new VideoSession(fixture, output);
+        var editor = session.FilterEffectGroupEditor();
+        var toggle = editor.FindControl<ToggleButton>("expandToggle")!;
+        await session.HoldAsync(0.8);
+        if (toggle.IsChecked != true)
+            await session.ClickControlAsync(toggle, seconds: 0.6);
+        var add = toggle.GetVisualDescendants().OfType<Button>()
+            .Single(button => button is not ToggleButton && button.IsEffectivelyVisible);
+        if (add.ContextFlyout is FAMenuFlyout addFlyout) addFlyout.Popup.ShouldUseOverlayLayer = true;
+        await session.ClickControlAsync(add, seconds: 0.6);
+        await session.WaitUntilAsync(() =>
+            session.Window.GetVisualDescendants().OfType<LibraryItemPickerFlyoutPresenter>().Any(p => p.IsEffectivelyVisible),
+            "The filter effect picker did not open.");
+        var presenter = session.Window.GetVisualDescendants().OfType<LibraryItemPickerFlyoutPresenter>()
+            .Single(p => p.IsEffectivelyVisible);
+        var search = presenter.GetVisualDescendants().OfType<TextBox>().Single(box => box.Name == "SearchTextBox");
+        await session.ClickControlAsync(search, seconds: 0.5, holdAfter: 0.3);
+        foreach (char c in GraphicsStrings.Blur)
+        {
+            session.Window.KeyTextInput(c.ToString());
+            await session.HoldAsync(0.12);
+        }
+        await session.WaitUntilAsync(() => FindPickerItem(session, typeof(Blur)) != null && !presenter.IsBusy,
+            "Blur did not appear in the effect picker.");
+        await session.ClickControlAsync(FindPickerItem(session, typeof(Blur))!, seconds: 0.6);
+        var accept = presenter.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "AcceptButton");
+        await session.ClickControlAsync(accept, seconds: 0.6);
+        await session.WaitUntilAsync(() => BlurChildren(fixture).Count() == 1, "Blur was not added to the rectangle.");
+        var blurItem = session.Window.GetVisualDescendants().OfType<FilterEffectListItemEditor>()
+            .Single(view => view.DataContext is FilterEffectEditorViewModel model && model.Value.Value is Blur);
+        await session.ScrollIntoViewByWheelAsync(blurItem);
+        await session.HoldAsync(1.6);
+    }
+
+    private static async Task AddEffectViaLibrary(string output)
+    {
+        await using var fixture = await EditorFixture.Create();
+        await using var session = new VideoSession(fixture, output);
+        var editor = session.FilterEffectGroupEditor();
+        var model = (FilterEffectEditorViewModel)editor.DataContext!;
+        model.IsExpanded.Value = true;
+        Settle();
+        await session.PrepareLibrarySearchAsync(typeof(Blur));
+        var target = CenterOf(editor, session.Window);
+        await session.HoldAsync(0.8);
+        // The search list recycles its containers while it settles; drag the container bound now.
+        var item = session.FindSearchItem(typeof(Blur))
+            ?? throw new InvalidOperationException("Blur disappeared from the library search results.");
+        await session.DragControlAsync(item, null, target, 1.8);
+        await session.WaitUntilAsync(() => BlurChildren(fixture).Count() == 1, "Dropping Blur did not add it to the rectangle.");
+        var blurItem = session.Window.GetVisualDescendants().OfType<FilterEffectListItemEditor>()
+            .Single(view => view.DataContext is FilterEffectEditorViewModel model && model.Value.Value is Blur);
+        await session.ScrollIntoViewByWheelAsync(blurItem);
+        await session.HoldAsync(1.6);
+    }
+
+    private static async Task AddTransform(string output)
+    {
+        await using var fixture = await EditorFixture.Create();
+        await using var session = new VideoSession(fixture, output);
+        var editor = session.TransformGroupEditor();
+        var toggle = editor.FindControl<ToggleButton>("expandToggle")!;
+        var add = toggle.GetVisualDescendants().OfType<Button>()
+            .Single(button => button is not ToggleButton && button.IsEffectivelyVisible);
+        await session.HoldAsync(0.8);
+        await session.ClickControlAsync(add, seconds: 0.6);
+        await session.WaitUntilAsync(() =>
+            session.Window.GetVisualDescendants().OfType<FAMenuFlyoutItem>()
+                .Any(item => item.IsEffectivelyVisible && item.Tag?.ToString() == nameof(KnownTransformType.Skew)),
+            "The transform menu did not open.");
+        var skew = session.Window.GetVisualDescendants().OfType<FAMenuFlyoutItem>()
+            .Single(item => item.IsEffectivelyVisible && item.Tag?.ToString() == nameof(KnownTransformType.Skew));
+        await session.ClickControlAsync(skew, seconds: 0.6);
+        await session.WaitUntilAsync(() => Transforms(fixture).OfType<SkewTransform>().Count() == 1,
+            "Skew was not appended to the rectangle's transforms.");
+        var skewItem = session.Window.GetVisualDescendants().OfType<TransformListItemEditor>()
+            .Single(view => view.DataContext is TransformEditorViewModel model && model.Value.Value is SkewTransform);
+        await session.ScrollIntoViewByWheelAsync(skewItem);
+        await session.HoldAsync(1.6);
+    }
+
+    private static async Task MoveElement(string output)
+    {
+        await using var fixture = await EditorFixture.Create();
+        await using var session = new VideoSession(fixture, output);
+        var timeline = session.SetTimelineScale();
+        var element = fixture.RectangleElement!;
+        var view = session.ElementView(element);
+        var border = view.FindControl<Border>("border")
+            ?? throw new InvalidOperationException("The rectangle element has no clip border.");
+        var from = CenterOf(border, session.Window);
+        double pixels = (MediaTime.FromSeconds(1)).TimeToPixel(timeline.Options.Value.Scale);
+        var to = new Point(from.X + pixels, from.Y);
+        await session.HoldAsync(0.8);
+        await session.DragControlAsync(border, null, to, 1.8);
+        await session.WaitUntilAsync(() => element.Start.Value == MediaTime.FromSeconds(1),
+            "Dragging the element did not move it to 1s.");
+        await session.HoldAsync(1.6);
+    }
+
+    private static async Task EnableAnimation(string output)
+    {
+        await using var fixture = await EditorFixture.Create();
+        await using var session = new VideoSession(fixture, output);
+        var shape = fixture.RectShape!;
+        var menu = session.PropertyMenu(shape.Id.Value, "Height");
+        var button = menu.GetVisualDescendants().OfType<Button>().Single();
+        if (button.ContextFlyout is FAMenuFlyout flyout) flyout.Popup.ShouldUseOverlayLayer = true;
+        await session.HoldAsync(0.8);
+        await session.ClickControlAsync(button, seconds: 0.6);
+        await session.WaitUntilAsync(() =>
+            session.Window.GetVisualDescendants().OfType<FAMenuFlyoutItem>()
+                .Any(item => item.IsEffectivelyVisible && item.Text == Strings.EditAnimation),
+            "The property menu did not open.");
+        var edit = session.Window.GetVisualDescendants().OfType<FAMenuFlyoutItem>()
+            .Single(item => item.IsEffectivelyVisible && item.Text == Strings.EditAnimation);
+        await session.ClickControlAsync(edit, seconds: 0.6);
+        await session.WaitUntilAsync(() => ((PropertyEditorViewModel)session.PropertyMenu(shape.Id.Value, "Height").DataContext!).HasAnimation.Value, "Animation was not enabled on Height.");
+        await session.HoldAsync(1.6);
+    }
+
+    private static async Task EditKeyframe(string output)
+    {
+        await using var fixture = await EditorFixture.Create();
+        await using var session = new VideoSession(fixture, output);
+        var animation = fixture.WidthAnimation!;
+        var menu = session.PropertyMenu(fixture.RectShape!.Id.Value, "Width");
+        var button = menu.GetVisualDescendants().OfType<Button>().Single();
+        await session.HoldAsync(0.8);
+        // The playhead is at 2s in the fixture; clicking the diamond toggles the keyframe there.
+        await session.ClickControlAsync(button, seconds: 0.7);
+        await session.WaitUntilAsync(() => animation.KeyFrames.Count == 3, "Clicking the diamond did not add a keyframe at 2s.");
+        if (animation.KeyFrames[1].KeyTime.Value != MediaTime.FromSeconds(2))
+            throw new InvalidOperationException("The added keyframe is not at the playhead (2s).");
+        await session.HoldAsync(1.2);
+        await session.ClickControlAsync(button, seconds: 0.7);
+        await session.WaitUntilAsync(() => animation.KeyFrames.Count == 2, "Clicking the diamond again did not remove the keyframe.");
+        await session.HoldAsync(1.6);
+    }
+
+    private static async Task Easing(string output)
+    {
+        await using var fixture = await EditorFixture.Create();
+        await using var session = new VideoSession(fixture, output);
+        var editor = fixture.Editor;
+        var graph = new GraphEditorTabViewModel(editor);
+        graph.Element.Value = fixture.RectangleElement;
+        graph.Select(fixture.WidthAnimation);
+        graph.SelectedAnimation.Value!.Options.Value = graph.SelectedAnimation.Value.Options.Value
+            with { Scale = 1.2f, Offset = Vector2.Zero };
+        editor.DockHost.OpenToolTab(graph, editor.DockHost.Factory.GetAnchoredDock(DockAnchor.Bottom));
+        Settle();
+        await session.WaitUntilAsync(() =>
+            session.Window.GetVisualDescendants().OfType<GraphEditorView>().Any(view => view.IsEffectivelyVisible),
+            "The graph editor did not open.");
+        var library = session.Window.GetVisualDescendants().OfType<LibraryTabView>().Single(view => view.IsEffectivelyVisible);
+        library.FindControl<Carousel>("carousel")!.PageTransition = null;
+        library.FindControl<TabStrip>("tabStrip")!.SelectedIndex = 1;
+        Settle();
+        DisableWindowAnimations(session.Window);
+        await session.WaitUntilAsync(() =>
+            session.Window.GetVisualDescendants().OfType<EasingsView>().Any(view => view.IsEffectivelyVisible),
+            "The easings page did not open.");
+        var (itemControl, easingType) = session.EasingItem();
+        var graphView = session.Window.GetVisualDescendants().OfType<GraphEditorView>().Single(view => view.IsEffectivelyVisible);
+        var key = graphView.GetVisualDescendants().OfType<Path>()
+            .Where(path => path.Name == "KeyTimeIcon" && path.IsEffectivelyVisible)
+            .OrderByDescending(path => ((GraphEditorKeyFrameViewModel)path.DataContext!).Model.KeyTime.Value.Flicks)
+            .First();
+        var target = CenterOf(key, session.Window);
+        await session.HoldAsync(0.8);
+        await session.DragControlAsync(itemControl, null, target, 1.8);
+        await session.WaitUntilAsync(() =>
+            fixture.WidthAnimation!.KeyFrames[1].Easing.Value?.GetType() == easingType,
+            "Dropping the easing did not change the keyframe easing.");
+        await session.HoldAsync(1.6);
+    }
+
+    private static IEnumerable<Blur> BlurChildren(EditorFixture fixture)
+    {
+        var group = fixture.RectShape!.FilterEffect.Value as FilterEffectGroup;
+        return group?.Children.OfType<Blur>() ?? [];
+    }
+
+    private static IEnumerable<Transform> Transforms(EditorFixture fixture)
+    {
+        var drawable = (Beutl.Graphics.Drawable)fixture.RectangleElement!.Objects[0];
+        var group = (TransformGroup)drawable.Transform.Value!;
+        return group.Children;
+    }
+
+    private static ListBoxItem? FindPickerItem(VideoSession session, Type implementationType)
+    {
+        return session.Window.GetVisualDescendants().OfType<ListBoxItem>()
+            .SingleOrDefault(item => item.IsEffectivelyVisible
+                && item.DataContext is PinnableLibraryItem { UserData: SingleTypeLibraryItem single }
+                && single.ImplementationType == implementationType);
+    }
+
+    private static Point CenterOf(Control control, Window window)
+    {
+        Point center = control.TranslatePoint(new Point(control.Bounds.Width / 2, control.Bounds.Height / 2), window)
+            ?? throw new InvalidOperationException("The control is not attached to the window.");
+        if (!new Rect(window.ClientSize).Contains(center))
+            throw new InvalidOperationException($"The control center {center} is outside the window.");
+        return center;
+    }
+
+    private static string CreateSampleImage()
+    {
+        string path = System.IO.Path.Combine(BeutlHomeIsolation.CurrentHome!, "samples", "sample.png");
+        Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)!);
+        using var bitmap = new SKBitmap(320, 240);
+        using (var canvas = new SKCanvas(bitmap))
+        {
+            canvas.Clear(new SKColor(0xFF, 0xFF, 0xFF));
+            using var paint = new SKPaint { Color = new SKColor(0x25, 0x63, 0xEB), Style = SKPaintStyle.Fill };
+            canvas.DrawRect(new SKRect(80, 60, 240, 180), paint);
+        }
+        using var stream = File.Create(path);
+        using var encoded = bitmap.Encode(SKEncodedImageFormat.Png, 100);
+        encoded.SaveTo(stream);
+        return path;
+    }
+
+    private sealed class VideoSession : IAsyncDisposable
+    {
+        public VideoSession(EditorFixture fixture, string output)
+        {
+            Fixture = fixture;
+            var view = new EditView { DataContext = fixture.Editor };
+            Window = new Window
+            {
+                Width = 1500,
+                Height = 900,
+                WindowDecorations = WindowDecorations.None,
+                Content = view
+            };
+            ScreenshotApp.Instance.SetHostServices(Window);
+            // Flyouts render into the captured window instead of their own top level.
+            Window.Styles.Add(new Style(style => style.OfType<Popup>())
+            {
+                Setters = { new Setter(Popup.ShouldUseOverlayLayerProperty, true) }
+            });
+            Window.SetRenderScaling(1);
+            Window.Show();
+            Settle();
+            DisableWindowAnimations(Window);
+            Pointer = new Point(500, 300);
+            Recorder = new VideoRecorder(Window, output, () => Pointer);
+        }
+
+        public EditorFixture Fixture { get; }
+        public Window Window { get; }
+        public VideoRecorder Recorder { get; }
+        public Point Pointer { get; private set; }
+
+        public async ValueTask DisposeAsync()
+        {
+            await Recorder.DisposeAsync();
+            Window.Close();
+            Window.Content = null;
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        public Panel TimelinePanel => TimelineView().FindControl<Panel>("TimelinePanel")!;
+
+        public TimelineTabViewModel SetTimelineScale()
+        {
+            var timeline = Fixture.Editor.FindToolTab<TimelineTabViewModel>()
+                ?? throw new InvalidOperationException("The editor's Timeline tab is missing.");
+            timeline.Options.Value = timeline.Options.Value with { Scale = 1.2f, Offset = Vector2.Zero };
+            TimelineView().FindControl<ScrollViewer>("ContentScroll")!.Offset = default;
+            Settle();
+            return timeline;
+        }
+
+        public Point TimelinePoint(double seconds, int layer)
+        {
+            var timeline = Fixture.Editor.FindToolTab<TimelineTabViewModel>()!;
+            double x = MediaTime.FromSeconds(seconds).TimeToPixel(timeline.Options.Value.Scale);
+            double y = (layer + 0.5) * timeline.LayerRowHeight.Value;
+            return TimelinePanel.TranslatePoint(new Point(x, y), Window)
+                ?? throw new InvalidOperationException("The timeline panel is not attached.");
+        }
+
+        public ElementView ElementView(Element element) => Window.GetVisualDescendants().OfType<ElementView>()
+            .Single(view => view.IsEffectivelyVisible
+                && view.DataContext is ElementViewModel model && model.Model == element);
+
+        public FilterEffectEditor FilterEffectGroupEditor() => Window.GetVisualDescendants().OfType<FilterEffectEditor>()
+            .Single(view => view.IsEffectivelyVisible
+                && view.DataContext is FilterEffectEditorViewModel model
+                && model.Value.Value is FilterEffectGroup);
+
+        public TransformEditor TransformGroupEditor() => Window.GetVisualDescendants().OfType<TransformEditor>()
+            .Where(view => view.IsEffectivelyVisible)
+            .Single(view => view.DataContext is TransformEditorViewModel model
+                && model.Value.Value is TransformGroup);
+
+        public PropertyEditorMenu PropertyMenu(Guid owner, string name) => Window.GetVisualDescendants()
+            .OfType<PropertyEditorMenu>().Single(view => view.IsEffectivelyVisible
+                && view.DataContext is PropertyEditorViewModel vm
+                && vm.PropertyAdapter.GetEngineProperty() is { } property
+                && property.Name == name && property.GetOwnerObject()?.Id.Value == owner);
+
+        public (Control Item, Type EasingType) EasingItem()
+        {
+            var easings = Window.GetVisualDescendants().OfType<EasingsView>().Single(view => view.IsEffectivelyVisible);
+            var items = easings.FindControl<ItemsControl>("itemsControl")!;
+            foreach (object? item in items.ItemsSource!)
+            {
+                if (item?.GetType() == typeof(SplineEasing)) continue;
+                if (item != null && items.ContainerFromItem(item) is { } container && container.IsEffectivelyVisible)
+                {
+                    container.BringIntoView();
+                    Settle();
+                    return (container, item.GetType());
+                }
+            }
+            throw new InvalidOperationException("No easing item is realized in the library.");
+        }
+
+        // Opens the library Search page, types the item's localized name, and waits for its result.
+        // This is preparation done before recording starts; the recorded operation is the drag.
+        public async Task<ListBoxItem> PrepareLibrarySearchAsync(Type implementationType)
+        {
+            var library = Fixture.Editor.FindToolTab<LibraryTabViewModel>()
+                ?? throw new InvalidOperationException("The editor's Library tab is missing.");
+            var (_, displayName) = FindLibraryItem(library.LibraryItems, implementationType);
+            var view = Window.GetVisualDescendants().OfType<LibraryTabView>().Single(v => v.IsEffectivelyVisible);
+            view.FindControl<Carousel>("carousel")!.PageTransition = null;
+            view.FindControl<TabStrip>("tabStrip")!.SelectedIndex = 0;
+            Settle();
+            await WaitUntilAsync(() =>
+                Window.GetVisualDescendants().OfType<SearchView>().Any(v => v.IsEffectivelyVisible),
+                "The library search page did not open.");
+            var search = Window.GetVisualDescendants().OfType<SearchView>().Single(v => v.IsEffectivelyVisible);
+            var box = search.FindControl<TextBox>("SearchBox")!;
+            HeadlessTestHelpers.Click(box);
+            foreach (char c in displayName) Window.KeyTextInput(c.ToString());
+            await WaitUntilAsync(() => FindSearchItem(implementationType) != null,
+                $"Searching the library for {implementationType.Name} found no result.");
+            var item = FindSearchItem(implementationType)!;
+            item.BringIntoView();
+            Settle();
+            return item;
+        }
+
+        public ListBoxItem? FindSearchItem(Type implementationType)
+        {
+            return Window.GetVisualDescendants().OfType<ListBoxItem>()
+                .SingleOrDefault(item => item.IsEffectivelyVisible
+                    && item.DataContext is LibraryItemViewModel vm
+                    && vm.TryDragDrop().Any(type => type.Item2 == implementationType));
+        }
+
+        private static (LibraryItemViewModel Item, string DisplayName) FindLibraryItem(
+            IEnumerable<LibraryItemViewModel> items, Type implementationType)
+        {
+            foreach (var item in items)
+            {
+                if (item.TryDragDrop().Any(type => type.Item2 == implementationType))
+                    return (item, item.DisplayName);
+                var found = FindLibraryItem(item.Children, implementationType);
+                if (found.Item != null) return found;
+            }
+            return (null!, "");
+        }
+
+        public TimelineTabView TimelineView() => Window.GetVisualDescendants().OfType<TimelineTabView>()
+            .Single(view => view.IsEffectivelyVisible);
+
+        public Task HoldAsync(double seconds) => Recorder.HoldAsync(seconds);
+
+        public async Task WaitUntilAsync(Func<bool> condition, string message, double realSeconds = 15)
+        {
+            var watch = Stopwatch.StartNew();
+            while (!condition())
+            {
+                if (watch.Elapsed.TotalSeconds > realSeconds) throw new TimeoutException(message);
+                Settle();
+                HeadlessTestHelpers.Render(1);
+                await Task.Delay(10);
+            }
+        }
+
+        // Re-renders the preview at the given time off-record, like the demos' SeekAsync: the playhead
+        // move itself is not part of the recorded operation, and waiting here keeps frame counts fixed.
+        public async Task SeekPreviewAsync(double seconds)
+        {
+            var player = Fixture.Editor.Player;
+            var rendered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            using var subscription = player.AfterRendered.Subscribe(_ => rendered.TrySetResult());
+            player.CurrentFrame.Value = MediaTime.FromSeconds(seconds);
+            player.QueuePreviewRender();
+            for (int i = 0; i < 600 && !rendered.Task.IsCompleted; i++)
+            {
+                Recorder.PumpClock(2);
+                Settle();
+            }
+            await rendered.Task.WaitAsync(TimeSpan.FromSeconds(15));
+            if (player.PreviewRenderError.Value is { } error)
+                throw new InvalidOperationException($"Preview render failed: {error}");
+            Settle();
+        }
+
+        // Scrolls the nearest ScrollViewer with the wheel, recorded, until the target's center is
+        // inside the window: the property panel is shorter than its content, so newly added
+        // effect/transform rows start below its fold.
+        public async Task ScrollIntoViewByWheelAsync(Control target)
+        {
+            var scroll = target.GetVisualAncestors().OfType<ScrollViewer>().First();
+            // The target must be inside the scroll viewport itself, not merely inside the window:
+            // rows below the property panel's fold still translate into the timeline area.
+            bool InView()
+            {
+                Point? center = target.TranslatePoint(new Point(target.Bounds.Width / 2, Math.Min(10, target.Bounds.Height / 2)), Window);
+                Point? origin = scroll.TranslatePoint(default, Window);
+                return center != null && origin != null
+                    && center.Value.X >= origin.Value.X && center.Value.X <= origin.Value.X + scroll.Bounds.Width
+                    && center.Value.Y >= origin.Value.Y && center.Value.Y <= origin.Value.Y + scroll.Bounds.Height;
+            }
+
+            if (InView()) return;
+            await MoveToAsync(CenterOf(scroll, Window), 0.6);
+            for (int i = 0; i < 24 && !InView(); i++)
+            {
+                Window.MouseWheel(Pointer, new Avalonia.Vector(0, -3));
+                await Recorder.FrameAsync();
+                await Recorder.HoldAsync(0.12);
+            }
+            if (!InView()) throw new InvalidOperationException("The added row could not be scrolled into view.");
+        }
+
+        public async Task MoveToAsync(Point destination, double seconds = 0.6)
+        {
+            Point from = Pointer;
+            int frames = Math.Max(1, (int)Math.Round(seconds * Recorder.FrameRate));
+            for (int frame = 1; frame <= frames; frame++)
+            {
+                double t = (double)frame / frames;
+                t = t * t * (3 - 2 * t);
+                Pointer = from + (destination - from) * t;
+                Window.MouseMove(Pointer);
+                await Recorder.FrameAsync();
+            }
+        }
+
+        public async Task ClickPointAsync(Point destination, MouseButton button = MouseButton.Left,
+            double seconds = 0.6, double holdAfter = 0.5)
+        {
+            await MoveToAsync(destination, seconds);
+            Window.MouseDown(Pointer, button);
+            await Recorder.FrameAsync();
+            Window.MouseUp(Pointer, button);
+            Settle();
+            await Recorder.HoldAsync(holdAfter);
+        }
+
+        public async Task ClickControlAsync(Control control, Point? local = null, MouseButton button = MouseButton.Left,
+            double seconds = 0.6, double holdAfter = 0.5)
+        {
+            Point PointOf() => local is { } position
+                ? control.TranslatePoint(position, Window) ?? throw new InvalidOperationException("The control is not attached.")
+                : CenterOf(control, Window);
+            await MoveToAsync(PointOf(), seconds);
+            // Flyout entrance motion can shift the item while the pointer travels; aim again before
+            // pressing. A picker list may recycle its containers meanwhile; then the pointer already
+            // rests on the item's slot, so keep the position.
+            try
+            {
+                Point target = PointOf();
+                if (Math.Abs(target.X - Pointer.X) + Math.Abs(target.Y - Pointer.Y) > 1) await MoveToAsync(target, 0.25);
+            }
+            catch (InvalidOperationException)
+            {
+            }
+            Window.MouseDown(Pointer, button);
+            await Recorder.FrameAsync();
+            Window.MouseUp(Pointer, button);
+            Settle();
+            await Recorder.HoldAsync(holdAfter);
+        }
+
+        // Presses on the control, moves to the destination with the button held (the library and
+        // easing drags start on pointer press), then releases.
+        public async Task DragControlAsync(Control source, Point? sourceLocal, Point destination, double seconds = 1.4)
+        {
+            Point from = sourceLocal is { } position
+                ? source.TranslatePoint(position, Window) ?? throw new InvalidOperationException("The drag source is not attached.")
+                : CenterOf(source, Window);
+            await MoveToAsync(from, 0.6);
+            Window.MouseDown(Pointer, MouseButton.Left);
+            await Recorder.FrameAsync();
+            int frames = Math.Max(1, (int)Math.Round(seconds * Recorder.FrameRate));
+            for (int frame = 1; frame <= frames; frame++)
+            {
+                double t = (double)frame / frames;
+                t = t * t * (3 - 2 * t);
+                Pointer = from + (destination - from) * t;
+                Window.MouseMove(Pointer, RawInputModifiers.LeftMouseButton);
+                await Recorder.FrameAsync();
+            }
+            Window.MouseUp(Pointer, MouseButton.Left);
+            Settle();
+            await Recorder.HoldAsync(0.6);
+        }
+    }
+}

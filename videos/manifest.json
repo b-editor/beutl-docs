@@ -1,0 +1,18 @@
+{
+  "locales": {
+    "en": { "culture": "en-US", "root": "content/docs/en" },
+    "ja": { "culture": "ja-JP", "root": "content/docs/ja" }
+  },
+  "scenarios": [
+    { "id": "timeline-drag-and-drop", "path": "get-started/_images/4.add-element/timeline-drag-and-drop.mp4" },
+    { "id": "timeline-right-click", "path": "get-started/_images/4.add-element/timeline-right-click.mp4" },
+    { "id": "file-drag-and-drop", "path": "get-started/_images/4.add-element/file-drag-and-drop.mp4" },
+    { "id": "add-effect-in-property-editor", "path": "get-started/_images/5.edit-element/add-effect-in-property-editor.mp4" },
+    { "id": "add-effect-via-library", "path": "get-started/_images/5.edit-element/add-effect-via-library.mp4" },
+    { "id": "add-transform", "path": "get-started/_images/5.edit-element/add-transform.mp4" },
+    { "id": "move-element", "path": "get-started/_images/5.edit-element/move-element.mp4" },
+    { "id": "enable-animation", "path": "get-started/_images/6.keyframe/enable-animation.mp4" },
+    { "id": "edit-keyframe", "path": "get-started/_images/6.keyframe/edit-keyframe.mp4" },
+    { "id": "easing", "path": "get-started/_images/6.keyframe/easing.mp4" }
+  ]
+}
