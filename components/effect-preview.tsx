@@ -378,6 +378,7 @@ function EffectPreviewWidget({
     setValues(initialValues(spec));
   };
 
+  const allowImage = spec.scene !== 'text';
   const posterSrc = customImage
     ? `data:image/png;base64,${customImage.base64}`
     : `/preview/posters/${slug}.png`;
@@ -391,58 +392,60 @@ function EffectPreviewWidget({
       </div>
 
       <div className="p-3">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="cursor-pointer rounded-md border border-fd-border bg-fd-background px-2.5 py-1 text-xs font-medium text-fd-foreground transition hover:bg-fd-accent hover:text-fd-accent-foreground"
-            >
-              {text.chooseImage}
-            </button>
-            {customImage && (
+        {allowImage && (
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={resetImage}
-                className="cursor-pointer rounded-md border border-fd-border px-2.5 py-1 text-xs font-medium text-fd-muted-foreground transition hover:bg-fd-accent hover:text-fd-accent-foreground"
+                onClick={() => fileInputRef.current?.click()}
+                className="cursor-pointer rounded-md border border-fd-border bg-fd-background px-2.5 py-1 text-xs font-medium text-fd-foreground transition hover:bg-fd-accent hover:text-fd-accent-foreground"
               >
-                {text.useSample}
+                {text.chooseImage}
               </button>
-            )}
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={(event) => {
-                const file = event.currentTarget.files?.[0];
-                event.currentTarget.value = '';
-                void handleImageFile(file);
-              }}
-            />
-            {imageBusy && (
-              <span className="inline-flex items-center gap-1.5 text-xs text-fd-muted-foreground">
-                <span className="inline-block size-3 animate-spin rounded-full border-2 border-fd-border border-t-fd-primary" aria-hidden="true" />
-                {text.applyingImage}
+              {customImage && (
+                <button
+                  type="button"
+                  onClick={resetImage}
+                  className="cursor-pointer rounded-md border border-fd-border px-2.5 py-1 text-xs font-medium text-fd-muted-foreground transition hover:bg-fd-accent hover:text-fd-accent-foreground"
+                >
+                  {text.useSample}
+                </button>
+              )}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(event) => {
+                  const file = event.currentTarget.files?.[0];
+                  event.currentTarget.value = '';
+                  void handleImageFile(file);
+                }}
+              />
+              {imageBusy && (
+                <span className="inline-flex items-center gap-1.5 text-xs text-fd-muted-foreground">
+                  <span className="inline-block size-3 animate-spin rounded-full border-2 border-fd-border border-t-fd-primary" aria-hidden="true" />
+                  {text.applyingImage}
+                </span>
+              )}
+            </div>
+            {customImage && (
+              <span
+                className="max-w-full truncate text-[11px] text-fd-muted-foreground"
+                title={customImage.name}
+              >
+                {customImage.name}
               </span>
             )}
           </div>
-          {customImage && (
-            <span
-              className="max-w-full truncate text-[11px] text-fd-muted-foreground"
-              title={customImage.name}
-            >
-              {customImage.name}
-            </span>
-          )}
-        </div>
-        {imageError && <p className="mb-2 text-xs text-red-400">{imageError}</p>}
+        )}
+        {allowImage && imageError && <p className="mb-2 text-xs text-red-400">{imageError}</p>}
         <div
           className="relative aspect-video w-full overflow-hidden rounded-lg border border-fd-border bg-black"
           onDragOver={(event) => {
             if (event.dataTransfer.types.includes('Files')) {
               event.preventDefault();
-              setDragActive(true);
+              if (allowImage) setDragActive(true);
             }
           }}
           onDragLeave={(event) => {
@@ -451,7 +454,7 @@ function EffectPreviewWidget({
           onDrop={(event) => {
             event.preventDefault();
             setDragActive(false);
-            void handleImageFile(event.dataTransfer.files?.[0]);
+            if (allowImage) void handleImageFile(event.dataTransfer.files?.[0]);
           }}
         >
           {!posterFailed && (
@@ -477,7 +480,7 @@ function EffectPreviewWidget({
             className={`absolute inset-0 h-full w-full ${hasFrame ? 'opacity-100' : 'opacity-0'}`}
           />
 
-          {dragActive && (
+          {allowImage && dragActive && (
             <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-lg border-2 border-dashed border-fd-primary bg-black/60 text-sm font-semibold text-white">
               {text.dropImage}
             </div>
