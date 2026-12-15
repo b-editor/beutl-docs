@@ -82,8 +82,8 @@ export const effectPreviewText = {
     start: 'Try it live',
     startHint: 'Runs the Beutl renderer in your browser with unkernel.',
     startHintGpu:
-      'Runs the Beutl renderer with GPU shaders via SwiftShader in your browser; the first frame takes about 30–40 s.',
-    gpuFirstFrame: 'Compiling GPU shaders with SwiftShader…',
+      'Runs Linux in your browser to render. Processing may take some time.',
+    gpuFirstFrame: 'Rendering the first frame…',
     loading: 'Loading the renderer…',
     downloading: 'Downloading the Beutl renderer… {percent}%',
     booting: 'Booting Linux with unkernel…',
@@ -105,8 +105,8 @@ export const effectPreviewText = {
     start: '実際に動かす',
     startHint: 'unkernel で Beutl レンダラーをブラウザ内で動かします。',
     startHintGpu:
-      'SwiftShader 経由で GPU シェーダーも含めてブラウザ内で実行します（最初のフレームは 30〜40 秒ほどかかります）。',
-    gpuFirstFrame: 'SwiftShader で GPU シェーダーをコンパイル中…',
+      'ブラウザ上でLinuxを実行してレンダリングします。処理には時間がかかる場合があります。',
+    gpuFirstFrame: '最初のフレームをレンダリング中…',
     loading: 'レンダラーを読み込み中…',
     downloading: 'Beutl レンダラーをダウンロード中… {percent}%',
     booting: 'unkernel で Linux を起動中…',
