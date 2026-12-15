@@ -93,6 +93,7 @@ test('preview assets are committed and fit Cloudflare static asset limits', () =
     'public/preview/libHarfBuzzSharp.so.gz',
     'public/preview/libvulkan.so.gz',
     'public/preview/libshaderc_shared.so.gz',
+    'public/preview/kwvk-naga.wasm.gz',
     'public/preview/libvk_swiftshader.so.gz',
     'public/preview/vk_swiftshader_icd.json',
     'public/preview/fonts/Roboto-Regular.ttf',

@@ -239,6 +239,7 @@ export class EffectPreviewRenderer {
   private disposed = false;
   private ready = false;
   private gpu = false;
+  private gpuDevice: GPUDevice | null = null;
   private scene = 'default';
   private time = 0;
   private frameRate = 24;
@@ -261,6 +262,19 @@ export class EffectPreviewRenderer {
       error.code = 'UNSUPPORTED';
       throw error;
     }
+
+    // GPU effects use unkernel's Vulkan-on-WebGPU renderer (kwvk) when the browser has
+    // WebGPU; browsers without it fall back to SwiftShader (CPU Vulkan) in the guest.
+    let webgpu: { adapter: GPUAdapter; device: GPUDevice } | null = null;
+    if (this.gpu) {
+      webgpu = await this.requestWebGpu();
+      if (this.disposed) {
+        webgpu?.device.destroy?.();
+        return;
+      }
+      if (webgpu) this.gpuDevice = webgpu.device;
+    }
+    const useWebGpu = webgpu !== null;
 
     // Download the guest-side renderer and its shared libraries in parallel.
     let loaded = 0;
@@ -330,12 +344,18 @@ export class EffectPreviewRenderer {
       ? fetcher('fonts/Roboto-Regular.ttf')
       : Promise.resolve(null);
     const gpuAssetsPromise = this.gpu
-      ? Promise.all([
-          fetcher('libvulkan.so.gz', true),
-          fetcher('libshaderc_shared.so.gz', true),
-          fetcher('libvk_swiftshader.so.gz', true),
-          fetcher('vk_swiftshader_icd.json'),
-        ])
+      ? (useWebGpu
+          ? Promise.all([
+              fetcher('libvulkan.so.gz', true),
+              fetcher('libshaderc_shared.so.gz', true),
+              fetcher('kwvk-naga.wasm.gz', true),
+            ])
+          : Promise.all([
+              fetcher('libvulkan.so.gz', true),
+              fetcher('libshaderc_shared.so.gz', true),
+              fetcher('libvk_swiftshader.so.gz', true),
+              fetcher('vk_swiftshader_icd.json'),
+            ]))
       : Promise.resolve(null);
 
     const [rendererBytes, skiaBytes, harfbuzzBytes, rootfsBytes, fontBytes, gpuAssets] = await Promise.all([
@@ -357,21 +377,36 @@ export class EffectPreviewRenderer {
     if (fontBytes) {
       files['/Roboto-Regular.ttf'] = { bytes: fontBytes, mode: 0o644 };
     }
+    let shaderWasm: Uint8Array | null = null;
     if (gpuAssets) {
-      const [vulkanBytes, shadercBytes, swiftshaderBytes, icdBytes] = gpuAssets;
+      const [vulkanBytes, shadercBytes, thirdBytes, icdBytes] = gpuAssets;
       files['/libvulkan.so'] = { bytes: vulkanBytes, mode: 0o644 };
       files['/libshaderc_shared.so'] = { bytes: shadercBytes, mode: 0o644 };
-      files['/libvk_swiftshader.so'] = { bytes: swiftshaderBytes, mode: 0o644 };
-      files['/vk_swiftshader_icd.json'] = { bytes: icdBytes, mode: 0o644 };
+      if (useWebGpu) {
+        if (!thirdBytes) throw new Error('The WebGPU shader translator could not be read.');
+        shaderWasm = thirdBytes;
+      } else {
+        if (!thirdBytes || !icdBytes) throw new Error('The SwiftShader assets could not be read.');
+        files['/libvk_swiftshader.so'] = { bytes: thirdBytes, mode: 0o644 };
+        files['/vk_swiftshader_icd.json'] = { bytes: icdBytes, mode: 0o644 };
+      }
     }
     const appFs = new AppFileSystem(files);
-    const kernel = await module.createKernel({
+    const kernelOptions: Record<string, unknown> = {
       distro: new ReadOnlyMemoryDisk(rootfsBytes),
       log: () => {},
       mounts: {
         '/mnt/app': { fs: appFs, readOnly: true, requestTimeout: 120_000 },
       },
-    });
+    };
+    if (webgpu && shaderWasm) {
+      kernelOptions.vk = {
+        adapter: webgpu.adapter,
+        device: webgpu.device,
+        shaderWasm,
+      };
+    }
+    const kernel = await module.createKernel(kernelOptions);
     if (this.disposed) {
       await kernel.stop?.().catch(() => {});
       return;
@@ -382,7 +417,7 @@ export class EffectPreviewRenderer {
     const proc = await kernel.spawn('/mnt/app/renderer', [], {
       pty: false,
       user: 'root',
-      env: this.gpu
+      env: this.gpu && !useWebGpu
         ? {
             HOME: '/root',
             TMPDIR: '/tmp',
@@ -463,10 +498,26 @@ export class EffectPreviewRenderer {
     } catch {
       // ignore
     }
+    const device = this.gpuDevice;
+    this.gpuDevice = null;
+    const destroyDevice = () => {
+      try {
+        device?.destroy?.();
+      } catch {
+        // ignore
+      }
+    };
+    let stopped: Promise<unknown> | undefined;
     try {
-      void this.kernel?.stop?.().catch(() => {});
+      stopped = this.kernel?.stop?.();
     } catch {
       // ignore
+    }
+    if (stopped && typeof stopped.then === 'function') {
+      // Let the kernel close the guest side before tearing down the WebGPU device it used.
+      void stopped.catch(() => {}).finally(destroyDevice);
+    } else {
+      destroyDevice();
     }
     try {
       this.writer?.releaseLock?.();
@@ -474,6 +525,29 @@ export class EffectPreviewRenderer {
       // The process is already closing; the lock goes with the stream.
     }
     this.writer = null;
+  }
+
+  private async requestWebGpu(): Promise<{ adapter: GPUAdapter; device: GPUDevice } | null> {
+    try {
+      const gpu = navigator.gpu;
+      if (!gpu || typeof gpu.requestAdapter !== 'function') return null;
+      const adapter = await gpu.requestAdapter({ powerPreference: 'high-performance' });
+      if (!adapter) return null;
+      // Same device request as unkernel's VkHost: every adapter feature and its best limits.
+      const requiredLimits: Record<string, number> = {};
+      const limits = adapter.limits as unknown as Record<string, unknown>;
+      for (const key in limits) {
+        const value = limits[key];
+        if (typeof value === 'number') requiredLimits[key] = value;
+      }
+      const device = await adapter.requestDevice({
+        requiredFeatures: [...adapter.features] as GPUFeatureName[],
+        requiredLimits,
+      });
+      return device ? { adapter, device } : null;
+    } catch {
+      return null;
+    }
   }
 
   private loadModule(): Promise<UnkernelModule> {

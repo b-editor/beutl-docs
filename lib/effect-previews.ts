@@ -44,7 +44,7 @@ export type EffectPreviewParam =
 export type EffectPreviewSpec = {
   /** CLR type name of the Beutl filter effect. */
   effect: string;
-  /** Whether the effect needs Beutl's GPU (Vulkan / SwiftShader) rendering path. */
+  /** Whether the effect needs Beutl's GPU (Vulkan) rendering path. */
   gpu?: boolean;
   /** Sample scene used by effects that need multiple parts, moving artwork, or text. */
   scene?: 'default' | 'motion' | 'parts' | 'text';
