@@ -239,16 +239,6 @@ export class EffectPreviewRenderer {
   private disposed = false;
   private ready = false;
   private gpu = false;
-  private gpuDevice: GPUDevice | null = null;
-  private statusListener: ((status: RendererStatus) => void) | null = null;
-  private usingWebGpu = false;
-  private webgpuHealthy = false;
-  private backendGeneration = 0;
-  private backendFailed: Error | null = null;
-  private image: string | null = null;
-  private appliedImage: string | null = null;
-  private imageSync: Promise<void> = Promise.resolve();
-  private readyWaiters: Array<{ resolve: () => void; reject: (error: Error) => void }> = [];
   private scene = 'default';
   private time = 0;
   private frameRate = 24;
@@ -258,37 +248,10 @@ export class EffectPreviewRenderer {
     onStatus: (status: RendererStatus) => void,
     options?: { gpu?: boolean; scene?: string; time?: number; frameRate?: number },
   ): Promise<void> {
-    this.statusListener = onStatus;
-    this.webgpuHealthy = false;
-    this.backendFailed = null;
-    try {
-      await this.boot(onStatus, options, true);
-    } catch (error) {
-      const failure = error instanceof Error ? error : new Error(String(error));
-      this.backendFailed = failure;
-      this.rejectReadyWaiters(failure);
-      throw error;
-    }
-  }
-
-  private async boot(
-    onStatus: (status: RendererStatus) => void,
-    options: { gpu?: boolean; scene?: string; time?: number; frameRate?: number } | undefined,
-    allowWebGpu: boolean,
-  ): Promise<void> {
-    const generation = ++this.backendGeneration;
     this.gpu = options?.gpu === true;
     this.scene = options?.scene ?? 'default';
     this.time = options?.time ?? 0;
     this.frameRate = options?.frameRate ?? 24;
-    this.usingWebGpu = false;
-    this.ready = false;
-    this.readyResolve = null;
-    this.readyReject = null;
-    this.buffer = new Uint8Array(0);
-    this.awaitingFrame = null;
-    this.stderrText = '';
-    this.exitReason = null;
     onStatus({ phase: 'loading' });
     const module = await this.loadModule();
     const support = await module.checkSupport();
@@ -298,20 +261,6 @@ export class EffectPreviewRenderer {
       error.code = 'UNSUPPORTED';
       throw error;
     }
-
-    // GPU effects use unkernel's Vulkan-on-WebGPU renderer (kwvk) when the browser has
-    // WebGPU; browsers without it fall back to SwiftShader (CPU Vulkan) in the guest.
-    let webgpu: { adapter: GPUAdapter; device: GPUDevice } | null = null;
-    if (this.gpu && allowWebGpu) {
-      webgpu = await this.requestWebGpu();
-      if (this.disposed) {
-        webgpu?.device.destroy?.();
-        return;
-      }
-      if (webgpu) this.gpuDevice = webgpu.device;
-    }
-    const useWebGpu = webgpu !== null;
-    this.usingWebGpu = useWebGpu;
 
     // Download the guest-side renderer and its shared libraries in parallel.
     let loaded = 0;
@@ -381,18 +330,12 @@ export class EffectPreviewRenderer {
       ? fetcher('fonts/Roboto-Regular.ttf')
       : Promise.resolve(null);
     const gpuAssetsPromise = this.gpu
-      ? (useWebGpu
-          ? Promise.all([
-              fetcher('libvulkan.so.gz', true),
-              fetcher('libshaderc_shared.so.gz', true),
-              fetcher('kwvk-naga.wasm.gz', true),
-            ])
-          : Promise.all([
-              fetcher('libvulkan.so.gz', true),
-              fetcher('libshaderc_shared.so.gz', true),
-              fetcher('libvk_swiftshader.so.gz', true),
-              fetcher('vk_swiftshader_icd.json'),
-            ]))
+      ? Promise.all([
+          fetcher('libvulkan.so.gz', true),
+          fetcher('libshaderc_shared.so.gz', true),
+          fetcher('libvk_swiftshader.so.gz', true),
+          fetcher('vk_swiftshader_icd.json'),
+        ])
       : Promise.resolve(null);
 
     const [rendererBytes, skiaBytes, harfbuzzBytes, rootfsBytes, fontBytes, gpuAssets] = await Promise.all([
@@ -414,180 +357,78 @@ export class EffectPreviewRenderer {
     if (fontBytes) {
       files['/Roboto-Regular.ttf'] = { bytes: fontBytes, mode: 0o644 };
     }
-    let shaderWasm: Uint8Array | null = null;
     if (gpuAssets) {
-      const [vulkanBytes, shadercBytes, thirdBytes, icdBytes] = gpuAssets;
+      const [vulkanBytes, shadercBytes, swiftshaderBytes, icdBytes] = gpuAssets;
       files['/libvulkan.so'] = { bytes: vulkanBytes, mode: 0o644 };
       files['/libshaderc_shared.so'] = { bytes: shadercBytes, mode: 0o644 };
-      if (useWebGpu) {
-        if (!thirdBytes) throw new Error('The WebGPU shader translator could not be read.');
-        shaderWasm = thirdBytes;
-      } else {
-        if (!thirdBytes || !icdBytes) throw new Error('The SwiftShader assets could not be read.');
-        files['/libvk_swiftshader.so'] = { bytes: thirdBytes, mode: 0o644 };
-        files['/vk_swiftshader_icd.json'] = { bytes: icdBytes, mode: 0o644 };
-      }
+      files['/libvk_swiftshader.so'] = { bytes: swiftshaderBytes, mode: 0o644 };
+      files['/vk_swiftshader_icd.json'] = { bytes: icdBytes, mode: 0o644 };
     }
     const appFs = new AppFileSystem(files);
-    const kernelOptions: Record<string, unknown> = {
+    const kernel = await module.createKernel({
       distro: new ReadOnlyMemoryDisk(rootfsBytes),
       log: () => {},
       mounts: {
         '/mnt/app': { fs: appFs, readOnly: true, requestTimeout: 120_000 },
       },
-    };
-    if (webgpu && shaderWasm) {
-      kernelOptions.vk = {
-        adapter: webgpu.adapter,
-        device: webgpu.device,
-        shaderWasm,
-      };
+    });
+    if (this.disposed) {
+      await kernel.stop?.().catch(() => {});
+      return;
     }
-    try {
-      const kernel = await module.createKernel(kernelOptions);
-      if (this.disposed) {
-        await kernel.stop?.().catch(() => {});
-        return;
-      }
-      this.kernel = kernel;
+    this.kernel = kernel;
 
-      onStatus({ phase: 'starting' });
-      const proc = await kernel.spawn('/mnt/app/renderer', [], {
-        pty: false,
-        user: 'root',
-        env: this.gpu && !useWebGpu
-          ? {
-              HOME: '/root',
-              TMPDIR: '/tmp',
-              VK_DRIVER_FILES: '/mnt/app/vk_swiftshader_icd.json',
-            }
-          : { HOME: '/root', TMPDIR: '/tmp' },
-      });
-      if (this.disposed) {
-        await proc.close().catch(() => {});
-        return;
-      }
-      this.process = proc;
-      this.writer = proc.stdin.getWriter();
+    onStatus({ phase: 'starting' });
+    const proc = await kernel.spawn('/mnt/app/renderer', [], {
+      pty: false,
+      user: 'root',
+      env: this.gpu
+        ? {
+            HOME: '/root',
+            TMPDIR: '/tmp',
+            VK_DRIVER_FILES: '/mnt/app/vk_swiftshader_icd.json',
+          }
+        : { HOME: '/root', TMPDIR: '/tmp' },
+    });
+    if (this.disposed) {
+      await proc.close().catch(() => {});
+      return;
+    }
+    this.process = proc;
+    this.writer = proc.stdin.getWriter();
 
-      const readyPromise = new Promise<void>((resolve, reject) => {
-        this.readyResolve = resolve;
-        this.readyReject = reject;
-      });
-      void this.readStdout(proc, generation);
-      void this.readStderr(proc, generation);
+    const readyPromise = new Promise<void>((resolve, reject) => {
+      this.readyResolve = resolve;
+      this.readyReject = reject;
+    });
+    void this.readStdout(proc);
+    void this.readStderr(proc);
 
-      await Promise.race([
-        readyPromise,
-        new Promise<never>((_, reject) => {
-          setTimeout(() => reject(new Error('The guest renderer did not finish starting.')), 60_000);
-        }),
-      ]);
-      if (!this.ready) {
-        throw this.exitReason ?? new Error('The guest renderer stopped before it was ready.');
-      }
-      this.backendFailed = null;
-      this.resolveReadyWaiters();
-    } catch (error) {
-      if (useWebGpu && !this.disposed && generation === this.backendGeneration) {
-        // A WebGPU device alone does not guarantee that the host renderer can boot; retry with SwiftShader.
-        await this.resetBackend();
-        if (this.disposed) return;
-        await this.boot(onStatus, options, false);
-        return;
-      }
-      throw error;
+    await Promise.race([
+      readyPromise,
+      new Promise<never>((_, reject) => {
+        setTimeout(() => reject(new Error('The guest renderer did not finish starting.')), 60_000);
+      }),
+    ]);
+    if (!this.ready) {
+      throw this.exitReason ?? new Error('The guest renderer stopped before it was ready.');
     }
   }
 
   /** Replaces the artwork with an image encoded as base64 PNG, or restores the built-in sample with null. */
   async setImage(base64Png: string | null): Promise<void> {
-    this.image = base64Png;
-    await this.syncImageToBackend();
-  }
-
-  private syncImageToBackend(): Promise<void> {
-    const run = this.imageSync.then(async () => {
-      for (;;) {
-        await this.waitUntilReady();
-        const target = this.image;
-        if (this.appliedImage === target) return;
-        if (!this.ready || !this.writer) {
-          throw this.exitReason ?? new Error('The preview renderer is not running.');
-        }
-        const id = ++this.nextId;
-        const promise = new Promise<PreviewFrame>((resolve, reject) => {
-          this.pending.set(id, { resolve, reject });
-        });
-        try {
-          await this.writer.write(`${JSON.stringify({ id, image: target })}\n`);
-          await promise;
-          this.appliedImage = target;
-          return;
-        } catch (error) {
-          if ((error as { code?: string } | null)?.code === 'RESTARTING' && !this.disposed) continue;
-          throw error;
-        } finally {
-          this.pending.delete(id);
-        }
-      }
+    if (!this.ready || !this.writer) {
+      throw this.exitReason ?? new Error('The preview renderer is not running.');
+    }
+    const id = ++this.nextId;
+    const promise = new Promise<PreviewFrame>((resolve, reject) => {
+      this.pending.set(id, { resolve, reject });
     });
-    this.imageSync = run.catch(() => {});
-    return run;
-  }
-
-  private waitUntilReady(): Promise<void> {
-    if (this.disposed) return Promise.reject(new Error('The preview renderer was stopped.'));
-    if (this.ready) return Promise.resolve();
-    if (this.backendFailed) return Promise.reject(this.backendFailed);
-    return new Promise((resolve, reject) => {
-      this.readyWaiters.push({ resolve, reject });
-    });
-  }
-
-  private resolveReadyWaiters(): void {
-    const waiters = this.readyWaiters;
-    this.readyWaiters = [];
-    for (const waiter of waiters) waiter.resolve();
-  }
-
-  private rejectReadyWaiters(error: Error): void {
-    const waiters = this.readyWaiters;
-    this.readyWaiters = [];
-    for (const waiter of waiters) waiter.reject(error);
+    await this.writer.write(`${JSON.stringify({ id, image: base64Png })}\n`);
+    await promise;
   }
 
   async render(effect: string, params: Record<string, unknown>, onStatus?: (status: RendererStatus) => void): Promise<PreviewFrame> {
-    try {
-      const frame = await this.renderOnce(effect, params, onStatus);
-      if (this.usingWebGpu) this.webgpuHealthy = true;
-      return frame;
-    } catch (error) {
-      if (this.gpu && this.usingWebGpu && !this.webgpuHealthy && !this.disposed && this.statusListener) {
-        // The WebGPU host renderer loads on the first Vulkan call; if that frame fails, restart on SwiftShader.
-        const listener = this.statusListener;
-        await this.resetBackend();
-        if (this.disposed) throw error;
-        try {
-          await this.boot(listener, { gpu: this.gpu, scene: this.scene, time: this.time, frameRate: this.frameRate }, false);
-        } catch (fallbackError) {
-          const failure = fallbackError instanceof Error ? fallbackError : new Error(String(fallbackError));
-          this.backendFailed = failure;
-          this.rejectReadyWaiters(failure);
-          throw fallbackError;
-        }
-        await this.syncImageToBackend();
-        return await this.renderOnce(effect, params, onStatus);
-      }
-      throw error;
-    }
-  }
-
-  private async renderOnce(
-    effect: string,
-    params: Record<string, unknown>,
-    onStatus?: (status: RendererStatus) => void,
-  ): Promise<PreviewFrame> {
     if (!this.ready || !this.writer) {
       throw this.exitReason ?? new Error('The preview renderer is not running.');
     }
@@ -597,17 +438,14 @@ export class EffectPreviewRenderer {
     const promise = new Promise<PreviewFrame>((resolve, reject) => {
       this.pending.set(id, { resolve, reject });
     });
+    await this.writer.write(`${JSON.stringify({ id, effect, params, gpu: this.gpu, scene: this.scene, time: this.time, frameRate: this.frameRate })}\n`);
     try {
-      await this.writer.write(`${JSON.stringify({ id, effect, params, gpu: this.gpu, scene: this.scene, time: this.time, frameRate: this.frameRate })}\n`);
       const frame = await promise;
       onStatus?.({ phase: 'ready', ms: Math.round(performance.now() - startedAt) });
       return frame;
     } catch (error) {
-      const willFallback = this.gpu && this.usingWebGpu && !this.webgpuHealthy && !this.disposed && this.statusListener !== null;
-      if (!willFallback) onStatus?.({ phase: 'ready', ms: Math.round(performance.now() - startedAt) });
+      onStatus?.({ phase: 'ready', ms: Math.round(performance.now() - startedAt) });
       throw error;
-    } finally {
-      this.pending.delete(id);
     }
   }
 
@@ -620,84 +458,22 @@ export class EffectPreviewRenderer {
     this.readyReject?.(closedError);
     this.readyReject = null;
     this.readyResolve = null;
-    this.statusListener = null;
-    this.rejectReadyWaiters(closedError);
-    void this.resetBackend();
-  }
-
-  private async resetBackend(): Promise<void> {
-    this.backendGeneration++;
-    this.ready = false;
-    this.readyResolve = null;
-    this.readyReject = null;
-    this.awaitingFrame = null;
-    this.buffer = new Uint8Array(0);
-    this.stderrText = '';
-    this.exitReason = null;
-    this.backendFailed = null;
-    const restarting = new Error('The preview renderer is restarting.') as Error & { code?: string };
-    restarting.code = 'RESTARTING';
-    this.failAll(restarting);
-    const proc = this.process;
-    this.process = null;
-    const kernel = this.kernel;
-    this.kernel = null;
-    const writer = this.writer;
+    try {
+      void this.process?.close().catch(() => {});
+    } catch {
+      // ignore
+    }
+    try {
+      void this.kernel?.stop?.().catch(() => {});
+    } catch {
+      // ignore
+    }
+    try {
+      this.writer?.releaseLock?.();
+    } catch {
+      // The process is already closing; the lock goes with the stream.
+    }
     this.writer = null;
-    const reader = this.reader;
-    this.reader = null;
-    const device = this.gpuDevice;
-    this.gpuDevice = null;
-    this.usingWebGpu = false;
-    this.appliedImage = null;
-    try {
-      reader?.cancel?.().catch(() => {});
-    } catch {
-      // ignore
-    }
-    try {
-      await proc?.close().catch(() => {});
-    } catch {
-      // ignore
-    }
-    try {
-      writer?.releaseLock?.();
-    } catch {
-      // ignore
-    }
-    try {
-      await kernel?.stop?.().catch(() => {});
-    } catch {
-      // ignore
-    }
-    try {
-      device?.destroy?.();
-    } catch {
-      // ignore
-    }
-  }
-
-  private async requestWebGpu(): Promise<{ adapter: GPUAdapter; device: GPUDevice } | null> {
-    try {
-      const gpu = navigator.gpu;
-      if (!gpu || typeof gpu.requestAdapter !== 'function') return null;
-      const adapter = await gpu.requestAdapter({ powerPreference: 'high-performance' });
-      if (!adapter) return null;
-      // Same device request as unkernel's VkHost: every adapter feature and its best limits.
-      const requiredLimits: Record<string, number> = {};
-      const limits = adapter.limits as unknown as Record<string, unknown>;
-      for (const key in limits) {
-        const value = limits[key];
-        if (typeof value === 'number') requiredLimits[key] = value;
-      }
-      const device = await adapter.requestDevice({
-        requiredFeatures: [...adapter.features] as GPUFeatureName[],
-        requiredLimits,
-      });
-      return device ? { adapter, device } : null;
-    } catch {
-      return null;
-    }
   }
 
   private loadModule(): Promise<UnkernelModule> {
@@ -713,7 +489,7 @@ export class EffectPreviewRenderer {
     this.pending.clear();
   }
 
-  private async readStderr(proc: UnkernelSubprocess, generation: number): Promise<void> {
+  private async readStderr(proc: UnkernelSubprocess): Promise<void> {
     const decoder = new TextDecoder();
     const reader = proc.stderr.getReader();
     try {
@@ -721,7 +497,6 @@ export class EffectPreviewRenderer {
         const { done, value } = await reader.read();
         if (done) break;
         if (!value) continue;
-        if (generation !== this.backendGeneration) return;
         this.stderrText = (this.stderrText + decoder.decode(value, { stream: true })).slice(-4000);
       }
     } catch {
@@ -729,41 +504,33 @@ export class EffectPreviewRenderer {
     }
   }
 
-  private async readStdout(proc: UnkernelSubprocess, generation: number): Promise<void> {
+  private async readStdout(proc: UnkernelSubprocess): Promise<void> {
     const decoder = new TextDecoder();
     const reader = proc.stdout.getReader();
-    if (generation === this.backendGeneration) this.reader = reader;
+    this.reader = reader;
     try {
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
         if (!value || value.length === 0) continue;
-        if (generation !== this.backendGeneration) return;
         this.buffer = concatBytes(this.buffer, value);
         this.processBuffer();
       }
-      if (generation !== this.backendGeneration) return;
       const error = new Error(
         this.stderrText.trim() || 'The renderer process ended unexpectedly.',
       );
       this.exitReason = error;
       this.ready = false;
-      this.backendFailed = error;
       this.readyReject?.(error);
-      this.rejectReadyWaiters(error);
       this.failAll(error);
     } catch (error) {
-      if (generation !== this.backendGeneration) return;
       const failure = error instanceof Error ? error : new Error(String(error));
       this.exitReason = failure;
       this.ready = false;
-      this.backendFailed = failure;
       this.readyReject?.(failure);
-      this.rejectReadyWaiters(failure);
       this.failAll(failure);
     } finally {
       reader.releaseLock?.();
-      if (this.reader === reader) this.reader = null;
     }
   }
 

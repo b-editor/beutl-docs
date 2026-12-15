@@ -19,9 +19,7 @@ fs.mkdirSync(target, { recursive: true });
 let files = 0;
 for (const name of fs.readdirSync(source)) {
   if (!/\.(mjs|wasm)$/.test(name)) continue;
-  // The Node entry points and the optional GL renderer are not used by the effect previews.
-  // The Vulkan host renderer is used for GPU effects on WebGPU; its shader translator is the
-  // patched public/preview/kwvk-naga.wasm.gz asset instead of the package's kwvk-naga.wasm.
+  // The Node entry points and the optional GL/Vulkan renderers are not used by the effect previews.
   if (name === 'node.mjs' || name === 'cli.mjs' || name === 'virgl.mjs' || name === 'virgl.wasm' || name === 'kwvk-naga.wasm') {
     continue;
   }
@@ -35,7 +33,7 @@ if (fs.existsSync(chunks)) {
   fs.mkdirSync(targetChunks, { recursive: true });
   for (const name of fs.readdirSync(chunks)) {
     if (!name.endsWith('.mjs')) continue;
-    if (name.includes('node')) continue;
+    if (name.includes('vk-') || name.includes('vk.') || name.includes('node')) continue;
     fs.copyFileSync(path.join(chunks, name), path.join(targetChunks, name));
     files++;
   }
