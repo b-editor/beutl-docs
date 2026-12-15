@@ -10,7 +10,12 @@ import { prepareAppXaml } from './screenshots.mjs';
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const projectRoot = path.join(repoRoot, 'tools/screenshots');
 const ffmpeg = process.env.BEUTL_DOCS_FFMPEG ?? 'ffmpeg';
-const ffprobe = ffmpeg.replace(/ffmpeg(\.exe)?$/, match => `ffprobe${match.slice('ffmpeg'.length)}`);
+// A custom encoder name (ffmpeg-custom) has no ffprobe sibling to derive, so fall back to PATH
+// unless BEUTL_DOCS_FFPROBE names the probe binary explicitly.
+const ffprobe = process.env.BEUTL_DOCS_FFPROBE
+  ?? (ffmpeg.endsWith('ffmpeg.exe') ? ffmpeg.slice(0, -'ffmpeg.exe'.length) + 'ffprobe.exe'
+    : ffmpeg.endsWith('ffmpeg') ? ffmpeg.slice(0, -'ffmpeg'.length) + 'ffprobe'
+    : 'ffprobe');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
 function safeRelative(value) {

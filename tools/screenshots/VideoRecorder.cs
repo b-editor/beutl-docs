@@ -6,6 +6,7 @@ using Avalonia.Headless;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Beutl.Testing.Headless;
 
 namespace Beutl.Docs.Screenshots;
@@ -64,6 +65,14 @@ internal sealed class VideoRecorder : IAsyncDisposable
     public async Task FrameAsync()
     {
         Dispatcher.UIThread.VerifyAccess();
+        // Controls created after the window showed (flyout presenters, picker items, new editors)
+        // carry their own transitions; disabling them every frame snaps those to their end state
+        // instead of recording a fade whose start tick varies between runs.
+        Scenarios.DisableWindowAnimations(_window);
+        foreach (var marquee in _window.GetVisualDescendants().OfType<Beutl.Controls.MarqueeTextBlock>())
+        {
+            if (marquee.IsMarqueeActive) marquee.IsMarqueeActive = false;
+        }
         // One recorded frame at 30 fps is two 60 Hz motion ticks, however long drawing takes.
         _clock.Advance(TimeSpan.FromSeconds(1d / FrameRate));
         using WriteableBitmap frame = _window.CaptureRenderedFrame()

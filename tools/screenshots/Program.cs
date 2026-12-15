@@ -39,6 +39,9 @@ internal static class Program
                     }
                     foreach (var video in request.Videos ?? [])
                     {
+                        // Reduced motion makes UiMotion settle in place instead of travelling:
+                        // fractional offsets rasterize differently per run, in-place fades do not.
+                        ((ScreenshotApp)Avalonia.Application.Current!).Configuration.ViewConfig.ReduceMotion.Value = true;
                         Console.WriteLine($"Recording {request.Culture}/{video.Id}");
                         await VideoScenarios.Record(video.Id, video.Output);
                     }

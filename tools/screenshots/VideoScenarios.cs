@@ -167,28 +167,60 @@ internal static class VideoScenarios
         var add = toggle.GetVisualDescendants().OfType<Button>()
             .Single(button => button is not ToggleButton && button.IsEffectivelyVisible);
         if (add.ContextFlyout is FAMenuFlyout addFlyout) addFlyout.Popup.ShouldUseOverlayLayer = true;
-        await session.ClickControlAsync(add, seconds: 0.6);
+        await session.ClickControlAsync(add, seconds: 0.6, holdAfter: 0);
         await session.WaitUntilAsync(() =>
             session.Window.GetVisualDescendants().OfType<LibraryItemPickerFlyoutPresenter>().Any(p => p.IsEffectivelyVisible),
             "The filter effect picker did not open.");
         var presenter = session.Window.GetVisualDescendants().OfType<LibraryItemPickerFlyoutPresenter>()
             .Single(p => p.IsEffectivelyVisible);
-        var search = presenter.GetVisualDescendants().OfType<TextBox>().Single(box => box.Name == "SearchTextBox");
-        await session.ClickControlAsync(search, seconds: 0.5, holdAfter: 0.3);
-        foreach (char c in GraphicsStrings.Blur)
+        // Switch to the list display off-record: tile mode plays animated thumbnails from
+        // background renders, whose progress cannot be reproduced frame-for-frame.
+        var showTiles = presenter.GetVisualDescendants().OfType<ToggleButton>()
+            .Single(button => button.Name == "ShowTilesButton");
+        if (showTiles.IsChecked == true) HeadlessTestHelpers.Click(showTiles);
+        // The picker's scrollbars fade on an idle timer, and long item names marquee-scroll:
+        // both advance in wall-clock time and cannot be reproduced frame-for-frame.
+        foreach (var scroll in presenter.GetVisualDescendants().OfType<ScrollViewer>())
         {
-            session.Window.KeyTextInput(c.ToString());
-            await session.HoldAsync(0.12);
+            scroll.HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden;
+            scroll.VerticalScrollBarVisibility = ScrollBarVisibility.Hidden;
         }
+        foreach (var marquee in presenter.GetVisualDescendants().OfType<Beutl.Controls.MarqueeTextBlock>())
+            marquee.IsMarqueeActive = false;
+        Settle();
+        session.PumpAnimations();
+        await session.HoldAsync(0.5);
+        // Blur is the first row in list mode, so it is clicked directly: typing into the search
+        // box would rest on its 100 ms wall-clock debounce, which lands on different recorded
+        // frames depending on how fast each frame happened to render.
         await session.WaitUntilAsync(() => FindPickerItem(session, typeof(Blur)) != null && !presenter.IsBusy,
             "Blur did not appear in the effect picker.");
-        await session.ClickControlAsync(FindPickerItem(session, typeof(Blur))!, seconds: 0.6);
-        var accept = presenter.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "AcceptButton");
-        await session.ClickControlAsync(accept, seconds: 0.6);
-        await session.WaitUntilAsync(() => BlurChildren(fixture).Count() == 1, "Blur was not added to the rectangle.");
+        session.PumpAnimations();
+        // The list can rebuild while the pointer travels, so confirm the row is
+        // actually selected before accepting; a missed click retries rather than failing.
+        for (int attempt = 0; ; attempt++)
+        {
+            var item = FindPickerItem(session, typeof(Blur))!;
+            await session.ClickControlAsync(item, seconds: 0.6);
+            if (item.IsSelected) break;
+            if (attempt == 2) throw new InvalidOperationException("Blur could not be selected in the effect picker.");
+        }
+        for (int attempt = 0; ; attempt++)
+        {
+            var accept = presenter.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "AcceptButton");
+            await session.ClickControlAsync(accept, seconds: 0.6);
+            try
+            {
+                await session.WaitUntilAsync(() => BlurChildren(fixture).Count() == 1, "Blur was not added to the rectangle.", realSeconds: 5);
+                break;
+            }
+            catch (TimeoutException) when (attempt < 2 && presenter.IsEffectivelyVisible)
+            {
+            }
+        }
         var blurItem = session.Window.GetVisualDescendants().OfType<FilterEffectListItemEditor>()
             .Single(view => view.DataContext is FilterEffectEditorViewModel model && model.Value.Value is Blur);
-        await session.ScrollIntoViewByWheelAsync(blurItem);
+        await session.ScrollIntoViewAsync(blurItem);
         await session.HoldAsync(1.6);
     }
 
@@ -210,7 +242,7 @@ internal static class VideoScenarios
         await session.WaitUntilAsync(() => BlurChildren(fixture).Count() == 1, "Dropping Blur did not add it to the rectangle.");
         var blurItem = session.Window.GetVisualDescendants().OfType<FilterEffectListItemEditor>()
             .Single(view => view.DataContext is FilterEffectEditorViewModel model && model.Value.Value is Blur);
-        await session.ScrollIntoViewByWheelAsync(blurItem);
+        await session.ScrollIntoViewAsync(blurItem);
         await session.HoldAsync(1.6);
     }
 
@@ -235,7 +267,7 @@ internal static class VideoScenarios
             "Skew was not appended to the rectangle's transforms.");
         var skewItem = session.Window.GetVisualDescendants().OfType<TransformListItemEditor>()
             .Single(view => view.DataContext is TransformEditorViewModel model && model.Value.Value is SkewTransform);
-        await session.ScrollIntoViewByWheelAsync(skewItem);
+        await session.ScrollIntoViewAsync(skewItem);
         await session.HoldAsync(1.6);
     }
 
@@ -406,6 +438,17 @@ internal static class VideoScenarios
             Window.Show();
             Settle();
             DisableWindowAnimations(Window);
+            // Let attach-time motion (panel reveals, scrollbar fades) finish in real time before
+            // the recorder stops the animation clock: freezing it mid-flight would record a
+            // wall-clock dependent phase in the first frames. Pumping render ticks (not sleeping,
+            // which would stall the dispatcher) lets the animations actually progress.
+            var settleWatch = Stopwatch.StartNew();
+            while (settleWatch.ElapsedMilliseconds < 4000)
+            {
+                Settle();
+                HeadlessTestHelpers.Render(1);
+            }
+            Settle();
             Pointer = new Point(500, 300);
             Recorder = new VideoRecorder(Window, output, () => Pointer);
         }
@@ -543,14 +586,35 @@ internal static class VideoScenarios
 
         public Task HoldAsync(double seconds) => Recorder.HoldAsync(seconds);
 
+        // Finishes animations started by the last input (flyout fades, editor reveals) so the
+        // following recorded frames start from their end state. Both clocks are advanced:
+        // the held animation clock by pumped frames, and wall-clock driven motion by letting
+        // real time pass while rendering. Either alone leaves some animations mid-flight,
+        // with a run-dependent phase in the next recorded frames.
+        public void PumpAnimations()
+        {
+            var watch = Stopwatch.StartNew();
+            while (watch.ElapsedMilliseconds < 500)
+            {
+                Recorder.PumpClock(2);
+                Settle();
+                HeadlessTestHelpers.Render(1);
+            }
+            Settle();
+        }
+
         public async Task WaitUntilAsync(Func<bool> condition, string message, double realSeconds = 15)
         {
+            // Polling must not tick the render timer: a variable number of ticks here would shift
+            // frame-driven animation phase (flyout fades, editor reveals) by a run-dependent
+            // amount and make the recording irreproducible. Settling the dispatcher is enough for
+            // layout and async completions to progress; the held animation clock only advances
+            // when frames are recorded.
             var watch = Stopwatch.StartNew();
             while (!condition())
             {
                 if (watch.Elapsed.TotalSeconds > realSeconds) throw new TimeoutException(message);
                 Settle();
-                HeadlessTestHelpers.Render(1);
                 await Task.Delay(10);
             }
         }
@@ -575,32 +639,27 @@ internal static class VideoScenarios
             Settle();
         }
 
-        // Scrolls the nearest ScrollViewer with the wheel, recorded, until the target's center is
-        // inside the window: the property panel is shorter than its content, so newly added
-        // effect/transform rows start below its fold.
-        public async Task ScrollIntoViewByWheelAsync(Control target)
+        // Brings the target into the property panel's viewport: the panel is shorter than its
+        // content, so newly added effect/transform rows start below its fold. The offset is set
+        // directly instead of wheeling: smooth wheel scrolling animates over frames, and where it
+        // settles depends on animation progress, which would make the recording irreproducible.
+        // Transitions from editors created after the window showed are disabled first for the same
+        // reason (their reveal motion would otherwise be part of the recorded frames).
+        public async Task ScrollIntoViewAsync(Control target)
         {
+            DisableWindowAnimations(Window);
             var scroll = target.GetVisualAncestors().OfType<ScrollViewer>().First();
-            // The target must be inside the scroll viewport itself, not merely inside the window:
-            // rows below the property panel's fold still translate into the timeline area.
-            bool InView()
-            {
-                Point? center = target.TranslatePoint(new Point(target.Bounds.Width / 2, Math.Min(10, target.Bounds.Height / 2)), Window);
-                Point? origin = scroll.TranslatePoint(default, Window);
-                return center != null && origin != null
-                    && center.Value.X >= origin.Value.X && center.Value.X <= origin.Value.X + scroll.Bounds.Width
-                    && center.Value.Y >= origin.Value.Y && center.Value.Y <= origin.Value.Y + scroll.Bounds.Height;
-            }
-
-            if (InView()) return;
+            double contentY = (target.TranslatePoint(default, scroll)
+                ?? throw new InvalidOperationException("The added row is not attached.")).Y + scroll.Offset.Y;
+            double desired = Math.Round(Math.Clamp(contentY - 24, 0, Math.Max(0, scroll.Extent.Height - scroll.Viewport.Height)));
+            if (Math.Abs(desired - scroll.Offset.Y) < 1) return;
             await MoveToAsync(CenterOf(scroll, Window), 0.6);
-            for (int i = 0; i < 24 && !InView(); i++)
-            {
-                Window.MouseWheel(Pointer, new Avalonia.Vector(0, -3));
-                await Recorder.FrameAsync();
-                await Recorder.HoldAsync(0.12);
-            }
-            if (!InView()) throw new InvalidOperationException("The added row could not be scrolled into view.");
+            scroll.Offset = new Avalonia.Vector(0, desired);
+            Settle();
+            // The presenter may animate towards the new offset; finish that off-record so the
+            // recorded hold starts from the resting position in every run.
+            PumpAnimations();
+            await Recorder.HoldAsync(0.8);
         }
 
         public async Task MoveToAsync(Point destination, double seconds = 0.6)
@@ -625,6 +684,10 @@ internal static class VideoScenarios
             await Recorder.FrameAsync();
             Window.MouseUp(Pointer, button);
             Settle();
+            // Animations started by the click (flyout fades, editor reveals) finish off-record:
+            // their start tick depends on when the first frame callback happens to fire, which
+            // would otherwise shift their phase by a tick between runs.
+            PumpAnimations();
             await Recorder.HoldAsync(holdAfter);
         }
 
@@ -636,20 +699,22 @@ internal static class VideoScenarios
                 : CenterOf(control, Window);
             await MoveToAsync(PointOf(), seconds);
             // Flyout entrance motion can shift the item while the pointer travels; aim again before
-            // pressing. A picker list may recycle its containers meanwhile; then the pointer already
-            // rests on the item's slot, so keep the position.
+            // pressing. The correction always spends the same number of frames (moving, or holding
+            // when a picker list recycled its containers and the pointer already rests on the slot),
+            // so the recorded frame count never depends on how far the motion had progressed.
             try
             {
-                Point target = PointOf();
-                if (Math.Abs(target.X - Pointer.X) + Math.Abs(target.Y - Pointer.Y) > 1) await MoveToAsync(target, 0.25);
+                await MoveToAsync(PointOf(), 0.25);
             }
             catch (InvalidOperationException)
             {
+                await Recorder.HoldAsync(0.25);
             }
             Window.MouseDown(Pointer, button);
             await Recorder.FrameAsync();
             Window.MouseUp(Pointer, button);
             Settle();
+            PumpAnimations();
             await Recorder.HoldAsync(holdAfter);
         }
 
@@ -674,6 +739,7 @@ internal static class VideoScenarios
             }
             Window.MouseUp(Pointer, MouseButton.Left);
             Settle();
+            PumpAnimations();
             await Recorder.HoldAsync(0.6);
         }
     }
