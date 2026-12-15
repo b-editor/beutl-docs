@@ -73,4 +73,4 @@ pnpm screenshots:test
 
 編集画面は一時ディレクトリに作成したサンプルプロジェクトを使います。長方形とタイトル、幅のキーフレーム、接続済みのノードを実際の編集コンテキストに設定し、撮影後にエディタとプロジェクトを閉じます。個人のプロジェクトは開きません。
 
-Media Foundation の Windows 専用画面、要素分割の操作例、パッケージ公開画面、OS や Visual Studio など外部アプリの画面、動画はまだ自動生成対象に含めていません。1.x のドキュメントは Fumadocs への移行時に廃止しました。
+Media Foundation の Windows 専用画面、要素分割の操作例、パッケージ公開画面、OS や Visual Studio など外部アプリの画面はまだ自動生成対象に含めていません。1.x のドキュメントは Fumadocs への移行時に廃止しました。get-started の操作動画は [Headless 操作動画](../videos/README.md) で再生成できます。

@@ -27,13 +27,23 @@ internal static class Program
                 // thread finish the dispatch before waiting for the session loop to stop.
                 await using var session = HeadlessUnitTestSession.StartNew(typeof(ScreenshotApp),
                     AvaloniaTestIsolationLevel.PerAssembly);
-                using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(2));
+                // Recording a locale's videos takes minutes of frame-by-frame rendering and encoding.
+                using var timeout = new CancellationTokenSource(
+                    TimeSpan.FromMinutes(request.Videos is { Length: > 0 } ? 20 : 2));
                 await session.Dispatch(async () =>
                 {
                     foreach (var capture in request.Captures)
                     {
                         Console.WriteLine($"Rendering {request.Culture}/{capture.Id}");
                         await Scenarios.Render(capture.Id, capture.Output);
+                    }
+                    foreach (var video in request.Videos ?? [])
+                    {
+                        // Reduced motion makes UiMotion settle in place instead of travelling:
+                        // fractional offsets rasterize differently per run, in-place fades do not.
+                        ((ScreenshotApp)Avalonia.Application.Current!).Configuration.ViewConfig.ReduceMotion.Value = true;
+                        Console.WriteLine($"Recording {request.Culture}/{video.Id}");
+                        await VideoScenarios.Record(video.Id, video.Output);
                     }
                     ((ScreenshotApp)Avalonia.Application.Current!).Stop();
                     return 0;
@@ -52,6 +62,6 @@ internal static class Program
         }
     }
 
-    private sealed record Request(string Culture, Capture[] Captures);
+    private sealed record Request(string Culture, Capture[] Captures, Capture[]? Videos);
     private sealed record Capture(string Id, string Output);
 }

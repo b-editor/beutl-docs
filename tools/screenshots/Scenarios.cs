@@ -277,6 +277,18 @@ internal static class Scenarios
         HeadlessTestHelpers.Render(3);
     }
 
+    internal static void DisableWindowAnimations(Window window)
+    {
+        // Settings cards use a CrossFade and animated chevrons independently of FAUISettings.
+        // Apply this before state changes and again for controls created by expanded content.
+        foreach (var control in window.GetVisualDescendants().OfType<Control>())
+        {
+            control.Transitions = null;
+            if (control is OptionsDisplayItem item)
+                item.ContentTransition = null;
+        }
+    }
+
     internal sealed class CaptureHost : IDisposable
     {
         public Window Window { get; }
@@ -358,17 +370,7 @@ internal static class Scenarios
             encoded.SaveTo(file);
         }
 
-        private void DisableAnimations()
-        {
-            // Settings cards use a CrossFade and animated chevrons independently of FAUISettings.
-            // Apply this before state changes and again for controls created by expanded content.
-            foreach (var control in Window.GetVisualDescendants().OfType<Control>())
-            {
-                control.Transitions = null;
-                if (control is OptionsDisplayItem item)
-                    item.ContentTransition = null;
-            }
-        }
+        private void DisableAnimations() => DisableWindowAnimations(Window);
 
         public void Dispose()
         {

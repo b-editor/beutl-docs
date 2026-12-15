@@ -4,6 +4,10 @@
 
 現行 UI の画像は [Headless スクリーンショット](screenshots/README.md) の手順で再生成できます。`vp run screenshots:update --beutl-source ../beutl` を実行し、英語・日本語の画像を確認してからコミットしてください。
 
+## デスクトップの操作動画
+
+get-started の操作動画は [Headless 操作動画](videos/README.md) の手順で再生成できます。`vp run videos:update --beutl-source ../beutl` を実行し、英語・日本語の動画を確認してからコミットしてください。
+
 ## ページの書き方
 
 このサイトは [Fumadocs](https://fumadocs.dev) で構築しています。ページは MDX で書きます。
