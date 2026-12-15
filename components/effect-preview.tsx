@@ -61,6 +61,12 @@ function inputColor(value: string): string {
   return /^[0-9a-f]{6}$/i.test(six) ? `#${six}` : '#000000';
 }
 
+function replaceColorRgb(value: string, rgb: string): string {
+  const normalized = rgb.replace(/^#/, '').toUpperCase();
+  const alpha = /^#[0-9a-f]{8}$/i.test(value) ? value.slice(1, 3).toUpperCase() : 'FF';
+  return `#${alpha}${normalized}`;
+}
+
 const MAX_IMAGE_BYTES = 25 * 1024 * 1024;
 
 async function encodeImageForPreview(file: File): Promise<string> {
@@ -140,8 +146,13 @@ function EffectPreviewWidget({
   const mountedRef = useRef(true);
   const disposedRef = useRef(false);
   const readyRef = useRef(false);
+  const startedRef = useRef(false);
   const busyRef = useRef(false);
   const queuedRef = useRef(false);
+  const imageChoiceRef = useRef(0);
+  const imagePendingRef = useRef<{ base64: string | null } | null>(null);
+  const imageLoopSeqRef = useRef(0);
+  const imageLoopActiveRef = useRef(0);
   const valuesRef = useRef(values);
   const runIdRef = useRef(0);
 
@@ -217,34 +228,63 @@ function EffectPreviewWidget({
     return () => {
       mountedRef.current = false;
       disposedRef.current = true;
+      startedRef.current = false;
       readyRef.current = false;
+      imageLoopActiveRef.current = 0;
+      imagePendingRef.current = null;
       rendererRef.current?.dispose();
       rendererRef.current = null;
     };
   }, []);
 
-  const syncImage = async (base64: string | null) => {
+  const flushImageQueue = async () => {
+    if (imageLoopActiveRef.current !== 0) return;
     const renderer = rendererRef.current;
-    if (!readyRef.current || !renderer) return;
-    setImageBusy(true);
-    readyRef.current = false;
+    if (!startedRef.current || !renderer || disposedRef.current) return;
+    if (!imagePendingRef.current) {
+      if (readyRef.current) scheduleRender();
+      return;
+    }
+    const token = ++imageLoopSeqRef.current;
+    imageLoopActiveRef.current = token;
+    if (mountedRef.current) setImageBusy(true);
     try {
-      await renderer.setImage(base64);
-      if (!mountedRef.current || rendererRef.current !== renderer) return;
+      while (imagePendingRef.current) {
+        const request = imagePendingRef.current;
+        imagePendingRef.current = null;
+        if (!startedRef.current || disposedRef.current || rendererRef.current !== renderer) return;
+        readyRef.current = false;
+        await renderer.setImage(request.base64);
+        if (!mountedRef.current || !startedRef.current || disposedRef.current || rendererRef.current !== renderer) return;
+      }
       readyRef.current = true;
+      if (mountedRef.current) setImageError('');
       scheduleRender();
     } catch (error) {
-      if (!mountedRef.current || rendererRef.current !== renderer) return;
+      if (!mountedRef.current || !startedRef.current || disposedRef.current || rendererRef.current !== renderer) return;
       readyRef.current = true;
+      imagePendingRef.current = null;
       const message = error instanceof Error ? error.message : String(error);
       setImageError(formatText(text.imageError, { message }));
+      scheduleRender();
     } finally {
-      if (mountedRef.current) setImageBusy(false);
+      if (imageLoopActiveRef.current === token) {
+        imageLoopActiveRef.current = 0;
+        if (mountedRef.current) setImageBusy(false);
+      }
     }
+  };
+
+  const syncImage = (base64: string | null) => {
+    imagePendingRef.current = { base64 };
+    if (imageLoopActiveRef.current !== 0) return;
+    if (!startedRef.current || !rendererRef.current || disposedRef.current) return;
+    void flushImageQueue();
   };
 
   const handleImageFile = async (file: File | null | undefined) => {
     if (!file) return;
+    const choice = ++imageChoiceRef.current;
     setImageError('');
     try {
       if (!file.type.startsWith('image/')) {
@@ -254,25 +294,26 @@ function EffectPreviewWidget({
         throw new Error(text.imageTooLarge);
       }
       const base64 = await encodeImageForPreview(file);
-      if (!mountedRef.current) return;
+      if (!mountedRef.current || imageChoiceRef.current !== choice) return;
       const payload = { base64, name: file.name || 'image' };
       customImageRef.current = payload;
       setCustomImage(payload);
       setPosterFailed(false);
-      await syncImage(payload.base64);
+      syncImage(payload.base64);
     } catch (error) {
-      if (!mountedRef.current) return;
+      if (!mountedRef.current || imageChoiceRef.current !== choice) return;
       const message = error instanceof Error ? error.message : String(error);
       setImageError(formatText(text.imageError, { message }));
     }
   };
 
-  const resetImage = async () => {
+  const resetImage = () => {
+    imageChoiceRef.current += 1;
     setImageError('');
     customImageRef.current = null;
     setCustomImage(null);
     setPosterFailed(false);
-    await syncImage(null);
+    syncImage(null);
   };
 
   const start = async () => {
@@ -281,10 +322,14 @@ function EffectPreviewWidget({
     rendererRef.current?.dispose();
     const renderer = new EffectPreviewRenderer();
     rendererRef.current = renderer;
+    startedRef.current = false;
     readyRef.current = false;
     busyRef.current = false;
     queuedRef.current = false;
     disposedRef.current = false;
+    imageLoopActiveRef.current = 0;
+    imagePendingRef.current = null;
+    if (mountedRef.current) setImageBusy(false);
     setMode('starting');
     setErrorMessage('');
     setStatus({ phase: 'loading' });
@@ -303,23 +348,24 @@ function EffectPreviewWidget({
       }
       setMode('live');
       setStatus({ phase: 'rendering' });
-      if (customImageRef.current) {
-        setImageBusy(true);
-        try {
-          await renderer.setImage(customImageRef.current.base64);
-        } finally {
-          if (mountedRef.current) setImageBusy(false);
-        }
-        if (!mountedRef.current || runIdRef.current !== runId) {
-          renderer.dispose();
-          return;
-        }
-      }
+      startedRef.current = true;
       readyRef.current = true;
-      scheduleRender();
+      if (customImageRef.current) {
+        imagePendingRef.current = { base64: customImageRef.current.base64 };
+        void flushImageQueue();
+      } else {
+        scheduleRender();
+      }
     } catch (error) {
       renderer.dispose();
       if (rendererRef.current === renderer) rendererRef.current = null;
+      if (rendererRef.current === renderer || rendererRef.current === null) {
+        startedRef.current = false;
+        readyRef.current = false;
+        imageLoopActiveRef.current = 0;
+        imagePendingRef.current = null;
+        if (mountedRef.current) setImageBusy(false);
+      }
       if (!mountedRef.current || runIdRef.current !== runId) return;
       const maybeCode = (error as { code?: string } | null)?.code;
       const message = error instanceof Error ? error.message : String(error);
@@ -357,7 +403,7 @@ function EffectPreviewWidget({
             {customImage && (
               <button
                 type="button"
-                onClick={() => void resetImage()}
+                onClick={resetImage}
                 className="cursor-pointer rounded-md border border-fd-border px-2.5 py-1 text-xs font-medium text-fd-muted-foreground transition hover:bg-fd-accent hover:text-fd-accent-foreground"
               >
                 {text.useSample}
@@ -705,7 +751,7 @@ function ParamControl({
           id={id}
           type="color"
           value={inputColor(current)}
-          onChange={(event) => onChange(`#FF${event.currentTarget.value.slice(1).toUpperCase()}`)}
+          onChange={(event) => onChange(replaceColorRgb(current, event.currentTarget.value))}
           className="h-6 w-9 cursor-pointer rounded border border-fd-border bg-transparent p-0"
         />
       </span>

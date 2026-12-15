@@ -36,6 +36,7 @@ function readPreviewRenderer() {
 
 const MAX_ASSET_SIZE = 25 * 1024 * 1024;
 const ASSET_PART_SIZE = 20 * 1024 * 1024;
+const POSTER_RENDER_TIMEOUT_MS = 180_000;
 const COMMAND = process.argv[2] ?? 'help';
 const args = process.argv.slice(3);
 
@@ -267,8 +268,9 @@ async function generatePosters() {
       distro: path.join(previewDir, 'rootfs.erofs'),
       mounts: { '/mnt/app': unkernel.nodeFs(stage, { readOnly: true }) },
     });
+    let proc = null;
     try {
-      const proc = await vm.spawn('/mnt/app/renderer', [], {
+      proc = await vm.spawn('/mnt/app/renderer', [], {
         pty: false,
         user: 'root',
         env: { VK_DRIVER_FILES: '/mnt/app/vk_swiftshader_icd.json' },
@@ -279,6 +281,15 @@ async function generatePosters() {
       let awaiting = null;
       const pending = new Map();
       let nextId = 0;
+      let closedError = null;
+
+      const failAll = (error) => {
+        const failure = error instanceof Error ? error : new Error(String(error));
+        closedError ??= failure;
+        for (const entry of pending.values()) entry.reject(failure);
+        pending.clear();
+        awaiting = null;
+      };
 
       const append = (chunk) => {
         const merged = new Uint8Array(buffer.length + chunk.length);
@@ -287,36 +298,41 @@ async function generatePosters() {
         buffer = merged;
       };
       const pump = (async () => {
-        for (;;) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          append(value);
+        try {
           for (;;) {
-            if (awaiting) {
-              if (buffer.length < awaiting.bytes) break;
-              const pixels = buffer.slice(0, awaiting.bytes);
-              buffer = buffer.subarray(awaiting.bytes);
-              const entry = pending.get(awaiting.id);
-              pending.delete(awaiting.id);
-              awaiting = null;
-              entry?.resolve(pixels);
-              continue;
-            }
-            const newline = buffer.indexOf(10);
-            if (newline < 0) break;
-            const line = decoder.decode(buffer.subarray(0, newline));
-            buffer = buffer.subarray(newline + 1);
-            if (line === 'READY') continue;
-            if (line.startsWith('OK ')) {
-              const parts = line.split(' ');
-              awaiting = { id: Number(parts[1]), width: Number(parts[2]), height: Number(parts[3]), bytes: Number(parts[4]) };
-            } else if (line.startsWith('ERR ')) {
-              const parts = line.split(' ');
-              const entry = pending.get(Number(parts[1]));
-              pending.delete(Number(parts[1]));
-              entry?.reject(new Error(Buffer.from(parts[2] ?? '', 'base64').toString()));
+            const { done, value } = await reader.read();
+            if (done) break;
+            append(value);
+            for (;;) {
+              if (awaiting) {
+                if (buffer.length < awaiting.bytes) break;
+                const pixels = buffer.slice(0, awaiting.bytes);
+                buffer = buffer.subarray(awaiting.bytes);
+                const entry = pending.get(awaiting.id);
+                pending.delete(awaiting.id);
+                awaiting = null;
+                entry?.resolve(pixels);
+                continue;
+              }
+              const newline = buffer.indexOf(10);
+              if (newline < 0) break;
+              const line = decoder.decode(buffer.subarray(0, newline));
+              buffer = buffer.subarray(newline + 1);
+              if (line === 'READY') continue;
+              if (line.startsWith('OK ')) {
+                const parts = line.split(' ');
+                awaiting = { id: Number(parts[1]), width: Number(parts[2]), height: Number(parts[3]), bytes: Number(parts[4]) };
+              } else if (line.startsWith('ERR ')) {
+                const parts = line.split(' ');
+                const entry = pending.get(Number(parts[1]));
+                pending.delete(Number(parts[1]));
+                entry?.reject(new Error(Buffer.from(parts[2] ?? '', 'base64').toString()));
+              }
             }
           }
+          failAll(new Error('The guest renderer closed stdout before returning a frame.'));
+        } catch (error) {
+          failAll(error);
         }
       })();
       void proc.stderr.pipeTo(new WritableStream({ write() {} })).catch(() => {});
@@ -324,9 +340,35 @@ async function generatePosters() {
       const writer = proc.stdin.getWriter();
       const render = (effect, params, gpu) =>
         new Promise((resolve, reject) => {
+          if (closedError) {
+            reject(closedError);
+            return;
+          }
           const id = ++nextId;
-          pending.set(id, { resolve, reject });
-          writer.write(`${JSON.stringify({ id, effect, params, gpu })}\n`);
+          const timeout = setTimeout(() => {
+            pending.delete(id);
+            reject(new Error(`Timed out after ${POSTER_RENDER_TIMEOUT_MS / 1000} s waiting for the renderer to render ${effect}.`));
+          }, POSTER_RENDER_TIMEOUT_MS);
+          pending.set(id, {
+            resolve: (pixels) => {
+              clearTimeout(timeout);
+              resolve(pixels);
+            },
+            reject: (error) => {
+              clearTimeout(timeout);
+              reject(error);
+            },
+          });
+          (async () => {
+            try {
+              await writer.write(`${JSON.stringify({ id, effect, params, gpu })}\n`);
+            } catch (error) {
+              const entry = pending.get(id);
+              pending.delete(id);
+              const message = error instanceof Error ? error.message : String(error);
+              entry?.reject(new Error(`Failed to write render request for ${effect}: ${message}`));
+            }
+          })();
         });
       for (const [slug, spec] of Object.entries(manifest)) {
         const startedAt = Date.now();
@@ -341,8 +383,18 @@ async function generatePosters() {
       }
       await proc.close();
       await pump;
+      proc = null;
     } finally {
-      await vm.stop?.();
+      try {
+        proc?.kill?.();
+      } catch {
+        // The process may already have exited.
+      }
+      try {
+        await vm.stop?.();
+      } catch {
+        // Best-effort cleanup.
+      }
     }
   } finally {
     fs.rmSync(work, { recursive: true, force: true });
