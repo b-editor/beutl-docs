@@ -45,10 +45,11 @@ vp run screenshots:update --beutl-source ../beutl
 See [Headless screenshots](screenshots/README.md) for previewing changes, selecting scenarios/locales, and generating artifacts through GitHub Actions.
 
 The filter-effect documentation has in-browser interactive previews rendered by `Beutl.Engine` inside
-[unkernel](https://unkernel.dev). The committed assets under `public/preview/` can be regenerated with
-`pnpm preview:build`, `node scripts/effect-preview.mjs rootfs` and `pnpm preview:posters`; see
-[tools/effect-preview/README.md](tools/effect-preview/README.md). `pnpm preview:test` checks that pages,
-posters and deploy limits stay in sync.
+[unkernel](https://unkernel.dev); GPU effects run on the browser's WebGPU through unkernel's Vulkan
+renderer, with SwiftShader as a fallback. The committed assets under `public/preview/` can be
+regenerated with `pnpm preview:build`, `node scripts/effect-preview.mjs rootfs` and
+`pnpm preview:posters`; see [tools/effect-preview/README.md](tools/effect-preview/README.md).
+`pnpm preview:test` checks that pages, posters and deploy limits stay in sync.
 
 ## Build & local Workers preview
 

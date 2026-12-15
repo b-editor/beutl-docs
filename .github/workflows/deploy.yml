@@ -39,7 +39,9 @@ jobs:
           test -f out/preview/renderer.json
           test -f out/preview/renderer.part0
           test -f out/preview/rootfs.erofs
+          test -f out/preview/kwvk-naga.wasm.gz
           test -f out/preview/unkernel/unkernel.wasm
+          test -f out/preview/unkernel/_chunks/vk-host.mjs
           # scripts/postbuild.mjs moves English to the root: client-side navigation
           # reads these RSC payloads, so check they moved with the HTML.
           test -f out/index.txt
