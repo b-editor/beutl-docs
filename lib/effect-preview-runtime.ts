@@ -245,6 +245,9 @@ export class EffectPreviewRenderer {
   private webgpuHealthy = false;
   private backendGeneration = 0;
   private image: string | null = null;
+  private appliedImage: string | null = null;
+  private imageSync: Promise<void> = Promise.resolve();
+  private readyWaiters: Array<{ resolve: () => void; reject: (error: Error) => void }> = [];
   private scene = 'default';
   private time = 0;
   private frameRate = 24;
@@ -256,7 +259,12 @@ export class EffectPreviewRenderer {
   ): Promise<void> {
     this.statusListener = onStatus;
     this.webgpuHealthy = false;
-    await this.boot(onStatus, options, true);
+    try {
+      await this.boot(onStatus, options, true);
+    } catch (error) {
+      this.rejectReadyWaiters(error instanceof Error ? error : new Error(String(error)));
+      throw error;
+    }
   }
 
   private async boot(
@@ -474,6 +482,7 @@ export class EffectPreviewRenderer {
       if (!this.ready) {
         throw this.exitReason ?? new Error('The guest renderer stopped before it was ready.');
       }
+      this.resolveReadyWaiters();
     } catch (error) {
       if (useWebGpu && !this.disposed && generation === this.backendGeneration) {
         // A WebGPU device alone does not guarantee that the host renderer can boot; retry with SwiftShader.
@@ -488,20 +497,58 @@ export class EffectPreviewRenderer {
 
   /** Replaces the artwork with an image encoded as base64 PNG, or restores the built-in sample with null. */
   async setImage(base64Png: string | null): Promise<void> {
-    if (!this.ready || !this.writer) {
-      throw this.exitReason ?? new Error('The preview renderer is not running.');
-    }
-    const id = ++this.nextId;
-    const promise = new Promise<PreviewFrame>((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
+    this.image = base64Png;
+    await this.syncImageToBackend();
+  }
+
+  private syncImageToBackend(): Promise<void> {
+    const run = this.imageSync.then(async () => {
+      for (;;) {
+        await this.waitUntilReady();
+        const target = this.image;
+        if (this.appliedImage === target) return;
+        if (!this.ready || !this.writer) {
+          throw this.exitReason ?? new Error('The preview renderer is not running.');
+        }
+        const id = ++this.nextId;
+        const promise = new Promise<PreviewFrame>((resolve, reject) => {
+          this.pending.set(id, { resolve, reject });
+        });
+        try {
+          await this.writer.write(`${JSON.stringify({ id, image: target })}\n`);
+          await promise;
+          this.appliedImage = target;
+          return;
+        } catch (error) {
+          if ((error as { code?: string } | null)?.code === 'RESTARTING' && !this.disposed) continue;
+          throw error;
+        } finally {
+          this.pending.delete(id);
+        }
+      }
     });
-    try {
-      await this.writer.write(`${JSON.stringify({ id, image: base64Png })}\n`);
-      await promise;
-      this.image = base64Png;
-    } finally {
-      this.pending.delete(id);
-    }
+    this.imageSync = run.catch(() => {});
+    return run;
+  }
+
+  private waitUntilReady(): Promise<void> {
+    if (this.disposed) return Promise.reject(new Error('The preview renderer was stopped.'));
+    if (this.ready) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      this.readyWaiters.push({ resolve, reject });
+    });
+  }
+
+  private resolveReadyWaiters(): void {
+    const waiters = this.readyWaiters;
+    this.readyWaiters = [];
+    for (const waiter of waiters) waiter.resolve();
+  }
+
+  private rejectReadyWaiters(error: Error): void {
+    const waiters = this.readyWaiters;
+    this.readyWaiters = [];
+    for (const waiter of waiters) waiter.reject(error);
   }
 
   async render(effect: string, params: Record<string, unknown>, onStatus?: (status: RendererStatus) => void): Promise<PreviewFrame> {
@@ -515,8 +562,13 @@ export class EffectPreviewRenderer {
         const listener = this.statusListener;
         await this.resetBackend();
         if (this.disposed) throw error;
-        await this.boot(listener, { gpu: this.gpu, scene: this.scene, time: this.time, frameRate: this.frameRate }, false);
-        if (this.image !== null) await this.setImage(this.image);
+        try {
+          await this.boot(listener, { gpu: this.gpu, scene: this.scene, time: this.time, frameRate: this.frameRate }, false);
+        } catch (fallbackError) {
+          this.rejectReadyWaiters(fallbackError instanceof Error ? fallbackError : new Error(String(fallbackError)));
+          throw fallbackError;
+        }
+        await this.syncImageToBackend();
         return await this.renderOnce(effect, params, onStatus);
       }
       throw error;
@@ -561,6 +613,7 @@ export class EffectPreviewRenderer {
     this.readyReject = null;
     this.readyResolve = null;
     this.statusListener = null;
+    this.rejectReadyWaiters(closedError);
     void this.resetBackend();
   }
 
@@ -573,7 +626,9 @@ export class EffectPreviewRenderer {
     this.buffer = new Uint8Array(0);
     this.stderrText = '';
     this.exitReason = null;
-    this.failAll(new Error('The preview renderer is restarting.'));
+    const restarting = new Error('The preview renderer is restarting.') as Error & { code?: string };
+    restarting.code = 'RESTARTING';
+    this.failAll(restarting);
     const proc = this.process;
     this.process = null;
     const kernel = this.kernel;
@@ -585,6 +640,7 @@ export class EffectPreviewRenderer {
     const device = this.gpuDevice;
     this.gpuDevice = null;
     this.usingWebGpu = false;
+    this.appliedImage = null;
     try {
       reader?.cancel?.().catch(() => {});
     } catch {
