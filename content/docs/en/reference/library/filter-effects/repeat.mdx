@@ -5,6 +5,8 @@ description: "Repeats the layer in a grid of copies, with spacing, an offset, an
 
 Repeats the layer in a grid of copies around where it is. Its place in the effect chain decides what is repeated: effects before it are repeated with the picture, while effects after it and the object's transform apply to the grid as one picture. Every pixel of the grid reads one place in the picture, so more copies cost nothing more per frame, and only the part of the grid a frame shows is drawn. This effect requires GPU textures and GLSL execution.
 
+<EffectPreview />
+
 ## Library location
 
 Library → Filter Effect → Transform & Distort → Repeat

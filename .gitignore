@@ -30,3 +30,9 @@ pnpm-debug.log*
 /tools/screenshots/.generated/
 /tools/screenshots/bin/
 /tools/screenshots/obj/
+
+# Live effect previews
+/public/preview/unkernel/
+/tools/effect-preview/bin/
+/tools/effect-preview/obj/
+/tools/effect-preview/out-test/

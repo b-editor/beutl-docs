@@ -1,0 +1,13 @@
+{
+  "size": 39655626,
+  "parts": [
+    {
+      "name": "renderer.part0",
+      "size": 20971520
+    },
+    {
+      "name": "renderer.part1",
+      "size": 18684106
+    }
+  ]
+}

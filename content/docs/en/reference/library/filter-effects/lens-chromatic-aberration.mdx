@@ -5,6 +5,8 @@ description: "Separates the red and blue channels around a center, like the colo
 
 Gives the layer the color fringes of a real lens. The red and blue channels are scaled in opposite directions around a center point while green stays in place, so the picture stays clean at the center and the colors drift apart toward the edges. Unlike [Color Shift](./color-shift.mdx), which moves each channel by a fixed offset, the separation grows with the distance from the center. This effect requires GPU textures and GLSL execution.
 
+<EffectPreview />
+
 ## Library location
 
 Library → Filter Effect → Stylize → Lens Chromatic Aberration

@@ -13,10 +13,16 @@ app/[lang]/                          # Root layout and the page route
 app/search-index/[file]/route.ts     # Static search index per language (/search-index/<lang>.json)
 components/                          # Home page, category index, MDX components, search dialog
 lib/                                 # i18n, content source, UI translations, remark plugin for videos
+lib/effect-previews.json             # Live filter-effect preview definitions (controls, defaults)
+lib/effect-preview-runtime.ts        # Browser runtime: boots unkernel and talks to the guest renderer
 public/_redirects                    # Cloudflare redirects (old URLs, retired 1.x docs)
+public/preview/                      # Effect preview assets: guest renderer, rootfs, posters, licences
 scripts/sync-media.mjs               # Copies videos from content/docs to public/media before a build
+scripts/sync-preview.mjs             # Copies the unkernel browser runtime to public/preview/unkernel
+scripts/effect-preview.mjs           # Builds the effect renderer, rootfs and posters
 scripts/postbuild.mjs                # Moves out/en to out/ so English is served without a prefix
 scripts/migrate-from-docusaurus.mjs  # Converts the former Docusaurus layout (docs/, i18n/) to content/docs
+tools/effect-preview/                # Beutl.Engine console renderer run inside unkernel for live previews
 wrangler.toml                        # Cloudflare Workers Static Assets
 .github/workflows/deploy.yml         # Build + deploy on push to main
 ```
@@ -37,6 +43,12 @@ vp run screenshots:update --beutl-source ../beutl
 ```
 
 See [Headless screenshots](screenshots/README.md) for previewing changes, selecting scenarios/locales, and generating artifacts through GitHub Actions.
+
+The filter-effect documentation has in-browser interactive previews rendered by `Beutl.Engine` inside
+[unkernel](https://unkernel.dev). The committed assets under `public/preview/` can be regenerated with
+`pnpm preview:build`, `node scripts/effect-preview.mjs rootfs` and `pnpm preview:posters`; see
+[tools/effect-preview/README.md](tools/effect-preview/README.md). `pnpm preview:test` checks that pages,
+posters and deploy limits stay in sync.
 
 ## Build & local Workers preview
 

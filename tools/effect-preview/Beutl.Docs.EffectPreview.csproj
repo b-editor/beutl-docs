@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <AssemblyName>renderer</AssemblyName>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>full</TrimMode>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <StripSymbols>false</StripSymbols>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(BeutlSource)/src/Beutl.Engine/Beutl.Engine.csproj" />
+    <ProjectReference Include="$(BeutlSource)/src/Beutl.NodeGraph/Beutl.NodeGraph.csproj" />
+  </ItemGroup>
+  <Target Name="ValidateBeutlSource" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(BeutlSource)/src/Beutl.Engine/Beutl.Engine.csproj')" Text="Set BeutlSource to a Beutl checkout." />
+  </Target>
+</Project>
