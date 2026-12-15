@@ -1,7 +1,7 @@
 {
   "desktop": {
     "repository": "https://github.com/b-editor/beutl",
-    "commit": "f12360cc3366713a880b306355a283fe3f27a4f3",
+    "commit": "9495ee2e7c15ba966557add96951619d06239223",
     "dirty": false
   },
   "profile": {
@@ -85,7 +85,7 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/5.edit-element/add-effect-in-property-editor.mp4",
-      "sha256": "30fec7f4699f8edddd4b8117937934ede9e9c17583a7e9f4a25b0a4f950adb24",
+      "sha256": "9cccfabcfe2f6532e71a874af856ef55a603f326b51b8233cf9778b51ab75e90",
       "width": 1500,
       "height": 900,
       "frames": 282,
@@ -99,7 +99,7 @@
         "scale": 1,
         "frameRate": 30
       },
-      "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
+      "desktopCommit": "9495ee2e7c15ba966557add96951619d06239223",
       "desktopDirty": false
     },
     {
@@ -305,7 +305,7 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/get-started/_images/5.edit-element/add-effect-in-property-editor.mp4",
-      "sha256": "f90f5cda4c2cd4eb7556c7fef25ca5f7064b6549e08cecc13e7ed8c2c525ddb4",
+      "sha256": "5a10246c9c8ca5eb6788bd5b53be2825315b4ae7a4ac5b329d9c7f3a2f37c7f4",
       "width": 1500,
       "height": 900,
       "frames": 282,
@@ -319,7 +319,7 @@
         "scale": 1,
         "frameRate": 30
       },
-      "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
+      "desktopCommit": "9495ee2e7c15ba966557add96951619d06239223",
       "desktopDirty": false
     },
     {

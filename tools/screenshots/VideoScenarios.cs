@@ -196,27 +196,29 @@ internal static class VideoScenarios
         await session.WaitUntilAsync(() => FindPickerItem(session, typeof(Blur)) != null && !presenter.IsBusy,
             "Blur did not appear in the effect picker.");
         session.PumpAnimations();
-        // The list can rebuild while the pointer travels, so confirm the row is
-        // actually selected before accepting; a missed click retries rather than failing.
-        for (int attempt = 0; ; attempt++)
+        // The list can rebuild while the pointer travels, so confirm the row is actually
+        // selected before accepting. Retries click off-record: a recorded retry would change
+        // the frame count between runs, which is exactly what reproducibility forbids.
+        var blurRow = FindPickerItem(session, typeof(Blur))!;
+        await session.ClickControlAsync(blurRow, seconds: 0.6);
+        for (int attempt = 0; !blurRow.IsSelected && attempt < 3; attempt++)
         {
-            var item = FindPickerItem(session, typeof(Blur))!;
-            await session.ClickControlAsync(item, seconds: 0.6);
-            if (item.IsSelected) break;
-            if (attempt == 2) throw new InvalidOperationException("Blur could not be selected in the effect picker.");
+            blurRow = FindPickerItem(session, typeof(Blur))!;
+            HeadlessTestHelpers.Click(blurRow);
+            Settle();
         }
-        for (int attempt = 0; ; attempt++)
+        if (!blurRow.IsSelected)
+            throw new InvalidOperationException("Blur could not be selected in the effect picker.");
+        var accept = presenter.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "AcceptButton");
+        await session.ClickControlAsync(accept, seconds: 0.6);
+        try
         {
-            var accept = presenter.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "AcceptButton");
-            await session.ClickControlAsync(accept, seconds: 0.6);
-            try
-            {
-                await session.WaitUntilAsync(() => BlurChildren(fixture).Count() == 1, "Blur was not added to the rectangle.", realSeconds: 5);
-                break;
-            }
-            catch (TimeoutException) when (attempt < 2 && presenter.IsEffectivelyVisible)
-            {
-            }
+            await session.WaitUntilAsync(() => BlurChildren(fixture).Count() == 1, "Blur was not added to the rectangle.", realSeconds: 5);
+        }
+        catch (TimeoutException) when (presenter.IsEffectivelyVisible)
+        {
+            HeadlessTestHelpers.Click(accept);
+            await session.WaitUntilAsync(() => BlurChildren(fixture).Count() == 1, "Blur was not added to the rectangle.");
         }
         var blurItem = session.Window.GetVisualDescendants().OfType<FilterEffectListItemEditor>()
             .Single(view => view.DataContext is FilterEffectEditorViewModel model && model.Value.Value is Blur);
