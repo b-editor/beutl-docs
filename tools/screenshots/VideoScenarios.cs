@@ -417,10 +417,20 @@ internal static class VideoScenarios
 
         public async ValueTask DisposeAsync()
         {
-            await Recorder.DisposeAsync();
+            // The window must close even when publishing the recording failed.
+            Exception? failure = null;
+            try
+            {
+                await Recorder.DisposeAsync();
+            }
+            catch (Exception exception)
+            {
+                failure = exception;
+            }
             Window.Close();
             Window.Content = null;
             Dispatcher.UIThread.RunJobs();
+            if (failure != null) throw failure;
         }
 
         public Panel TimelinePanel => TimelineView().FindControl<Panel>("TimelinePanel")!;

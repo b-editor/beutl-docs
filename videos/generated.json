@@ -25,7 +25,16 @@
       "frames": 177,
       "duration": 5.9,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "timeline-drag-and-drop",
@@ -38,7 +47,16 @@
       "frames": 163,
       "duration": 5.433333,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "timeline-right-click",
@@ -51,7 +69,16 @@
       "frames": 197,
       "duration": 6.566667,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "add-effect-in-property-editor",
@@ -64,7 +91,16 @@
       "frames": 272,
       "duration": 9.066667,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "add-effect-via-library",
@@ -77,7 +113,16 @@
       "frames": 186,
       "duration": 6.2,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "add-transform",
@@ -90,7 +135,16 @@
       "frames": 163,
       "duration": 5.433333,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "move-element",
@@ -103,7 +157,16 @@
       "frames": 163,
       "duration": 5.433333,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "easing",
@@ -116,7 +179,16 @@
       "frames": 163,
       "duration": 5.433333,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "edit-keyframe",
@@ -129,7 +201,16 @@
       "frames": 182,
       "duration": 6.066667,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "enable-animation",
@@ -142,7 +223,16 @@
       "frames": 140,
       "duration": 4.666667,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "file-drag-and-drop",
@@ -155,7 +245,16 @@
       "frames": 177,
       "duration": 5.9,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "timeline-drag-and-drop",
@@ -168,7 +267,16 @@
       "frames": 163,
       "duration": 5.433333,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "timeline-right-click",
@@ -181,7 +289,16 @@
       "frames": 197,
       "duration": 6.566667,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "add-effect-in-property-editor",
@@ -194,7 +311,16 @@
       "frames": 268,
       "duration": 8.933333,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "add-effect-via-library",
@@ -207,7 +333,16 @@
       "frames": 186,
       "duration": 6.2,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "add-transform",
@@ -220,7 +355,16 @@
       "frames": 163,
       "duration": 5.433333,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "move-element",
@@ -233,7 +377,16 @@
       "frames": 163,
       "duration": 5.433333,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "easing",
@@ -246,7 +399,16 @@
       "frames": 163,
       "duration": 5.433333,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "edit-keyframe",
@@ -259,7 +421,16 @@
       "frames": 182,
       "duration": 6.066667,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     },
     {
       "id": "enable-animation",
@@ -272,7 +443,16 @@
       "frames": 140,
       "duration": 4.666667,
       "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
-      "desktopDirty": false
+      "desktopDirty": false,
+      "profile": {
+        "platform": "darwin",
+        "architecture": "arm64",
+        "dotnetSdk": "11.0.100",
+        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      }
     }
   ]
 }

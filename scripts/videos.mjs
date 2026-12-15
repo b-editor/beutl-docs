@@ -162,11 +162,14 @@ async function main(args) {
     await run('dotnet', [renderer, request], { env, timeout: 1_200_000 });
   }
   const rendered = await inspectVideos(videos, runRoot);
+  const profile = { platform: process.platform, architecture: process.arch, dotnetSdk: sdk.stdout.trim(),
+    ffmpeg: ffmpegVersion.stdout.split('\n')[0], theme: 'beutl.dark.border', scale: 1, frameRate: 30 };
   const report = {
     desktop: { repository: 'https://github.com/b-editor/beutl', commit: sourceCommit, dirty: sourceDirty },
-    profile: { platform: process.platform, architecture: process.arch, dotnetSdk: sdk.stdout.trim(),
-      ffmpeg: ffmpegVersion.stdout.split('\n')[0], theme: 'beutl.dark.border', scale: 1, frameRate: 30 },
-    videos: rendered.map(({ bytes, ...video }) => ({ ...video,
+    profile,
+    // Each video carries the profile it was recorded under, so a partial update on another machine
+    // does not rewrite the conditions of the videos it did not touch (byte equality depends on them).
+    videos: rendered.map(({ bytes, ...video }) => ({ ...video, profile,
       desktopCommit: sourceCommit, desktopDirty: sourceDirty }))
   };
   await writeFile(path.join(runRoot, 'generated.json'), `${JSON.stringify(report, null, 2)}\n`);
@@ -194,7 +197,9 @@ async function main(args) {
     }));
     const updated = new Set(videos.map(video => video.path));
     const provenance = { ...report, videos: [
-      ...previous.videos.filter(video => !updated.has(video.path)),
+      // Records written before per-video profiles keep the top-level profile they were generated with.
+      ...previous.videos.filter(video => !updated.has(video.path))
+        .map(video => ({ ...video, profile: video.profile ?? previous.profile })),
       ...report.videos
     ].sort((left, right) => left.path.localeCompare(right.path)) };
     await writeFile(reportPath, `${JSON.stringify(provenance, null, 2)}\n`);

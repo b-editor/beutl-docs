@@ -100,9 +100,27 @@ internal sealed class VideoRecorder : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         // Scenarios end by disposing the session; publish the recording then if it was not completed.
-        if (!_completed && FrameCount > 0) await CompleteAsync();
+        // Cleanup must run even when publishing fails: a failed encode must still stop the held
+        // animation clock and kill FFmpeg, or later scenarios in this process inherit both.
+        Exception? failure = null;
+        try
+        {
+            if (!_completed && FrameCount > 0) await CompleteAsync();
+        }
+        catch (Exception exception)
+        {
+            failure = exception;
+        }
         _clock.Dispose();
-        await _encoder.DisposeAsync();
+        try
+        {
+            await _encoder.DisposeAsync();
+        }
+        catch (Exception exception)
+        {
+            failure ??= exception;
+        }
+        if (failure != null) throw failure;
     }
 
     // The classic arrow pointer, filled white with a black outline, its tip at the pointer position.
