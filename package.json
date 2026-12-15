@@ -5,8 +5,8 @@
   "type": "module",
   "packageManager": "pnpm@10.33.0",
   "scripts": {
-    "dev": "node scripts/sync-media.mjs && next dev",
-    "build": "node scripts/sync-media.mjs && next build && node scripts/postbuild.mjs",
+    "dev": "node scripts/sync-media.mjs && node scripts/sync-preview.mjs && next dev",
+    "build": "node scripts/sync-media.mjs && node scripts/sync-preview.mjs && next build && node scripts/postbuild.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "migrate": "node scripts/migrate-from-docusaurus.mjs",
     "screenshots:list": "node scripts/screenshots.mjs list",
@@ -20,7 +20,10 @@
     "videos:check": "node scripts/videos.mjs check",
     "videos:test": "node --test scripts/videos.test.mjs",
     "preview": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "preview:build": "node scripts/effect-preview.mjs build",
+    "preview:posters": "node scripts/effect-preview.mjs posters",
+    "preview:test": "node --test scripts/effect-preview.test.mjs"
   },
   "dependencies": {
     "fumadocs-core": "^16.19.0",
@@ -28,7 +31,8 @@
     "fumadocs-ui": "npm:@fumadocs/base-ui@^16.19.0",
     "next": "^16.4.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "unkernel": "0.3.0-261211-8c60aa6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",

@@ -1,0 +1,1542 @@
+{
+  "blur": {
+    "effect": "Blur",
+    "params": [
+      {
+        "kind": "vec2",
+        "label": "Sigma",
+        "property": "Sigma",
+        "labels": [
+          "X",
+          "Y"
+        ],
+        "min": 0,
+        "max": 30,
+        "step": 0.5,
+        "default": [
+          8,
+          8
+        ],
+        "unit": "px"
+      }
+    ]
+  },
+  "brightness": {
+    "effect": "Brightness",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Amount",
+        "property": "Amount",
+        "min": 0,
+        "max": 250,
+        "step": 1,
+        "default": 140,
+        "unit": "%"
+      }
+    ]
+  },
+  "gamma": {
+    "effect": "Gamma",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Amount",
+        "property": "Amount",
+        "min": 1,
+        "max": 300,
+        "step": 1,
+        "default": 180
+      },
+      {
+        "kind": "number",
+        "label": "Strength",
+        "property": "Strength",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 100,
+        "unit": "%"
+      }
+    ]
+  },
+  "saturate": {
+    "effect": "Saturate",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Amount",
+        "property": "Amount",
+        "min": 0,
+        "max": 300,
+        "step": 1,
+        "default": 160,
+        "unit": "%"
+      }
+    ]
+  },
+  "hue-rotate": {
+    "effect": "HueRotate",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Angle",
+        "property": "Angle",
+        "min": 0,
+        "max": 360,
+        "step": 1,
+        "default": 90,
+        "unit": "°"
+      }
+    ]
+  },
+  "high-contrast": {
+    "effect": "HighContrast",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Contrast",
+        "property": "Contrast",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": 60
+      },
+      {
+        "kind": "enum",
+        "label": "Invert style",
+        "property": "InvertStyle",
+        "default": "NoInvert",
+        "options": [
+          {
+            "value": "NoInvert",
+            "label": "No invert"
+          },
+          {
+            "value": "InvertBrightness",
+            "label": "Invert brightness"
+          },
+          {
+            "value": "InvertLightness",
+            "label": "Invert lightness"
+          }
+        ]
+      },
+      {
+        "kind": "bool",
+        "label": "Grayscale",
+        "property": "Grayscale",
+        "default": false
+      }
+    ]
+  },
+  "invert": {
+    "effect": "Invert",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Amount",
+        "property": "Amount",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 100,
+        "unit": "%"
+      },
+      {
+        "kind": "bool",
+        "label": "Exclude alpha",
+        "property": "ExcludeAlphaChannel",
+        "default": true
+      }
+    ]
+  },
+  "negaposi": {
+    "effect": "Negaposi",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Red",
+        "property": "Red",
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "default": 220
+      },
+      {
+        "kind": "number",
+        "label": "Green",
+        "property": "Green",
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "default": 40
+      },
+      {
+        "kind": "number",
+        "label": "Blue",
+        "property": "Blue",
+        "min": 0,
+        "max": 255,
+        "step": 1,
+        "default": 120
+      },
+      {
+        "kind": "number",
+        "label": "Strength",
+        "property": "Strength",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 100,
+        "unit": "%"
+      }
+    ]
+  },
+  "threshold": {
+    "effect": "Threshold",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Value",
+        "property": "Value",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 55,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Smoothness",
+        "property": "Smoothness",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 8,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Strength",
+        "property": "Strength",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 100,
+        "unit": "%"
+      }
+    ]
+  },
+  "lighting": {
+    "effect": "Lighting",
+    "params": [
+      {
+        "kind": "color",
+        "label": "Multiply",
+        "property": "Multiply",
+        "default": "#FFFFC8A8"
+      },
+      {
+        "kind": "color",
+        "label": "Add",
+        "property": "Add",
+        "default": "#301A1440"
+      }
+    ]
+  },
+  "lumacolor": {
+    "effect": "LumaColor",
+    "params": []
+  },
+  "luma-key": {
+    "effect": "LumaKey",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Lower",
+        "property": "Lower",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 15,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Upper",
+        "property": "Upper",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 65,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Softness",
+        "property": "Softness",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 8,
+        "unit": "%"
+      },
+      {
+        "kind": "bool",
+        "label": "Invert",
+        "property": "Invert",
+        "default": false
+      }
+    ]
+  },
+  "chroma-key": {
+    "effect": "ChromaKey",
+    "params": [
+      {
+        "kind": "color",
+        "label": "Color",
+        "property": "Color",
+        "default": "#FF30D3C7"
+      },
+      {
+        "kind": "number",
+        "label": "Hue range",
+        "property": "HueRange",
+        "min": 0,
+        "max": 180,
+        "step": 1,
+        "default": 35,
+        "unit": "°"
+      },
+      {
+        "kind": "number",
+        "label": "Saturation range",
+        "property": "SaturationRange",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 45,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Boundary",
+        "property": "Boundary",
+        "min": 0,
+        "max": 10,
+        "step": 0.5,
+        "default": 2
+      },
+      {
+        "kind": "number",
+        "label": "Spill suppression",
+        "property": "SpillSuppression",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 35,
+        "unit": "%"
+      }
+    ]
+  },
+  "color-key": {
+    "effect": "ColorKey",
+    "params": [
+      {
+        "kind": "color",
+        "label": "Color",
+        "property": "Color",
+        "default": "#FF30D3C7"
+      },
+      {
+        "kind": "number",
+        "label": "Range",
+        "property": "Range",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 25,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Boundary",
+        "property": "Boundary",
+        "min": 0,
+        "max": 10,
+        "step": 0.5,
+        "default": 2
+      }
+    ]
+  },
+  "color-grading": {
+    "effect": "ColorGrading",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Temperature",
+        "property": "Temperature",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": 25
+      },
+      {
+        "kind": "number",
+        "label": "Exposure",
+        "property": "Exposure",
+        "min": -3,
+        "max": 3,
+        "step": 0.05,
+        "default": 0.3
+      },
+      {
+        "kind": "number",
+        "label": "Contrast",
+        "property": "Contrast",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": 15
+      },
+      {
+        "kind": "number",
+        "label": "Saturation",
+        "property": "Saturation",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": 20
+      },
+      {
+        "kind": "number",
+        "label": "Vibrance",
+        "property": "Vibrance",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "number",
+        "label": "Hue",
+        "property": "Hue",
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "default": 0,
+        "unit": "°"
+      }
+    ]
+  },
+  "mosaic": {
+    "effect": "MosaicEffect",
+    "params": [
+      {
+        "kind": "vec2",
+        "label": "Tile size",
+        "property": "TileSize",
+        "labels": [
+          "Width",
+          "Height"
+        ],
+        "min": 1,
+        "max": 48,
+        "step": 1,
+        "default": [
+          12,
+          12
+        ],
+        "unit": "px"
+      },
+      {
+        "kind": "relativePoint",
+        "label": "Origin",
+        "property": "Origin",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": [
+          50,
+          50
+        ]
+      }
+    ]
+  },
+  "vignette": {
+    "effect": "Vignette",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Amount",
+        "property": "Amount",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": 70
+      },
+      {
+        "kind": "number",
+        "label": "Midpoint",
+        "property": "Midpoint",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 45,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Roundness",
+        "property": "Roundness",
+        "min": -100,
+        "max": 100,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "kind": "number",
+        "label": "Feather",
+        "property": "Feather",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 55,
+        "unit": "%"
+      },
+      {
+        "kind": "relativePoint",
+        "label": "Center",
+        "property": "Center",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": [
+          50,
+          50
+        ]
+      }
+    ]
+  },
+  "drop-shadow": {
+    "effect": "DropShadow",
+    "params": [
+      {
+        "kind": "vec2",
+        "label": "Position",
+        "property": "Position",
+        "labels": [
+          "X",
+          "Y"
+        ],
+        "min": -40,
+        "max": 40,
+        "step": 1,
+        "default": [
+          12,
+          12
+        ],
+        "unit": "px"
+      },
+      {
+        "kind": "vec2",
+        "label": "Sigma",
+        "property": "Sigma",
+        "labels": [
+          "X",
+          "Y"
+        ],
+        "min": 0,
+        "max": 40,
+        "step": 0.5,
+        "default": [
+          8,
+          8
+        ],
+        "unit": "px"
+      },
+      {
+        "kind": "color",
+        "label": "Color",
+        "property": "Color",
+        "default": "#CC000000"
+      },
+      {
+        "kind": "bool",
+        "label": "Shadow only",
+        "property": "ShadowOnly",
+        "default": false
+      }
+    ]
+  },
+  "inner-shadow": {
+    "effect": "InnerShadow",
+    "params": [
+      {
+        "kind": "vec2",
+        "label": "Position",
+        "property": "Position",
+        "labels": [
+          "X",
+          "Y"
+        ],
+        "min": -40,
+        "max": 40,
+        "step": 1,
+        "default": [
+          10,
+          10
+        ],
+        "unit": "px"
+      },
+      {
+        "kind": "vec2",
+        "label": "Sigma",
+        "property": "Sigma",
+        "labels": [
+          "X",
+          "Y"
+        ],
+        "min": 0,
+        "max": 40,
+        "step": 0.5,
+        "default": [
+          8,
+          8
+        ],
+        "unit": "px"
+      },
+      {
+        "kind": "color",
+        "label": "Color",
+        "property": "Color",
+        "default": "#CC000000"
+      },
+      {
+        "kind": "bool",
+        "label": "Shadow only",
+        "property": "ShadowOnly",
+        "default": false
+      }
+    ]
+  },
+  "clipping": {
+    "effect": "Clipping",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Left",
+        "property": "Left",
+        "min": 0,
+        "max": 150,
+        "step": 1,
+        "default": 70,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Top",
+        "property": "Top",
+        "min": 0,
+        "max": 150,
+        "step": 1,
+        "default": 50,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Right",
+        "property": "Right",
+        "min": 0,
+        "max": 150,
+        "step": 1,
+        "default": 90,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Bottom",
+        "property": "Bottom",
+        "min": 0,
+        "max": 150,
+        "step": 1,
+        "default": 50,
+        "unit": "px"
+      },
+      {
+        "kind": "bool",
+        "label": "Auto center",
+        "property": "AutoCenter",
+        "default": false
+      },
+      {
+        "kind": "bool",
+        "label": "Auto clip",
+        "property": "AutoClip",
+        "default": false
+      }
+    ]
+  },
+  "diagonal-clipping": {
+    "effect": "DiagonalClipping",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Angle",
+        "property": "Angle",
+        "min": 0,
+        "max": 360,
+        "step": 1,
+        "default": 35,
+        "unit": "°"
+      },
+      {
+        "kind": "number",
+        "label": "Position",
+        "property": "Position",
+        "min": -160,
+        "max": 160,
+        "step": 1,
+        "default": 20,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Width",
+        "property": "Width",
+        "min": -80,
+        "max": 120,
+        "step": 1,
+        "default": 0,
+        "unit": "px"
+      }
+    ]
+  },
+  "opacity": {
+    "effect": "OpacityEffect",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Opacity",
+        "property": "Opacity",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 55,
+        "unit": "%"
+      }
+    ]
+  },
+  "dilate": {
+    "effect": "Dilate",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Radius X",
+        "property": "RadiusX",
+        "min": 0,
+        "max": 20,
+        "step": 0.5,
+        "default": 5,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Radius Y",
+        "property": "RadiusY",
+        "min": 0,
+        "max": 20,
+        "step": 0.5,
+        "default": 5,
+        "unit": "px"
+      }
+    ]
+  },
+  "erode": {
+    "effect": "Erode",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Radius X",
+        "property": "RadiusX",
+        "min": 0,
+        "max": 20,
+        "step": 0.5,
+        "default": 5,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Radius Y",
+        "property": "RadiusY",
+        "min": 0,
+        "max": 20,
+        "step": 0.5,
+        "default": 5,
+        "unit": "px"
+      }
+    ]
+  },
+  "film-grain": {
+    "effect": "FilmGrain",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Amount",
+        "property": "Amount",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 35
+      },
+      {
+        "kind": "number",
+        "label": "Size",
+        "property": "Size",
+        "min": 0.1,
+        "max": 5,
+        "step": 0.1,
+        "default": 1.5
+      },
+      {
+        "kind": "number",
+        "label": "Softness",
+        "property": "Softness",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 50,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Color",
+        "property": "Color",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 0,
+        "unit": "%"
+      }
+    ]
+  },
+  "color-shift": {
+    "effect": "ColorShift",
+    "params": [
+      {
+        "kind": "vec2",
+        "label": "Red offset",
+        "property": "RedOffset",
+        "labels": [
+          "X",
+          "Y"
+        ],
+        "min": -15,
+        "max": 15,
+        "step": 1,
+        "default": [
+          -3,
+          0
+        ],
+        "unit": "px"
+      },
+      {
+        "kind": "vec2",
+        "label": "Blue offset",
+        "property": "BlueOffset",
+        "labels": [
+          "X",
+          "Y"
+        ],
+        "min": -15,
+        "max": 15,
+        "step": 1,
+        "default": [
+          3,
+          0
+        ],
+        "unit": "px"
+      }
+    ]
+  },
+  "split-equally": {
+    "effect": "SplitEffect",
+    "params": [
+      {
+        "kind": "number",
+        "label": "Horizontal divisions",
+        "property": "HorizontalDivisions",
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "kind": "number",
+        "label": "Vertical divisions",
+        "property": "VerticalDivisions",
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "default": 2
+      },
+      {
+        "kind": "number",
+        "label": "Horizontal spacing",
+        "property": "HorizontalSpacing",
+        "min": -40,
+        "max": 40,
+        "step": 1,
+        "default": 12,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Vertical spacing",
+        "property": "VerticalSpacing",
+        "min": -40,
+        "max": 40,
+        "step": 1,
+        "default": 8,
+        "unit": "px"
+      }
+    ]
+  },
+  "polar-coordinates": {
+    "effect": "PolarCoordinates",
+    "params": [
+      {
+        "kind": "enum",
+        "label": "Direction",
+        "property": "Direction",
+        "default": "RectangularToPolar",
+        "options": [
+          {
+            "value": "RectangularToPolar",
+            "label": "Rectangular → polar"
+          },
+          {
+            "value": "PolarToRectangular",
+            "label": "Polar → rectangular"
+          }
+        ]
+      },
+      {
+        "kind": "number",
+        "label": "Amount",
+        "property": "Amount",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 100,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Repeat",
+        "property": "Repeat",
+        "min": 0.25,
+        "max": 4,
+        "step": 0.25,
+        "default": 1
+      },
+      {
+        "kind": "number",
+        "label": "Swirl",
+        "property": "Swirl",
+        "min": -360,
+        "max": 360,
+        "step": 1,
+        "default": 35,
+        "unit": "°"
+      },
+      {
+        "kind": "number",
+        "label": "Angle",
+        "property": "Angle",
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "default": 0,
+        "unit": "°"
+      }
+    ]
+  },
+  "sharpen": {
+    "effect": "Sharpen",
+    "gpu": true,
+    "params": [
+      {
+        "kind": "number",
+        "label": "Amount",
+        "property": "Amount",
+        "min": 0,
+        "max": 300,
+        "step": 1,
+        "default": 180,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Radius",
+        "property": "Radius",
+        "min": 0.5,
+        "max": 20,
+        "step": 0.5,
+        "default": 4,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Threshold",
+        "property": "Threshold",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 0,
+        "unit": "%"
+      }
+    ]
+  },
+  "bloom": {
+    "effect": "Bloom",
+    "gpu": true,
+    "params": [
+      {
+        "kind": "number",
+        "label": "Radius",
+        "property": "Radius",
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "default": 18,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Threshold",
+        "property": "Threshold",
+        "min": 0,
+        "max": 1.5,
+        "step": 0.05,
+        "default": 0.5
+      },
+      {
+        "kind": "number",
+        "label": "Softness",
+        "property": "SoftKnee",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 40,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Intensity",
+        "property": "Intensity",
+        "min": 0,
+        "max": 4,
+        "step": 0.1,
+        "default": 1.2
+      },
+      {
+        "kind": "bool",
+        "label": "Preserve alpha",
+        "property": "PreserveAlpha",
+        "default": false
+      }
+    ]
+  },
+  "bokeh": {
+    "effect": "Bokeh",
+    "gpu": true,
+    "params": [
+      {
+        "kind": "number",
+        "label": "Radius",
+        "property": "Radius",
+        "min": 1,
+        "max": 64,
+        "step": 1,
+        "default": 20,
+        "unit": "px"
+      },
+      {
+        "kind": "enum",
+        "label": "Aperture shape",
+        "property": "Shape",
+        "default": "Circle",
+        "options": [
+          {
+            "value": "Circle",
+            "label": "Circle"
+          },
+          {
+            "value": "Polygon",
+            "label": "Polygon"
+          }
+        ]
+      },
+      {
+        "kind": "number",
+        "label": "Sides",
+        "property": "Sides",
+        "min": 3,
+        "max": 12,
+        "step": 1,
+        "default": 6
+      },
+      {
+        "kind": "number",
+        "label": "Rotation",
+        "property": "Rotation",
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "default": 0,
+        "unit": "°"
+      },
+      {
+        "kind": "number",
+        "label": "Highlight boost",
+        "property": "Highlight",
+        "min": 0,
+        "max": 3,
+        "step": 0.1,
+        "default": 0
+      },
+      {
+        "kind": "enum",
+        "label": "Quality",
+        "property": "Quality",
+        "default": "Medium",
+        "options": [
+          {
+            "value": "Low",
+            "label": "Low"
+          },
+          {
+            "value": "Medium",
+            "label": "Medium"
+          },
+          {
+            "value": "High",
+            "label": "High"
+          }
+        ]
+      }
+    ]
+  },
+  "edge-detection": {
+    "effect": "EdgeDetection",
+    "gpu": true,
+    "params": [
+      {
+        "kind": "enum",
+        "label": "Detect",
+        "property": "Target",
+        "default": "Luminance",
+        "options": [
+          {
+            "value": "Luminance",
+            "label": "Luminance"
+          },
+          {
+            "value": "Alpha",
+            "label": "Alpha"
+          },
+          {
+            "value": "Color",
+            "label": "Color"
+          }
+        ]
+      },
+      {
+        "kind": "number",
+        "label": "Thickness",
+        "property": "Thickness",
+        "min": 0.5,
+        "max": 10,
+        "step": 0.5,
+        "default": 2,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Threshold",
+        "property": "Threshold",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 10,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Strength",
+        "property": "Strength",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 100,
+        "unit": "%"
+      },
+      {
+        "kind": "enum",
+        "label": "Original",
+        "property": "Original",
+        "default": "Hidden",
+        "options": [
+          {
+            "value": "Hidden",
+            "label": "Hidden"
+          },
+          {
+            "value": "Behind",
+            "label": "Behind"
+          },
+          {
+            "value": "InFront",
+            "label": "In front"
+          }
+        ]
+      }
+    ]
+  },
+  "lens-chromatic-aberration": {
+    "effect": "LensChromaticAberration",
+    "gpu": true,
+    "params": [
+      {
+        "kind": "number",
+        "label": "Amount",
+        "property": "Amount",
+        "min": -10,
+        "max": 10,
+        "step": 0.1,
+        "default": 2.5
+      },
+      {
+        "kind": "relativePoint",
+        "label": "Center",
+        "property": "Center",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": [
+          50,
+          50
+        ]
+      },
+      {
+        "kind": "bool",
+        "label": "Repeat edge pixels",
+        "property": "RepeatEdgePixels",
+        "default": true
+      }
+    ]
+  },
+  "light-rays": {
+    "effect": "LightRays",
+    "gpu": true,
+    "params": [
+      {
+        "kind": "number",
+        "label": "Length",
+        "property": "Length",
+        "min": 0,
+        "max": 300,
+        "step": 1,
+        "default": 120,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Decay",
+        "property": "Decay",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 50,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Intensity",
+        "property": "Intensity",
+        "min": 0,
+        "max": 4,
+        "step": 0.1,
+        "default": 1.2
+      },
+      {
+        "kind": "number",
+        "label": "Threshold",
+        "property": "Threshold",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "default": 0.5
+      },
+      {
+        "kind": "number",
+        "label": "Softness",
+        "property": "SoftKnee",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 50,
+        "unit": "%"
+      }
+    ]
+  },
+  "pixel-sort": {
+    "effect": "PixelSortEffect",
+    "gpu": true,
+    "params": [
+      {
+        "kind": "enum",
+        "label": "Direction",
+        "property": "Direction",
+        "default": "Horizontal",
+        "options": [
+          {
+            "value": "Horizontal",
+            "label": "Horizontal"
+          },
+          {
+            "value": "Vertical",
+            "label": "Vertical"
+          }
+        ]
+      },
+      {
+        "kind": "enum",
+        "label": "Sort key",
+        "property": "SortKey",
+        "default": "Luminance",
+        "options": [
+          {
+            "value": "Luminance",
+            "label": "Luminance"
+          },
+          {
+            "value": "Hue",
+            "label": "Hue"
+          },
+          {
+            "value": "Saturation",
+            "label": "Saturation"
+          },
+          {
+            "value": "Red",
+            "label": "Red"
+          },
+          {
+            "value": "Green",
+            "label": "Green"
+          },
+          {
+            "value": "Blue",
+            "label": "Blue"
+          }
+        ]
+      },
+      {
+        "kind": "number",
+        "label": "Threshold min",
+        "property": "ThresholdMin",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 25,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Threshold max",
+        "property": "ThresholdMax",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 80,
+        "unit": "%"
+      },
+      {
+        "kind": "bool",
+        "label": "Ascending",
+        "property": "Ascending",
+        "default": true
+      }
+    ]
+  },
+  "radial-blur": {
+    "effect": "RadialBlur",
+    "gpu": true,
+    "params": [
+      {
+        "kind": "enum",
+        "label": "Mode",
+        "property": "Mode",
+        "default": "Zoom",
+        "options": [
+          {
+            "value": "Zoom",
+            "label": "Zoom"
+          },
+          {
+            "value": "Spin",
+            "label": "Spin"
+          }
+        ]
+      },
+      {
+        "kind": "number",
+        "label": "Amount",
+        "property": "Amount",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": 25,
+        "unit": "%"
+      },
+      {
+        "kind": "number",
+        "label": "Samples",
+        "property": "Samples",
+        "min": 2,
+        "max": 64,
+        "step": 1,
+        "default": 32
+      },
+      {
+        "kind": "relativePoint",
+        "label": "Center",
+        "property": "Center",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "default": [
+          50,
+          50
+        ]
+      }
+    ]
+  },
+  "repeat": {
+    "effect": "RepeatEffect",
+    "gpu": true,
+    "params": [
+      {
+        "kind": "number",
+        "label": "Columns",
+        "property": "Columns",
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "kind": "number",
+        "label": "Rows",
+        "property": "Rows",
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "kind": "vec2",
+        "label": "Spacing",
+        "property": "Spacing",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "default": [
+          10,
+          10
+        ],
+        "unit": "px",
+        "labels": [
+          "Width",
+          "Height"
+        ]
+      },
+      {
+        "kind": "vec2",
+        "label": "Offset",
+        "property": "Offset",
+        "min": -40,
+        "max": 40,
+        "step": 1,
+        "default": [
+          0,
+          0
+        ],
+        "unit": "px"
+      },
+      {
+        "kind": "enum",
+        "label": "Mirror",
+        "property": "Mirror",
+        "default": "None",
+        "options": [
+          {
+            "value": "None",
+            "label": "None"
+          },
+          {
+            "value": "Columns",
+            "label": "Columns"
+          },
+          {
+            "value": "Rows",
+            "label": "Rows"
+          },
+          {
+            "value": "Both",
+            "label": "Both"
+          }
+        ]
+      }
+    ]
+  },
+  "wave-refraction": {
+    "effect": "WaveRefraction",
+    "gpu": true,
+    "params": [
+      {
+        "kind": "number",
+        "label": "Displacement",
+        "property": "Amount",
+        "min": 0,
+        "max": 40,
+        "step": 0.5,
+        "default": 8,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Wavelength",
+        "property": "Wavelength",
+        "min": 4,
+        "max": 128,
+        "step": 1,
+        "default": 36,
+        "unit": "px"
+      },
+      {
+        "kind": "number",
+        "label": "Phase",
+        "property": "Phase",
+        "min": -180,
+        "max": 180,
+        "step": 1,
+        "default": 0,
+        "unit": "°"
+      }
+    ]
+  }
+}

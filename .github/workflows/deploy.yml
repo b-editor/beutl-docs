@@ -26,6 +26,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - run: pnpm run preview:test
+
       - run: pnpm run build
 
       - name: Verify build output
@@ -34,6 +36,10 @@ jobs:
           test -f out/404.html
           test -f out/ja.html
           test -f out/search-index/en.json
+          test -f out/preview/renderer.json
+          test -f out/preview/renderer.part0
+          test -f out/preview/rootfs.erofs
+          test -f out/preview/unkernel/unkernel.wasm
           # scripts/postbuild.mjs moves English to the root: client-side navigation
           # reads these RSC payloads, so check they moved with the HTML.
           test -f out/index.txt
