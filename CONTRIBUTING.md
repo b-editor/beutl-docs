@@ -19,7 +19,7 @@ get-started の操作動画は [Headless 操作動画](videos/README.md) の手�
   - `node scripts/effect-preview.mjs rootfs`（`erofs-utils` が必要）
   - `pnpm preview:posters`
   - `pnpm preview:test`
-- Shader Graph を使うエフェクトは `lib/effect-previews.json` のエントリに `"gpu": true` を付けると、WebGPU が使えるブラウザでは unkernel の Vulkan-on-WebGPU レンダラーで、使えないブラウザではゲスト内の SwiftShader（CPU Vulkan）で描画されます。WebGPU の初回フレームは数秒〜十数秒ほど、2 回目以降は通常 0.1〜0.3 秒ほどです。SwiftShader フォールバックでは初回に数十秒、2 回目以降は 0.5〜3 秒ほどかかります。
+- Shader Graph を使うエフェクトは `lib/effect-previews.json` のエントリに `"gpu": true` を付けると、WebGPU が使えるブラウザでは unkernel の Vulkan-on-WebGPU レンダラーで、使えないブラウザや WebGPU バックエンドの起動・初回描画に失敗した場合はゲスト内の SwiftShader（CPU Vulkan）で描画されます。WebGPU の初回フレームは数秒〜十数秒ほど、2 回目以降は通常 0.1〜0.3 秒ほどです。SwiftShader フォールバックでは初回に数十秒、2 回目以降は 0.5〜3 秒ほどかかります。
 - レンダラーは約 38 MiB あるため、`preview:build` が 20 MiB ごとの `renderer.part*` に分割し、`renderer.json` に一覧を書きます。個別ファイルが Cloudflare の 25 MiB 制限を超えないか `pnpm preview:test` で確認できます。
 
 ## ページの書き方

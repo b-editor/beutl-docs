@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { gunzipSync } from 'node:zlib';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'lib/effect-previews.json'), 'utf8'));
@@ -126,4 +127,13 @@ test('preview assets are committed and fit Cloudflare static asset limits', () =
     fs.existsSync(path.join(root, 'scripts/sync-preview.mjs')),
     'scripts/sync-preview.mjs is missing',
   );
+});
+
+test('patched WebGPU shader translator is a valid wasm module', async () => {
+  const wasm = gunzipSync(fs.readFileSync(path.join(root, 'public/preview/kwvk-naga.wasm.gz')));
+  const module = await WebAssembly.compile(wasm);
+  const exports = new Set(WebAssembly.Module.exports(module).map((entry) => entry.name));
+  for (const name of ['kwvk_alloc', 'kwvk_free', 'kwvk_translate']) {
+    assert.ok(exports.has(name), `kwvk-naga.wasm is missing export ${name}`);
+  }
 });

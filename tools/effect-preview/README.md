@@ -17,7 +17,8 @@ console renderer for `Beutl.Engine`, published as a Linux arm64 executable and r
    `libvulkan.so` and `libshaderc_shared.so`. On WebGPU it passes a `GPUDevice` to unkernel and adds
    the patched SPIR-V to WGSL translator `kwvk-naga.wasm` (see `tools/kwvk-naga/`); the guest's
    `libvulkan_kw.so` ICD sends Vulkan over vsock to the host renderer, which records WebGPU work.
-   Browsers without WebGPU fall back to mounting `libvk_swiftshader.so` and
+   If WebGPU is unavailable, or the WebGPU backend fails to boot or render its first frame,
+   the runtime falls back to mounting `libvk_swiftshader.so` and
    `vk_swiftshader_icd.json` and running Vulkan on SwiftShader inside the guest.
 3. The renderer listens on stdin for JSON lines such as
    `{"id":1,"effect":"Blur","params":{"Sigma":[8,8]},"gpu":false,"scene":"default","time":0,"frameRate":24}`
