@@ -1,0 +1,57 @@
+---
+title: "Fade"
+description: "Gradually raises audio at the start of a clip and lowers it at the end."
+---
+
+Fades a sound in from silence at the start of its clip and out to silence at the end, without keyframing the gain. The fades stay at the clip's two ends when you move or trim the element.
+
+## Library location
+
+Library → Audio Effect → Dynamics → Fade
+
+## Properties
+
+### Fade In (FadeIn)
+
+How long the sound takes to rise from silence at the start of the clip. `0` turns the fade-in off.
+
+- **Type:** `MediaTime`
+- **Default:** `0`
+- **Animatable:** No
+- **Range:** `0` or longer
+
+### Fade Out (FadeOut)
+
+How long the sound takes to fall to silence at the end of the clip. `0` turns the fade-out off.
+
+- **Type:** `MediaTime`
+- **Default:** `0`
+- **Animatable:** No
+- **Range:** `0` or longer
+
+### Curve
+
+The shape of both fades.
+
+- **Linear** — the volume changes in a straight line.
+- **Exponential** — slow at first, then steeper.
+- **Logarithmic** — rises quickly at first, then levels off.
+- **S-Curve** — gentle at both ends and steepest in the middle.
+
+A fade-out follows the same shape in reverse.
+
+- **Type:** `FadeCurve`
+- **Default:** `Linear`
+- **Animatable:** No
+
+## Notes
+
+- When the two fades together are longer than the clip, both are shortened in proportion so that they meet without overlapping.
+- With both fades at `0`, the sound passes through unchanged.
+- To fade between two neighboring clips, use an [element transition](../../tool-tabs/timeline.mdx#clip-transitions) instead.
+
+## Source
+
+[`src/Beutl.Engine/Audio/Effects/FadeEffect.cs`](https://github.com/b-editor/beutl/blob/2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415/src/Beutl.Engine/Audio/Effects/FadeEffect.cs)
+
+- [`FadeNode.cs`](https://github.com/b-editor/beutl/blob/2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415/src/Beutl.Engine/Audio/Graph/Nodes/FadeNode.cs) / [`FadeCurve.cs`](https://github.com/b-editor/beutl/blob/2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415/src/Beutl.Engine/Audio/Effects/FadeCurve.cs)

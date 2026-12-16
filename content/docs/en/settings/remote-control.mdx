@@ -17,9 +17,11 @@ This is separate from the [Mobile Preview](../reference/tool-tabs/mobile-preview
 
 Open **Settings → Account**, sign in, and turn on **Control from a phone**. While it is on and you stay signed in, Beutl keeps a connection to Beutl Web and shows **Ready for your phones**. It tries again by itself when it cannot reach Beutl Web. While it is off, Beutl refuses every phone, including approved ones.
 
+If another Beutl connects with this computer's key, for example one running from a copy of its home folder, Beutl stops connecting and shows **Another Beutl is using this computer's key. Turn control off and on to take over.**
+
 ## Approve a phone [#approve]
 
-Each phone needs your approval once. When a new phone asks to connect, Beutl shows a notification with **Allow** and **Deny**, and lists the phone under **Waiting for your approval**. Allow it only if it is your phone and the key shown in the notification matches. **Deny** refuses the phone until Beutl restarts.
+Each phone needs your approval once. When a new phone asks to connect, Beutl shows a notification with **Allow** and **Deny**, and lists the phone under **Waiting for your approval**. Allow it only if it is your phone and the key shown in the notification matches. **Deny** refuses the phone until Beutl restarts. At most eight new phones can wait for approval at a time; more are refused without a notification.
 
 <Callout type="warning">
 
@@ -28,6 +30,8 @@ An approved phone can use every remote control action. There are no per-action p
 </Callout>
 
 **Approved phones** lists the phones you allowed. **Remove** forgets a phone and disconnects it at once.
+
+The approved phones belong to your Beutl account. They are kept when you sign out and back in, and cleared when another account signs in.
 
 This computer's key and the list of approved phones are stored in the `remote-control` folder in Beutl's home folder (`~/.beutl` by default). [Settings sync](./settings-sync.mdx) does not copy them, so approve phones on each computer.
 

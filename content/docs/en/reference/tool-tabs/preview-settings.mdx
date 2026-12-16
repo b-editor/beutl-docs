@@ -94,6 +94,25 @@ Zoom ranges from 0.05× to 64× of the fitted size. With the **Move** or **Crop 
 
 The keys work while the preview has the focus, so click the frame first. This also holds for a preview in a floating window. With the focus elsewhere, such as on the timeline, the keys do what they do there. They are ignored while you type in a text box or drag on the frame. While you edit a path with **Edit in Frame**, `V` and `H` choose the path tools instead. A middle-button drag switches to **Hand** only until you release the button. Change the keys in **Settings → Keymap**, where the commands are **Preview (Move)**, **Preview (Hand)**, **Preview (Crop selection)**, and **Preview (3D camera control)**. The command palette lists them under the same names.
 
+### Editing a 3D scene [#edit-3d]
+
+With **3D camera control**, you can select the objects of a 3D Scene on the preview and move, rotate, or scale them with the gizmo. The column on the left of the frame adds these controls.
+
+| Control | What it does | Key |
+|---------|--------------|-----|
+| **Translate** / **Rotate** / **Scale** | Chooses the gizmo. | `W` / `E` / `R` |
+| **Toggle World / Local Space** | Aligns the Translate and Rotate gizmos to the world axes or to the object's own axes. Scale always follows the object's axes. | `X` |
+| **Toggle 3D Snap** | Snaps drags to steps. Hold `Ctrl` while dragging to invert it for that drag. | `Shift + S` |
+| **3D Snap Settings** | Sets **Grid Step** (default `10`), **Angle Step (°)** (default `15`), and **Scale Step** (default `0.1`). | |
+| **Frame Selected** | Moves the view so that the selected objects fill it. | `F` |
+| **Toggle Orthographic View** | Switches between a perspective and an orthographic preview. | `NumPad 5` |
+| **Front** / **Right** / **Top** | Looks along an axis in an orthographic view. | `NumPad 1` / `3` / `7` |
+| **Back** / **Left** / **Bottom** | The opposite views. | `Ctrl + NumPad 1` / `3` / `7` |
+
+Hold `Shift` or `Ctrl` (`Cmd` on macOS) and click to add an object to the selection or remove it. Several objects move, rotate, and scale around a shared center, in one undo step. A bar at the bottom of the preview shows the values of the current gizmo, and you can type or drag them.
+
+The orthographic views change only the preview. The scene's camera, with its settings and keyframes, and the export stay as they are. The keys work while the preview has the focus, and not while you fly the camera with the right mouse button and `W` `A` `S` `D`. Change them in **Settings → Keymap**.
+
 ### Checkerboard
 
 The **Checkerboard** button, or **`Alt + T`**, shows the frame's transparent parts over a checkerboard instead of black, so they stand apart from black ones. The squares are 8 pixels on screen in two grays, keep their size at any zoom, and move with the frame. Only the editor's preview changes: the preview window, exports, and saved images keep their transparency as before. The setting applies to every editor and is off by default.

@@ -57,6 +57,18 @@ When `true`, masks the glow with the original alpha instead of extending the lay
 - **Default:** `false`
 - **Animatable:** Yes
 
+## Depth [#depth]
+
+On a [3D Scene](../3d-objects/3d-scene.mdx), the glow can be limited to a range of distances from the camera. These properties have no effect on a layer without 3D depth.
+
+- **Use Depth** (`UseDepth`): weights the highlights by their depth. `bool`, default `false`.
+- **Near Distance** (`DepthNear`): `float`, default `0`, range `[0, ∞)`.
+- **Far Distance** (`DepthFar`): `float`, default `2000`, range `[0, ∞)`.
+- **Depth Falloff** (`DepthFalloff`): the distance over which the glow fades outside the range. `float`, default `200`, range `[0, ∞)`.
+- **Invert Depth** (`InvertDepth`): glows outside the range instead. `bool`, default `false`.
+
+All five are animatable.
+
 ## Usage
 
 Lower `Threshold` until the areas you want to glow are selected, then adjust `Radius` and `Intensity`. Raise `Softness` when the edge between glowing and non-glowing areas looks abrupt.

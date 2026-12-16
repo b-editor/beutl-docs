@@ -25,6 +25,8 @@ Camera used to render the scene.
 - **Default:** `PerspectiveCamera`
 - **Animatable:** No
 
+A **Perspective Camera** can blur what is out of focus. See [Depth of field](#depth-of-field).
+
 ### Ambient Color (AmbientColor)
 
 Color of the global ambient light.
@@ -95,6 +97,41 @@ Every type also has **Rotation** (X pitch, Y yaw, Z roll, in degrees), **Tint** 
 - **Type:** `Skybox3D?`
 - **Default:** None (`null`)
 - **Animatable:** No (the skybox's own properties are animatable)
+
+#### Lighting the scene with the skybox [#skybox-lighting]
+
+A skybox can also light the objects, so that metal has something to reflect. All three types have these properties:
+
+- **Light the Scene** (`LightsScene`, default off): lights objects with the colors of the skybox and shows its reflection on them. Reflections blur as a material gets rougher. It reaches objects with a **Basic Material** or **PBR Material**, not a **Transparent Material** or **Unlit Material**.
+- **Show Background** (`ShowBackground`, default on): draws the skybox behind the scene. Turn it off to only light the scene with it, for example for metallic 3D text over a video.
+- **Lighting Intensity** (`LightingIntensity`, default `1`, animatable): how strong that light is. It does not change the background.
+
+An animated skybox, or one whose texture is a drawable, is captured again on every frame, which makes rendering slower.
+
+### Shadow Resolution (ShadowResolution)
+
+The detail of the shadows in this scene. **Low** uses shadow maps half the width and height of **Standard**, and **High** twice. Higher settings give sharper shadows but use more GPU memory and time. The blur set by a light's [Shadow Softness](../common-properties.mdx#shadow-softness) keeps its width.
+
+- **Type:** `ShadowResolution` (`Low`, `Standard`, `High`)
+- **Default:** `Standard`
+- **Animatable:** No
+
+## Depth of field [#depth-of-field]
+
+The **Depth of Field** group of a Perspective Camera blurs objects by their distance from the focus plane.
+
+- **Depth of Field** (`DepthOfField`): turns it on. Default off.
+- **Focus Mode** (`FocusMode`): **Target** (default) focuses at the distance of the camera's target. **Distance** uses **Focus Distance**.
+- **Focus Distance** (`FocusDistance`): default `935.3074`, at least `0.001`.
+- **Focus Range** (`FocusRange`): the depth of the band that stays sharp. Default `0`.
+- **Blur Radius** (`BlurRadius`): the blur of something infinitely far away, in composition pixels. Default `12`.
+- **Aperture shape**, **Sides**, **Rotation**, **Highlight boost**, and **Quality**: the shape and quality of the blur, as in the [Bokeh](../filter-effects/bokeh.mdx) effect.
+
+The preview's gizmos stay sharp. Filter effects can also use the depth of a 3D Scene: [Bokeh](../filter-effects/bokeh.mdx), [Bloom](../filter-effects/bloom.mdx#depth), [Displacement Map](../filter-effects/displacement-map.mdx), [Depth Mask](../filter-effects/depth-mask.mdx), and [GLSL Script](../filter-effects/script/glsl-script.mdx#scene-depth).
+
+## When 3D cannot be drawn [#placeholder]
+
+When a 3D Scene cannot be drawn, because Vulkan is not available, the scene is over the GPU's size limit, or its 3D buffers cannot be created, the preview shows a striped placeholder with a cube icon over the area of **Render Width** × **Render Height**. The transform, opacity, and effects of the scene apply to it, and you can still select and move the scene. On a computer that cannot draw 3D, the timeline marks the element with a warning. Exporting such a scene fails with a message, and saved still images leave the placeholder out.
 
 ## Common properties
 

@@ -80,7 +80,7 @@ The small circles at the left and right ends of each row inside a node are ports
 ### Connecting
 
 - Left-drag a port to draw a wire, and release it anywhere on the row that shows the other port: its label, its value field, the blank part of the row, or the indent of a nested row. Over a port it can connect to, the wire's end snaps to that port's circle, so you can see where it will connect before you release.
-- Only input/output combinations can be connected. If the types differ, an automatic conversion is attempted; when no conversion is possible, the connection line is shown in an error color.
+- Only input/output combinations can be connected. If the types differ, an automatic conversion is used. A connection whose types never convert, such as a color to a number, is refused: the input is not a target while you drag. A conversion that works only for some values, such as text to a point, is allowed, and the line turns to the error color when it fails.
 - Rows without a port, disabled ports, inputs that already have a connection, and the node's title bar take no wire. An expanded editor's header is its row, so a drop on a list item without a port of its own connects nothing.
 - A connection that would close a cycle, such as a node's output to its own input, is refused.
 - On a macOS trackpad, a wire gives [haptic feedback](./timeline.mdx#trackpad-haptic-feedback) when it snaps to a port it can connect to.

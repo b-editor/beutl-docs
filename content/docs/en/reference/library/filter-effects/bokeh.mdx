@@ -64,6 +64,42 @@ Makes the bright parts brighter before they spread, so they stand out as shapes,
 - **Default:** `BokehQuality.Medium`
 - **Animatable:** No
 
+### Depth Mode (DepthMode)
+
+With **3D Scene Depth**, the blur follows the depth of a [3D Scene](../3d-objects/3d-scene.mdx): the parts at the focus distance stay sharp, and the blur grows toward `Radius` with the distance from it. **Off** blurs the whole layer evenly, and so does a layer without 3D depth.
+
+- **Type:** `BokehDepthMode` (`Off`, `SceneDepth`)
+- **Default:** `Off`
+- **Animatable:** No
+
+The next three properties apply only to **3D Scene Depth**.
+
+### Focus Mode (FocusMode)
+
+**Camera** takes the focus distance from the scene's camera. **Manual** uses `Focus Distance`.
+
+- **Type:** `BokehFocusMode` (`Camera`, `Manual`)
+- **Default:** `Camera`
+- **Animatable:** No
+
+### Focus Distance (FocusDistance)
+
+The distance from the camera that is sharpest, in 3D scene units. Used with **Manual**.
+
+- **Type:** `float`
+- **Default:** `935.3074`
+- **Animatable:** Yes
+- **Range:** `[0.001, ∞)`
+
+### Focus Range (FocusRange)
+
+The depth of the band around the focus distance that stays sharp.
+
+- **Type:** `float`
+- **Default:** `0`
+- **Animatable:** Yes
+- **Range:** `[0, ∞)`
+
 ## Usage
 
 Set `Radius` to the size the out-of-focus points should have. Choose `Polygon` and a number of `Sides` for the look of an aperture with blades, and raise `Highlight boost` until lights and reflections stand out as shapes.

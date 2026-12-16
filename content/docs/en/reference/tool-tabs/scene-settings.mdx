@@ -37,6 +37,25 @@ The settings are listed vertically, with the **Apply** and **Discard changes** b
 - **Apply**: Commits the entered values to the scene. Available only when every field holds a valid value.
 - **Discard changes**: Reverts the entered values to those currently saved in the scene.
 
+## Scene inputs [#scene-inputs]
+
+A scene can have named **inputs**. Any number of properties of its elements can follow one, so that one color, text, or size drives all of them. They are listed under **Scene Inputs** below the settings. Unlike the fields above, changes to inputs apply at once, without **Apply**.
+
+To make an input, do one of these:
+
+- Press **Add Input** (**+**), then click the properties one after another, on any elements. Press `Esc` or **Done** to finish.
+- In a property's ︙ menu, choose **Link to Scene Input → New Input**.
+
+A new input takes the property's value and keyframes, so the picture does not change, and is named after the element and the property. A value shown in one row, such as a size or a position, becomes one input. Objects with properties of their own, such as a brush, are not offered; their properties are.
+
+A linked property's row edits the input's value in place; **Unlink** in the same menu releases it. In the list, drag an input's handle to reorder it, and use its ︙ menu:
+
+- **Connected Properties…** lists the properties that follow the input. Click one to show it, or press **×** to unlink it. **Connect Properties…** adds more.
+- **Rename** changes the name.
+- **Delete** writes the input's value and keyframes back to the properties. It is refused while a locked element uses the input.
+
+**Edit Animation** on an input, or on a linked row, opens it in the [Graph Editor](./graph-editor.mdx). Keyframes of an input count from the start of the scene.
+
 ## Input constraints
 
 Each field has the following constraints. If a value does not satisfy them, an error is shown and the **Apply** button cannot be pressed.
