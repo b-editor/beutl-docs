@@ -3,7 +3,22 @@ title: "Pitfalls in Extension Development"
 description: "Behaviors of Beutl 2.x that are easy to miss when building, packaging and testing an extension, and how to work with them."
 ---
 
-This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.20; rebuild extensions against its SDK after migrating the APIs below.
+This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.21; rebuild extensions against its SDK after migrating the APIs below.
+
+## Migrating from preview.20 [#migrating-from-preview-20]
+
+Check these changes when you move an extension from preview.20. Most extensions only need a rebuild against the preview.21 SDK. The one breaking change is a new member of `IInputPort`, the target framework stays `net11.0`, Avalonia stays at 12.2.1 and the file format floor stays at preview.17.
+
+- **Node graph ports:** `IInputPort` has a new abstract member, `bool CanReceive(Type outputType)`. A port that derives from `InputPort<T>` or `ListInputPort<T>` inherits it; a type that implements `IInputPort` directly must add it.
+- **Refused connections:** The editor and the `edit_node_graph` tool now refuse a connection between types that never convert. Saved graphs load as before. `InputPort<T>` answers for Beutl's own conversions, so if your node registers its own receiver with `ItemValue<T>.RegisterReceiver`, derive a port and override `CanReceive`, or the connection is refused.
+- **Easings:** `Changed` moved from `SplineEasing` to `Easing`, and the new `SpringEasing` can change too. See [easings with parameters](./engine-object.mdx#parameterized-easings).
+- **Scene inputs:** A scene now has `Scene.Inputs`, values that properties of its elements can follow through a `ReferenceExpression`. The values live in each `SceneInput.Holder`, outside the elements, so code that collects media or other values from a scene should look there too.
+- **Property editors:** The row of a linked property shows the editor of the followed property. See [linked properties](./editor-integration.mdx#linked-properties).
+- **Effects on 3D scenes:** Effects can read the depth of a 3D scene, and most operations drop it. See [scene depth](./implement-effect.mdx#scene-depth).
+- **Custom skyboxes:** `Skybox3D.Resource.PrepareDraw` can be called several times in one frame with different matrices, for example to capture the environment when the skybox lights the scene. Code that fills `ShadowInfo` itself gets hard shadows unless it sets the new `Softness`.
+- **Analyzer:** `BESG004` now checks the awaiter that the compiler chose in `await using` and `await foreach`, so it may name a different member.
+- **UI languages:** Beutl adds German, French, Italian, Polish, Brazilian Portuguese, Russian, Turkish and Vietnamese. An extension without these translations shows its neutral text in them.
+- **Refit:** Beutl now ships Refit and Refit.Reflection 18.2.1, a security fix. See [libraries that Beutl already ships](#libraries-that-beutl-already-ships).
 
 ## Migrating from preview.19 [#migrating-from-preview-19]
 

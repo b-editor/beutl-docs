@@ -3,7 +3,7 @@ title: "Integrating with the Editor"
 description: "Register commands, property editors, MCP tools and element sources, and take over browser downloads, using the public extension contracts."
 ---
 
-Beutl 2.0.0-preview.20 exposes these contracts through `Beutl.Extensibility`. Use the [preview.20 SDK](./create-csproj.mdx) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
+Beutl 2.0.0-preview.21 exposes these contracts through `Beutl.Extensibility`. Use the [preview.21 SDK](./create-csproj.mdx) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
 
 ## Commands [#commands]
 
@@ -158,6 +158,16 @@ Register it with `RegisterValue<float, double>`, with a `NumberEditor<double>` f
 
 Comparing typed input with what the fields show cannot tell which component the user typed in when the user types the value that a field already shows. Since preview.16, a control that knows which fields it changed passes them to `PreviewEdit(value, relative, editedComponents)`, with bit `i` set for component `i`, as Beutl's vector, relative point and relative rectangle editors do. A context that derives from `PropertyEditorViewModel<TValue, TEdit>` then calls `ReplaceUnderExpression(underlying, shown, input, editedComponents)`, which calls the overload without the components by default. An editor with a field per component overrides it to return `ComponentAnimations.ReplaceEditedComponents(underlying, input, editedComponents)`, which takes the marked components from `input` and keeps the others of `underlying`.
 
+### Linked properties [#linked-properties]
+
+A property is linked when its expression only reads another property, as **Link to another property** and **Link to Scene Input** set it. Since preview.21, while a property is linked, its row in the property panel shows the editor of the property at the end of its links, so that an edit changes that property. Beutl creates that editor through the same registrations, yours included, and keeps the row's own name and menu.
+
+This works for contexts that derive from `PropertyEditorViewModel`. When the context of the row or of the followed property does not, such as the wrapper above, the row keeps its own editor. A context of your own that takes part has to allow for this:
+
+- It can be created for a property of another object than the selected one. Resolve services, such as the `Element`, through `GetService` after `Accept`; they belong to the edited property.
+- The row is read-only while the followed element is locked. Check `IsElementEditable` before a write, and, under an expression, `BlocksValueEdit`, which is `true` for a property that is itself linked.
+- `PropertyEditorViewModel.IsLinked` is `true` for the context of a linked row, and for the one that takes its place.
+
 ## MCP tools [#mcp-tools]
 
 Derive from `McpToolExtension` to contribute a tool to Beutl's live MCP endpoint. `McpToolDefinition`, `McpToolCall`, `McpToolResult`, `McpToolContent`, `McpTextContent` and `McpImageContent` are all in **`Beutl.Extensibility`**; the old `Beutl.Editor.Services.Mcp` namespace is not the extension contract.
@@ -166,7 +176,7 @@ Keep `Tools` stable and independent of UI state: the host can read it from a bac
 
 `InvokeAsync` runs on the UI thread. Move expensive work away from it, observe cancellation, and resolve editor services again after an `await` because the editor may have closed. Return `McpToolResult.Error(...)` for a failure the caller can act on. `McpToolResult.Json(value)` returns a JSON value as text, and also as structured content when the value is an object; since preview.18, the text is written on one line, with non-ASCII text as it is.
 
-`McpToolCall.EditorContext` is the editor the call works in, or `null` when there is none. Since preview.20, a call made by an Agent tab thread gets the editor of that thread's tab, whose project may be loaded in the background while the window shows another one. Calls from other clients get the editor of the tab selected in Beutl when the call started. An editor of a project in the background is not on screen: work through its services, and do not count on the user seeing it.
+`McpToolCall.EditorContext` is the editor the call works in, or `null` when there is none. Since preview.20, a call made by an Agent tab thread gets the editor of that thread's tab, whose project may be loaded in the background while the window shows another one. Calls from other clients get the editor of the tab selected in Beutl when the call started. An editor of a project in the background is not on screen: work through its services, and do not count on the user seeing it. So a tool's description should not promise that it acts on the selected tab; say that it acts on the editor of the call, as Beutl's own descriptions do since preview.21.
 
 ```csharp
 using Beutl.Editor.Services;

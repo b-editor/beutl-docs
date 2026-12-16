@@ -199,6 +199,14 @@ public sealed partial class InvertGraphEffect : FilterEffect
 
 Beutl のソースの `WaveRefraction.cs` と `LightRays.cs` は、複数パスの完全な例です。
 
+### シーンの深度 [#scene-depth]
+
+preview.21 以降、3D シーンに適用するエフェクトは、シーンの深度を読み取れます。`ApplyTo` では、`context.HasDepth` で入力に深度があるかを確認でき、`context.TryGetDepthMetadata(out SceneDepthMetadata metadata)` で、カメラのニア面とファー面、フォーカス距離、視野角、平行投影かどうかを取得できます。
+
+シェーダーグラフでは、`graph.SceneDepth()` で深度の画像を宣言します。赤チャンネルを読み取ってください。値はカメラの視線軸に沿った線形の距離（3D シーンの単位）で、背景だけの場所は `0` です。[`DepthMask.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Graphics/FilterEffects/DepthMask.cs) のように、`SampledImage` と最近傍のサンプラーで結び付け、座標は `ImageParameters` から求めます。入力に深度がない場合、この画像は `0` になります。
+
+深度は、現在の画素だけを読むシェーダー（`ShaderDescription.CurrentPixel`）、不透明度、2D の変換を通って、後段のエフェクトに届きます。シェーダーグラフは、`graph.PreserveDepth()` を呼んだ場合だけ深度を引き継ぎます。内容を移動したり変形したりしないグラフでは呼んでください。`CustomEffect` などの他の操作では深度が失われ、後に置いた深度エフェクトは深度を受け取れません。
+
 ## 5. 入力を別の時刻で評価する [#input-evaluation]
 
 モーションブラーのように入力の別の時点が必要なエフェクトは、`Resource` で `UsesInputEvaluation`、`PrepareInput`、`RenderInput` をオーバーライドします。通常の `ApplyTo` だけのエフェクトには、どれも必要ありません。
