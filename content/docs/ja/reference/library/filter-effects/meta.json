@@ -60,7 +60,6 @@
     "puppet",
     "range-animator",
     "corner-pin",
-    "text-on-path",
-    "depth-mask"
+    "text-on-path"
   ]
 }
