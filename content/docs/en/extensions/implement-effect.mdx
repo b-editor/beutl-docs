@@ -199,6 +199,14 @@ public sealed partial class InvertGraphEffect : FilterEffect
 
 `WaveRefraction.cs` and `LightRays.cs` in the Beutl source are complete multi-pass examples.
 
+### Scene depth [#scene-depth]
+
+Since preview.21, an effect applied to a 3D scene can read its depth. In `ApplyTo`, `context.HasDepth` tells whether the input carries depth, and `context.TryGetDepthMetadata(out SceneDepthMetadata metadata)` gives the camera's near and far planes, focus distance, field of view and whether it is orthographic.
+
+In a shader graph, `graph.SceneDepth()` declares the depth image. Sample its red channel: it holds the linear distance along the camera's view axis in 3D scene units, and `0` where there is only background. Bind it with `SampledImage` and a nearest sampler, and take its coordinates from `ImageParameters`, as [`DepthMask.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Graphics/FilterEffects/DepthMask.cs) does. Without depth on the input, the image reads as `0`.
+
+Depth reaches the effects after yours through current-pixel shaders (`ShaderDescription.CurrentPixel`), opacity and 2D transforms. A shader graph passes it on only when it calls `graph.PreserveDepth()`; call it when your graph does not move or reshape the content. Other operations, such as a `CustomEffect`, drop it, so a depth effect placed after them finds none.
+
 ## 5. Evaluating the input at another time [#input-evaluation]
 
 An effect that needs other moments of its input, such as a motion blur, overrides `UsesInputEvaluation`, `PrepareInput` and `RenderInput` on its `Resource`. An ordinary `ApplyTo` effect needs none of these.

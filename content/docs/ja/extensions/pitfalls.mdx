@@ -3,7 +3,22 @@ title: "拡張機能開発の注意点"
 description: "拡張機能のビルド・パッケージ作成・テストで見落としやすい Beutl 2.x の動作と、その対処方法をまとめます。"
 ---
 
-API からは読み取りにくく、拡張機能の作者が実際につまずいた動作をまとめたページです。Beutl 本体で直すべきものには、対応する Issue へのリンクを付けています。対象は Beutl 2.0.0-preview.20 です。以下の API を移行してから、対応する SDK で拡張機能を再ビルドしてください。
+API からは読み取りにくく、拡張機能の作者が実際につまずいた動作をまとめたページです。Beutl 本体で直すべきものには、対応する Issue へのリンクを付けています。対象は Beutl 2.0.0-preview.21 です。以下の API を移行してから、対応する SDK で拡張機能を再ビルドしてください。
+
+## preview.20 からの移行 [#migrating-from-preview-20]
+
+preview.20 の拡張機能を移行するときは、次の変更を確認してください。ほとんどの拡張機能は、preview.21 の SDK で再ビルドするだけで済みます。互換性のない変更は `IInputPort` に追加されたメンバー 1 つだけで、ターゲットフレームワークは `net11.0`、Avalonia は 12.2.1、ファイル形式の下限は preview.17 のままです。
+
+- **ノードグラフのポート**: `IInputPort` に抽象メンバー `bool CanReceive(Type outputType)` が追加されました。`InputPort<T>` や `ListInputPort<T>` を継承するポートはそのまま使えます。`IInputPort` を直接実装する型は、このメンバーを追加してください。
+- **接続の拒否**: エディターと `edit_node_graph` ツールは、変換できることがない型どうしの接続を拒否するようになりました。保存済みのグラフはこれまでどおり読み込まれます。`InputPort<T>` は Beutl 自身の変換を基準に判定するため、ノードが `ItemValue<T>.RegisterReceiver` で独自の受け取り処理を登録する場合は、ポートを継承して `CanReceive` をオーバーライドしてください。そうしないと接続が拒否されます。
+- **イージング**: `Changed` が `SplineEasing` から `Easing` に移り、新しい `SpringEasing` も値を変更できます。[パラメーターを持つイージング](./engine-object.mdx#parameterized-easings)を参照してください。
+- **シーンの入力**: シーンに `Scene.Inputs` が追加されました。要素のプロパティが `ReferenceExpression` で参照できる値です。値は要素の外にある各 `SceneInput.Holder` が持つため、シーンからメディアなどの値を集めるコードは、ここも調べてください。
+- **プロパティエディタ**: リンクされたプロパティの行には、リンク先のプロパティのエディタが表示されます。[リンクされたプロパティ](./editor-integration.mdx#linked-properties)を参照してください。
+- **3D シーンへのエフェクト**: エフェクトは 3D シーンの深度を読み取れます。多くの操作では深度が失われます。[シーンの深度](./implement-effect.mdx#scene-depth)を参照してください。
+- **独自のスカイボックス**: `Skybox3D.Resource.PrepareDraw` は、1 フレームの中で異なる行列を使って複数回呼ばれることがあります。たとえば、スカイボックスでシーンを照らす場合は、環境を取り込むためにも呼ばれます。`ShadowInfo` を自分で設定するコードは、新しい `Softness` を設定しないと影の縁がぼけません。
+- **アナライザー**: `BESG004` は、`await using` と `await foreach` でコンパイラーが選んだ awaiter を調べるようになりました。そのため、指摘されるメンバーが変わることがあります。
+- **UI の言語**: Beutl にドイツ語、フランス語、イタリア語、ポーランド語、ブラジルポルトガル語、ロシア語、トルコ語、ベトナム語が追加されました。これらの翻訳がない拡張機能は、その言語では既定の文字列を表示します。
+- **Refit**: Beutl が同梱する Refit と Refit.Reflection は、セキュリティ修正を含む 18.2.1 になりました。[Beutl が同梱しているライブラリ](#libraries-that-beutl-already-ships)を参照してください。
 
 ## preview.19 からの移行 [#migrating-from-preview-19]
 

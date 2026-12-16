@@ -3,7 +3,7 @@ title: "エディタとの連携"
 description: "公開された拡張契約を使って、コマンド、プロパティエディタ、MCP ツール、要素のソースを登録し、ブラウザのダウンロードを引き受けます。"
 ---
 
-Beutl 2.0.0-preview.20 は、これらの契約を `Beutl.Extensibility` から公開しています。[preview.20 の SDK](./create-csproj.mdx) を使い、拡張機能を再ビルドしてください。以前のプレビューでは、名前空間が同じままアセンブリ間を移動した契約型があります。
+Beutl 2.0.0-preview.21 は、これらの契約を `Beutl.Extensibility` から公開しています。[preview.21 の SDK](./create-csproj.mdx) を使い、拡張機能を再ビルドしてください。以前のプレビューでは、名前空間が同じままアセンブリ間を移動した契約型があります。
 
 ## コマンド [#commands]
 
@@ -158,6 +158,16 @@ public sealed class PercentEditorContext(IPropertyAdapter<float> property)
 
 入力を欄の表示と比べるだけでは、欄にすでに表示されている値をユーザーが入力したとき、どの成分が入力されたのかを区別できません。preview.16 以降、どの欄を変更したかを知っているコントロールは、成分 `i` のビット `i` を立てた値でそれを `PreviewEdit(value, relative, editedComponents)` に渡します。Beutl のベクトル、相対位置、相対矩形のエディタはこの方法を使います。`PropertyEditorViewModel<TValue, TEdit>` から派生したコンテキストは、続けて `ReplaceUnderExpression(underlying, shown, input, editedComponents)` を呼び、これは既定では成分を受け取らないオーバーロードを呼びます。成分ごとに欄があるエディタは、これをオーバーライドして `ComponentAnimations.ReplaceEditedComponents(underlying, input, editedComponents)` を返してください。これは、印の付いた成分を `input` から取り、`underlying` のほかの成分を残します。
 
+### リンクされたプロパティ [#linked-properties]
+
+**「別のプロパティにリンク」** や **「シーンの入力にリンク」** で設定するように、エクスプレッションが別のプロパティを読み取るだけのとき、そのプロパティはリンクされています。preview.21 以降、リンクされている間、プロパティパネルの行には、リンクをたどった先のプロパティのエディタが表示され、編集するとそのプロパティが変わります。Beutl はこのエディタを、拡張機能のものを含む同じ登録から作成し、行の名前とメニューはそのまま残します。
+
+この動作の対象は、`PropertyEditorViewModel` を継承するコンテキストです。上のラッパーのように、行またはリンク先のコンテキストが継承していない場合、行には自身のエディタが表示されたままになります。対象になる独自のコンテキストでは、次の点に対応してください。
+
+- 選択しているオブジェクトとは別のオブジェクトのプロパティに対して作成されることがあります。`Element` などのサービスは、`Accept` の後に `GetService` で解決してください。編集するプロパティのものが返ります。
+- リンク先の要素がロックされている間、行は読み取り専用です。書き込む前に `IsElementEditable` を確認してください。エクスプレッションがある場合は `BlocksValueEdit` も確認してください。プロパティ自体がリンクされていると `true` になります。
+- `PropertyEditorViewModel.IsLinked` は、リンクされた行のコンテキストと、その行に代わって表示されるコンテキストで `true` になります。
+
 ## MCP ツール [#mcp-tools]
 
 `McpToolExtension` を継承すると、Beutl のライブ MCP エンドポイントにツールを追加できます。`McpToolDefinition`、`McpToolCall`、`McpToolResult`、`McpToolContent`、`McpTextContent`、`McpImageContent` は、すべて **`Beutl.Extensibility`** にあります。以前の `Beutl.Editor.Services.Mcp` 名前空間は、拡張機能用の契約ではありません。
@@ -166,7 +176,7 @@ public sealed class PercentEditorContext(IPropertyAdapter<float> property)
 
 `InvokeAsync` は UI スレッドで呼ばれます。重い処理は別のスレッドへ移し、キャンセルを確認してください。`await` の間にエディタが閉じることがあるため、完了後にはサービスを取得し直します。呼び出し側が対処できる失敗は `McpToolResult.Error(...)` で返してください。`McpToolResult.Json(value)` は JSON の値をテキストとして返し、値がオブジェクトのときは構造化コンテンツとしても返します。preview.18 以降、このテキストは 1 行で書き出され、ASCII 以外の文字はそのまま残ります。
 
-`McpToolCall.EditorContext` は呼び出しが対象にするエディタで、対象がないときは `null` です。preview.20 以降、エージェントタブのスレッドからの呼び出しには、そのスレッドのタブのエディタが渡されます。そのプロジェクトは、ウィンドウが別のプロジェクトを表示している間、バックグラウンドで読み込まれているだけのことがあります。ほかのクライアントからの呼び出しには、呼び出しの開始時に Beutl で選択されていたタブのエディタが渡されます。バックグラウンドのプロジェクトのエディタは画面に表示されていません。エディタのサービスを通して操作し、ユーザーが見ていることを前提にしないでください。
+`McpToolCall.EditorContext` は呼び出しが対象にするエディタで、対象がないときは `null` です。preview.20 以降、エージェントタブのスレッドからの呼び出しには、そのスレッドのタブのエディタが渡されます。そのプロジェクトは、ウィンドウが別のプロジェクトを表示している間、バックグラウンドで読み込まれているだけのことがあります。ほかのクライアントからの呼び出しには、呼び出しの開始時に Beutl で選択されていたタブのエディタが渡されます。バックグラウンドのプロジェクトのエディタは画面に表示されていません。エディタのサービスを通して操作し、ユーザーが見ていることを前提にしないでください。そのため、ツールの説明で、選択中のタブを対象にすると約束しないでください。preview.21 以降の Beutl 自身の説明と同じように、呼び出し元に応じたエディタを対象にすると説明してください。
 
 ```csharp
 using Beutl.Editor.Services;
