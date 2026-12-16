@@ -61,6 +61,20 @@ When `true`, draws the map itself for debugging.
 - **Default:** `false`
 - **Animatable:** Yes
 
+### Map Source (MapSource)
+
+Where the displacement values come from. **Brush** uses the `Displacement Map` brush. **3D Scene Depth** uses the depth of a [3D Scene](../3d-objects/3d-scene.mdx) instead: `Depth Near` gives the full displacement, and `Depth Far` and the background give none (with `Signed`, the values run from `+1` at `Depth Near` to `-1` at `Depth Far` and on the background). A layer without 3D depth is left unchanged.
+
+- **Type:** `DisplacementMapSource` (`Brush`, `SceneDepth`)
+- **Default:** `Brush`
+- **Animatable:** No
+
+With **3D Scene Depth**, these animatable properties set the depth range:
+
+- **Depth Near** (`DepthNear`): `float`, default `0`, range `[0, ∞)`.
+- **Depth Far** (`DepthFar`): `float`, default `2000`, range `[0, ∞)`.
+- **Invert Depth** (`InvertDepth`): `bool`, default `false`.
+
 ## Displacement map transforms
 
 The following are the types of objects that can be set for the `Transform` property.

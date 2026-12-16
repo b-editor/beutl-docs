@@ -80,14 +80,16 @@ Call `get_started` first. The tool returns a compact usage guide.
 |-------|-------|
 | Live discovery | `list_instances`, `list_scenes` |
 | Session | `open_project`, `create_project`, `add_scene`, `remove_scene`, `save_project`, `reload_from_disk`, `read_operation_status` |
-| Query / schema | `get_started`, `get_schema`, `read_document_summary`, `read_document`, `list_examples`, `get_examples`, `list_fonts`, `list_effects`, `list_effect_recipes`, `get_effect_recipe`, `list_compositions`, `get_composition`, `render_composition_patch`, `validate_shader`, `measure_object_bounds`, `read_scene3d` |
+| Query / schema | `get_started`, `get_schema`, `read_document_summary`, `read_document`, `list_examples`, `get_examples`, `list_fonts`, `list_effects`, `list_effect_recipes`, `get_effect_recipe`, `list_compositions`, `get_composition`, `render_composition_patch`, `validate_shader`, `measure_object_bounds`, `read_scene3d`, `search_elements`, `probe_media` |
 | Edit | `apply_edit`, `duplicate_object`, `plan_composition`, `apply_composition` |
-| Timeline edits | `split_elements`, `slip_elements`, `ripple_delete`, `ripple_trim`, `roll_elements`, `slide_elements`, `close_gap`, `find_gaps`, `close_all_gaps`, `duplicate_elements`, `split_on_silence` |
+| Timeline edits | `split_elements`, `slip_elements`, `ripple_delete`, `ripple_trim`, `roll_elements`, `slide_elements`, `close_gap`, `find_gaps`, `close_all_gaps`, `duplicate_elements`, `split_on_silence`, `split_on_cuts` |
 | Markers | `list_markers`, `add_marker`, `edit_marker`, `remove_marker` |
 | Templates | `list_templates`, `save_object_template`, `apply_object_template`, `list_element_templates`, `save_element_template`, `add_element_from_template` |
 | Node graphs | `get_node_graph_guide`, `list_node_types`, `read_node_graph`, `edit_node_graph` |
 | History | `undo`, `redo`, `read_history` |
 | Render / inspection | `render_still`, `render_storyboard`, `measure_frame_differences`, `check_scene`, `analyze_audio_rhythm`, `measure_audio_loudness`, `export_video`, `read_render_job`, `cancel_render_job` |
+| Cuts and reference videos | `detect_cuts`, `extract_media_storyboard`, `compare_scene_with_media` |
+| Editor state (running editor) | `read_editor_context` |
 | Media and assets | `scan_missing_media`, `relink_missing_media`, `inspect_project_assets`, `organize_project_assets` |
 | Subtitles | `import_subtitles`, `list_subtitles`, `export_subtitles` |
 | Version control | `read_version_control_status`, `read_version_control_history`, `commit_project` |
@@ -109,6 +111,22 @@ The marker tools read and leave notes on the scene's timeline, at a point of the
 An export that an agent starts with `export_video` in a running editor appears with your own exports in the title bar and can be stopped there, as described in [Export](../reference/tool-tabs/output.mdx#title-bar).
 
 `send_feedback` lets an agent report a defect, a missing capability, or confusing behavior in Beutl to its developers, on its own judgment. The report carries the title and message the agent writes, the Beutl version and OS, an ID of the Beutl session when there is one, and, when given, a tool name and an error code. The tool tells the agent to leave project content, file paths, media names, prompts, and account details out of what it writes, but the text is sent as written. The agent goes on with its work whether or not the report is sent.
+
+`search_elements` finds clips and objects by name, text, type, layer, time range, or effects. `probe_media` reads the metadata of up to 32 media files before they are placed. `read_editor_context` returns what is selected and where the playhead is in the running editor.
+
+`detect_cuts` finds the shot changes in a video file or a clip, and `split_on_cuts` splits clips at them in one undo step. Slow dissolves and cuts between shots of similar brightness can be missed. `extract_media_storyboard` writes frames of a video and a contact sheet, and `compare_scene_with_media` renders the scene beside a reference video and reports measurements of how they differ.
+
+## Bundled skills [#skills]
+
+The skills installed from **Settings → AI Agents** guide the agent through particular jobs. Among them:
+
+- **beutl-agent-motion-direction**: timing, easing including springs, camera moves, and typography for motion graphics.
+- **beutl-agent-shortform-director**: planning and checking 9:16 short videos.
+- **beutl-agent-reanimate**: rebuilding a reference video, when you ask to make something like it, as an editable project.
+
+The compositions that `list_compositions` returns include starters for a 3D depth stage, an editorial stroke reveal, and a 9:16 short with a hook and captions.
+
+The Store tools take listing text in any language the Store supports.
 
 `apply_edit` accepts either a complete `desired` document or a partial `patch` (not both). For targeted edits, send a JSON Merge Patch in `patch` along with the `schemaVersion` returned by `get_schema`. A full `desired` document replaces the whole state, so omitting child arrays can delete existing content.
 

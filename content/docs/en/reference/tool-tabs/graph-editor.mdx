@@ -76,6 +76,19 @@ When the easing is a spline, **control points** are shown before and after each 
 - The opposite handle moves according to the **handle modes** described above.
 - Hold `Alt` while dragging to ignore hit-testing on the keyframe side.
 
+## Spring easing [#spring-easing]
+
+**Spring** easing follows a damped spring from one keyframe's value to the next. Choose it like any other easing, then adjust it with **Spring** on the toolbar or **Spring…** in the keyframe's right-click menu. The same parameters appear in the easing editor of the property panel.
+
+| Parameter | Effect | Default | Range |
+|-----------|--------|---------|-------|
+| **Mass** | A heavier mass moves more slowly. | `1` | greater than `0` |
+| **Stiffness** | A stiffer spring moves faster. | `100` | greater than `0` |
+| **Damping** | Higher values reduce the bouncing. | `10` | `0` or more |
+| **Initial velocity** | The speed at the start. | `0` | any number |
+
+The curve updates while you edit, and each edit can be undone in one step. The segment always ends exactly on the next keyframe's value.
+
 ## Working with the graph panel
 
 ### Mouse wheel

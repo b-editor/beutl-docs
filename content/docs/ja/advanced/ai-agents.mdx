@@ -80,14 +80,16 @@ Live のツールは、画面に表示中のプロジェクトだけでなく、
 |---------|-------|
 | Live 対象の検出 | `list_instances`, `list_scenes` |
 | セッション | `open_project`, `create_project`, `add_scene`, `remove_scene`, `save_project`, `reload_from_disk`, `read_operation_status` |
-| クエリ / スキーマ | `get_started`, `get_schema`, `read_document_summary`, `read_document`, `list_examples`, `get_examples`, `list_fonts`, `list_effects`, `list_effect_recipes`, `get_effect_recipe`, `list_compositions`, `get_composition`, `render_composition_patch`, `validate_shader`, `measure_object_bounds`, `read_scene3d` |
+| クエリ / スキーマ | `get_started`, `get_schema`, `read_document_summary`, `read_document`, `list_examples`, `get_examples`, `list_fonts`, `list_effects`, `list_effect_recipes`, `get_effect_recipe`, `list_compositions`, `get_composition`, `render_composition_patch`, `validate_shader`, `measure_object_bounds`, `read_scene3d`, `search_elements`, `probe_media` |
 | 編集 | `apply_edit`, `duplicate_object`, `plan_composition`, `apply_composition` |
-| タイムラインの編集 | `split_elements`, `slip_elements`, `ripple_delete`, `ripple_trim`, `roll_elements`, `slide_elements`, `close_gap`, `find_gaps`, `close_all_gaps`, `duplicate_elements`, `split_on_silence` |
+| タイムラインの編集 | `split_elements`, `slip_elements`, `ripple_delete`, `ripple_trim`, `roll_elements`, `slide_elements`, `close_gap`, `find_gaps`, `close_all_gaps`, `duplicate_elements`, `split_on_silence`, `split_on_cuts` |
 | マーカー | `list_markers`, `add_marker`, `edit_marker`, `remove_marker` |
 | テンプレート | `list_templates`, `save_object_template`, `apply_object_template`, `list_element_templates`, `save_element_template`, `add_element_from_template` |
 | ノードグラフ | `get_node_graph_guide`, `list_node_types`, `read_node_graph`, `edit_node_graph` |
 | 履歴 | `undo`, `redo`, `read_history` |
 | レンダー / 確認 | `render_still`, `render_storyboard`, `measure_frame_differences`, `check_scene`, `analyze_audio_rhythm`, `measure_audio_loudness`, `export_video`, `read_render_job`, `cancel_render_job` |
+| カットと参考動画 | `detect_cuts`, `extract_media_storyboard`, `compare_scene_with_media` |
+| エディターの状態（起動中のエディター） | `read_editor_context` |
 | メディアとアセット | `scan_missing_media`, `relink_missing_media`, `inspect_project_assets`, `organize_project_assets` |
 | 字幕 | `import_subtitles`, `list_subtitles`, `export_subtitles` |
 | バージョン管理 | `read_version_control_status`, `read_version_control_history`, `commit_project` |
@@ -109,6 +111,22 @@ AI生成は、起動中の Beutl にサインインしているアカウント�
 起動中のエディターでエージェントが `export_video` で始めた書き出しは、自分の書き出しと一緒にタイトルバーに表示され、そこから停止できます。[書き出し](../reference/tool-tabs/output.mdx#title-bar)を参照してください。
 
 `send_feedback` を使うと、エージェントが自分の判断で、Beutl の不具合、足りない機能、分かりにくい動作を開発者に報告できます。報告には、エージェントが書いたタイトルと本文、Beutl のバージョンと OS、Beutl のセッションの ID（ある場合）、指定された場合はツール名とエラーコードが含まれます。ツールはエージェントに、プロジェクトの内容、ファイルのパス、メディア名、プロンプト、アカウント情報を書かないよう指示しますが、本文は書かれたとおりに送られます。報告の送信に成功しても失敗しても、エージェントは作業を続けます。
+
+`search_elements` は、名前・テキスト・型・レイヤー・時間範囲・エフェクトでクリップやオブジェクトを探します。`probe_media` は、配置する前に最大 32 個のメディアファイルの情報を読みます。`read_editor_context` は、起動中のエディターの選択と再生ヘッドの位置を返します。
+
+`detect_cuts` は映像ファイルやクリップのショットの切り替わりを見つけ、`split_on_cuts` はその位置でクリップを 1 回の取り消し単位で分割します。ゆっくりしたディゾルブや、明るさの似たショット同士の切り替わりは見逃すことがあります。`extract_media_storyboard` は動画のフレームと一覧画像を書き出し、`compare_scene_with_media` はシーンを参考動画と並べて描画して、違いの測定値を返します。
+
+## 同梱のスキル [#skills]
+
+**設定 → AI エージェント** からインストールするスキルは、特定の作業の進め方をエージェントに教えます。主なものは次のとおりです。
+
+- **beutl-agent-motion-direction**: モーショングラフィックスのタイミング、バネを含むイージング、カメラの動き、文字組み。
+- **beutl-agent-shortform-director**: 9:16 のショート動画の構成と確認。
+- **beutl-agent-reanimate**: 「これと同じようなものを」と頼んだときに、参考動画を編集できるプロジェクトとして作り直します。
+
+`list_compositions` が返すコンポジションには、3D の奥行きステージ、ストロークで現れるエディトリアル、フックと字幕のある 9:16 ショートのひな形があります。
+
+ストアのツールは、ストアが対応するすべての言語の掲載テキストを扱えます。
 
 `apply_edit` は、完全な状態を指定する `desired` か、部分変更を行う `patch` のどちらか一方を受け取ります。部分編集には JSON Merge Patch の `patch` を使い、`get_schema` で確認した `schemaVersion` も指定してください。`desired` は状態全体を上書きするため、省略した子要素の配列が削除されることがあります。
 

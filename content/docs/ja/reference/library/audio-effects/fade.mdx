@@ -1,0 +1,57 @@
+---
+title: "フェード"
+description: "クリップの始まりで徐々に音量を上げ、終わりで徐々に下げます。"
+---
+
+ゲインにキーフレームを打たずに、サウンドをクリップの始まりで無音から徐々に上げ、終わりで無音まで徐々に下げます。要素を移動したりトリミングしたりしても、フェードはクリップの両端に付いたままです。
+
+## ライブラリでの場所
+
+「ライブラリ」 → 音声エフェクト → ダイナミクス → フェード
+
+## プロパティ
+
+### フェードイン (FadeIn)
+
+クリップの始まりで、無音から音量が上がりきるまでの長さ。`0` でフェードインを無効にします。
+
+- **型:** `MediaTime`
+- **既定値:** `0`
+- **アニメーション:** 不可
+- **範囲:** `0` 以上
+
+### フェードアウト (FadeOut)
+
+クリップの終わりで、無音まで音量が下がるのにかける長さ。`0` でフェードアウトを無効にします。
+
+- **型:** `MediaTime`
+- **既定値:** `0`
+- **アニメーション:** 不可
+- **範囲:** `0` 以上
+
+### カーブ (Curve)
+
+両方のフェードの形状。
+
+- **線形** — 音量が直線的に変化します。
+- **指数** — はじめはゆっくりで、次第に急になります。
+- **対数** — はじめに素早く上がり、次第に緩やかになります。
+- **S字カーブ** — 両端が緩やかで、中央が最も急です。
+
+フェードアウトは同じ形を逆向きにたどります。
+
+- **型:** `FadeCurve`
+- **既定値:** `Linear`
+- **アニメーション:** 不可
+
+## 補足
+
+- 2 つのフェードの合計がクリップより長いときは、重ならないように両方が同じ割合で短くなります。
+- 両方のフェードが `0` のときは、音声はそのまま通過します。
+- 隣り合う 2 つのクリップをまたいでフェードするには、[要素のトランジション](../../tool-tabs/timeline.mdx#要素のトランジション)を使います。
+
+## ソース
+
+[`src/Beutl.Engine/Audio/Effects/FadeEffect.cs`](https://github.com/b-editor/beutl/blob/2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415/src/Beutl.Engine/Audio/Effects/FadeEffect.cs)
+
+- [`FadeNode.cs`](https://github.com/b-editor/beutl/blob/2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415/src/Beutl.Engine/Audio/Graph/Nodes/FadeNode.cs) / [`FadeCurve.cs`](https://github.com/b-editor/beutl/blob/2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415/src/Beutl.Engine/Audio/Effects/FadeCurve.cs)

@@ -47,7 +47,17 @@ The GLSL fragment shader source.
 
 Provide a fragment shader that writes the output color from the input source texture and any animatable uniforms.
 
-The script must keep to the interface in the default template: `srcTexture` at binding 0 and the push constants above. A script that declares more, such as a second sampler or a larger push constant block, fails validation. The script editor shows the error, and the effect stays inactive until you repair the script.
+The script must keep to the interface in the default template: `srcTexture` at binding 0 and the push constants above. Apart from the [depth sampler](#scene-depth), a script that declares more, such as another sampler or a larger push constant block, fails validation. The script editor shows the error, and the effect stays inactive until you repair the script.
+
+## Reading 3D depth [#scene-depth]
+
+On a [3D Scene](../../3d-objects/3d-scene.mdx), a script can also read the scene's depth by declaring a second sampler at binding 1:
+
+```glsl
+layout(set = 0, binding = 1) uniform sampler2D depthTexture;
+```
+
+The red channel holds the distance from the camera in 3D scene units, and `0` means background. Sample it with the same `fragCoord`. This is the one addition to the interface of the default template that a script may make.
 
 ## Resolution scaling
 

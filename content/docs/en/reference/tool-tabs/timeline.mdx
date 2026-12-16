@@ -222,6 +222,7 @@ An element that needs your attention shows an icon before its name. Point at the
 - An outlined warning sign means that part of the element could not be loaded, so the element is read-only. See [Recovering damaged elements](../../get-started/edit-element.mdx#recovering-damaged-elements).
 - A document with an error mark means that the element holds data this build of Beutl cannot show, such as an object from an extension that is not installed, data that failed to load, or Beutl 1.x content that was not migrated. The tooltip lists each kind with how many there are. Open the [Undisplayable data](./undisplayable-data.mdx) tab to see each item; its **Locate** button selects the element and scrolls the timeline to it.
 - A filled warning sign means that an object which takes in elements from the layers below it, such as **Group**, **Decorator**, **Time Controller**, **2D Drawable**, **3D Scene**, or **Sound Group**, has nothing to take in. It has no children of its own, and no element of the kind it needs (visual, 3D, or audio) overlaps it in time on the layers its [portal](../library/portal/portal-object.mdx) covers. The tooltip says what the object needs: place such an element on a layer below so that the two overlap, and add or enable a portal before the object, with a **Count** that reaches that layer. When the timeline is zoomed out so far that the element is drawn as a narrow block, a small mark on its top edge shows this warning.
+- The warning icon also marks an element with an enabled **3D Scene** on a computer that [cannot draw 3D](../library/3d-objects/3d-scene.mdx#placeholder).
 
 ## Working in the timeline panel
 
@@ -347,6 +348,7 @@ When an animation's **Use the Global Clock** is enabled, moving the element does
 - The scale's times follow the [time display format](../../settings/editor.mdx#time-display-format): timecodes by default, or times or frame numbers.
 - Drag the red scene start/end bars to change the scene's start time and duration.
 - Click a marker on the upper part of the scale to edit it; drag to move it.
+- To find a marker, press **Search markers…** (the magnifying glass on the toolbar, or in the scale's right-click menu) and type part of its name or note. The results list the scene, element, and property markers of the current scene in time order, each with where it is. Press `Enter` or double-click one to move the playhead there.
 - Right-click the frame-cache display along the bottom edge for **Delete All Cached Frames** / **Delete Cached Frame Range** / **Lock Cached Frame Range** / **Unlock Cached Frame Range**.
 
 ## Layer headers

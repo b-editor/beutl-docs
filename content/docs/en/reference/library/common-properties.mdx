@@ -377,3 +377,12 @@ Mix between full lighting and shadowed regions (1 = full shadow).
 - **Default:** `1`
 - **Animatable:** Yes
 - **Range:** `[0, 1]`
+
+### Shadow Softness (ShadowSoftness) [#shadow-softness]
+
+How blurred the edge of the shadow is. `0` gives a hard edge. The unit is one texel of a shadow map at the scene's **Standard** [shadow resolution](./3d-objects/3d-scene.mdx). For point lights, values above `1` also widen the blur with the distance from the light.
+
+- **Type:** `float`
+- **Default:** `1`
+- **Animatable:** Yes
+- **Range:** `[0, 20]`

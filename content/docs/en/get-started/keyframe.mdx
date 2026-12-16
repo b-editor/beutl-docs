@@ -45,6 +45,8 @@ The default easing is spline easing, which lets you fine-tune acceleration and d
 
 The easing list also includes **Hold** easing, which keeps a value constant until the next keyframe (step interpolation). Use it when you want instant switches between states with no in-between motion.
 
+**Spring** easing moves like a spring: it can overshoot the target and settle. Set its **Mass**, **Stiffness**, **Damping**, and **Initial velocity**. See [Spring easing](../reference/tool-tabs/graph-editor.mdx#spring-easing).
+
 <video controls muted playsInline title="" src="_images/6.keyframe/easing.mp4" />
 
 <Callout type="idea">
@@ -124,6 +126,10 @@ The editor's **Help** tab lists what an expression can use. Among them:
 Times are in seconds from the element's start, like `Time`. `Value + 10` raises an animation by 10, and `ValueAtTime(Time - 0.5)` follows the property's own animation half a second behind.
 
 To link a property to another without typing the call, choose __Link to another property__ in its menu, then click the property to link to, also on another element. Only properties with the same type of value can be picked, and `Esc` cancels. Beutl sets the expression to the matching `GetProperty` call; __Delete Expression__ removes the link. The item appears while one element is being edited.
+
+While a property only links to another, its row shows the editor of the followed property. Typing, dragging, picking a file, resetting, and the keyframe button change that property, in one undo step, so everything else that follows it changes too. The ︙ button shows a link icon, with a badge when the followed property has keyframes, and its tooltip names the property and its element. The row is read-only while the followed element is locked, and while the link leads to a missing property, to another scene, or in a circle. While several elements are selected, rows do not follow links.
+
+To drive several properties with one value, link them to a [scene input](../reference/tool-tabs/scene-settings.mdx#scene-inputs): choose **Link to Scene Input** in the menu of a property, then pick an input of the same type or **New Input**.
 
 `Wiggle` changes about `frequency` times per second and stays within `amplitude` either way, so `Value + Wiggle(2, 10)` shakes a value by up to 10 around its animation. More `octaves`, up to 16, add finer detail. Each property wiggles in its own way, and it wiggles the same way in the preview and in the export. To make several properties wiggle together, give them the same `seed`.
 

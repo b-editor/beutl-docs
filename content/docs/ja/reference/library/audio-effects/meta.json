@@ -6,6 +6,7 @@
     "compressor",
     "limiter",
     "gate",
+    "fade",
     "time-stretch",
     "noise-reduction",
     "pitch-shift",
