@@ -1,13 +1,13 @@
 {
   "desktop": {
     "repository": "https://github.com/b-editor/beutl",
-    "commit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+    "commit": "fad49a9b502df0f429b67d1f8d6ae08c92e72936",
     "dirty": false
   },
   "profile": {
-    "platform": "linux",
+    "platform": "win32",
     "architecture": "x64",
-    "dotnetSdk": "11.0.101",
+    "dotnetSdk": "11.0.100",
     "theme": "beutl.dark.border",
     "scale": 1
   },
@@ -20,17 +20,6 @@
       "sha256": "0f7bcda6a5728ca421d41c6fbb6db913d768e176d5ef09bc7927465357824523",
       "width": 700,
       "height": 360,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "create-project-start",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/get-started/_images/2.create-project/start.png",
-      "sha256": "542abe5877e6217435d82dc5740afdb043c39aec1d496a26209b872f28b6fab2",
-      "width": 1100,
-      "height": 310,
       "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
       "desktopDirty": false
     },
@@ -57,13 +46,123 @@
       "desktopDirty": false
     },
     {
-      "id": "view-settings",
+      "id": "create-project-start",
       "locale": "en",
       "culture": "en-US",
-      "path": "content/docs/en/settings/_images/view-settings.png",
-      "sha256": "1f8d1cd324b9a4fcb296d27e20f44bd78c1e5997d6569071b6894029df9e052d",
-      "width": 960,
-      "height": 438,
+      "path": "content/docs/en/get-started/_images/2.create-project/start.png",
+      "sha256": "542abe5877e6217435d82dc5740afdb043c39aec1d496a26209b872f28b6fab2",
+      "width": 1100,
+      "height": 310,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "keyframe-property",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/get-started/_images/6.keyframe/property.png",
+      "sha256": "fc744d0126ddb026c6770cadd3a293d2d6c36ed9400791e26e0dde9bd33d9b17",
+      "width": 520,
+      "height": 88,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "editor-overview",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/get-started/_images/editor-overview.png",
+      "sha256": "e51aa070b3918a40a71df1c529a823fe5825898c43fa592ed7c597091bc082f4",
+      "width": 1500,
+      "height": 900,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "library-easings",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/reference/tool-tabs/_images/easings.png",
+      "sha256": "909cb27e02398498303a909ff1ef923df3272ceb79d423ac42535c918a75517f",
+      "width": 620,
+      "height": 650,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "element-properties",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/reference/tool-tabs/_images/element-properties.png",
+      "sha256": "5f153c3e4969d3bd341560516bef104f8243f05005687d6d6e460df5473c33e8",
+      "width": 520,
+      "height": 850,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "graph-editor-tab",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/reference/tool-tabs/_images/graph-editor.png",
+      "sha256": "20fda957883e4d8343fd2aaa2fdcdd92b4d57610c22898a8863bb915555d7672",
+      "width": 1120,
+      "height": 650,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "library-tab",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/reference/tool-tabs/_images/library.png",
+      "sha256": "de6c9559ecf8fec042fef41afc436a60833d7095d9f21f90b3aedf56361ea7ea",
+      "width": 620,
+      "height": 650,
+      "desktopCommit": "fad49a9b502df0f429b67d1f8d6ae08c92e72936",
+      "desktopDirty": false
+    },
+    {
+      "id": "node-graph-tab",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/reference/tool-tabs/_images/node-graph.png",
+      "sha256": "6936f36e65c5f23e1587a9d2edc8c86b520a263341be9911e23bd4ced7740759",
+      "width": 940,
+      "height": 600,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "preview-settings-tab",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/reference/tool-tabs/_images/preview-settings.png",
+      "sha256": "b0f9061e7ab49822913572ca911761c9f20a0eb4b7401afb2bfce400d55e3325",
+      "width": 620,
+      "height": 1000,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "scene-settings-tab",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/reference/tool-tabs/_images/scene-settings.png",
+      "sha256": "38319ad809d65a85767f848dc33b7c39ac633a08ea996d9443c56c2c1a2a4709",
+      "width": 520,
+      "height": 601,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "timeline-tab",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/reference/tool-tabs/_images/timeline.png",
+      "sha256": "361d300566775a12fd530e61681e33280b9b3d92e59cd6b870f0d94a382e4e84",
+      "width": 1200,
+      "height": 430,
       "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
       "desktopDirty": false
     },
@@ -79,6 +178,17 @@
       "desktopDirty": false
     },
     {
+      "id": "decoder-priority",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/settings/_images/decoder-priority-settings.png",
+      "sha256": "4ee30df3c6f8b1ad9e84cdeeaf599b929496b3dd91b62c34dd23f775245585b6",
+      "width": 960,
+      "height": 433,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
       "id": "editor-settings",
       "locale": "en",
       "culture": "en-US",
@@ -86,6 +196,50 @@
       "sha256": "ea721eff162b2c77ad1ca51bd653fbacc16192120896c9d8a916d577de6d81fb",
       "width": 904,
       "height": 584,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "extension-settings",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/settings/_images/extension-settings.png",
+      "sha256": "8da497f45a6230a08410604bfd390ee9cb62c4708e45eaa68198f5f952743820",
+      "width": 960,
+      "height": 396,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "ffmpeg-decoder",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/settings/_images/ffmpeg-decoder-settings.png",
+      "sha256": "d9177495c4254143bb5e603b6ae52909cad8dcdd2c51783ab7e8f7e15a70c076",
+      "width": 960,
+      "height": 219,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "font-settings-linux",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/settings/_images/font-settings-on-linux.png",
+      "sha256": "c0a059abf494d6d70a9d8dd0a0760a0c063108ec97447cdaa3759190550f4cb6",
+      "width": 960,
+      "height": 220,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "font-settings-windows",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/settings/_images/font-settings-on-windows.png",
+      "sha256": "4e160df4ab26d9684c1fdca7109799ee0ae95b1d3391fd02c7a42278f2c1fba1",
+      "width": 960,
+      "height": 220,
       "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
       "desktopDirty": false
     },
@@ -123,160 +277,6 @@
       "desktopDirty": false
     },
     {
-      "id": "font-settings-linux",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/settings/_images/font-settings-on-linux.png",
-      "sha256": "c0a059abf494d6d70a9d8dd0a0760a0c063108ec97447cdaa3759190550f4cb6",
-      "width": 960,
-      "height": 220,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "font-settings-windows",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/settings/_images/font-settings-on-windows.png",
-      "sha256": "4e160df4ab26d9684c1fdca7109799ee0ae95b1d3391fd02c7a42278f2c1fba1",
-      "width": 960,
-      "height": 220,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "extension-settings",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/settings/_images/extension-settings.png",
-      "sha256": "8da497f45a6230a08410604bfd390ee9cb62c4708e45eaa68198f5f952743820",
-      "width": 960,
-      "height": 396,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "decoder-priority",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/settings/_images/decoder-priority-settings.png",
-      "sha256": "4ee30df3c6f8b1ad9e84cdeeaf599b929496b3dd91b62c34dd23f775245585b6",
-      "width": 960,
-      "height": 433,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "ffmpeg-decoder",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/settings/_images/ffmpeg-decoder-settings.png",
-      "sha256": "d9177495c4254143bb5e603b6ae52909cad8dcdd2c51783ab7e8f7e15a70c076",
-      "width": 960,
-      "height": 219,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "editor-overview",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/get-started/_images/editor-overview.png",
-      "sha256": "e51aa070b3918a40a71df1c529a823fe5825898c43fa592ed7c597091bc082f4",
-      "width": 1500,
-      "height": 900,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "library-tab",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/reference/tool-tabs/_images/library.png",
-      "sha256": "d43dd1fb0286db826738023a42f63c52e5a415f393a2953306e8997ff37bbbc1",
-      "width": 620,
-      "height": 650,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "library-easings",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/reference/tool-tabs/_images/easings.png",
-      "sha256": "909cb27e02398498303a909ff1ef923df3272ceb79d423ac42535c918a75517f",
-      "width": 620,
-      "height": 650,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "timeline-tab",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/reference/tool-tabs/_images/timeline.png",
-      "sha256": "361d300566775a12fd530e61681e33280b9b3d92e59cd6b870f0d94a382e4e84",
-      "width": 1200,
-      "height": 430,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "element-properties",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/reference/tool-tabs/_images/element-properties.png",
-      "sha256": "5f153c3e4969d3bd341560516bef104f8243f05005687d6d6e460df5473c33e8",
-      "width": 520,
-      "height": 850,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "scene-settings-tab",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/reference/tool-tabs/_images/scene-settings.png",
-      "sha256": "38319ad809d65a85767f848dc33b7c39ac633a08ea996d9443c56c2c1a2a4709",
-      "width": 520,
-      "height": 601,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "preview-settings-tab",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/reference/tool-tabs/_images/preview-settings.png",
-      "sha256": "b0f9061e7ab49822913572ca911761c9f20a0eb4b7401afb2bfce400d55e3325",
-      "width": 620,
-      "height": 1000,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "graph-editor-tab",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/reference/tool-tabs/_images/graph-editor.png",
-      "sha256": "20fda957883e4d8343fd2aaa2fdcdd92b4d57610c22898a8863bb915555d7672",
-      "width": 1120,
-      "height": 650,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "node-graph-tab",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/reference/tool-tabs/_images/node-graph.png",
-      "sha256": "6936f36e65c5f23e1587a9d2edc8c86b520a263341be9911e23bd4ced7740759",
-      "width": 940,
-      "height": 600,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
       "id": "telemetry-settings",
       "locale": "en",
       "culture": "en-US",
@@ -288,13 +288,13 @@
       "desktopDirty": false
     },
     {
-      "id": "keyframe-property",
+      "id": "view-settings",
       "locale": "en",
       "culture": "en-US",
-      "path": "content/docs/en/get-started/_images/6.keyframe/property.png",
-      "sha256": "fc744d0126ddb026c6770cadd3a293d2d6c36ed9400791e26e0dde9bd33d9b17",
-      "width": 520,
-      "height": 88,
+      "path": "content/docs/en/settings/_images/view-settings.png",
+      "sha256": "1f8d1cd324b9a4fcb296d27e20f44bd78c1e5997d6569071b6894029df9e052d",
+      "width": 960,
+      "height": 438,
       "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
       "desktopDirty": false
     },
@@ -306,17 +306,6 @@
       "sha256": "276bdd53129c6708611e4022cb8741b5f196cec23494117e655b7ad20f3b73f9",
       "width": 700,
       "height": 360,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "create-project-start",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/get-started/_images/2.create-project/start.png",
-      "sha256": "374e70e77e67fbe0f7ac30d5d772d6eefc7d41cff8a5956480e914faf22ef248",
-      "width": 1100,
-      "height": 310,
       "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
       "desktopDirty": false
     },
@@ -343,13 +332,123 @@
       "desktopDirty": false
     },
     {
-      "id": "view-settings",
+      "id": "create-project-start",
       "locale": "ja",
       "culture": "ja-JP",
-      "path": "content/docs/ja/settings/_images/view-settings.png",
-      "sha256": "d7ad2f1046016dbed3d12a2d3246bd1a34b0ff5c865cb765fb5e2903c10b2805",
-      "width": 960,
-      "height": 443,
+      "path": "content/docs/ja/get-started/_images/2.create-project/start.png",
+      "sha256": "374e70e77e67fbe0f7ac30d5d772d6eefc7d41cff8a5956480e914faf22ef248",
+      "width": 1100,
+      "height": 310,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "keyframe-property",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/get-started/_images/6.keyframe/property.png",
+      "sha256": "3582c05bd238e045fcef0d93ea83412f07ce43b2f3566a3da67ea7fdfb5ae8ed",
+      "width": 520,
+      "height": 88,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "editor-overview",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/get-started/_images/editor-overview.png",
+      "sha256": "5a0ca83dfe6a286cf9c0bde46e377bc86fdf79c3ddce1a6621c3a57c0f9a798a",
+      "width": 1500,
+      "height": 900,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "library-easings",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/reference/tool-tabs/_images/easings.png",
+      "sha256": "ea21717030a083c1a286ae6d4d1196d895c6f899cee57a82f834cc0f66eae020",
+      "width": 620,
+      "height": 650,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "element-properties",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/reference/tool-tabs/_images/element-properties.png",
+      "sha256": "c905a4c4765144846a86b08b692cc50345edd9cf681e39066ea42bb51ec28524",
+      "width": 520,
+      "height": 850,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "graph-editor-tab",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/reference/tool-tabs/_images/graph-editor.png",
+      "sha256": "cb5c9e53d632743dda0c25cd7fc98aff9324d9a8914ce251eb82a71e95c0c23c",
+      "width": 1120,
+      "height": 650,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "library-tab",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/reference/tool-tabs/_images/library.png",
+      "sha256": "436f08430ae87198d07224a70266849e4870640f8364976b96dbce3cabc494de",
+      "width": 620,
+      "height": 650,
+      "desktopCommit": "fad49a9b502df0f429b67d1f8d6ae08c92e72936",
+      "desktopDirty": false
+    },
+    {
+      "id": "node-graph-tab",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/reference/tool-tabs/_images/node-graph.png",
+      "sha256": "1992e817e1ff08db42c7f3cc50b928a122ee19860f08cdbe7a5ddcef2947c401",
+      "width": 940,
+      "height": 600,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "preview-settings-tab",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/reference/tool-tabs/_images/preview-settings.png",
+      "sha256": "caf829c649daf55d4ee72aae010b03cfbbc575a7b8fedd19889e24f943cbb532",
+      "width": 620,
+      "height": 1000,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "scene-settings-tab",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/reference/tool-tabs/_images/scene-settings.png",
+      "sha256": "4d3fc3c721c2ab03394fd4d6d001977f78f1af8e1fa6a9f67e22b3f4d5a345c9",
+      "width": 520,
+      "height": 609,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "timeline-tab",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/reference/tool-tabs/_images/timeline.png",
+      "sha256": "cd3946cffb896347414ba9720814c5e6fb15feec7367afee1c8dea1e4e645aa4",
+      "width": 1200,
+      "height": 430,
       "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
       "desktopDirty": false
     },
@@ -365,6 +464,17 @@
       "desktopDirty": false
     },
     {
+      "id": "decoder-priority",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/settings/_images/decoder-priority-settings.png",
+      "sha256": "9f2a50e4256ecd567b139613f9c7193169c3ad367baea71f48243d812c51df87",
+      "width": 960,
+      "height": 444,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
       "id": "editor-settings",
       "locale": "ja",
       "culture": "ja-JP",
@@ -372,6 +482,50 @@
       "sha256": "e118e56b8cbf1512b5ca5a12eaa3c2305cc2ba686e47391630a7ea2a3d977bf3",
       "width": 904,
       "height": 594,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "extension-settings",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/settings/_images/extension-settings.png",
+      "sha256": "bf245d36ac4299f9faff434951c33c53617e4b92432f430c1a655e9b5d17311e",
+      "width": 960,
+      "height": 399,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "ffmpeg-decoder",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/settings/_images/ffmpeg-decoder-settings.png",
+      "sha256": "af80fefe2e703539e2556c4530191e7a1b0eeb89cc4e25021dcfab2636e5c33f",
+      "width": 960,
+      "height": 221,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "font-settings-linux",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/settings/_images/font-settings-on-linux.png",
+      "sha256": "9bd975da3b81b81480f7af6e1b2562f8dbca43a4cb65808bc8fa1a4bef77c704",
+      "width": 960,
+      "height": 220,
+      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
+      "desktopDirty": false
+    },
+    {
+      "id": "font-settings-windows",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/settings/_images/font-settings-on-windows.png",
+      "sha256": "f231923cf54c70d0a7484ea628e6b5452e5b29e81f17e747ac33eaa3cdfb7184",
+      "width": 960,
+      "height": 220,
       "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
       "desktopDirty": false
     },
@@ -409,160 +563,6 @@
       "desktopDirty": false
     },
     {
-      "id": "font-settings-linux",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/settings/_images/font-settings-on-linux.png",
-      "sha256": "9bd975da3b81b81480f7af6e1b2562f8dbca43a4cb65808bc8fa1a4bef77c704",
-      "width": 960,
-      "height": 220,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "font-settings-windows",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/settings/_images/font-settings-on-windows.png",
-      "sha256": "f231923cf54c70d0a7484ea628e6b5452e5b29e81f17e747ac33eaa3cdfb7184",
-      "width": 960,
-      "height": 220,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "extension-settings",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/settings/_images/extension-settings.png",
-      "sha256": "bf245d36ac4299f9faff434951c33c53617e4b92432f430c1a655e9b5d17311e",
-      "width": 960,
-      "height": 399,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "decoder-priority",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/settings/_images/decoder-priority-settings.png",
-      "sha256": "9f2a50e4256ecd567b139613f9c7193169c3ad367baea71f48243d812c51df87",
-      "width": 960,
-      "height": 444,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "ffmpeg-decoder",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/settings/_images/ffmpeg-decoder-settings.png",
-      "sha256": "af80fefe2e703539e2556c4530191e7a1b0eeb89cc4e25021dcfab2636e5c33f",
-      "width": 960,
-      "height": 221,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "editor-overview",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/get-started/_images/editor-overview.png",
-      "sha256": "5a0ca83dfe6a286cf9c0bde46e377bc86fdf79c3ddce1a6621c3a57c0f9a798a",
-      "width": 1500,
-      "height": 900,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "library-tab",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/reference/tool-tabs/_images/library.png",
-      "sha256": "a58d9c1f3ba3aafb8b112d6e121052b9bc26430e7e264c36b05666bd3fecdd33",
-      "width": 620,
-      "height": 650,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "library-easings",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/reference/tool-tabs/_images/easings.png",
-      "sha256": "ea21717030a083c1a286ae6d4d1196d895c6f899cee57a82f834cc0f66eae020",
-      "width": 620,
-      "height": 650,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "timeline-tab",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/reference/tool-tabs/_images/timeline.png",
-      "sha256": "cd3946cffb896347414ba9720814c5e6fb15feec7367afee1c8dea1e4e645aa4",
-      "width": 1200,
-      "height": 430,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "element-properties",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/reference/tool-tabs/_images/element-properties.png",
-      "sha256": "c905a4c4765144846a86b08b692cc50345edd9cf681e39066ea42bb51ec28524",
-      "width": 520,
-      "height": 850,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "scene-settings-tab",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/reference/tool-tabs/_images/scene-settings.png",
-      "sha256": "4d3fc3c721c2ab03394fd4d6d001977f78f1af8e1fa6a9f67e22b3f4d5a345c9",
-      "width": 520,
-      "height": 609,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "preview-settings-tab",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/reference/tool-tabs/_images/preview-settings.png",
-      "sha256": "caf829c649daf55d4ee72aae010b03cfbbc575a7b8fedd19889e24f943cbb532",
-      "width": 620,
-      "height": 1000,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "graph-editor-tab",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/reference/tool-tabs/_images/graph-editor.png",
-      "sha256": "cb5c9e53d632743dda0c25cd7fc98aff9324d9a8914ce251eb82a71e95c0c23c",
-      "width": 1120,
-      "height": 650,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
-      "id": "node-graph-tab",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/reference/tool-tabs/_images/node-graph.png",
-      "sha256": "1992e817e1ff08db42c7f3cc50b928a122ee19860f08cdbe7a5ddcef2947c401",
-      "width": 940,
-      "height": 600,
-      "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
-      "desktopDirty": false
-    },
-    {
       "id": "telemetry-settings",
       "locale": "ja",
       "culture": "ja-JP",
@@ -574,13 +574,13 @@
       "desktopDirty": false
     },
     {
-      "id": "keyframe-property",
+      "id": "view-settings",
       "locale": "ja",
       "culture": "ja-JP",
-      "path": "content/docs/ja/get-started/_images/6.keyframe/property.png",
-      "sha256": "3582c05bd238e045fcef0d93ea83412f07ce43b2f3566a3da67ea7fdfb5ae8ed",
-      "width": 520,
-      "height": 88,
+      "path": "content/docs/ja/settings/_images/view-settings.png",
+      "sha256": "d7ad2f1046016dbed3d12a2d3246bd1a34b0ff5c865cb765fb5e2903c10b2805",
+      "width": 960,
+      "height": 443,
       "desktopCommit": "2695903a9bec9bfc8ec41abe4ca6f96bcfd7b415",
       "desktopDirty": false
     }
