@@ -1,9 +1,52 @@
 ---
-title: "3D (Experimental)"
-description: "Experimental 3D objects: scene container, primitives, models and lights. The 3D feature set is still under development."
+title: "3D"
+description: "3D scenes with a camera, lights, primitives, models, extruded drawables and 2D cards, rendered as part of a 2D composition."
 ---
 
-Experimental 3D objects: scene container, primitives, models and lights. The 3D feature set is still under development.
+A [**3D Scene**](./3d-scene.mdx) renders a camera's view of 3D objects and lights into a picture, which then takes part in the composition like any other drawable: it has a transform, opacity, blend mode and filter effects.
+
+## How the objects reach the scene [#how-it-works]
+
+The 3D Scene is the only 3D object that draws on the canvas. The other 3D objects and the lights are drawn by a scene:
+
+- Put them on the layers below the 3D Scene's element. The scene's element takes in the 3D objects and lights on the five layers below it through its [portal](../portal/portal-object.mdx).
+- When you add a 3D Scene from the Library, Beutl adds a **Cube** on the layer just below it, so the scene shows something right away. See [Usage](./3d-scene.mdx#usage).
+- An object or a light lasts as long as its element, so you cut and arrange them on the timeline like other elements.
+
+## Coordinates and units [#coordinates]
+
+- 3D space uses the axes of the 2D canvas: **+X** points right, **+Y** points down, and **+Z** points away from the viewer.
+- The default camera stands at `(0, 0, -935.3074)`, looks at the origin with a field of view of 60°, and shows 1080 units of height at Z = 0. With the default **Render Height** of `1080`, one unit there is one pixel, and the origin is the center of the scene's picture.
+- **Rotation** is in degrees: X turns about the horizontal axis (pitch), Y about the vertical axis (yaw), and Z about the viewing axis (roll).
+- Model files that are stored with +Y up are turned when they are loaded, so they stand upright.
+
+The properties every 3D object shares, such as **Position**, **Rotation**, **Scale** and **Material**, are listed under [Object3D](../common-properties.mdx#object3d).
+
+## Camera [#camera]
+
+The **Camera** of a 3D Scene is a **Perspective Camera** by default, or an **Orthographic Camera**, which keeps sizes the same at every distance and shows **Width** units across (default `1920`). Both have:
+
+- **Position** and **Target**: where the camera stands and the point it looks at. Animate them for camera moves.
+- **Up**: the direction that is up in the picture, `(0, -1, 0)` by default.
+- **Near Plane** and **Far Plane**: objects closer than `1` or farther than `10000` units are not drawn.
+
+A Perspective Camera can also blur what is out of focus. See [Depth of field](./3d-scene.mdx#depth-of-field).
+
+## Lights, materials and shadows [#lighting]
+
+- The scene's **Ambient Color** and **Ambient Intensity** light every object evenly. A [Directional Light](./directional-light.mdx), [Point Light](./point-light.mdx) or [Spot Light](./spot-light.mdx) adds light from one direction or place, and can cast shadows.
+- A [skybox](./3d-scene.mdx#skybox-lighting) can draw a background and light the scene with its colors.
+- The **Material** of an object decides how it reacts to light: a **PBR Material** (the default) or **Basic Material** is lit, an **Unlit Material** shows its color as it is, and a **Transparent Material** lets what is behind it show through. See [Material](../common-properties.mdx#object3d).
+
+## Editing in the preview [#editing]
+
+With the **3D camera control** tool, you select objects and lights on the preview, move, rotate and scale them with a gizmo, type exact values, and move the scene's camera. See [Editing a 3D scene](../../tool-tabs/preview-settings.mdx#edit-3d).
+
+## Requirements [#requirements]
+
+3D scenes are drawn on the GPU. They need a GPU and driver with Vulkan 1.1 or later; on macOS, Beutl draws them through Metal. When a scene cannot be drawn, the preview shows a placeholder in its place. See [When 3D cannot be drawn](./3d-scene.mdx#placeholder).
+
+## Objects in this group
 
 - [**3D Scene**](./3d-scene.mdx) — A 3D rendering container with camera and lighting.
 - [**Cube**](./cube.mdx) — A 3D cube primitive sized in width, height and depth.
