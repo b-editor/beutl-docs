@@ -3,7 +3,7 @@ title: "エディタとの連携"
 description: "公開された拡張契約を使って、コマンド、プロパティエディタ、MCP ツール、要素のソースを登録し、ブラウザのダウンロードを引き受けます。"
 ---
 
-Beutl 2.0.0-preview.21 は、これらの契約を `Beutl.Extensibility` から公開しています。[preview.21 の SDK](./create-csproj.mdx) を使い、拡張機能を再ビルドしてください。以前のプレビューでは、名前空間が同じままアセンブリ間を移動した契約型があります。
+Beutl 2.0.0-preview.22 は、これらの契約を `Beutl.Extensibility` から公開しています。[preview.22 の SDK](./create-csproj.mdx) を使い、拡張機能を再ビルドしてください。以前のプレビューでは、名前空間が同じままアセンブリ間を移動した契約型があります。
 
 ## コマンド [#commands]
 
@@ -170,13 +170,41 @@ public sealed class PercentEditorContext(IPropertyAdapter<float> property)
 
 ## MCP ツール [#mcp-tools]
 
-`McpToolExtension` を継承すると、Beutl のライブ MCP エンドポイントにツールを追加できます。`McpToolDefinition`、`McpToolCall`、`McpToolResult`、`McpToolContent`、`McpTextContent`、`McpImageContent` は、すべて **`Beutl.Extensibility`** にあります。以前の `Beutl.Editor.Services.Mcp` 名前空間は、拡張機能用の契約ではありません。
+`McpToolExtension` を継承すると、エージェントにツールを提供できます。preview.22 以降、Beutl はエージェントが接続する 2 か所の両方でツールを一覧に載せます。実行中のエディタのライブ MCP エンドポイントと、インストール済みの MCP サーバー `beutl-agent` です。後者は、呼び出しが `instanceId` を指定しない限り、エディタなしでサーバー自身が呼び出しを実行します。`McpToolDefinition`、`McpToolCall`、`McpToolResult`、`McpToolContent`、`McpTextContent`、`McpImageContent` は、すべて **`Beutl.Extensibility`** にあります。以前の `Beutl.Editor.Services.Mcp` 名前空間は、拡張機能用の契約ではありません。
 
-`Tools` は毎回同じ定義を返し、UI の状態に依存させないでください。ホストはバックグラウンドスレッドから読むことがあります。衝突を避けるため、ツール名に拡張機能固有の接頭辞を付けてください。名前は 1～128 文字で、ASCII の英数字、`_`、`-`、`.` が使えます。引数のスキーマは `type` が `object` の JSON オブジェクトである必要があります。`instanceId` はホストが予約しています。
+`Tools` は毎回同じ定義を返し、UI の状態に依存させないでください。ホストはバックグラウンドスレッドから読むことがあります。ツール名には、1～128 文字の ASCII の英数字、`_`、`-`、`.` が使えます。引数のスキーマは `type` が `object` の JSON オブジェクトである必要があります。`instanceId` はホストが予約しています。
 
-`InvokeAsync` は UI スレッドで呼ばれます。重い処理は別のスレッドへ移し、キャンセルを確認してください。`await` の間にエディタが閉じることがあるため、完了後にはサービスを取得し直します。呼び出し側が対処できる失敗は `McpToolResult.Error(...)` で返してください。`McpToolResult.Json(value)` は JSON の値をテキストとして返し、値がオブジェクトのときは構造化コンテンツとしても返します。preview.18 以降、このテキストは 1 行で書き出され、ASCII 以外の文字はそのまま残ります。
+### 一覧に載る名前 [#mcp-tool-names]
 
-`McpToolCall.EditorContext` は呼び出しが対象にするエディタで、対象がないときは `null` です。preview.20 以降、エージェントタブのスレッドからの呼び出しには、そのスレッドのタブのエディタが渡されます。そのプロジェクトは、ウィンドウが別のプロジェクトを表示している間、バックグラウンドで読み込まれているだけのことがあります。ほかのクライアントからの呼び出しには、呼び出しの開始時に Beutl で選択されていたタブのエディタが渡されます。バックグラウンドのプロジェクトのエディタは画面に表示されていません。エディタのサービスを通して操作し、ユーザーが見ていることを前提にしないでください。そのため、ツールの説明で、選択中のタブを対象にすると約束しないでください。preview.21 以降の Beutl 自身の説明と同じように、呼び出し元に応じたエディタを対象にすると説明してください。
+preview.22 以降、Beutl は各ツールを `<接頭辞>.<名前>` として一覧に載せます。異なる拡張機能のツール同士で名前が衝突しないため、名前に自分で接頭辞を付ける必要はありません。接頭辞は、拡張機能を含むパッケージの ID で、パッケージのバージョンが変わっても同じです。英数字、`_`、`-`、`.` 以外の文字は `_` に置き換えられます。パッケージに含まれない拡張機能は `Extension.Name` を使います。名前がすでに `<接頭辞>.` で始まるときは、宣言したとおりに載ります。たとえばパッケージ `Vendor.Voice` で `Vendor.Voice.speak` と宣言したツールは `Vendor.Voice.speak` のままで、`speak` と宣言したツールは `Vendor.Voice.speak` になります。一覧に載る名前が 128 文字を超えるツールは、除外されてログに記録されます。2 つのツールが同じ名前になるときは、先のものが載り、もう一方は除外されてログに記録されます。
+
+`McpToolCall.Name` は、接頭辞のない、宣言したとおりの名前のままです。README、スキル、プロンプト、ほかのツールの説明、エラーメッセージなど、エージェントにツールを名前で呼ぶよう指示する内容は、一覧に載る名前を使う必要があります。これまで `count_elements` と載っていたツールは、`<パッケージ ID>.count_elements` と載ります。エージェントは、`tools/list` と、インストール済みの各拡張機能とそのツールを示す `get_started` から、一覧に載る名前を読み取ります。
+
+### 呼び出しが実行される場所 [#mcp-tool-hosts]
+
+- **実行中の Beutl:** `InvokeAsync` は UI スレッドで呼ばれ、`McpToolCall.EditorContext` は、後述のとおり呼び出しが対象にするエディタです。
+- **インストール済みのサーバー:** `instanceId` のない呼び出しは、サーバー自身のプロセスのスレッドプールのスレッドで実行され、`McpToolCall.EditorContext` は `null` です。`instanceId` のある呼び出しは、その実行中の Beutl に渡され、そのエディタで実行されます。エディタを必要とするツールは、説明にそれを書き、`EditorContext` が `null` のときは例外を投げず `McpToolResult.Error(...)` を返してください。書き込み先のフォルダーのように、対象を引数から受け取るツールは、どちらでも使えます。
+
+インストール済みのサーバーは、起動時にインストール済みのすべての拡張機能パッケージのアセンブリを読み込みます。拡張機能が追加するドローアブルやエフェクトなど、プロジェクト内のオブジェクトの型を、エージェントがプロジェクトを開いたときに解決するためです。作成するのは、`McpToolExtension` を継承する公開の `[Export]` 型だけで、パッケージ名の順に作られます。ほかの拡張機能はエディタ用なので、`Load` は呼ばれず、それらが登録するライブラリ項目も提供されません。これはコードに次のように影響します。
+
+- サーバーには UI がないため、パッケージを読み込むときに Avalonia などの UI の型を必要としてはいけません。読み込めないパッケージや `McpToolExtension` は、サーバーやほかのパッケージを止めることなく、スキップされてログに記録されます。型を読み込めなかったオブジェクトは、データとしてプロジェクトに残り、描画されません。パッケージの UI に依存するコードは、`McpToolExtension` の外に置いてください。
+- `Extension.Load` が受け取るコンテキストと `McpToolCall.Services` が提供するのは、拡張機能プロバイダーだけです。`TryGetService<IExtensionProvider>` で取得できます。エディタのサービスは取得できません。`Extension.Unload` は、サーバーの終了時に呼ばれます。
+- サーバーはインストール済みのパッケージを起動時に 1 回だけ読むため、その後にインストールしたパッケージは、次の起動から一覧に載ります。Windows では、エージェントがサーバーを動かし続けている間、読み込んだパッケージのファイルはロックされたままで、パッケージの削除や更新はサーバーの終了後にしか完了しないことがあります。
+- 標準出力はプロトコルに使われるため、サーバーは `Console.Out` を標準エラー出力へリダイレクトします。ツールからプロセスの標準出力へ直接書き込まないでください。
+
+### 拡張機能で何が作れるかをエージェントに伝える [#mcp-capabilities]
+
+`McpToolExtension.Capabilities`（preview.22 で追加）をオーバーライドして、ツールで何が作れるかをエージェント向けに 1 行で書いて返せます。たとえば `Synthesizes speech with the installed voices and writes WAV audio and WebVTT cue timings.` のようにします。省略可能で、既定は `null` です。`get_started` は、ツールを提供するインストール済みの拡張機能ごとに、この行と一覧に載るツール名を示します。エージェントは、ツールの一覧を読む前に、その拡張機能が何のためのものかを知れます。改行は空白になり、300 文字を超える行は切り詰められます。
+
+### 作ったメディアをエージェントに渡す [#mcp-media-files]
+
+ツールが作るものに、Beutl 独自の形式はありません。標準的なファイルを書き出し、その絶対パスを、配置に必要な長さなどとともに返してください。音声は WAV、字幕などのキューのタイミングは WebVTT、画像は PNG、動画は WebM です。書き込み先のフォルダーはツールの引数から受け取ると、エディタの有無にかかわらず動きます。エージェントは `apply_edit` でファイルをタイムラインに置き、HTML クリップはほかのファイルと同じようにそれを読み込みます。
+
+### 呼び出しの実行 [#mcp-tool-calls]
+
+エディタでは `InvokeAsync` は UI スレッドで呼ばれるため、重い処理は別のスレッドへ移してください。インストール済みのサーバーではスレッドプールのスレッドで呼ばれるので、ここでもブロックしないでください。キャンセルを確認し、`await` の間にエディタが閉じることがあるため、完了後にはエディタのサービスを取得し直します。呼び出し側が対処できる失敗は `McpToolResult.Error(...)` で返してください。`McpToolResult.Json(value)` は JSON の値をテキストとして返し、値がオブジェクトのときは構造化コンテンツとしても返します。preview.18 以降、このテキストは 1 行で書き出され、ASCII 以外の文字はそのまま残ります。
+
+`McpToolCall.EditorContext` は呼び出しが対象にするエディタで、対象がないときは `null` です。インストール済みのサーバーが自分で実行する呼び出しでは、常に `null` です。preview.20 以降、エージェントタブのスレッドからの呼び出しには、そのスレッドのタブのエディタが渡されます。そのプロジェクトは、ウィンドウが別のプロジェクトを表示している間、バックグラウンドで読み込まれているだけのことがあります。ほかのクライアントからの呼び出しには、呼び出しの開始時に Beutl で選択されていたタブのエディタが渡されます。バックグラウンドのプロジェクトのエディタは画面に表示されていません。エディタのサービスを通して操作し、ユーザーが見ていることを前提にしないでください。そのため、ツールの説明で、選択中のタブを対象にすると約束しないでください。preview.21 以降の Beutl 自身の説明と同じように、呼び出し元に応じたエディタを対象にすると説明してください。
 
 ```csharp
 using Beutl.Editor.Services;
@@ -185,7 +213,9 @@ using Beutl.Extensibility;
 [Export]
 public sealed class PlayheadTool : McpToolExtension
 {
-    private const string ToolName = "example.read_playhead";
+    private const string ToolName = "read_playhead";
+
+    public override string? Capabilities => "Reads the playhead position of the Beutl editor.";
 
     public override IReadOnlyList<McpToolDefinition> Tools { get; } =
     [
@@ -384,6 +414,7 @@ public sealed class VideoPageDownloads : BrowserDownloadExtension
 - [`McpToolDefinition.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/McpToolDefinition.cs)
 - [`McpToolCall.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/McpToolCall.cs)
 - [`McpToolResult.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/McpToolResult.cs)
+- [`ExtensionToolNames.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.AgentToolkit/Extensions/ExtensionToolNames.cs), [`HeadlessExtensionLoader.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/HeadlessExtensionLoader.cs) and [`mcp-tools.md`](https://github.com/b-editor/beutl/blob/main/docs/extension-authoring/mcp-tools.md)
 - [`ElementDescription.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ElementDescription.cs)
 - [`ElementSourceHandlerExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ElementSourceHandlerExtension.cs)
 - [`IElementAdder.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/IElementAdder.cs) and [`IElementObjectService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/IElementObjectService.cs)
