@@ -3,7 +3,23 @@ title: "拡張機能開発の注意点"
 description: "拡張機能のビルド・パッケージ作成・テストで見落としやすい Beutl 2.x の動作と、その対処方法をまとめます。"
 ---
 
-API からは読み取りにくく、拡張機能の作者が実際につまずいた動作をまとめたページです。Beutl 本体で直すべきものには、対応する Issue へのリンクを付けています。対象は Beutl 2.0.0-preview.21 です。以下の API を移行してから、対応する SDK で拡張機能を再ビルドしてください。
+API からは読み取りにくく、拡張機能の作者が実際につまずいた動作をまとめたページです。Beutl 本体で直すべきものには、対応する Issue へのリンクを付けています。対象は Beutl 2.0.0-preview.22 です。以下の API を移行してから、対応する SDK で拡張機能を再ビルドしてください。
+
+## preview.21 からの移行 [#migrating-from-preview-21]
+
+preview.21 の拡張機能を移行するときは、次の変更を確認してください。ほとんどの拡張機能は、preview.22 の SDK で再ビルドするだけで済みます。拡張機能に影響しうる変更は、エージェントツールの一覧に載る名前と、リソース文字列 2 つの削除です。ターゲットフレームワークは `net11.0`、Avalonia は 12.2.1 のままで、ファイル形式の下限は preview.22 に上がります。
+
+- **エージェントツールの名前**: Beutl は `McpToolExtension` のツールを `<パッケージ ID>.<名前>` として一覧に載せるようになりました。エディタのライブエンドポイントでも同じです。宣言した名前がすでに `<パッケージ ID>.` で始まるときは、そのままです。`count_elements` と宣言したツールは `<パッケージ ID>.count_elements` と載り、ハンドラーが受け取るのは宣言した名前のままです。エージェントにツールを名前で呼ぶよう指示している README、スキル、プロンプト、ツールの説明、エラーメッセージは、すべて更新してください。[一覧に載る名前](./editor-integration.mdx#mcp-tool-names)を参照してください。
+- **エディタなしのエージェントツール**: インストール済みの MCP サーバーが、インストール済みパッケージのツールを実行するようになりました。`instanceId` のない呼び出しは、そのサーバーのスレッドプールのスレッドで実行され、`McpToolCall.EditorContext` は `null`、`McpToolCall.Services` が提供するのは拡張機能プロバイダーだけです。エディタを必要とするツールは、例外を投げず `McpToolResult.Error(...)` を返してください。[呼び出しが実行される場所](./editor-integration.mdx#mcp-tool-hosts)を参照してください。
+- **MCP サーバーでのパッケージの読み込み**: インストール済みの MCP サーバーは、エージェントツールを持つパッケージだけでなく、インストール済みのすべての拡張機能パッケージのアセンブリを読み込みます。エージェントがプロジェクトを開いたときに、プロジェクト内のオブジェクトの型を解決するためです。作成するのは、これまでどおり `McpToolExtension` の型だけです。型の読み込み時に実行されるコードは、Avalonia などの UI の型を必要としてはいけません。そこで読み込めないパッケージは、スキップされてログに記録されます。[呼び出しが実行される場所](./editor-integration.mdx#mcp-tool-hosts)を参照してください。
+- **Capabilities の行**: `McpToolExtension.Capabilities` が追加されました。省略可能で、拡張機能で何が作れるかをエージェントに伝える、`get_started` 用の 1 行です。[拡張機能で何が作れるかをエージェントに伝える](./editor-integration.mdx#mcp-capabilities)を参照してください。
+- **共有メディアフォルダー**: 保存されたプロジェクトのメディア参照は、`beutl-media:<フォルダー>/<パス>` になることがあります。メモリ上では、これまでどおりファイル URI です。Beutl 自身のシリアライズが変換するため、新しいスキームに出会うのは、保存された JSON から URI を自分で読むコードだけです。`SharedMediaFolders.IsReference` は文字列がこの参照かどうかを返し、`SharedMediaFolders.Effective.TryResolve` はそれをこのコンピューター上のファイル URI に変換します。`SharedMediaFolders` 型は `Beutl.Serialization` にあり、`Project.SharedMediaFolders` がプロジェクトのフォルダーを保持します。
+- **ファイル形式の下限**: preview.22 が保存するすべてのファイルは、`beutl-media:` 参照を読めない preview.17〜preview.21 では開けません。テスト用プロジェクトの下限もそれに合わせてください。[バージョン互換表](./version-mapping.mdx)を参照してください。
+- **追従する要素**: `Element` に `FollowMarker`、`FollowBeat`、`FollowOffset` が追加されました。要素がシーンのマーカーや拍に追従している間、`Start` は追従先の時刻に `FollowOffset` を足したものになり、`Start` を設定するコードは、アンカーではなくオフセットを変えます。自由に動かすには、先に追従先を解除してください。
+- **スクリプトのコンパイル**: `IScriptCompilableEffect` は、新しい `IScriptCompilable` を継承するようになりました。新しいインターフェースの `ValidateScript` は、自身の `ValidateScript` に転送する既定の実装を持つため、これを実装するエフェクトはそのままコンパイルできます。
+- **3D マテリアル**: `PBRMaterial` に `AlphaCutoff` と `DoubleSided`、`TransparentMaterial` に `DoubleSided` と `Thickness` が追加されました。`TransparentMaterial` は色を不透明度で重み付けし、すべてのライトとスカイボックスで照らされるようになったため、既存のプロジェクトではガラスの見た目が変わります。これを描画するピクセルテストの期待画像を更新してください。
+- **色**: `Color.TryParse` は、色の名前を大文字小文字を区別せずに照合します。
+- **リソース文字列**: `MessageStrings.CheckDifferentVersion_Title` と `CheckDifferentVersion_Content` は、バージョン不一致のダイアログとともになくなりました。独自の文字列を用意してください。
 
 ## preview.20 からの移行 [#migrating-from-preview-20]
 
