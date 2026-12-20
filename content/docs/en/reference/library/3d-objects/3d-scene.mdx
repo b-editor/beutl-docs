@@ -70,6 +70,26 @@ When the GPU does not support the chosen count, Beutl uses the highest count it 
 
 Projects saved by earlier versions have no value for this property, so their 3D scenes render at **4x** after updating. Choose **Off** to get the earlier pixels back.
 
+### Ambient Occlusion (AmbientOcclusion)
+
+Darkens the ambient light, including the light of a skybox, where surfaces meet, so objects no longer look as if they float. Direct light, emission and the background do not change. At `0` the pass does not run and the picture is unchanged.
+
+- **Type:** `float`
+- **Default:** `0`
+- **Animatable:** Yes
+- **Range:** `[0, 2]`
+
+### Ambient Occlusion Radius (AmbientOcclusionRadius)
+
+How far a surface darkens its neighbors, in the scene's units.
+
+- **Type:** `float`
+- **Default:** `50`
+- **Animatable:** Yes
+- **Range:** `0.01` or more
+
+Ambient occlusion sees only what is on screen: an object outside the view or hidden behind another one has no effect.
+
 ### Background Color (BackgroundColor)
 
 Background fill color of the rendered scene.

@@ -1,0 +1,43 @@
+---
+title: "3D Scene"
+description: "Browse a 3D scene as a tree, and select, rename and delete its items."
+---
+
+A tab that shows the contents of the 3D Scene at the playhead as a tree. Most 3D items are elements on the timeline that a portal takes into the scene, and others are nested in the scene or in a group; the tree lists both, with groups and models showing their children. Use it to find an item without clicking it in the preview or opening property editors one by one.
+
+## Tab characteristics
+
+- **Open by default**: No
+- **Allow multiple instances**: No
+- **Default position**: Left
+
+## How to open
+
+Open it from the menu bar via **View → Tools → 3D Scene**. With no 3D scene at the playhead, the tab asks you to move the playhead to one, or to add one from the library.
+
+## Layout
+
+- **Rows**: A type icon, the item's name, the number of the timeline layer, and an eye that shows or hides the item, the same setting as the one in the [Element Property](./element-property.mdx) tab. Rows without a layer number are nested in the scene.
+- **Search**: The magnifying glass in the header opens a search box that finds items by name, also inside collapsed groups.
+
+## Selecting
+
+Selecting a row selects the item in the 3D viewport and shows its element in the property tabs, without bringing them to the front. Selecting an item in the viewport selects its row.
+
+## Row menu
+
+| Item | What it does |
+|------|--------------|
+| **Frame Selected** | Moves the view so that the item fills it. |
+| **Show on Timeline** | Shows the element of the item on the timeline. |
+| **Use Camera** / **Add Lights** / **Apply Animation** | For a model that holds cameras, lights or animations. See [What a model file brings in](../library/3d-objects/model.mdx#import). |
+| **Rename** (`F2`) | Renames the item. |
+| **Delete** (`Delete`) | Deletes the item. |
+
+Editing is disabled on a locked element or layer. The parts of a model take their names from the file when the model is loaded; parts of models in existing projects keep the names they have.
+
+## Source
+
+- [`Scene3DTabExtension.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Editor.Components/Scene3DTab/Scene3DTabExtension.cs)
+- [`Scene3DTabViewModel.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Editor.Components/Scene3DTab/ViewModels/Scene3DTabViewModel.cs)
+- [`Scene3DTabView.axaml`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Editor.Components/Scene3DTab/Views/Scene3DTabView.axaml)

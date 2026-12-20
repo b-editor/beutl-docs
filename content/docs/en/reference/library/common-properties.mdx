@@ -300,6 +300,15 @@ An **Unlit Material** ([`UnlitMaterial.cs`](https://github.com/b-editor/beutl/bl
 - **Mask**: pixels whose alpha is below **Alpha Cutoff** (`AlphaCutoff`, `0.5` by default, from `0` to `1`) are dropped and the rest are opaque, and depth is written. Light passes through the cut-out parts, so they cast no shadow, and with an image as the color map, so does the pointer.
 - **Blend**: the material is blended with what is behind it and writes no depth.
 
+A **PBR Material** has two properties for models with leaves, fences and the like. **Alpha Cutoff** (`AlphaCutoff`, `0` by default, from `0` to `1`) cuts the surface out where the alpha of the albedo color times its map is below it; at `0` nothing is cut. **Double-Sided** (`DoubleSided`, off by default) draws the back faces too, with the normal turned to the viewer. A model file that says so is imported with them set.
+
+A **Transparent Material** (glass) has a **Color**, **Opacity** (`0` to `1`, default `0.5`), a color map, an **Index of Refraction** (`1` to `2.5`, default `1.5`), **Thickness**, **Roughness** (`0` to `1`, default `0.1`) and **Double-Sided**.
+
+- Both the color and the ambient light that reach the viewer are weighted by the opacity, so a pane at a low opacity adds little color, while its highlights keep their strength. Glass whose color is fully transparent shows nothing, casts no shadow and takes no clicks.
+- It is lit by every light of the scene and by the skybox, not only the first directional light.
+- **Thickness** (default `0`, in scene units, scaled with the object) is how far light travels inside the glass. Above `0`, the view ray is bent at the front surface by the index of refraction, and the scene behind the glass (opaque objects, the skybox, the background, 2D cards and farther glass) is seen refracted. **Roughness** blurs what is seen through it. Light bends once, at the front surface, and what is off screen or hidden behind another object cannot appear in the glass.
+- Glass looks different from earlier versions in existing projects, because of the opacity weighting and the extra lights.
+
 ### Cast Shadows (CastShadows)
 
 When `true`, this object casts shadows.
