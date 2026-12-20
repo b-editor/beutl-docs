@@ -3,19 +3,13 @@ title: "Extrusion"
 description: "Extrudes the outline of 2D shapes, text, and other drawables into a solid with depth."
 ---
 
-<Callout type="warning" title="Experimental">
-
-This 3D feature is under development and the API may change without notice.
-
-</Callout>
-
 Turns the outline of 2D shapes, text, and other drawables into a solid with depth, for 3D titles and logos. Like [2D Drawable](./2d-drawable.mdx), it takes the 2D drawables that come before it in the flow, or its own `Children`, and lays them out on a canvas the size of the 3D scene. With the default camera, the front face lies where the drawables would be drawn in 2D, and the solid extends `Depth` away from the viewer. Position, rotation, and scale act about the solid's center.
 
 By default, the outline is the area that shapes and text fill and stroke, taken before their filter effects, and overlapping drawables are joined. Images, videos, backdrops, color emoji, clips, and masks add nothing to it. To extrude those too, set [**Outline Source**](#outline-source) to **Pixels**.
 
 ## Library location
 
-Library → 3D (Experimental) → Extrusion
+Library → 3D → Extrusion
 
 ## Properties
 

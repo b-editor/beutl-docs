@@ -111,6 +111,10 @@ With **3D camera control**, you can select the objects of a 3D Scene on the prev
 
 Hold `Shift` or `Ctrl` (`Cmd` on macOS) and click to add an object to the selection or remove it. Several objects move, rotate, and scale around a shared center, in one undo step. A bar at the bottom of the preview shows the values of the current gizmo, and you can type or drag them.
 
+Every enabled light of the scene shows a marker in its color while **3D camera control** is on: a diamond for a point light, a cone for a spot light, and an arrow for a directional light. A directional light has no position, so its marker stays at a fixed place in the top left of the view. A point or spot light behind the camera has no marker. Click a marker to select the light, which turns its marker amber. A point light moves, a directional light turns, and a spot light moves or turns with the **Translate** and **Rotate** gizmos. Snapping, the value bar, **Frame Selected**, keyframes, and undo work as they do for objects, except that **Frame Selected** frames the whole scene for a directional light; while you turn a light, the bar shows its direction, which cannot be zero. A light and objects are never selected together. `Esc` clears the selection. A light on a locked layer cannot be edited. The markers show only in the preview, not in exports.
+
+Hold the right mouse button on the frame and drag to turn the scene's camera. While you hold it, `W` / `S` move the camera forward and back, `A` / `D` left and right, and `E` / `Q` up and down. The wheel moves the camera forward and back; an **Orthographic Camera** zooms instead, by changing its **Width**. These moves change the scene's camera and its keyframes, and each drag or wheel step is one undo step. In an orthographic view they move only the preview.
+
 The orthographic views change only the preview. The scene's camera, with its settings and keyframes, and the export stay as they are. The keys work while the preview has the focus, and not while you fly the camera with the right mouse button and `W` `A` `S` `D`. Change them in **Settings → Keymap**.
 
 ### Checkerboard
