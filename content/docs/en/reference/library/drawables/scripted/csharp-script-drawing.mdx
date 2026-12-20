@@ -1,0 +1,70 @@
+---
+title: "C# Script Drawing"
+description: "Draws shapes, text and images with a C# script and editable parameters."
+---
+
+A drawable whose picture is drawn every frame by a C# script, on a Canvas API that follows the names of the HTML Canvas 2D context in PascalCase. The values a person changes are **parameters** of the drawable, so they can be keyframed, linked to an expression or to a scene input like any other property.
+
+## Library location
+
+Library → C# Script Drawing
+
+## Properties
+
+### Script
+
+The C# script that draws one frame.
+
+- **Type:** `string`
+- **Default:**
+    ```csharp
+    // Draw in logical pixels. Width and Height default to the scene size.
+    // Use Time, Duration, and Progress to animate the drawing.
+    Canvas.FillStyle = Colors.CornflowerBlue;
+    Canvas.FillRect(Width / 4, Height / 4, Width / 2, Height / 2);
+    ```
+- **Animatable:** Yes (as an expression)
+
+### Width / Height
+
+The size of the canvas the script draws on. `0` fills the scene frame.
+
+- **Type:** `float`
+- **Range:** 0 or more
+- **Default:** `0`
+- **Animatable:** Yes
+
+### Parameters
+
+The values the script reads. Add one in the property panel, give it a name, and read it in the script by that name.
+
+| Parameter type | Read it with |
+| --- | --- |
+| Number | `GetNumber(name)` |
+| Color | `GetColor(name)` |
+| Point | `GetPoint(name)` |
+| Boolean | `GetFlag(name)` |
+| Text | `GetText(name)` |
+| Image | `GetImage(name)` |
+
+The **Value** of every parameter is an ordinary property: it can be keyframed, driven by an expression, or linked to a scene input. An image parameter is a media reference, so missing-media detection and packaging see it.
+
+## Common properties
+
+This object inherits from `Drawable` and exposes the [common properties](../../common-properties.mdx) declared on its base classes.
+
+## Usage
+
+The script runs once per frame in which the drawable changes. Besides `Canvas`, `Width` and `Height`, it can use `Time` and `Duration` (seconds), `Progress` (0.0 to 1.0) and the same math helpers as the [C# Script](../../filter-effects/script/csharp-script.mdx) filter effect.
+
+`Canvas` offers `Save` / `Restore`, `Translate` / `Rotate` / `Scale` / `Transform`, `FillStyle` / `StrokeStyle` / `GlobalAlpha` / `LineWidth`, paths (`BeginPath`, `MoveTo`, `LineTo`, `Arc`, `Rect`, `RoundRect`, `Fill`, `Stroke`), `FillRect` / `StrokeRect` / `ClearRect`, `SetFont` / `FillText` / `StrokeText` / `MeasureText`, and `DrawImage`. Text uses the same fonts as the text block.
+
+If the script fails to compile or throws, the drawable draws nothing for that frame and the error is written to the log. Scripts run with full trust, as the C# Script filter effect does.
+
+## Source
+
+[`src/Beutl.Engine/Graphics/CSharpScriptDrawable.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/CSharpScriptDrawable.cs)
+
+- [`CSharpScriptCanvas.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/CSharpScriptCanvas.cs)
+- [`CSharpScriptDrawableGlobals.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/CSharpScriptDrawableGlobals.cs)
+- [`ScriptParameter.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/ScriptParameter.cs)

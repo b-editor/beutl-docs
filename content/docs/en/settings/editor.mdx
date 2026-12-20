@@ -63,9 +63,33 @@ Beutl can keep multiple projects loaded at once. When **Unload idle projects** i
 
 Default: **On**, **10** minutes (minimum: 1 minute).
 
+## Shared media folders [#shared-media-folders]
+
+Media outside a project breaks when the project is cloned on another computer, because a reference to it is saved relative to the project or as a path on another drive. A **shared media folder** fixes this: media inside it is saved as `beutl-media:<name>/<path>`, and each computer keeps its own location for `<name>`. Files in the project folder stay relative as before.
+
+Under **Shared media folders** in this page you can:
+
+- Choose **Add folder** to add one, **Change location** to point a name at another place on this computer, and **Remove** to remove it. A name with no location on this computer is looked up in `Documents/Beutl Media/<name>`.
+- Choose **Download from Beutl Hosted Git** and then **Choose repository** to download a shared media folder from your Beutl account. This needs a signed-in account.
+- Open a folder's more menu and choose **Upload to Beutl Hosted Git** to publish a folder that has no remote. Beutl makes the folder a Git repository with its ignore and LFS rules, commits it and uploads it; it asks for a Git name and email if you have none. A folder that is inside another Git repository is not uploaded on its own.
+
+You can also right-click a folder in the [File Browser](../reference/tool-tabs/file-browser.mdx) and choose **Use as shared media folder**.
+
+The locations are kept per computer and are not synced between computers. The project file lists each shared folder it uses together with its Git remote, so another computer can fetch it:
+
+- When a project is opened on a computer that lacks a listed folder, the missing-media notification and the [Missing Media](../reference/tool-tabs/missing-media.mdx) tab offer **Download** before **Choose folder**.
+- Before a project is pushed, Beutl commits the files the project uses from each repository folder and uploads that repository first. If that fails, the project is still pushed, and a warning names the folder and offers **Retry**.
+- Before Beutl reports a file in a repository folder as missing, it downloads the folder's latest changes (at most every 10 minutes).
+- Only a folder at the top of its own repository is synced. If the project lists another remote than the one on this computer, this computer's folder is used and a warning is shown once.
+
+Collecting media into a project leaves shared media where it is; packaging a project still copies it in.
+
+Files this version saves record the new minimum version, **2.0.0-preview.22**. See [Version compatibility](../get-started/project-structure.mdx#version-compatibility).
+
 ## Source
 
 - [`EditorConfig.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Configuration/EditorConfig.cs)
+- [`SettingsStrings.resx`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Language/SettingsStrings.resx) / [`SharedMediaFolders.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Utilities/SharedMediaFolders.cs) (shared media folders)
 - [`EditViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl/ViewModels/EditViewModel.cs)
 - [`AutoSaveService.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor/AutoSaveService.cs)
 - [`EditorSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl/Pages/SettingsPages/EditorSettingsPage.axaml)

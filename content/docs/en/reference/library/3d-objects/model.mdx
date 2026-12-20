@@ -21,6 +21,18 @@ The 3D model file to load.
 
 The default model scale is `(100, 100, 100)`, placing a model authored in meters into the pixel-based 3D scene.
 
+## What a model file brings in [#import]
+
+- **Hierarchy.** The nodes of the file become groups and models with the node's name, position, rotation and scale, so a part turns about its own pivot and appears by name in the [3D Scene tab](../../tool-tabs/3d-scene.mdx). Nodes with nothing to draw below them are left out. A project saved before this version opens unchanged.
+- **Up axis.** FBX and 3DS models stand upright. They were turned twice before and lay on their side; relinking such a file in an existing project keeps the turn you made. The unit of an FBX file is still ignored, so a file in centimeters comes in 100 times too large.
+- **Transparency.** Alpha cut-outs and double-sided surfaces of the file are imported into the material's **Alpha Cutoff** and **Double-Sided**; a translucent material takes over its two-sided flag. See [Material](../common-properties.mdx#object3d).
+- **Cameras, lights and animations.** Importing changes nothing in the scene by itself. Right-click the model in the [3D Scene tab](../../tool-tabs/3d-scene.mdx) and choose:
+    - **Use Camera** to replace the scene's camera with the one the file holds, placed where the model is now. With several cameras it is a submenu. It is disabled while an expression sets the camera.
+    - **Add Lights** to add the file's directional, point and spot lights, keeping the existing ones. Their brightness is scaled so that the one brightest at the meshes has an intensity of `1`, keeping their proportions.
+    - **Apply Animation** to write the file's node animations as ordinary key frames that you can edit, move and delete, starting at the start of the element. With several animations it is a submenu, and applying another one replaces the first. Key frames you made yourself stay unless the new animation moves the same property.
+
+    Each entry is one undo step, is hidden when the file has nothing for it, and is disabled when the element is locked.
+
 ## Common properties
 
 This object inherits from `Group3D` and exposes the [common properties](../common-properties.mdx) declared on its base classes.

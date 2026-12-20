@@ -1,0 +1,70 @@
+---
+title: "C# スクリプト描画"
+description: "C# スクリプトで図形やテキスト、画像を描きます。"
+---
+
+C# スクリプトが毎フレーム絵を描く描画オブジェクトです。描画には HTML Canvas 2D の名前を PascalCase にした Canvas API を使います。人が変えたい値は描画オブジェクトの **パラメーター** にするので、ほかのプロパティと同じようにキーフレーム、式、シーン入力へのリンクが使えます。
+
+## ライブラリでの場所
+
+「ライブラリ」 → C# スクリプト描画
+
+## プロパティ
+
+### スクリプト
+
+1 フレームを描く C# スクリプトです。
+
+- **型:** `string`
+- **既定値:**
+    ```csharp
+    // Draw in logical pixels. Width and Height default to the scene size.
+    // Use Time, Duration, and Progress to animate the drawing.
+    Canvas.FillStyle = Colors.CornflowerBlue;
+    Canvas.FillRect(Width / 4, Height / 4, Width / 2, Height / 2);
+    ```
+- **アニメーション:** 可（式として）
+
+### 幅 / 高さ
+
+スクリプトが描くキャンバスの大きさです。`0` はシーンのフレームいっぱいを表します。
+
+- **型:** `float`
+- **範囲:** 0 以上
+- **既定値:** `0`
+- **アニメーション:** 可
+
+### パラメーター
+
+スクリプトが読む値です。プロパティパネルで追加して名前を付け、スクリプトからその名前で読みます。
+
+| パラメーターの種類 | 読み取り方 |
+| --- | --- |
+| 数値 | `GetNumber(name)` |
+| 色 | `GetColor(name)` |
+| 座標 | `GetPoint(name)` |
+| 真偽値 | `GetFlag(name)` |
+| テキスト | `GetText(name)` |
+| 画像 | `GetImage(name)` |
+
+どのパラメーターも **値** は通常のプロパティなので、キーフレーム、式、シーン入力へのリンクが使えます。画像パラメーターはメディア参照として扱われるため、見つからないメディアの検出やパッケージ化の対象になります。
+
+## 共通プロパティ
+
+この描画オブジェクトは `Drawable` を継承し、基底クラスで宣言された[共通プロパティ](../../common-properties.mdx)を持ちます。
+
+## 使い方
+
+スクリプトは、描画オブジェクトが変化したフレームごとに 1 回実行されます。`Canvas`、`Width`、`Height` のほか、`Time` と `Duration`（秒）、`Progress`（0.0〜1.0）、そして [C# スクリプト](../../filter-effects/script/csharp-script.mdx)フィルターエフェクトと同じ数学ヘルパーが使えます。
+
+`Canvas` には `Save` / `Restore`、`Translate` / `Rotate` / `Scale` / `Transform`、`FillStyle` / `StrokeStyle` / `GlobalAlpha` / `LineWidth`、パス（`BeginPath`、`MoveTo`、`LineTo`、`Arc`、`Rect`、`RoundRect`、`Fill`、`Stroke`）、`FillRect` / `StrokeRect` / `ClearRect`、`SetFont` / `FillText` / `StrokeText` / `MeasureText`、`DrawImage` があります。テキストはテキストブロックと同じフォントで描かれます。
+
+スクリプトのコンパイルに失敗したり例外を投げたりすると、そのフレームは何も描かれず、エラーはログに書かれます。スクリプトは、C# スクリプトフィルターエフェクトと同様に完全な信頼で実行されます。
+
+## ソース
+
+[`src/Beutl.Engine/Graphics/CSharpScriptDrawable.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/CSharpScriptDrawable.cs)
+
+- [`CSharpScriptCanvas.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/CSharpScriptCanvas.cs)
+- [`CSharpScriptDrawableGlobals.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/CSharpScriptDrawableGlobals.cs)
+- [`ScriptParameter.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/ScriptParameter.cs)

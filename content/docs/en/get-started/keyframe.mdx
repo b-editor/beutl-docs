@@ -122,6 +122,10 @@ The editor's **Help** tab lists what an expression can use. Among them:
 | `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | A smooth random offset |
 | `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | `Value` with a smooth random offset on each of its components |
 | `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | The keyframes repeated after the last one, or before the first. See [Looping keyframes](#looping-keyframes). |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | The position of a spring released from 0 toward 1, `t` seconds after its release (0 before it). The parameters are optional and default to those of the Spring easing, so the same numbers give the same motion in a keyframe and in an expression. Unlike the easing, nothing pulls it to exactly 1 at a set time. |
+| `Ease(name, x)` | What an easing gives at `x` (clamped to 0 to 1), by the name keyframes use, such as `CubicEaseOut`. Case does not matter. |
+| `Marker(name)` | The time of the scene marker with that name, on the same clock as `Time`. `Time - Marker("hit")` counts the seconds since the marker. With several markers of the name, the earliest counts. |
+| `Beat(n)` | The time of beat `n` of the scene's beat grid (fractions allowed), on the same clock as `Time`. Beat 0 is at the grid's offset, and a beat lasts 60 / BPM seconds. |
 
 Times are in seconds from the element's start, like `Time`. `Value + 10` raises an animation by 10, and `ValueAtTime(Time - 0.5)` follows the property's own animation half a second behind.
 
@@ -136,6 +140,8 @@ To drive several properties with one value, link them to a [scene input](../refe
 `Wiggle` gives a single number, and calls with the same arguments give the same one, so adding it to both X and Y moves a position only along a diagonal. `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` returns `Value` with a separate offset on each of its components, so `WiggleValue(2, 40)` on a position moves X and Y independently, each by up to 40. It works on numbers and on values made of numbers, such as positions, sizes, rectangles, and colors, and stops the expression with an error on other kinds of values. A color wiggles its red, green, and blue by up to `amplitude` on their 0 to 255 scale and keeps its opacity. On a single number, `WiggleValue(2, 10)` gives the same result as `Value + Wiggle(2, 10)`.
 
 In a row that joins several values, `Value` holds them together, such as a `Point` for a position, so `Value + new Point(10, 0)` moves an animated position 10 pixels to the right.
+
+`Marker` and `Beat` move the motion when the marker or the tempo changes: with `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)` an animation starts at the marker named `hit` and takes half a second, wherever the marker is. They work only on a property in a scene, and stop the expression with an error when no marker has the name. To move an element itself with a marker, see [Following markers and beats](../reference/tool-tabs/timeline.mdx#following-markers-and-beats).
 
 ### Keyframes and an expression together [#keyframes-and-expressions]
 

@@ -70,6 +70,26 @@ When the GPU does not support the chosen count, Beutl uses the highest count it 
 
 Projects saved by earlier versions have no value for this property, so their 3D scenes render at **4x** after updating. Choose **Off** to get the earlier pixels back.
 
+### Ambient Occlusion (AmbientOcclusion)
+
+Darkens the ambient light, including the light of a skybox, where surfaces meet, so objects no longer look as if they float. Direct light, emission and the background do not change. At `0` the pass does not run and the picture is unchanged.
+
+- **Type:** `float`
+- **Default:** `0`
+- **Animatable:** Yes
+- **Range:** `[0, 2]`
+
+### Ambient Occlusion Radius (AmbientOcclusionRadius)
+
+How far a surface darkens its neighbors, in the scene's units.
+
+- **Type:** `float`
+- **Default:** `50`
+- **Animatable:** Yes
+- **Range:** `0.01` or more
+
+Ambient occlusion sees only what is on screen: an object outside the view or hidden behind another one has no effect.
+
 ### Background Color (BackgroundColor)
 
 Background fill color of the rendered scene.
@@ -96,7 +116,7 @@ Every type also has **Rotation** (X pitch, Y yaw, Z roll, in degrees), **Tint** 
 
 A skybox can also light the objects, so that metal has something to reflect. All three types have these properties:
 
-- **Light the Scene** (`LightsScene`, default off): lights objects with the colors of the skybox and shows its reflection on them. Reflections blur as a material gets rougher. It reaches objects with a **Basic Material** or **PBR Material**, not a **Transparent Material** or **Unlit Material**.
+- **Light the Scene** (`LightsScene`, default off): lights objects with the colors of the skybox and shows its reflection on them. Reflections blur as a material gets rougher. It reaches objects with a **Basic Material**, **PBR Material** or **Transparent Material**, not an **Unlit Material**.
 - **Show Background** (`ShowBackground`, default on): draws the skybox behind the scene. Turn it off to only light the scene with it, for example for metallic 3D text over a video.
 - **Lighting Intensity** (`LightingIntensity`, default `1`, animatable): how strong that light is. It does not change the background.
 

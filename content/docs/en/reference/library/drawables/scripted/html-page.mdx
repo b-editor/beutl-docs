@@ -1,0 +1,92 @@
+---
+title: "HTML Page"
+description: "Draws an HTML page frame by frame at the element's own time."
+---
+
+A drawable that draws a web page at the element's own time. The page decides what each moment looks like, and Beutl composes the result like any other picture: whatever the page leaves empty is transparent, so effects, transforms, blend modes and transitions work on it as usual. Preview, export and the agent tools all draw the page the same way.
+
+The page follows the HyperFrames contract: it defines `window.__hf.duration` and `window.__hf.seek(t)`, where `t` is the time in seconds inside the element, rounded to a frame of the scene. A page that does not define `window.__hf` is drawn as it is, whatever the time.
+
+## Library location
+
+Library → HTML Page
+
+## Properties
+
+### Source
+
+The HTML file to draw. Pick it in the property panel. A folder stands for the `index.html` in it. The page can reach only the folder around the file, not the network.
+
+- **Type:** `HtmlSource?`
+- **Default:** `null`
+- **Animatable:** No
+
+Picking a page also adds one variable for each entry the page declares, with its declared default, in the same undo step as the page. The page's own length, `window.__hf.duration`, is the element's original length, which **Change to Original Length** in the element's right-click menu restores.
+
+### Width / Height
+
+The size of the page in pixels. `0` fills the scene frame.
+
+- **Type:** `float`
+- **Range:** 0 or more
+- **Default:** `0`
+- **Animatable:** Yes
+
+### Variables
+
+The values the page declares in a `data-composition-variables` attribute. They reach the page through `window.__hyperframes.getVariables()` at each frame, over the defaults the page declares.
+
+| Variable type | Declared as |
+| --- | --- |
+| Text | `string`, `enum`, font and image variables |
+| Number | `number` |
+| Color | `color` |
+| Boolean | `boolean` |
+
+The **Value** of a variable is an ordinary property: it can be keyframed, driven by an expression, or linked to a scene input.
+
+### Clip ID
+
+The id of one timed clip of the page that this drawable draws on its own. It is set for you when an HTML composition is added to the timeline (see below); leave it empty to draw the whole page.
+
+- **Type:** `string?`
+- **Default:** `null` (the whole page)
+- **Animatable:** No
+
+## Common properties
+
+This object inherits from `Drawable` and exposes the [common properties](../../common-properties.mdx) declared on its base classes.
+
+## Usage
+
+### The first page downloads CEF
+
+HTML pages are drawn with Chromium (CEF), which is not bundled with Beutl. The first time a page needs it, the editor downloads it by itself, about 100 MB (335 MB unpacked), checks it against its checksum and keeps it for later use. The title bar shows the progress.
+
+- The preview does not wait: the page appears as soon as the download ends.
+- Exports and frames saved from the editor wait for the download.
+- After a failed download, the next page that needs CEF tries again after 5 minutes.
+
+Until the browser is available, or when a page fails to load, the clip draws nothing.
+
+### Performance
+
+A page reads its variables as it loads, so a frame whose variable values differ from the last frame loads the page again. Animating a variable therefore costs a page load per frame instead of only a seek. Only a change of the HTML file itself reloads a page, not a change of the files beside it.
+
+### HTML compositions on the timeline [#html-compositions]
+
+An HTML file with timed clips (a HyperFrames composition) can be placed on the timeline as one Element per top-level clip, plus one for the page itself, at the times and layers the file gives. Drop the file on the timeline, or choose **Add HTML composition...** in the timeline's context menu.
+
+- An `<img>`, `<video>` or `<audio>` of the page becomes an image, video or sound Element of Beutl's, with the offset, speed and volume the page gives.
+- Each clip is drawn alone, so `mix-blend-mode` and `backdrop-filter` between clips see nothing behind them. Clips that are next to each other, with no Beutl change to one of them alone, are drawn in one render of the page.
+- What you do to these Elements (move, trim, change layer, a media clip's offset, speed and volume, a variable's value) is written back to that clip's attributes in the file, and nothing else in the file changes. Changes to the file, made by you or by an agent, are read back into the Elements.
+- A clip that is removed from the file loses its Element, and with it whatever you added in Beutl (effects, transitions, markers). The editor tells you which clips were removed.
+- Copies of a clip's Element do not follow the file; the editor tells you once.
+
+## Source
+
+[`src/Beutl.Engine/Graphics/HtmlClip.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/HtmlClip.cs)
+
+- [`HtmlSource.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Media/Source/HtmlSource.cs)
+- [`HtmlVariable.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/HtmlVariable.cs)
+- [`IHtmlPageProvider.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Media/Html/IHtmlPageProvider.cs)

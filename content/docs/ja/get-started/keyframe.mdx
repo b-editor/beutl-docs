@@ -123,6 +123,10 @@ __成分の分離を解除__ を選ぶと、現在時刻の値を保持し、成
 | `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | なめらかなランダムのずれ |
 | `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | 成分ごとになめらかなランダムのずれを加えた `Value` |
 | `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`、`LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | 最後のキーフレームの後、または最初のキーフレームの前で繰り返すキーフレーム。[キーフレームを繰り返す](#looping-keyframes)を参照してください。 |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | 0 から 1 に向かって放たれたバネの、放った `t` 秒後の位置（放つ前は 0）。引数は省略でき、既定値はバネのイージングと同じなので、同じ数値ならキーフレームでも式でも同じ動きになります。イージングと違い、決まった時刻にちょうど 1 へ引き寄せられることはありません。 |
+| `Ease(name, x)` | `x`（0〜1 に制限）でのイージングの値。名前はキーフレームで使うもの（例: `CubicEaseOut`）で、大文字小文字は区別しません。 |
+| `Marker(name)` | その名前のシーンのマーカーの時刻を、`Time` と同じ基準で返します。`Time - Marker("hit")` はマーカーからの経過秒数です。同じ名前のマーカーが複数ある場合は、最も早いものを使います。 |
+| `Beat(n)` | シーンの拍グリッドの拍 `n`（小数も可）の時刻を、`Time` と同じ基準で返します。拍 0 はグリッドのオフセットの位置で、1 拍は 60 / BPM 秒です。 |
 
 時刻は `Time` と同じく、要素の開始からの秒数で指定します。`Value + 10` はアニメーションを 10 だけ上げ、`ValueAtTime(Time - 0.5)` はプロパティ自身のアニメーションを 0.5 秒遅れてたどります。
 
@@ -137,6 +141,8 @@ __成分の分離を解除__ を選ぶと、現在時刻の値を保持し、成
 `Wiggle` が返すのは 1 つの数値で、同じ引数で呼ぶと同じ値になるため、X と Y の両方に足しても位置は斜めにしか動きません。`WiggleValue(frequency, amplitude, octaves = 1, seed = null)` は、`Value` の成分ごとに別々のずれを加えた値を返します。位置に `WiggleValue(2, 40)` を設定すると、X と Y がそれぞれ最大 40 ずつ別々に揺れます。数値と、位置・サイズ・矩形・色のように数値でできた値で使え、ほかの種類の値では式がエラーで止まります。色では赤・緑・青が 0〜255 の目盛りで最大 `amplitude` だけ揺れ、不透明度は変わりません。1 つの数値では、`WiggleValue(2, 10)` は `Value + Wiggle(2, 10)` と同じ結果になります。
 
 複数の値を 1 行にまとめた行では、`Value` もそれらをまとめた値になります。位置なら `Point` なので、`Value + new Point(10, 0)` でアニメーションする位置を 10 ピクセル右へずらせます。
+
+`Marker` と `Beat` を使うと、マーカーやテンポを変えたときに動きも一緒に動きます。たとえば `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)` は、`hit` という名前のマーカーがどこにあっても、そこから 0.5 秒かけて動きます。これらはシーン内のプロパティでのみ使え、その名前のマーカーがないと式がエラーで止まります。要素自体をマーカーに合わせて動かす場合は、[マーカーと拍に追従する](../reference/tool-tabs/timeline.mdx#following-markers-and-beats)を参照してください。
 
 ### キーフレームと式を併用する [#keyframes-and-expressions]
 

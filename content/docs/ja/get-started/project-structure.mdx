@@ -56,8 +56,9 @@ MyProject/
 
 ## バージョン間の互換性 [#version-compatibility]
 
-**2.0.0-preview.17 以降で保存したプロジェクトを開くには、2.0.0-preview.17 以降が必要です。** preview.16 以前で開く必要がある場合は、更新前にプロジェクトフォルダー全体をバックアップしてください。
+**2.0.0-preview.22 以降で保存したプロジェクトを開くには、2.0.0-preview.22 以降が必要です。** それより前のバージョンで開く必要がある場合は、更新前にプロジェクトフォルダー全体をバックアップしてください。
 
+- **preview.22（最低対応バージョン: 2.0.0-preview.22）**: [共有素材フォルダー](../settings/editor.mdx#shared-media-folders)内の素材は `beutl-media:<名前>/<パス>` として保存されます。以前のバージョンはこれを読めないため、最低対応バージョンを引き上げました。preview.17〜preview.21 は、共有素材のないプロジェクトを含め、preview.22 が保存したすべてのファイルを開けません。更新前にプロジェクトフォルダーをバックアップしてください。
 - **preview.21（最低対応バージョン: 2.0.0-preview.17）**: 最低対応バージョンは変わっていません。preview.21 より前のバージョンは、保存してもシーンの[入力](../reference/tool-tabs/scene-settings.mdx#scene-inputs)を保持しますが、リンクしたプロパティは既定値で表示します。
 - **preview.20（最低対応バージョン: 2.0.0-preview.17）**: 最低対応バージョンは変わっていないため、preview.20 で保存したプロジェクトも preview.17 で開けます。preview.20 より前のバージョンでは、[押し出し](../reference/library/3d-objects/extrusion.mdx)の **輪郭の取得方法** は無視され、図形とテキストだけが押し出されます。
 - **preview.18（最低対応バージョン: 2.0.0-preview.17）**: 最低対応バージョンは変わっていないため、preview.18 で保存したプロジェクトも preview.17 で開けます。ただし preview.17 では、[押し出し](../reference/library/3d-objects/extrusion.mdx)の新しいベベルと 2D の描画の設定は無視され、[自分自身を表示する](../reference/library/references/scene-reference-video.mdx#参照するシーン-referencedscene)シーンは描画できません。
