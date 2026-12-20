@@ -3,7 +3,7 @@ title: "Integrating with the Editor"
 description: "Register commands, property editors, MCP tools and element sources, and take over browser downloads, using the public extension contracts."
 ---
 
-Beutl 2.0.0-preview.21 exposes these contracts through `Beutl.Extensibility`. Use the [preview.21 SDK](./create-csproj.mdx) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
+Beutl 2.0.0-preview.22 exposes these contracts through `Beutl.Extensibility`. Use the [preview.22 SDK](./create-csproj.mdx) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
 
 ## Commands [#commands]
 
@@ -170,13 +170,41 @@ This works for contexts that derive from `PropertyEditorViewModel`. When the con
 
 ## MCP tools [#mcp-tools]
 
-Derive from `McpToolExtension` to contribute a tool to Beutl's live MCP endpoint. `McpToolDefinition`, `McpToolCall`, `McpToolResult`, `McpToolContent`, `McpTextContent` and `McpImageContent` are all in **`Beutl.Extensibility`**; the old `Beutl.Editor.Services.Mcp` namespace is not the extension contract.
+Derive from `McpToolExtension` to offer a tool to agents. Since preview.22, Beutl lists the tools in both places agents reach: the live MCP endpoint of a running editor, and the installed `beutl-agent` MCP server, which runs a call itself, without an editor, unless the call names an `instanceId`. `McpToolDefinition`, `McpToolCall`, `McpToolResult`, `McpToolContent`, `McpTextContent` and `McpImageContent` are all in **`Beutl.Extensibility`**; the old `Beutl.Editor.Services.Mcp` namespace is not the extension contract.
 
-Keep `Tools` stable and independent of UI state: the host can read it from a background thread. Prefix tool names to avoid collisions. A tool name accepts 1–128 ASCII letters, digits, `_`, `-` or `.`. An argument schema must be a JSON object whose `type` is `object`; `instanceId` is reserved by the host.
+Keep `Tools` stable and independent of UI state: the host can read it from a background thread. A tool name accepts 1–128 ASCII letters, digits, `_`, `-` or `.`. An argument schema must be a JSON object whose `type` is `object`; `instanceId` is reserved by the host.
 
-`InvokeAsync` runs on the UI thread. Move expensive work away from it, observe cancellation, and resolve editor services again after an `await` because the editor may have closed. Return `McpToolResult.Error(...)` for a failure the caller can act on. `McpToolResult.Json(value)` returns a JSON value as text, and also as structured content when the value is an object; since preview.18, the text is written on one line, with non-ASCII text as it is.
+### Listed names [#mcp-tool-names]
 
-`McpToolCall.EditorContext` is the editor the call works in, or `null` when there is none. Since preview.20, a call made by an Agent tab thread gets the editor of that thread's tab, whose project may be loaded in the background while the window shows another one. Calls from other clients get the editor of the tab selected in Beutl when the call started. An editor of a project in the background is not on screen: work through its services, and do not count on the user seeing it. So a tool's description should not promise that it acts on the selected tab; say that it acts on the editor of the call, as Beutl's own descriptions do since preview.21.
+Since preview.22, Beutl lists each tool as `<prefix>.<name>`, so that tools of different extensions never share a name, and you need not prefix the names yourself. The prefix is the ID of the package that holds the extension, which stays the same across versions of the package, with every character other than a letter, a digit, `_`, `-` or `.` replaced by `_`. An extension that is not from a package uses its `Extension.Name`. A name that already starts with `<prefix>.` is listed as declared, so a tool declared as `Vendor.Voice.speak` in the package `Vendor.Voice` stays `Vendor.Voice.speak`, while `speak` becomes `Vendor.Voice.speak`. A tool whose listed name would be longer than 128 characters is skipped and logged, and when two tools compose to the same name, the first is listed and the other is skipped and logged.
+
+`McpToolCall.Name` is still the name you declared, without the prefix. Everything that tells an agent to call a tool by name, such as a README, a skill, a prompt, another tool's description or an error text, must use the listed name: a tool that was listed as `count_elements` is now listed as `<package ID>.count_elements`. Agents read the listed names from `tools/list`, and from `get_started`, which names each installed extension and its tools.
+
+### Where a call runs [#mcp-tool-hosts]
+
+- **In a running Beutl:** `InvokeAsync` runs on the UI thread, and `McpToolCall.EditorContext` is the editor of the call, as described below.
+- **In the installed server:** a call without an `instanceId` runs in the server's own process, on a thread pool thread, and `McpToolCall.EditorContext` is `null`. A call with an `instanceId` goes to that running Beutl and runs there with its editor. A tool that needs the editor should say so in its description and return `McpToolResult.Error(...)` when `EditorContext` is `null`, and must not throw. A tool that takes what it works on from its arguments, such as the folder to write to, serves both.
+
+When the installed server starts, it loads the assemblies of every installed extension package, so that the types of the objects in a project, such as the drawables and effects an extension adds, resolve when an agent opens the project. It creates only the public `[Export]` types that derive from `McpToolExtension`, in the order of the package names; other extensions are for the editor, so their `Load` does not run there and the library items they register are not offered. This has consequences for your code:
+
+- The server has no UI, so loading your package there must not need Avalonia or other UI types. A package, or an `McpToolExtension`, that cannot load is skipped and logged, without stopping the server or the other packages. An object in a project whose type could not load stays in the project as data and is not drawn. Keep the UI-dependent code of a package out of its `McpToolExtension`s.
+- The context that `Extension.Load` receives, and `McpToolCall.Services`, offer only the extension provider, which `TryGetService<IExtensionProvider>` resolves. No editor service resolves there. `Extension.Unload` runs when the server ends.
+- The server reads the installed packages once, when it starts, so a package installed afterwards is listed from the next start. On Windows, the files of a loaded package stay locked while an agent keeps the server running, so removing or updating the package can finish only after the server ends.
+- Standard output carries the protocol, so the server redirects `Console.Out` to standard error. Do not write to the process's raw standard output from a tool.
+
+### Telling agents what the extension makes [#mcp-capabilities]
+
+Override `McpToolExtension.Capabilities`, new in preview.22, with one line written for the agent that says what the extension can make with its tools, for example `Synthesizes speech with the installed voices and writes WAV audio and WebVTT cue timings.` It is optional and returns `null` by default. `get_started` lists each installed extension that offers tools, with this line and the listed names of its tools, so an agent learns what the extension is for before it reads the tool list. Line breaks become spaces, and a line over 300 characters is cut.
+
+### Handing media to the agent [#mcp-media-files]
+
+Beutl defines no format of its own for what a tool makes. Write standard files and return their absolute paths, together with what the agent needs to place them, such as a duration: WAV for audio, WebVTT for cue timings such as captions, PNG for pictures and WebM for video. Take the folder to write to from an argument of the tool, so that it works with or without an editor. The agent puts the files on the timeline with `apply_edit`, and an HTML clip reads them like any other file.
+
+### Running a call [#mcp-tool-calls]
+
+`InvokeAsync` runs on the UI thread in an editor, so move expensive work away from it, and on a thread pool thread in the installed server, so do not block it either. Observe cancellation, and resolve editor services again after an `await` because the editor may have closed. Return `McpToolResult.Error(...)` for a failure the caller can act on. `McpToolResult.Json(value)` returns a JSON value as text, and also as structured content when the value is an object; since preview.18, the text is written on one line, with non-ASCII text as it is.
+
+`McpToolCall.EditorContext` is the editor the call works in, or `null` when there is none, as there never is for a call that the installed server runs itself. Since preview.20, a call made by an Agent tab thread gets the editor of that thread's tab, whose project may be loaded in the background while the window shows another one. Calls from other clients get the editor of the tab selected in Beutl when the call started. An editor of a project in the background is not on screen: work through its services, and do not count on the user seeing it. So a tool's description should not promise that it acts on the selected tab; say that it acts on the editor of the call, as Beutl's own descriptions do since preview.21.
 
 ```csharp
 using Beutl.Editor.Services;
@@ -185,7 +213,9 @@ using Beutl.Extensibility;
 [Export]
 public sealed class PlayheadTool : McpToolExtension
 {
-    private const string ToolName = "example.read_playhead";
+    private const string ToolName = "read_playhead";
+
+    public override string? Capabilities => "Reads the playhead position of the Beutl editor.";
 
     public override IReadOnlyList<McpToolDefinition> Tools { get; } =
     [
@@ -384,6 +414,7 @@ Unread members of saved objects are retained and written back on the next save. 
 - [`McpToolDefinition.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/McpToolDefinition.cs)
 - [`McpToolCall.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/McpToolCall.cs)
 - [`McpToolResult.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/McpToolResult.cs)
+- [`ExtensionToolNames.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.AgentToolkit/Extensions/ExtensionToolNames.cs), [`HeadlessExtensionLoader.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Api/Services/HeadlessExtensionLoader.cs) and [`mcp-tools.md`](https://github.com/b-editor/beutl/blob/main/docs/extension-authoring/mcp-tools.md)
 - [`ElementDescription.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ElementDescription.cs)
 - [`ElementSourceHandlerExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ElementSourceHandlerExtension.cs)
 - [`IElementAdder.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/IElementAdder.cs) and [`IElementObjectService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/Services/IElementObjectService.cs)

@@ -3,7 +3,23 @@ title: "Pitfalls in Extension Development"
 description: "Behaviors of Beutl 2.x that are easy to miss when building, packaging and testing an extension, and how to work with them."
 ---
 
-This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.21; rebuild extensions against its SDK after migrating the APIs below.
+This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.22; rebuild extensions against its SDK after migrating the APIs below.
+
+## Migrating from preview.21 [#migrating-from-preview-21]
+
+Check these changes when you move an extension from preview.21. Most extensions only need a rebuild against the preview.22 SDK. The changes that can break an extension are the listed names of agent tools and the removal of two resource strings. The target framework stays `net11.0`, Avalonia stays at 12.2.1, and the file format floor rises to preview.22.
+
+- **Agent tool names:** Beutl now lists a tool of a `McpToolExtension` as `<package ID>.<name>`, in the editor's live endpoint too, unless the declared name already starts with `<package ID>.`. A tool declared as `count_elements` is listed as `<package ID>.count_elements`, and its handler still receives the declared name. Update every README, skill, prompt, tool description and error text that tells an agent to call a tool by name. See [listed names](./editor-integration.mdx#mcp-tool-names).
+- **Agent tools without an editor:** The installed MCP server now runs the tools of installed packages. A call without an `instanceId` runs in that server on a thread pool thread, with `McpToolCall.EditorContext` set to `null` and only the extension provider among `McpToolCall.Services`. A tool that needs an editor must answer with `McpToolResult.Error(...)` and not throw. See [where a call runs](./editor-integration.mdx#mcp-tool-hosts).
+- **Packages in the MCP server:** The installed MCP server loads the assemblies of every installed extension package, not only of those with agent tools, so that the objects of a project resolve when an agent opens it. It still creates only the `McpToolExtension` types. Code that runs when a type loads must not need Avalonia or other UI types; a package that cannot load there is skipped and logged. See [where a call runs](./editor-integration.mdx#mcp-tool-hosts).
+- **Capabilities line:** `McpToolExtension.Capabilities` is new and optional. It is one line for `get_started` that tells agents what the extension makes. See [telling agents what the extension makes](./editor-integration.mdx#mcp-capabilities).
+- **Shared media folders:** A media reference in a saved project can now be `beutl-media:<folder>/<path>`; in memory it is still a file URI. Beutl's own serialization converts it, so only code that reads such URIs from the saved JSON itself meets the new scheme. `SharedMediaFolders.IsReference` tells whether a string is such a reference, and `SharedMediaFolders.Effective.TryResolve` turns it into the file URI on this computer. The `SharedMediaFolders` type is in `Beutl.Serialization`, and `Project.SharedMediaFolders` holds the folders of a project.
+- **File format floor:** Every file preview.22 saves is refused by preview.17 to preview.21, because they cannot read a `beutl-media:` reference. Raise the floor of your test projects accordingly. See [version compatibility](./version-mapping.mdx).
+- **Elements that follow:** `Element` has new `FollowMarker`, `FollowBeat` and `FollowOffset` properties. While an Element follows a marker or a beat in a scene, its `Start` is the followed time plus `FollowOffset`, and code that sets `Start` on it changes the offset instead of the anchor. Clear the target first to move it freely.
+- **Script compilation:** `IScriptCompilableEffect` now derives from the new `IScriptCompilable`, and implements the new interface's `ValidateScript` by default by forwarding to its own, so an effect that implements it keeps compiling.
+- **3D materials:** `PBRMaterial` has `AlphaCutoff` and `DoubleSided`, and `TransparentMaterial` has `DoubleSided` and `Thickness`. `TransparentMaterial` now weights its color by its opacity and is lit by every light and the skybox, so glass looks different in existing projects. Update the expected images of pixel tests that draw it.
+- **Colors:** `Color.TryParse` matches color names in any case.
+- **Resource strings:** `MessageStrings.CheckDifferentVersion_Title` and `CheckDifferentVersion_Content` are gone, with the version mismatch dialog. Provide your own strings.
 
 ## Migrating from preview.20 [#migrating-from-preview-20]
 
