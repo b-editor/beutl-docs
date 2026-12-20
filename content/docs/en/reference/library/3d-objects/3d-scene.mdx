@@ -116,7 +116,7 @@ Every type also has **Rotation** (X pitch, Y yaw, Z roll, in degrees), **Tint** 
 
 A skybox can also light the objects, so that metal has something to reflect. All three types have these properties:
 
-- **Light the Scene** (`LightsScene`, default off): lights objects with the colors of the skybox and shows its reflection on them. Reflections blur as a material gets rougher. It reaches objects with a **Basic Material** or **PBR Material**, not a **Transparent Material** or **Unlit Material**.
+- **Light the Scene** (`LightsScene`, default off): lights objects with the colors of the skybox and shows its reflection on them. Reflections blur as a material gets rougher. It reaches objects with a **Basic Material**, **PBR Material** or **Transparent Material**, not an **Unlit Material**.
 - **Show Background** (`ShowBackground`, default on): draws the skybox behind the scene. Turn it off to only light the scene with it, for example for metallic 3D text over a video.
 - **Lighting Intensity** (`LightingIntensity`, default `1`, animatable): how strong that light is. It does not change the background.
 
