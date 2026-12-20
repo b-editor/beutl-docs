@@ -3,6 +3,7 @@
   "pages": [
     "audio-visualizers",
     "node-based",
+    "scripted",
     "particles",
     "shapes",
     "sources"
