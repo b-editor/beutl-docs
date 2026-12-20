@@ -108,6 +108,20 @@ The marker tools read and leave notes on the scene's timeline, at a point of the
 
 `check_scene` sweeps a scene, or a time window of it, and reports objective findings without a score or a pass or fail verdict. Each finding carries a code, the time range, and the measured value beside its reference, plus the element or object ID for findings about one element or object (scene-wide findings such as `first_frame_empty`, `blank_span`, and `static_stretch` have none). It covers six categories, which `checks` can narrow: `text_bounds` (text outside the frame or outside the title-safe area, which is 90% of the frame by default), `text_overlap`, `reading_time` (text visible for less time than its length needs), `blank_frames`, `static_stretches` (an unchanged stretch of at least 3 seconds by default), and `audio` (missing or unreadable audio, and silent clips). `ignoreIds` lists element or object IDs (GUIDs) that are intended, such as an overlap or off-frame text on purpose.
 
+Further categories measure what a still frame cannot show:
+
+- `motion_easings` reads the document without rendering and reports animated segments that are mostly linear (`linear_easing_majority`) and clips that stay on screen with nothing that could move them (`unanimated_clip`).
+- `opening_motion` samples the first 2 seconds by default and reports `opening_low_motion` when the peak share of changed pixels is low.
+- `rhythm_alignment` compares cuts and transition starts with the beats of `rhythmElementId` or `rhythmAudioPath` and reports `cut_off_beat` with the offset in milliseconds when a cut is further than 50 ms (by default) from every beat. It runs only when a rhythm source is given.
+- `flashes` reports `flash_rate` where the picture flashes more than three times in a second (the general and red flash limits of WCAG 2.3.1), with the peak flashes per second. Without `checks`, the default run measures flashes only around cuts, hold jumps and short keyframe segments; name `flashes` to sweep every frame.
+- `flat_frames` and `content_dips` report half-built frames.
+
+`export_video` takes the encoder settings of a delivery spec: `videoCodec`, `pixelFormat`, `colorPrimaries`, `colorTransfer`, `colorMatrix`, `colorRange`, `encoderOptions`, `audioCodec`, `audioBitrate` and `containerOptions`. With any of them the export uses FFmpeg or fails, and an option the encoder does not know fails the export and is named. The result lists the `encoderSettings` that were actually used.
+
+A time that an agent writes as a bare number, as text or as a JSON number, is in seconds: `8` and `"8"` both mean 8 seconds, and a `TimeSpan` string such as `"0:08"` still means 8 minutes. `apply_edit` keeps its response compact when a full one would run past 16,000 characters: it returns a summary without `changes`, `validation` and `appliedChangeSet`, and `quiet: false` asks for everything. A full `desired` document that rebuilds a scene keeps the IDs of the objects it matches.
+
+[HTML clips](../reference/library/drawables/scripted/html-page.mdx) are part of the project like any other element. `get_started` describes them, and when an edit with `apply_edit` inserts a page whose top-level elements have `data-start`, `data-duration` and `data-track-index`, the page is split into one Element for each clip in the same undo step. `reload_from_disk` brings in changes made to the HTML file and lists the Elements that lost their clips.
+
 An export that an agent starts with `export_video` in a running editor appears with your own exports in the title bar and can be stopped there, as described in [Export](../reference/tool-tabs/output.mdx#title-bar).
 
 `send_feedback` lets an agent report a defect, a missing capability, or confusing behavior in Beutl to its developers, on its own judgment. The report carries the title and message the agent writes, the Beutl version and OS, an ID of the Beutl session when there is one, and, when given, a tool name and an error code. The tool tells the agent to leave project content, file paths, media names, prompts, and account details out of what it writes, but the text is sent as written. The agent goes on with its work whether or not the report is sent.
@@ -120,9 +134,14 @@ An export that an agent starts with `export_video` in a running editor appears w
 
 The skills installed from **Settings → AI Agents** guide the agent through particular jobs. Among them:
 
-- **beutl-agent-motion-direction**: timing, easing including springs, camera moves, and typography for motion graphics.
-- **beutl-agent-shortform-director**: planning and checking 9:16 short videos.
+- **beutl-agent-timeline-from-shotlist**: building a timeline from a shot list.
+- **beutl-agent-sound-design**: the arc of a mix, voice, effects and music layers, ducking, placing sounds on the picture, and checking the mix by measuring.
+- **media-asset-sourcing**: finding sound, music, images, video, icons, fonts and 3D assets that you did not supply.
 - **beutl-agent-reanimate**: rebuilding a reference video, when you ask to make something like it, as an editable project.
+
+One more skill is off by default: **beutl-agent-film-craft**, film-direction guidance based on HyperFrames (Apache-2.0). Turn on **Film direction skill** in **Settings → AI Agents** to add it to the Agent tab and to the skills you install. The other skills teach only how to use Beutl's tools.
+
+To remove the integration, choose **Uninstall** in **Settings → AI Agents**, then select the components to remove in the confirmation dialog. Beutl removes only what it recorded installing, keeps skill and subagent files you edited, and removes its entries from the agent's MCP configuration. **Install** appears again when no managed component remains.
 
 The compositions that `list_compositions` returns include starters for a 3D depth stage, an editorial stroke reveal, and a 9:16 short with a hook and captions.
 

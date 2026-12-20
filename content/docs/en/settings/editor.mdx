@@ -79,7 +79,7 @@ The locations are kept per computer and are not synced between computers. The pr
 
 - When a project is opened on a computer that lacks a listed folder, the missing-media notification and the [Missing Media](../reference/tool-tabs/missing-media.mdx) tab offer **Download** before **Choose folder**.
 - Before a project is pushed, Beutl commits the files the project uses from each repository folder and uploads that repository first. If that fails, the project is still pushed, and a warning names the folder and offers **Retry**.
-- Before Beutl reports a file in a repository folder as missing, it downloads the folder's latest changes (at most every 10 minutes, fast-forward only).
+- Before Beutl reports a file in a repository folder as missing, it downloads the folder's latest changes (at most every 10 minutes).
 - Only a folder at the top of its own repository is synced. If the project lists another remote than the one on this computer, this computer's folder is used and a warning is shown once.
 
 Collecting media into a project leaves shared media where it is; packaging a project still copies it in.

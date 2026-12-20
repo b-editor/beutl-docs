@@ -18,7 +18,7 @@ For a new project, enable **Track history with Git** in the creation dialog. For
 
 ## Record and compare versions
 
-- Enter a **Commit message** and press **Commit** to record the current project state.
+- Enter a **Commit message** and press **Record** to record the current project state.
 - While the project has changes that no version records yet, **Version History** starts with **Changes since the last version**, marked **Working**. Select it to list those changes.
 - Select a version to list its changes. The switch above the list chooses **Changes in this version**, what the version changed from the one before it, or **Difference from now**, how the version differs from the current project.
 - The list shows edits rather than files, grouped by scene: elements that were added, removed, moved, or trimmed, the properties, keyframes, easings, and expressions that changed, and scene items such as markers, layer settings, and node graph connections. Keyframes of an animated node graph port are compared one by one, like those of a property. Other files show their status, and a text file expands to show its line diff.
@@ -41,9 +41,9 @@ When the project is inside a larger repository, branch switching affects that en
 - **Existing** lists the Beutl repositories in your account. Search for one and select it.
 - **Git URL** takes the **Remote URL** of any Git repository.
 
-Beutl repositories need you to be signed in to Beutl; otherwise the dialog offers **Sign in to Beutl**. When the project already has a remote, the dialog shows its URL with the warning **This will replace the current origin.** When the project has no remote and nothing is left to commit, the action button reads **Publish branch…**. It opens the same dialog, and its **Create and publish** or **Connect and publish** connects the remote and then pushes the branch.
+Beutl repositories need you to be signed in to Beutl; otherwise the dialog offers **Sign in to Beutl**. When the project already has a remote, the dialog shows its URL with the warning **This will replace the current remote.** When the project has no remote and nothing is left to commit, the action button reads **Upload branch…**. It opens the same dialog, and its **Create and upload** or **Connect and upload** connects the remote and then pushes the branch.
 
-**Push** sends local versions; **Pull** brings in fast-forward updates and reopens the project. For a Beutl repository, **Open on Web** in the action button's menu and in the branch selector opens the repository in your browser, and **Open Commit on Web** in a version's right-click menu opens that version.
+**Push** sends local versions; **Pull** brings in the latest changes and reopens the project. For a Beutl repository, **Open on Web** in the action button's menu and in the branch selector opens the repository in your browser, and **Open Commit on Web** in a version's right-click menu opens that version.
 
 For a Beutl repository, Beutl issues an access token and saves it with a secure Git credential helper, so you do not set up credentials yourself. If authentication to the repository fails while you are signed in to Beutl, the error notification offers **Reconnect Beutl remote**, which issues a new token; then try the operation again. For other remotes, configure authentication through Git's credential helper or SSH agent. Resolve diverged histories or unresolved conflicts with an external Git tool before continuing in Beutl. A history that was [combined on another copy](#adopt-combined-history) is the exception: Beutl follows it for you.
 
@@ -51,9 +51,9 @@ When you push to a Beutl repository while signed in, Beutl also uploads the proj
 
 ### Progress
 
-While Beutl pushes, pulls, or publishes a branch, the area under the action button shows the current step and a progress bar. The bar shows a percentage when Git reports one, and moves without one while Beutl waits, such as for the remote. Git LFS transfers also show the amount transferred and the speed. The action button reads **Cancel** until the operation ends.
+While Beutl pushes, pulls, or uploads a branch, the area under the action button shows the current step and a progress bar. The bar shows a percentage when Git reports one, and moves without one while Beutl waits, such as for the remote. Git LFS transfers also show the amount transferred and the speed. The action button reads **Cancel** until the operation ends.
 
-While Beutl creates a commit, restores a version, switches branches, or applies pulled changes and reopens the project, the editor area shows what it is doing: **Creating commit…**, **Restoring version…**, **Switching branch…**, or **Applying remote changes…**.
+While Beutl records a version, restores a version, switches branches, or applies pulled changes and reopens the project, the editor area shows what it is doing: **Recording version…**, **Restoring version…**, **Switching branch…**, or **Applying remote changes…**.
 
 ## Combine old versions to free storage [#combine-history]
 
@@ -71,7 +71,7 @@ When you **Pull** or **Push** on another copy of the project, Beutl recognizes t
 
 ## Clean up the local Git LFS cache [#clean-up-lfs-cache]
 
-**Clean up local Git LFS cache…** in the action button's menu deletes older cached media from this computer, after checking that `origin` has a copy. It does not change project files, history, or remote storage. Git LFS keeps recent and unpushed files, and opening an older version may download files again. If the remote cannot confirm every file to be deleted, nothing is deleted.
+**Clean up local Git LFS cache…** in the action button's menu deletes older cached media from this computer, after checking that the remote has a copy. It does not change project files, history, or remote storage. Git LFS keeps recent and unpushed files, and opening an older version may download files again. If the remote cannot confirm every file to be deleted, nothing is deleted.
 
 The cleanup needs Git LFS 3.5 or later, an `origin` remote with an HTTP(S) Git LFS endpoint, and Git LFS enabled for the repository. It is unavailable when Git LFS uses a custom or shared storage folder, or when the project is inside another repository.
 
