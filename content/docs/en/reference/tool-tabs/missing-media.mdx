@@ -30,6 +30,10 @@ If the scene changed after the list was made, so that a listed file is no longer
 
 Use **Keep Offline** in an item's more menu to leave that item unresolved while repairing other files. **Refresh** checks again after a file has been restored to its original location.
 
+## Shared media folders
+
+When the missing files are in a [shared media folder](../../settings/editor.mdx#shared-media-folders) that is not on this computer, the tab shows one notice for the folder instead of a row for every file, with **Choose folder** to point the name at a folder on this computer. When the project lists a Git remote for the folder, **Download** comes first and clones it to the place this computer keeps that name; it needs a signed-in account for a Beutl Hosted Git remote, and uses Git's own credentials for any other. Once the folder is there, the open projects read its media again.
+
 ## Related documents
 
 - [Editing Elements](../../get-started/edit-element.mdx)
