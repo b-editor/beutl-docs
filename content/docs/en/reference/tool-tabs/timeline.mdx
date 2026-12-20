@@ -132,6 +132,7 @@ Commands can ask for text or a selection inside the palette. For example, open a
 - **Rename…**
 - **Change to Original Length** (restore media elements and the like to their original duration)
 - **Add Marker** (a marker on the element moves with it)
+- **Follow** submenu: one item per marker name in time order, **Nearest beat**, and **Stop following**. See [Following markers and beats](#following-markers-and-beats)
 - **Select Multiple** submenu (see [Selecting several elements at once](#select-multiple))
 - **Group Selected Elements** / **Ungroup Selected Elements**
 - **Change Color…**
@@ -141,6 +142,18 @@ Commands can ask for text or a selection inside the palette. For example, open a
 - **Save as Template…** (see [Saving elements as a template](#saving-clips-as-a-template))
 - **Send to Agent** (passes the element, or the selected elements, to the Agent tab's message box)
 - **Animation** submenu: **Show All** and each property that has keyframes, to open or close its inline lane, then **Finish Editing** / **Bring to the Top** (see [Inline animation editing](#inline-animation-editing))
+
+## Following markers and beats [#following-markers-and-beats]
+
+An element can follow a marker or a beat of the scene's grid, so that moving the marker or changing the tempo moves the element with it instead of you moving every element again.
+
+- Right-click an element and choose **Follow**, then a marker name, or **Nearest beat**. The element keeps where it is now and remembers its distance from the marker or beat as an offset. With several elements selected, the choice applies to all of them in one undo step.
+- A following element shows a flag and the marker's name, or ♩ and the beat, at its left edge. Its tooltip names the offset.
+- Add, move, rename or delete a marker, or change **BPM** or the offset of the BPM grid, and the elements that follow move with it. With several markers of the same name, the earliest one counts. While no marker has the name, the element stays where it is.
+- Dragging a following element, or typing its start in the Element Property tab, changes its offset and keeps it following. Choose **Stop following** to detach it and keep its start.
+- Marker and tempo changes and the elements they move are one undo step.
+
+The BPM, subdivisions and offset of the grid are saved in the scene, so agents and the `Beat(n)` function of expressions can read them. See [Expressions](../../get-started/keyframe.mdx#expressions).
 
 ## Element transitions [#clip-transitions]
 
@@ -243,6 +256,7 @@ Zooming with the wheel or a pinch keeps the time under the pointer in place.
 
 - **Editing Mode** submenu: toggle **Razor Tool** / **Slip Tool** / **Roll Tool** / **Slide Tool** / **Ripple Edit**
 - **Add Element** / **Add from Template** (pick from items registered in the library)
+- **Add HTML composition...** (pick an HTML file whose clips become elements; see [HTML Page](../library/drawables/scripted/html-page.mdx#html-compositions))
 - **Add Adjustment Layer** (adds a [Backdrop](../library/drawables/sources/backdrop.mdx)-based element; filter effects you add to it apply to the layers below it)
 - **Paste** (elements, files, or images on the clipboard). When nothing can be pasted, for example onto a locked layer or before the project is saved, the timeline says why.
 - **Set Start Time** / **Set End Time** (snap to the click position)
@@ -260,6 +274,7 @@ Zooming with the wheel or a pinch keeps the time under the pointer in place.
 - Drop a transition from the Library onto an element to set it on the element's edge nearer the pointer.
 - Drop a file (image, including [SVG](../library/drawables/sources/image.mdx), video, audio, or template JSON) to add an element.
 - Drop several files to add them all in one undo step. They line up one after another from the drop point, in name order with numbers in order (`1`, `2`, `10`). Sound-only files go on a layer of their own from the same frame, so background music runs under the pictures. Files that no decoder can open are left out.
+- Drop an HTML file (`.html` or `.htm`) to place its clips as elements, as **Add HTML composition...** does. See [HTML Page](../library/drawables/scripted/html-page.mdx#html-compositions).
 - Drop a subtitle file (SRT, WebVTT, or ASS/SSA) to add one text element per cue at the times the file gives, on new layers above the scene. See [Subtitle files](#subtitle-files).
 
 ### Subtitle files [#subtitle-files]
