@@ -5,6 +5,9 @@
 /%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB /get-started/install 301
 /%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD /extensions 301
 
+# English has no language prefix here, but beutl.beditor.net and its emails link to /en.
+/en / 301
+
 # The 1.x documentation was retired with the move to Fumadocs.
 /1 / 301
 /ja/1 /ja 301
@@ -32,3 +35,6 @@
 /ru/1/* /ru 301
 /tr/1/* /tr 301
 /vi/1/* /vi 301
+
+# English pages under /en.
+/en/* /:splat 301
