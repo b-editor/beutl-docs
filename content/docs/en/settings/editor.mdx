@@ -71,7 +71,7 @@ Under **Shared media folders** in this page you can:
 
 - Choose **Add folder** to add one, **Change location** to point a name at another place on this computer, and **Remove** to remove it. A name with no location on this computer is looked up in `Documents/Beutl Media/<name>`.
 - Download a shared media folder from your Beutl account (see [Downloading a folder](#download-shared-media-folder)).
-- Open a folder's more menu and choose **Upload to Beutl Hosted Git** to publish a folder that has no remote. Beutl makes the folder a Git repository with its ignore and LFS rules, commits it and uploads it; it asks for a Git name and email if you have none. A folder that is inside another Git repository is not uploaded on its own. If an upload stops before it is finished, the folder's row says **Upload to Beutl Hosted Git not finished**, and its more menu offers **Finish upload**.
+- Open a folder's more menu and choose **Upload to Beutl Hosted Git** to publish a folder that has no remote. Beutl makes the folder a Git repository with its ignore and LFS rules, commits it and uploads it; it asks for a Git name and email if you have none. A folder that is inside another Git repository is not uploaded on its own. If an upload stops after the folder is connected to its remote, the folder's row says **Upload to Beutl Hosted Git not finished**, and its more menu offers **Finish upload**. If it stops earlier, for example because you cancel the name and email, choose **Upload to Beutl Hosted Git** again.
 
 You can also right-click a folder in the [File Browser](../reference/tool-tabs/file-browser.mdx) and choose **Use as shared media folder**.
 

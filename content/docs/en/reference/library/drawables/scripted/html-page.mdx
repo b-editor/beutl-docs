@@ -92,7 +92,7 @@ Until the browser is available, or when a page fails to load, the clip draws not
 
 A page reads its variables as it loads, so a frame whose variable values differ from the last frame loads the page again. Animating a variable therefore costs a page load per frame instead of only a seek. Only a change of the HTML file itself reloads a page, not a change of the files beside it.
 
-An animated GIF, WebP, APNG or AVIF in an `<img>` shows the picture for the scene's time.
+An animated GIF, WebP, APNG or AVIF in an `<img>` shows the picture for the page's current time, counted from the start of the clip that holds it. On a page of its own that is the element's time, not the scene's.
 
 ### HTML compositions on the timeline [#html-compositions]
 
