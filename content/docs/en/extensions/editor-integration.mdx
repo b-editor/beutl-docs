@@ -3,7 +3,7 @@ title: "Integrating with the Editor"
 description: "Register commands, property editors, MCP tools and element sources, and take over browser downloads, using the public extension contracts."
 ---
 
-Beutl 2.0.0-preview.22 exposes these contracts through `Beutl.Extensibility`. Use the [preview.22 SDK](./create-csproj.mdx) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
+Beutl 2.0.0-preview.23 exposes these contracts through `Beutl.Extensibility`. Use the [preview.23 SDK](./create-csproj.mdx) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
 
 ## Commands [#commands]
 
@@ -154,9 +154,17 @@ public sealed class PercentEditorContext(IPropertyAdapter<float> property)
 }
 ```
 
-Register it with `RegisterValue<float, double>`, with a `NumberEditor<double>` from `Beutl.Controls.PropertyEditors` as its control. `IValueEditorContext<TEdit>` gains members with default implementations, which Beutl's controls call: `PreviewEdit(value, relative)` previews typed text with `relative` set to `false`, and drags and wheel steps with `true`; `GetIncrementValue(shown)` gives the value that the next step starts from; `TryGetFocusedEditValue` and `PreviewFocusedEdit` show and take the value under the expression while the field has the focus. A control of your own calls them the same way.
+Register it with `RegisterValue<float, double>`, with a `NumberEditor<double>` from `Beutl.Controls.PropertyEditors` as its control.
 
-Comparing typed input with what the fields show cannot tell which component the user typed in when the user types the value that a field already shows. Since preview.16, a control that knows which fields it changed passes them to `PreviewEdit(value, relative, editedComponents)`, with bit `i` set for component `i`, as Beutl's vector, relative point and relative rectangle editors do. A context that derives from `PropertyEditorViewModel<TValue, TEdit>` then calls `ReplaceUnderExpression(underlying, shown, input, editedComponents)`, which calls the overload without the components by default. An editor with a field per component overrides it to return `ComponentAnimations.ReplaceEditedComponents(underlying, input, editedComponents)`, which takes the marked components from `input` and keeps the others of `underlying`.
+Since preview.23, a control previews every kind of edit through one method of `IValueEditorContext<TEdit>`, `PreviewEdit(value, request)`, which returns the value to show. The `ValueEditRequest` says how the value was edited:
+
+- `Relative` is `true` for a drag or a wheel step, which offsets the value under an expression, and `false` for typed text.
+- `EditedComponents` has bit `i` set for each component `i` that the user edited, or is `null` when the control does not tell.
+- `Focused` is `true` for a complete underlying value typed into a focused box under an expression.
+
+The other two members that Beutl's controls call have no default implementations, so a context that implements the interface itself writes both: `TryGetFocusedEditValue` gives the value under the expression that a focused box shows, and `GetIncrementValue(shown)` the value that the next step starts from. An editor without an expression to edit under can return `false` from the first and `shown` from the second. A context that derives from `PropertyEditorViewModel<TValue, TEdit>` inherits all three, and overrides the virtual `PreviewEdit` only to change how a preview is applied. A control of your own calls them the same way.
+
+Comparing typed input with what the fields show cannot tell which component the user typed in when the user types the value that a field already shows. A control that knows which fields it changed therefore sets `EditedComponents`, as Beutl's vector, relative point and relative rectangle editors do. A context that derives from `PropertyEditorViewModel<TValue, TEdit>` then calls `ReplaceUnderExpression(underlying, shown, input, editedComponents)`, which calls the overload without the components by default. An editor with a field per component overrides it to return `ComponentAnimations.ReplaceEditedComponents(underlying, input, editedComponents)`, which takes the marked components from `input` and keeps the others of `underlying`.
 
 ### Linked properties [#linked-properties]
 
@@ -185,7 +193,7 @@ Since preview.22, Beutl lists each tool as `<prefix>.<name>`, so that tools of d
 - **In a running Beutl:** `InvokeAsync` runs on the UI thread, and `McpToolCall.EditorContext` is the editor of the call, as described below.
 - **In the installed server:** a call without an `instanceId` runs in the server's own process, on a thread pool thread, and `McpToolCall.EditorContext` is `null`. A call with an `instanceId` goes to that running Beutl and runs there with its editor. A tool that needs the editor should say so in its description and return `McpToolResult.Error(...)` when `EditorContext` is `null`, and must not throw. A tool that takes what it works on from its arguments, such as the folder to write to, serves both.
 
-When the installed server starts, it loads the assemblies of every installed extension package, so that the types of the objects in a project, such as the drawables and effects an extension adds, resolve when an agent opens the project. It creates only the public `[Export]` types that derive from `McpToolExtension`, in the order of the package names; other extensions are for the editor, so their `Load` does not run there and the library items they register are not offered. This has consequences for your code:
+When the installed server starts, it loads the assemblies of every installed extension package, so that the types of the objects in a project, such as the drawables and effects an extension adds, resolve when an agent opens the project. It creates only the public `[Export]` types that derive from `McpToolExtension`, in the order of the package names; other extensions are for the editor, so their `Load` does not run there and the library items they register are not offered. Since preview.23, the server adds the engine types of those assemblies to its own library instead, so that `get_schema` and the other schema tools describe them: every public, non-abstract, non-generic class with a public parameterless constructor that derives from `EngineObject`, such as a drawable, an effect, a brush or a transition, or from `Easing`. Because `Load` does not run, such a type is listed under its class name, and a [configured library item](./engine-object.mdx#configured-library-items) is not offered. This has consequences for your code:
 
 - The server has no UI, so loading your package there must not need Avalonia or other UI types. A package, or an `McpToolExtension`, that cannot load is skipped and logged, without stopping the server or the other packages. An object in a project whose type could not load stays in the project as data and is not drawn. Keep the UI-dependent code of a package out of its `McpToolExtension`s.
 - The context that `Extension.Load` receives, and `McpToolCall.Services`, offer only the extension provider, which `TryGetService<IExtensionProvider>` resolves. No editor service resolves there. `Extension.Unload` runs when the server ends.
@@ -267,6 +275,8 @@ public static class ElementRequests
             cancellationToken);
 }
 ```
+
+Since preview.23, `AddAsync` adds nothing while the editor is suspended, for example during a save, a pull or a branch switch, and the result's `Failure` is an `ElementEditorSuspendedFailure` (`ElementAddFailureIds.EditorSuspended`). Check `IsSuccess`, and try the request again once the editor is enabled.
 
 The built-in file and engine-object handlers require a `Length`; a video or a sound file then takes its own length instead. Since preview.11, a new drawable whose transform group is still the empty one `Drawable` creates starts with a `TranslateTransform`, a `RotationTransform` and a `ScaleTransform`, like the drawables the user adds, and `Position` goes into that `TranslateTransform`. A drawable that sets its own transform keeps it, and `Position` adds a `TranslateTransform` to it. `IElementObjectService.Add` and `InsertAt`, which add an object to an existing element, fill an empty group the same way, so do not add your own `TranslateTransform` to a drawable you add through them.
 

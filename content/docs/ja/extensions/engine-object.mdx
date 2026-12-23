@@ -308,8 +308,71 @@ preview.21 以降、`SplineEasing` や新しい `SpringEasing`（**「バネ」*
 
 - キーフレームのイージングを別のキーフレームやプロパティに渡すコードでは、`easing.Copy()` を渡して、両方が同時に変わらないようにしてください。
 - 独自のイージングが変更できる値を持つ場合は、`Copy` と `ValuesEqual` をオーバーライドしてください。既定では同じインスタンスを返し、型だけを比較します。値を変更したら `OnChanged()` を呼んでください。
-- `Easing` を継承した独自のイージングは、これまでどおり型名だけが保存され、値は保存されません。読み込むと、新しいインスタンスの値になります。
+- preview.23 以降、`ParameterNames` に挙げた値は、そのイージングを使う各キーフレームと一緒に保存されます。保存時は `TryGetParameter` で読み、読み込み時は `TrySetParameter` で戻します。引数なしのコンストラクタを残してください。有限でない値、`TryGetParameter` が答えない名前、`$type` という名前があると保存に失敗します。`ParameterNames` に含まれない値は保存されず、読み込むと新しいインスタンスの値になります。
 - 曲線が細かく振動する場合は、`IntegrationPanels` をオーバーライドしてください。アニメーションする速度を積分するときに使われます。
+
+### 設定済みのライブラリ項目 [#configured-library-items]
+
+preview.23 以降、ライブラリ項目は設定を済ませたインスタンスを作れるため、1 つの型を異なる設定で何度も一覧に載せられます。項目には、UI の言語に依存せず、ライブラリ全体で一意な固定の ID、項目を載せる形式、型、表示名、そしてその型の新しいインスタンスを呼び出しのたびに返すファクトリを指定します。`RegisterItems` は項目を 1 つの登録として追加し、`LibraryItemRegistration` を返します。`Replace(items)` は、ユーザーがプリセットを編集したときなどに、その登録で追加した項目を差し替えます。`Remove()` や `Dispose()` はそれらを取り除きます。どちらも、ほかの登録の項目には触れません。
+
+```cs
+using Beutl.Extensibility;
+using Beutl.Graphics;
+using Beutl.Graphics.Effects;
+using Beutl.Services;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace MyExtension;
+
+[Export]
+public sealed class BlurPresets : Extension
+{
+    private LibraryItemRegistration? _registration;
+
+    public override void Load(IExtensionContext context)
+    {
+        var group = new GroupLibraryItem("Blur presets", null, "MyExtension.BlurPresets")
+            .AddConfigured(
+                id: "MyExtension.BlurPresets.Soft",
+                format: KnownLibraryItemFormats.FilterEffect,
+                implementationType: typeof(Blur),
+                displayName: "Soft blur",
+                instanceFactory: () => new Blur { Sigma = { Value = new Size(12, 12) } });
+
+        _registration = context.Services.GetRequiredService<LibraryService>()
+            .RegisterItems([group]);
+    }
+
+    public override void Unload(IExtensionContext context)
+    {
+        _registration?.Dispose();
+        _registration = null;
+    }
+}
+```
+
+ライブラリとその検索、エフェクトやオブジェクトのピッカー、ドラッグ＆ドロップ、サムネイルは、いずれもファクトリで項目のインスタンスを作ります。プロジェクトに保存されるのは値を持ったオブジェクトで、項目ではありません。設定済みの項目が持てる形式は 1 つです。タイムラインに追加する項目には `KnownLibraryItemFormats.EngineObject` を使ってください。自分でインスタンスを作るときは `library.CreateInstance(id, type)` を呼びます。その ID を持つ設定済みの項目がなければ、`type` の引数なしコンストラクタを使います。ファクトリが別の型を返すと例外になり、ライブラリにすでにある ID を登録しても例外になります。
+
+### フローの入力がないときの警告 [#flow-input-warnings]
+
+`IFlowOperator` を実装するオブジェクトは、タイムライン上で流れ込んでくるものを消費します。preview.23 以降は `IFlowInputOperator`（`Beutl.Engine`）も実装すると、クリップのどの時点でも対応する入力が届かない場合に、Beutl 自身のオペレーターと同じ警告がクリップに表示されます。`IFlowOperator` だけを実装するオブジェクトには、これまでどおり警告は出ません。
+
+```cs
+using Beutl.Engine;
+using Beutl.Graphics;
+
+namespace MyExtension;
+
+public abstract partial class SoundMeterDrawable : Drawable, IFlowInputOperator
+{
+    FlowInputKind IFlowInputOperator.RequiredInput => FlowInputKind.Sound;
+
+    // {0} is the localized name of the object.
+    string IFlowInputOperator.MissingInputMessage => "{0} has no sound to measure.";
+}
+```
+
+`FlowInputKind` には `Drawable`、`Object3D`、`Light3D`、`Sound`、それらをすべて含む `Any`、そして警告を出さない `None` があります。`ConsumedInputs`（既定は `RequiredInput`）は、後続のオペレーターから隠す入力です。`HasNestedInput`（既定は `false`）は、オブジェクト自身の中身がすでに入力を供給しているときに `true` にします。
 
 ### Beutl のグループに加える [#library-group-ids]
 
@@ -336,6 +399,7 @@ public static class ColorEffectLibrary
 
 ## ソース
 
+- [`IFlowOperator.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Engine/IFlowOperator.cs)、[`LibraryItemRegistration.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/Services/LibraryItemRegistration.cs)
 - [`IProperty.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/PropertySystem/IProperty.cs), [`Property.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/PropertySystem/Property.cs), and [`EnginePropertyExtensions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Engine/EnginePropertyExtensions.cs)
 - [`EngineObject.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Engine/EngineObject.cs) and [`ResourceClassEmitter.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine.SourceGenerators/Emit/ResourceClassEmitter.cs)
 - [`AudioVisualizerDrawable.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Graphics/AudioVisualizers/AudioVisualizerDrawable.cs)

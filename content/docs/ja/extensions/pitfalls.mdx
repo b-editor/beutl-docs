@@ -3,7 +3,25 @@ title: "拡張機能開発の注意点"
 description: "拡張機能のビルド・パッケージ作成・テストで見落としやすい Beutl 2.x の動作と、その対処方法をまとめます。"
 ---
 
-API からは読み取りにくく、拡張機能の作者が実際につまずいた動作をまとめたページです。Beutl 本体で直すべきものには、対応する Issue へのリンクを付けています。対象は Beutl 2.0.0-preview.22 です。以下の API を移行してから、対応する SDK で拡張機能を再ビルドしてください。
+API からは読み取りにくく、拡張機能の作者が実際につまずいた動作をまとめたページです。Beutl 本体で直すべきものには、対応する Issue へのリンクを付けています。対象は Beutl 2.0.0-preview.23 です。以下の API を移行してから、対応する SDK で拡張機能を再ビルドしてください。
+
+## preview.22 からの移行 [#migrating-from-preview-22]
+
+preview.22 の拡張機能を移行するときは、次の変更を確認してください。ほとんどの拡張機能は、preview.23 の SDK で再ビルドし、テストプロジェクトの Avalonia を 12.2.2 にするだけで済みます。値の編集を自分でプレビューする拡張機能と、エディタのサービスのインターフェースを実装する拡張機能は、コードの変更が必要です。削除された API に互換用の代替はありません。
+
+- **テストプロジェクト**: ターゲットフレームワークは `net11.0`、ファイル形式の下限は preview.22 のままなので、preview.23 で保存したプロジェクトは preview.22 でも開けます。`Avalonia.Headless` など、Avalonia のパッケージを Beutl のバージョンに固定しているテストプロジェクトは 12.2.2 にしてください。[バージョン互換表](./version-mapping.mdx)を参照してください。
+- **値のエディタ**: `IValueEditorContext<TEdit>` と `PropertyEditorViewModel<TValue, TEdit>` の `PreviewEdit` の各オーバーロードと `PreviewFocusedEdit` は、`PreviewEdit(value, ValueEditRequest)` の 1 つになりました。`TryGetFocusedEditValue` と `GetIncrementValue` の既定の実装はなくなりました。`PreviewEdit(value)` は `Relative = true` の要求に、`PreviewFocusedEdit(value)` は `Focused = true` の要求に置き換えます。[式の下の値を編集する](./editor-integration.mdx#editing-under-an-expression)を参照してください。
+- **未コミットの編集がある状態の「元に戻す」**: `HistoryManager.Undo()` と `Redo()` は、まだコミットしていない編集があるときはそれを取り消すだけで `true` を返します。履歴を移動するには、もう一度呼びます。値を書いてコミットせずに Undo するテストは、2 回呼ぶ必要がある場合があります。
+- **履歴トランザクション**: `ExecuteInTransaction` を自身の処理の中で呼んでも、例外にならず外側のトランザクションに加わります。エディタのいくつかのサービスも加わります。`IElementStructureService` の `Delete`、`Group`、`Ungroup` は、未コミットの編集を自分の履歴エントリに取り込まなくなりました。[複数の変更を 1 回の「元に戻す」にまとめる](#one-undo-step-for-several-changes)を参照してください。
+- **テンプレート**: `ObjectTemplateItem.CreateInstance` は、テンプレートに保存された ID ではなく、新しい ID を持つオブジェクトを返します。テンプレートの ID でインスタンスを探さないでください。
+- **エディタのサービスのインターフェース**: `IElementAttributeService` を実装するクラスは `ApplyTransition(element, edge, transitionType, libraryItemId)` を追加します。`IElementDuplicateService.DuplicateAtClickedPosition` は `sourceGroups`（シーンのグループを使う場合は `null`）を受け取る形だけになり、`IElementResizeService.ResizeToOriginalDuration` の既定の実装と、同インターフェースの protected の `Decoders` はなくなりました。`INodeGraphMutationService.TryDisconnect` は削除されたため、`DisconnectConnection` か `DisconnectAll` を呼んでください。
+- **コンテキストコマンドとパッケージ**: `ContextCommandManager.Register` と `Unregister` は `Extension` を受け取ります。同クラスのコンストラクタと `ContextCommandSettingsStore` は公開されなくなり、`PackageManager.CheckUpdate(name, ...)` は削除されました。`new Package(...)` と `new PackageUninstallContext(...)` も公開されていません。
+- **シェーダーノードグラフ**: `ShaderGraphRecordingContext` や `ShaderPassRecording` など、シェーダーノードを記録する型は internal になり、ほかのアセンブリから `ShaderImageProducerNode`、`ShaderDynamicNode`、`ShaderLoopNode` を継承できません。`context.ShaderGraph` で[シェーダーグラフを記録するカスタムエフェクト](./implement-effect.mdx)には影響しません。
+- **そのほかの削除されたメンバー**: `PlayerMarkerEntry` のコンストラクタは、名前、時刻、時刻の文字列、色を受け取る 1 つだけになり、`Time` は nullable ではなくなりました。`EditorConfig` のインデックス用ヘルパーはなくなったため、`ToneMappingMode` や `TimelineLayerSize` を設定してください。`ColorGradingWheel.MaxChroma` と `MasterRange`、`ColorWheelsPanel.Spacing` と `MaxPadSize`、`ColorBalancePad.PuckBrush`、`Player` のフレーム表示専用のメンバーは公開されなくなりました。`RenderTargetAllocationException` のコンストラクタ、`CombinedValueExpression.TryParse`、`MeshWarp.ResetMesh`、`GitRepositoryKinds`、`Beutl.Api` のホスト型 Git クライアントも同様です。
+- **リソース文字列**: `Strings.CutDetection_NoDecoder`、`HostedGit_InvalidTokenName`、`HostedGit_InvalidTokenScope`、`StorageLocations`、`VersionControl_SetRemoteTitle`、および `SettingsStrings.SharedMediaFolder_ChooseRepository`、`SharedMediaFolder_CloneFromHostedGit`、`SharedMediaFolder_Cloning`、`SharedMediaFolder_Loading`、`SharedMediaFolder_NoHostedFolders` はなくなりました。独自の文字列を用意してください。
+- **NAudio と Svg.Skia**: Beutl は NAudio 3.4.0 と、新しいメジャーバージョンの Svg.Skia 6.0.0 を同梱します。WAV ファイルから読んだ `WaveFormat` は、`WaveFormatExtraData` ではなく `WaveFormatExtensible`、`AdpcmWaveFormat`、`Gsm610WaveFormat`、`Mp3WaveFormat` になることがあります。`WdlResamplingSampleProvider` の既定のリサンプリングは `Sinc64` です。以前の出力にするには `WdlResamplerQuality.Linear` を渡してください。
+- **描画結果の比較**: 等倍で描画する画像は鮮明なままになり、フィルターやノードグラフは、一部だけ見えている画像や切り抜いた画像の端を以前と異なる形で描画します。これらを描画するピクセルテストの期待画像を更新してください。
+- **追加された任意の機能**: [設定済みのライブラリ項目](./engine-object.mdx#configured-library-items)、[フローの入力がないときの警告](./engine-object.mdx#flow-input-warnings)、[イージングのパラメーター](./engine-object.mdx#parameterized-easings)の保存、そして通知のボタンで自身のコールバックを実行する代わりに選択肢のメニューを開く `NotificationAction.MenuItems` です。
 
 ## preview.21 からの移行 [#migrating-from-preview-21]
 
@@ -354,6 +372,8 @@ preview.11 以降、明示的な保存では、前回の保存以降にプロパ
 
 プロパティエディタは、`IPropertyEditorContext.Accept` に渡される `IServiceProvider` の visitor から `HistoryManager` を取得できます。明示的な編集では `BeginEdit` を呼び、`edit.Enter()` の中でプロパティを変更してから `Complete()` で確定します。未完了のセッションを破棄すると、その変更は取り消されます。
 
+preview.23 以降、`ExecuteInTransaction(action, name)` は、エディタのサービスの呼び出しも 1 回の「元に戻す」にまとめます。処理の中では、`IElementStructureService`、`IElementSlipService`、`IElementGapService`、`IElementResizeService`、`IElementDuplicateService`、そして入れ子の `ExecuteInTransaction` が、外側のトランザクションに加わります。処理は同期で、`Commit`、`Rollback`、`Undo`、`Redo` を呼んではいけません。自分でコミットするサービスは、この中では呼べません。
+
 同時に開ける編集セッションは 1 つだけです。独立した変更は UI スレッドから `RunAfterEditAsync` を呼び、現在のセッションが閉じるまで待機させてください。`Enter()` のスコープを `await` の前後にまたがらせないでください。
 
 ```csharp
@@ -581,7 +601,7 @@ preview.11 以降の macOS では、**「設定」→「表示」→「ネイテ
 - [`JsonSerializationContext.Deserialize.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/Serialization/JsonSerializationContext.Deserialize.cs)
 - [`ISplittable.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Engine/ISplittable.cs)
 - [`ITimeMappedSource.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Engine/ITimeMappedSource.cs)
-- [`HistoryManager.EditSessions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/HistoryManager.EditSessions.cs)
+- [`HistoryManager.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/HistoryManager.cs)、[`HistoryManager.EditSessions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/HistoryManager.EditSessions.cs)
 - [`EditSession.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/EditSession.cs)
 - [`EditedElements.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/EditedElements.cs)
 - [`LibraryServiceExtensions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/Services/LibraryServiceExtensions.cs)
