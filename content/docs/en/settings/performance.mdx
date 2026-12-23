@@ -23,6 +23,8 @@ Sets the upper limit for the frame cache in megabytes.
 
 By default, this is half the memory available to the .NET runtime (respecting container or job memory limits when configured, rather than always using total physical RAM).
 
+The limit is shared by all open scenes in all windows. Switching away from a scene's tab clears that scene's frame cache, and starting an export clears the caches of all windows.
+
 ### Scale
 
 Reduces cached frame resolution to save memory:

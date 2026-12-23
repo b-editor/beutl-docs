@@ -120,7 +120,9 @@ AI生成は、起動中の Beutl にサインインしているアカウント�
 
 エージェントが書く時間は、テキストでも JSON の数値でも、数字だけなら秒として扱われます。`8` も `"8"` も 8 秒で、`"0:08"` のような `TimeSpan` 文字列は従来どおり 8 分です。`apply_edit` は、完全な応答が 16,000 文字を超える場合、`changes`、`validation`、`appliedChangeSet` を省いた要約を返します。すべて受け取るには `quiet: false` を指定します。シーンを作り直す完全な `desired` ドキュメントは、対応するオブジェクトの ID を保ちます。
 
-[HTMLクリップ](../reference/library/drawables/scripted/html-page.mdx)は、ほかの要素と同じようにプロジェクトの一部です。`get_started` が説明しており、最上位の要素に `data-start`、`data-duration`、`data-track-index` を持つページを `apply_edit` で挿入すると、そのページは同じ取り消し操作の中でクリップごとの要素に分割されます。`reload_from_disk` は HTML ファイルへの変更を取り込み、クリップがなくなった要素を一覧にします。
+要素が 40 個を超えるシーンでは、`get_started` はタイムライン全体に分散した 40 個を一覧にします。`render_still`、`render_storyboard`、`export_video` の警告には、描画中に HTML ページが報告した内容と、読み込めずに描画されなかったオブジェクト（読み込みに失敗した拡張機能のものなど）も含まれます。Beutl にインストールした拡張機能がライブラリに追加する型は、`get_schema` で調べられます。
+
+[HTMLクリップ](../reference/library/drawables/scripted/html-page.mdx)は、ほかの要素と同じようにプロジェクトの一部です。`get_started` が説明しており、最上位の要素に `data-start`、`data-duration`、`data-track-index` を持つページを `apply_edit` で挿入すると、そのページは同じ取り消し操作の中でクリップごとの要素に分割されます。`apply_edit` で追加した、またはソースを変更したページには、`data-composition-variables` の宣言ごとに変数が追加されるため、プロパティパネルで編集できます。`reload_from_disk` は HTML ファイルへの変更を取り込み、クリップがなくなった要素を一覧にします。
 
 起動中のエディターでエージェントが `export_video` で始めた書き出しは、自分の書き出しと一緒にタイトルバーに表示され、そこから停止できます。[書き出し](../reference/tool-tabs/output.mdx#title-bar)を参照してください。
 

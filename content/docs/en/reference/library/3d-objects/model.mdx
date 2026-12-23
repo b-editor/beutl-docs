@@ -24,7 +24,8 @@ The default model scale is `(100, 100, 100)`, placing a model authored in meters
 ## What a model file brings in [#import]
 
 - **Hierarchy.** The nodes of the file become groups and models with the node's name, position, rotation and scale, so a part turns about its own pivot and appears by name in the [3D Scene tab](../../tool-tabs/3d-scene.mdx). Nodes with nothing to draw below them are left out. A project saved before this version opens unchanged.
-- **Up axis.** FBX and 3DS models stand upright. They were turned twice before and lay on their side; relinking such a file in an existing project keeps the turn you made. The unit of an FBX file is still ignored, so a file in centimeters comes in 100 times too large.
+- **Up axis.** FBX and 3DS models stand upright. They were turned twice before and lay on their side; relinking such a file in an existing project keeps the turn you made.
+- **Units.** When an FBX file declares its unit, the first import sets the model's **Scale** from it: `100` for a file in meters, `1` for a file in centimeters. Other files keep the default scale. Models already in a project keep their scale.
 - **Transparency.** Alpha cut-outs and double-sided surfaces of the file are imported into the material's **Alpha Cutoff** and **Double-Sided**; a translucent material takes over its two-sided flag. See [Material](../common-properties.mdx#object3d).
 - **Cameras, lights and animations.** Importing changes nothing in the scene by itself. Right-click the model in the [3D Scene tab](../../tool-tabs/3d-scene.mdx) and choose:
     - **Use Camera** to replace the scene's camera with the one the file holds, placed where the model is now. With several cameras it is a submenu. It is disabled while an expression sets the camera.

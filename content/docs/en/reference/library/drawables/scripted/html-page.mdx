@@ -21,7 +21,7 @@ The HTML file to draw. Pick it in the property panel. A folder stands for the `i
 - **Default:** `null`
 - **Animatable:** No
 
-Picking a page also adds one variable for each entry the page declares, with its declared default, in the same undo step as the page. The page's own length, `window.__hf.duration`, is the element's original length, which **Change to Original Length** in the element's right-click menu restores.
+Picking a page also adds one variable for each entry the page declares, with its declared default, in the same undo step as the page. The page's own length, `window.__hf.duration`, is the element's original length, which **Change to Original Length** in the element's right-click menu restores. A page that takes its duration from a variable reports it again when the values change.
 
 ### Width / Height
 
@@ -44,6 +44,25 @@ The values the page declares in a `data-composition-variables` attribute. They r
 | Boolean | `boolean` |
 
 The **Value** of a variable is an ordinary property: it can be keyframed, driven by an expression, or linked to a scene input.
+
+#### Binding variables in the markup
+
+A page can use a declared variable without a script, as HyperFrames documents do:
+
+- `data-var-text="id"` sets an element's own text.
+- `data-var-src="id"` sets the `src` of an `img`, `video`, `audio` or `source`.
+- A text, color, number or boolean variable is also the CSS custom property `--id`, used as `var(--id)`.
+
+A timed image, video or sound that Beutl draws as its own Element follows the default of its `data-var-src` variable. An animated or linked value is not written to the file, so the Element keeps the default.
+
+#### Variables in the property panel [#variables-panel]
+
+Each variable is one row under **Variables**, named by the `label` the page declares, or its ID. Resetting a row returns it to the declared default. The buttons in the header of **Variables** are:
+
+- **Sync variables from HTML**: adds the declarations that are new or changed in the file.
+- **Add variable**: adds a **Text**, **Number**, **Color** or **Boolean** variable of your own. A variable that the page does not declare can be renamed (double-click its name) and deleted.
+
+For a clip of a composition, variables that only other clips use are folded under **Variables of other clips**, which starts closed. An error from drawing the page, and the page's warnings, are shown below **Source**.
 
 ### Clip ID
 
@@ -73,20 +92,23 @@ Until the browser is available, or when a page fails to load, the clip draws not
 
 A page reads its variables as it loads, so a frame whose variable values differ from the last frame loads the page again. Animating a variable therefore costs a page load per frame instead of only a seek. Only a change of the HTML file itself reloads a page, not a change of the files beside it.
 
+An animated GIF, WebP, APNG or AVIF in an `<img>` shows the picture for the scene's time.
+
 ### HTML compositions on the timeline [#html-compositions]
 
 An HTML file with timed clips (a HyperFrames composition) can be placed on the timeline as one Element per top-level clip, plus one for the page itself, at the times and layers the file gives. Drop the file on the timeline, or choose **Add HTML composition...** in the timeline's context menu.
 
-- An `<img>`, `<video>` or `<audio>` of the page becomes an image, video or sound Element of Beutl's, with the offset, speed and volume the page gives.
+- An `<img>`, `<video>` or `<audio>` of the page becomes an image, video or sound Element of Beutl's, with the offset, speed and volume the page gives. An image becomes one only when the browser has reported where the page puts it. Otherwise, for example when the file is read back before CEF has been downloaded, the page draws the image itself and a note says so.
 - Each clip is drawn alone, so `mix-blend-mode` and `backdrop-filter` between clips see nothing behind them. Clips that are next to each other, with no Beutl change to one of them alone, are drawn in one render of the page.
-- What you do to these Elements (move, trim, change layer, a media clip's offset, speed and volume, a variable's value) is written back to that clip's attributes in the file, and nothing else in the file changes. Changes to the file, made by you or by an agent, are read back into the Elements.
+- What you do to these Elements (move, trim, change layer, a media clip's offset, speed and volume, a variable's value) is written back to that clip's attributes in the file, and nothing else in the file changes. Changes to the file, made by you or by an agent, are read back into the Elements. A change for a locked element or layer is held back and reported; unlock it and the change is applied at the next sync.
 - A clip that is removed from the file loses its Element, and with it whatever you added in Beutl (effects, transitions, markers). The editor tells you which clips were removed.
 - Copies of a clip's Element do not follow the file; the editor tells you once.
 
 ## Source
 
-[`src/Beutl.Engine/Graphics/HtmlClip.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/HtmlClip.cs)
+[`src/Beutl.Engine/Graphics/HtmlClip.cs`](https://github.com/b-editor/beutl/blob/46b8b56e4cba5dc4163ddf9436d0f51bd68514aa/src/Beutl.Engine/Graphics/HtmlClip.cs)
 
 - [`HtmlSource.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Media/Source/HtmlSource.cs)
 - [`HtmlVariable.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/HtmlVariable.cs)
 - [`IHtmlPageProvider.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Media/Html/IHtmlPageProvider.cs)
+- [`HtmlClipPropertiesEditor.axaml`](https://github.com/b-editor/beutl/blob/46b8b56e4cba5dc4163ddf9436d0f51bd68514aa/src/Beutl.Editor.Components/HtmlClipProperties/Views/HtmlClipPropertiesEditor.axaml) (the property panel)

@@ -58,6 +58,7 @@ The project file (`.bep`), including its list of scenes, is not read again autom
 
 **Projects saved in 2.0.0-preview.22 or later require 2.0.0-preview.22 or later.** If you need to open a project in an earlier version, back up the entire project folder before upgrading.
 
+- **preview.23 (minimum: 2.0.0-preview.22)**: The minimum version did not change, so preview.22 opens projects saved in preview.23. From preview.23, saving does not rewrite a scene or element file only to raise its minimum version.
 - **preview.22 (minimum: 2.0.0-preview.22)**: Media in a [shared media folder](../settings/editor.mdx#shared-media-folders) is saved as `beutl-media:<name>/<path>`, which earlier versions cannot read. The minimum version was raised, so preview.17 to preview.21 refuse every file preview.22 saves, including projects without shared media. Back up the project folder before you upgrade.
 - **preview.21 (minimum: 2.0.0-preview.17)**: The minimum version did not change. Versions before preview.21 keep a scene's [inputs](../reference/tool-tabs/scene-settings.mdx#scene-inputs) when they save, but show the default value of the properties linked to them.
 - **preview.20 (minimum: 2.0.0-preview.17)**: The minimum version did not change, so projects saved in preview.20 still open in preview.17. Versions before preview.20 ignore [Extrusion](../reference/library/3d-objects/extrusion.mdx)'s **Outline Source** and extrude only shapes and text.
