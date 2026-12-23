@@ -42,7 +42,7 @@ Each provider shows its own mark here and in the Agent tab. The tab's model pick
 
 There is no attach step or shared selected scene. Scene calls normally preserve the visible editor selection. Enable **Follow live MCP edits (experimental)** in **Settings → AI Agents** to follow edits and still renders in the scene tab, selection, playhead, and property editor. Follow mode does not move into a project kept in the background.
 
-Live tools reach the scenes of every project loaded in a window, not only the one on screen, and `list_scenes` lists them with each scene's project path. `open_project` and `create_project` show the project only while the window shows none; otherwise they load it in the background and leave your view as it is. A call from an Agent tab thread that has no `sceneId`, such as AI generation or opening a browser tab, works in the thread's own project.
+Live tools reach the scenes of every project loaded in a window, not only the one on screen, and `list_scenes` lists them with each scene's project path. `open_project` and `create_project` show the project only while the window shows none; otherwise they load it in the background and leave your view as it is. A call from an Agent tab thread that has no `sceneId`, such as opening a browser tab, works in the thread's own project.
 
 After an agent or another program writes a loaded scene's files, `reload_from_disk` reads them again as one undoable edit.
 
