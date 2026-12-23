@@ -94,13 +94,12 @@ Call `get_started` first. The tool returns a compact usage guide.
 | Subtitles | `import_subtitles`, `list_subtitles`, `export_subtitles` |
 | Version control | `read_version_control_status`, `read_version_control_history`, `commit_project` |
 | Proxies (running editor) | `generate_proxies`, `read_proxy_status`, `remove_proxies` |
-| AI generation (running editor) | `list_ai_models`, `generate_image`, `edit_image`, `generate_video`, `edit_video`, `transcribe_audio`, `list_ai_jobs`, `read_ai_job`, `cancel_ai_job` |
 | Browser tab (running editor) | `list_browser_tabs`, `open_browser_tab`, `close_browser_tab`, `browser_navigate`, `browser_read_page`, `browser_find`, `browser_click`, `browser_hover`, `browser_type`, `browser_press_key`, `browser_scroll`, `browser_fill_form`, `browser_wait_for`, `browser_handle_dialog`, `browser_console_messages`, `browser_evaluate`, `browser_screenshot`, `browser_network_requests`, `browser_download`, `browser_upload_file` |
 | Extensions (running editor) | `search_extensions`, `list_store_extensions`, `install_extension`, `list_installed_extensions` |
 | Store publishing (running editor) | `publish_extension`, `list_store_projects`, `read_store_project`, `update_store_project`, `update_store_release`, `delete_store_release`, `delete_store_project` |
 | Feedback | `send_feedback` |
 
-AI generation uses the account signed in to the running Beutl app and its AI credits, and each call is a paid request. Generated media is saved next to the target scene and can be placed with `apply_edit`. After a timeout, poll the existing job with `read_ai_job` or locate it with `list_ai_jobs` instead of repeating the generation request. Loaded extensions can also contribute tools.
+Loaded extensions can also contribute tools.
 
 The Store publishing tools act with the account signed in to Beutl and **do not ask for your approval**. An agent can publish a release, creating a hidden Store project first when there is none, and can edit, make public, hide, or delete your Store projects and releases. Deletion takes effect at once. The version of a deleted release cannot be published to that project again, and the package ID of a deleted project that was ever published stays reserved. Beutl shows a notification for each change. See [Publishing packages](../extensions/publish.mdx).
 

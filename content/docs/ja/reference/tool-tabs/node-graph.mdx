@@ -32,7 +32,8 @@ description: "ノードグラフタブの役割と主な使い方を説明しま
 
 グラフパネル上の何もない場所を右クリックすると、以下が表示されます。
 
-- **ノードを追加**: 登録済みのノードを **入出力**、**描画**、**ジオメトリー**、**AI生成**、**グループ**、**フィルターエフェクト**（ライブラリのエフェクトのグループ別）、**シェーダー**、**ブラシ**、**ツールと値** のサブメニューで一覧表示します。グラフに合わないノードは表示されません。選んだ位置にノードが配置されます。
+- **ノードを追加**: 登録済みのノードを **入出力**、**描画**、**ジオメトリー**、**グループ**、**フィルターエフェクト**（ライブラリのエフェクトのグループ別）、**シェーダー**、**ブラシ**、**ツールと値** のサブメニューで一覧表示します。グラフに合わないノードは表示されません。選んだ位置にノードが配置されます。
+- **テンプレート**: グループノードの右クリックメニューの **テンプレートとして保存…** で保存したテンプレートを一覧表示し、選んだものをクリックした位置に配置します。
 - **ズームをリセット**: グラフパネルの拡大率を 100% に戻します。
 
 ### ドラッグ&ドロップで追加
@@ -123,16 +124,6 @@ description: "ノードグラフタブの役割と主な使い方を説明しま
 
 拡張機能の不足などで読み込めないノードはフォールバックとして表示されます。元のデータを保った状態で表示するため、利用できないノードを通常の実行可能なノードとして扱わないでください。
 
-## AI生成ノード
-
-**AI生成** カテゴリーには **プロンプト**、**画像を生成**、**画像を編集**、**動画を生成**、**動画を編集** があります。プロンプトノードで指示、スタイル、構図、動き、除外事項を組み立て、複数の生成ノードに共有できます。
-
-通常のプレビューや再生は保存済みの生成結果を表示し、課金されるリクエストを自動的には送信しません。キャンバスのメニューの **AIノードを実行** で明示的に開始し、**停止** で中断します。上流の依存ノードから順番に実行し、リクエスト全体が変わっていない結果は再利用します。明示的な再生成はその対象を新しく生成します。
-
-生成ノードでは履歴から結果を選び、固定や整理、バリエーションの比較を行えます。生成結果の変更は取り消し履歴に記録されます。グループはテンプレートとして保存し、空白部分の **テンプレート** メニューから再利用できます。
-
-動画生成・編集ノードは `VideoSource` を出力します。表示するには動画ソースノードの `Source` に接続し、時間入力と出力を描画の流れにつなぎます。利用できるモデルや入力条件はアカウントとモデルに依存します。[AIワークスペース](./ai-workspace.mdx)も参照してください。
-
 ## シェーダーノード [#shader-nodes]
 
 **シェーダー** カテゴリーには、C# を書かずにシェーダーグラフ（画像を読み書きする GPU のパス）を組み立てるノードがあります。ほとんどのシェーダーは、[ノードグラフ（エフェクト）](../library/filter-effects/node-graph-effect.mdx)の **エフェクト入力** と **グラフ出力** の間にパスを 1 つ置くだけで作れます。
@@ -215,8 +206,6 @@ void main() {
 - [`ShaderPassNode.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.NodeGraph/Nodes/Shaders/ShaderPassNode.cs) / [`ShaderSettingsNodes.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.NodeGraph/Nodes/Shaders/ShaderSettingsNodes.cs) / [`ShaderLoopNode.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.NodeGraph/Nodes/Shaders/ShaderLoopNode.cs)
 - [`ShaderPassNode.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.NodeGraph/Nodes/Shaders/ShaderPassNode.cs) / [`ShaderGraphPicture.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.NodeGraph/Nodes/Shaders/ShaderGraphPicture.cs)（シェーダーグラフのエラーを表示するノード）
 - [`NodeGraph README`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.NodeGraph/README.md#shader-nodes)
-- [`GenerativeNode.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.NodeGraph/Generative/GenerativeNode.cs)
-- [`GenerativeGraphRunner.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.NodeGraph/Generative/GenerativeGraphRunner.cs)
 - [`GraphNodeView.axaml.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Editor.Components/NodeGraphTab/Views/GraphNodeView.axaml.cs)
 
 - [`NodeGraphTabExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/NodeGraphTab/NodeGraphTabExtension.cs)

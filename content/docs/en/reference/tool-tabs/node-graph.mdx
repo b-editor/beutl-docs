@@ -32,7 +32,8 @@ There are two ways to open this tab.
 
 Right-clicking on an empty area of the graph panel shows the following items.
 
-- **Add Node**: Lists the registered nodes in the submenus **Input & Output**, **Drawing**, **Geometry**, **AI Generation**, **Groups**, **Filter Effect** (sorted into the library's effect groups), **Shaders**, **Brush**, and **Tools & values**. Nodes that do not fit the graph are hidden. The selected node is placed at the click position.
+- **Add Node**: Lists the registered nodes in the submenus **Input & Output**, **Drawing**, **Geometry**, **Groups**, **Filter Effect** (sorted into the library's effect groups), **Shaders**, **Brush**, and **Tools & values**. Nodes that do not fit the graph are hidden. The selected node is placed at the click position.
+- **Templates**: Lists the templates you saved with **Save as Template…** in a group node's right-click menu, and places the one you choose at the click position.
 - **Reset Zoom**: Returns the graph panel zoom level to 100%.
 
 ### Drag and drop
@@ -123,16 +124,6 @@ Input ports can target nested object properties. Drag a port onto an empty area 
 
 Nodes that cannot be loaded, such as those from an unavailable extension, appear as fallbacks that preserve their original data. An unavailable node is not an ordinary executable node.
 
-## AI generation nodes
-
-**AI Generation** contains **Prompt**, **Generate Image**, **Edit Image**, **Generate Video**, and **Edit Video**. The prompt node combines prompt, style, composition, motion, and exclusions so several generation nodes can share them.
-
-Normal preview and playback show saved results without automatically sending paid requests. Explicitly choose **Run AI Nodes** from the canvas menu to start, or **Stop** to cancel. Dependencies run upstream first; unchanged complete requests reuse their results. Explicit regeneration forces new results for its target.
-
-Generation nodes offer result history, pinning, pruning, and variation comparisons. Result changes are recorded in undo history. Save a group as a template to reuse it from the **Templates** menu on an empty area.
-
-Video-generation and editing nodes output a `VideoSource`. Connect it to a video-source node’s `Source`, then connect its time input and output into the drawing flow to display the video. Available models and inputs depend on the account and model; see the [AI workspace](./ai-workspace.mdx).
-
 ## Shader nodes [#shader-nodes]
 
 **Shaders** contains nodes that build shader graphs, GPU passes that read and write images, without writing C#. Most shaders need only one pass between **Effect input** and **Graph output** in a [Node Graph (Effect)](../library/filter-effects/node-graph-effect.mdx):
@@ -215,8 +206,6 @@ Node positions, expansion states, and the graph's pan/zoom position are kept eve
 - [`ShaderPassNode.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.NodeGraph/Nodes/Shaders/ShaderPassNode.cs) / [`ShaderSettingsNodes.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.NodeGraph/Nodes/Shaders/ShaderSettingsNodes.cs) / [`ShaderLoopNode.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.NodeGraph/Nodes/Shaders/ShaderLoopNode.cs)
 - [`ShaderPassNode.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.NodeGraph/Nodes/Shaders/ShaderPassNode.cs) / [`ShaderGraphPicture.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.NodeGraph/Nodes/Shaders/ShaderGraphPicture.cs) (which node shows a shader graph's error)
 - [`NodeGraph README`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.NodeGraph/README.md#shader-nodes)
-- [`GenerativeNode.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.NodeGraph/Generative/GenerativeNode.cs)
-- [`GenerativeGraphRunner.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.NodeGraph/Generative/GenerativeGraphRunner.cs)
 - [`GraphNodeView.axaml.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Editor.Components/NodeGraphTab/Views/GraphNodeView.axaml.cs)
 
 - [`NodeGraphTabExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/NodeGraphTab/NodeGraphTabExtension.cs)
