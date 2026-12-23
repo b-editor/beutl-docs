@@ -70,14 +70,27 @@ Beutl では複数プロジェクトを同時に読み込めます。**アイド
 このページの **共有素材フォルダー** では次の操作ができます。
 
 - **フォルダーを追加** で追加、**場所を変更** でこの PC での名前の指す場所を変更、**削除** で取り除きます。この PC に場所がない名前は `Documents/Beutl Media/<名前>` で探します。
-- **Beutl Hosted Git からダウンロード** から **リポジトリを選択** を選ぶと、Beutl アカウントの共有素材フォルダーをダウンロードできます。サインインが必要です。
-- フォルダーの三点メニューから **Beutl Hosted Git にアップロード** を選ぶと、リモートのないフォルダーを公開できます。Beutl はフォルダーを無視ルールと LFS ルール付きの Git リポジトリにしてコミットし、アップロードします。Git の名前とメールアドレスがない場合は入力を求められます。別の Git リポジトリの中にあるフォルダーは、単独ではアップロードされません。
+- Beutl アカウントの共有素材フォルダーをダウンロードします（[フォルダーをダウンロードする](#download-shared-media-folder)を参照）。
+- フォルダーの三点メニューから **Beutl Hosted Git にアップロード** を選ぶと、リモートのないフォルダーを公開できます。Beutl はフォルダーを無視ルールと LFS ルール付きの Git リポジトリにしてコミットし、アップロードします。Git の名前とメールアドレスがない場合は入力を求められます。別の Git リポジトリの中にあるフォルダーは、単独ではアップロードされません。フォルダーがリモートに接続されたあとでアップロードが止まった場合は、フォルダーの行に **Beutl Hosted Git へのアップロードが完了していません** と表示され、三点メニューから **アップロードを完了する** を選べます。名前とメールアドレスの入力をキャンセルしたときのように、接続の前に止まった場合は、もう一度 **Beutl Hosted Git にアップロード** を選びます。
 
 [ファイルブラウザー](../reference/tool-tabs/file-browser.mdx)でフォルダーを右クリックし、**共有素材フォルダーにする** を選んでも追加できます。
 
+### フォルダーをダウンロードする [#download-shared-media-folder]
+
+サインインしていると、この PC にない Beutl Hosted Git のメディアフォルダーが、このページに 1 行ずつ表示されます。登録済みでこの PC に見つからないフォルダーに同じ名前のメディアリポジトリがある場合は、そのフォルダー自体の行に **ダウンロード** が表示されます。Beutl Hosted Git と同期しているフォルダーには **Beutl Hosted Git と同期** と表示されます。
+
+**ダウンロード** を押すとダウンロード先のメニューが開き、選んだ場所へのダウンロードが始まります。
+
+- 登録済みで見つからないフォルダーの場合は、そのフォルダー本来の場所
+- `Documents/Beutl Media/<名前>`
+- 登録済みフォルダーのほかの親フォルダー（2 つまで）
+- **別の場所を選択…**。選んだフォルダーの中にフォルダーを作成します。同じ名前の空のフォルダーを選んだ場合は、そのまま使います。
+
+行にはダウンロード先と進捗が表示され、**キャンセル** できます。設定を閉じてもダウンロードは続きます。ほかのファイルがある場所にはダウンロードできません。同じリポジトリがすでにある場所は、ダウンロードせずに登録します。失敗した場合は理由が行に残り、**ダウンロード** で再試行できます。
+
 場所は PC ごとに保存され、PC 間では同期されません。プロジェクトファイルには、使っている共有フォルダーが Git のリモートと一緒に記録されるため、別の PC で取得できます。
 
-- 一覧にあるフォルダーがない PC でプロジェクトを開くと、欠損メディアの通知と[欠損メディア](../reference/tool-tabs/missing-media.mdx)タブに、**フォルダーを選択** より先に **ダウンロード** が表示されます。
+- 一覧にあるフォルダーがない PC でプロジェクトを開くと、欠損メディアの通知と[欠損メディア](../reference/tool-tabs/missing-media.mdx)タブに、**フォルダーを選択** より先に **ダウンロード** が表示されます。**ダウンロード** を押すと同じダウンロード先のメニューが開きます。リモートとローカルの保存先は事前に表示されます。
 - プロジェクトをプッシュする前に、Beutl はプロジェクトが各リポジトリフォルダーから使っているファイルをコミットし、そのリポジトリを先にアップロードします。失敗してもプロジェクトはプッシュされ、フォルダー名を示す警告と **再試行** が表示されます。
 - リポジトリフォルダー内のファイルを見つからないと報告する前に、Beutl はフォルダーの最新の変更をダウンロードします（最短 10 分間隔）。
 - 同期されるのは、自身のリポジトリの最上位にあるフォルダーだけです。プロジェクトに記録されたリモートがこの PC のものと違う場合は、この PC のフォルダーを使い、警告を一度表示します。
@@ -97,3 +110,4 @@ Beutl では複数プロジェクトを同時に読み込めます。**アイド
 - [`PointerLockHelper.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Controls/PointerLockHelper.cs)
 - [`EditorConfig.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Configuration/EditorConfig.cs) / [`EditorSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/Pages/SettingsPages/EditorSettingsPage.axaml) / [`SettingsStrings.ja.resx`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Language/SettingsStrings.ja.resx)（タイムラインのレイヤーの高さ）
 - [`EditorSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/Pages/SettingsPages/EditorSettingsPage.axaml) / [`EditorConfig.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Configuration/EditorConfig.cs) / [`SettingsDialog.axaml.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/Pages/SettingsDialog.axaml.cs)（設定ダイアログのページ、アイドル状態のプロジェクト）
+- [`SharedMediaFolderService.cs`](https://github.com/b-editor/beutl/blob/46b8b56e4cba5dc4163ddf9436d0f51bd68514aa/src/Beutl/Services/SharedMediaFolderService.cs) / [`SharedMediaDownloadMenu.cs`](https://github.com/b-editor/beutl/blob/46b8b56e4cba5dc4163ddf9436d0f51bd68514aa/src/Beutl.Editor.Components/Helpers/SharedMediaDownloadMenu.cs)（共有素材フォルダーのダウンロード）

@@ -70,14 +70,27 @@ Media outside a project breaks when the project is cloned on another computer, b
 Under **Shared media folders** in this page you can:
 
 - Choose **Add folder** to add one, **Change location** to point a name at another place on this computer, and **Remove** to remove it. A name with no location on this computer is looked up in `Documents/Beutl Media/<name>`.
-- Choose **Download from Beutl Hosted Git** and then **Choose repository** to download a shared media folder from your Beutl account. This needs a signed-in account.
-- Open a folder's more menu and choose **Upload to Beutl Hosted Git** to publish a folder that has no remote. Beutl makes the folder a Git repository with its ignore and LFS rules, commits it and uploads it; it asks for a Git name and email if you have none. A folder that is inside another Git repository is not uploaded on its own.
+- Download a shared media folder from your Beutl account (see [Downloading a folder](#download-shared-media-folder)).
+- Open a folder's more menu and choose **Upload to Beutl Hosted Git** to publish a folder that has no remote. Beutl makes the folder a Git repository with its ignore and LFS rules, commits it and uploads it; it asks for a Git name and email if you have none. A folder that is inside another Git repository is not uploaded on its own. If an upload stops after the folder is connected to its remote, the folder's row says **Upload to Beutl Hosted Git not finished**, and its more menu offers **Finish upload**. If it stops earlier, for example because you cancel the name and email, choose **Upload to Beutl Hosted Git** again.
 
 You can also right-click a folder in the [File Browser](../reference/tool-tabs/file-browser.mdx) and choose **Use as shared media folder**.
 
+### Downloading a folder [#download-shared-media-folder]
+
+While you are signed in, this page lists each Hosted Git media folder that this computer lacks in a row of its own. A registered folder that is missing from this computer, and has a media repository of the same name, gets **Download** on its own row instead. A folder synced with Beutl Hosted Git reads **Synced with Beutl Hosted Git**.
+
+**Download** opens a menu of destinations, and choosing one starts the download there:
+
+- the folder's own location, when it is registered but missing
+- `Documents/Beutl Media/<name>`
+- up to two other parent folders of your registered folders
+- **Choose another location…**, which creates the folder inside the folder you pick. An empty folder that already has the name is used as it is.
+
+The row shows the destination and the progress, with **Cancel**. Closing Settings does not stop the download. A destination that holds other files is refused, and one that already holds the same repository is registered without downloading. If a download fails, the reason stays on the row and **Download** tries again.
+
 The locations are kept per computer and are not synced between computers. The project file lists each shared folder it uses together with its Git remote, so another computer can fetch it:
 
-- When a project is opened on a computer that lacks a listed folder, the missing-media notification and the [Missing Media](../reference/tool-tabs/missing-media.mdx) tab offer **Download** before **Choose folder**.
+- When a project is opened on a computer that lacks a listed folder, the missing-media notification and the [Missing Media](../reference/tool-tabs/missing-media.mdx) tab offer **Download** before **Choose folder**. **Download** opens the same menu of destinations, and the remote and the local folder are shown beforehand.
 - Before a project is pushed, Beutl commits the files the project uses from each repository folder and uploads that repository first. If that fails, the project is still pushed, and a warning names the folder and offers **Retry**.
 - Before Beutl reports a file in a repository folder as missing, it downloads the folder's latest changes (at most every 10 minutes).
 - Only a folder at the top of its own repository is synced. If the project lists another remote than the one on this computer, this computer's folder is used and a warning is shown once.
@@ -97,3 +110,4 @@ Files this version saves record the new minimum version, **2.0.0-preview.22**. S
 - [`PointerLockHelper.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Controls/PointerLockHelper.cs)
 - [`EditorConfig.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Configuration/EditorConfig.cs) / [`EditorSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/Pages/SettingsPages/EditorSettingsPage.axaml) / [`SettingsStrings.resx`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Language/SettingsStrings.resx) (timeline layer height)
 - [`EditorSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/Pages/SettingsPages/EditorSettingsPage.axaml) / [`EditorConfig.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Configuration/EditorConfig.cs) / [`SettingsDialog.axaml.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/Pages/SettingsDialog.axaml.cs) (pages of the settings dialog, idle projects)
+- [`SharedMediaFolderService.cs`](https://github.com/b-editor/beutl/blob/46b8b56e4cba5dc4163ddf9436d0f51bd68514aa/src/Beutl/Services/SharedMediaFolderService.cs) / [`SharedMediaDownloadMenu.cs`](https://github.com/b-editor/beutl/blob/46b8b56e4cba5dc4163ddf9436d0f51bd68514aa/src/Beutl.Editor.Components/Helpers/SharedMediaDownloadMenu.cs) (downloading a shared media folder)
