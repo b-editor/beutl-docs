@@ -3,7 +3,7 @@ title: "エディタとの連携"
 description: "公開された拡張契約を使って、コマンド、プロパティエディタ、MCP ツール、要素のソースを登録し、ブラウザのダウンロードを引き受けます。"
 ---
 
-Beutl 2.0.0-preview.22 は、これらの契約を `Beutl.Extensibility` から公開しています。[preview.22 の SDK](./create-csproj.mdx) を使い、拡張機能を再ビルドしてください。以前のプレビューでは、名前空間が同じままアセンブリ間を移動した契約型があります。
+Beutl 2.0.0-preview.23 は、これらの契約を `Beutl.Extensibility` から公開しています。[preview.23 の SDK](./create-csproj.mdx) を使い、拡張機能を再ビルドしてください。以前のプレビューでは、名前空間が同じままアセンブリ間を移動した契約型があります。
 
 ## コマンド [#commands]
 
@@ -154,9 +154,17 @@ public sealed class PercentEditorContext(IPropertyAdapter<float> property)
 }
 ```
 
-このコンテキストは、`Beutl.Controls.PropertyEditors` の `NumberEditor<double>` をコントロールにして、`RegisterValue<float, double>` で登録します。`IValueEditorContext<TEdit>` には既定の実装を持つメンバーが追加され、Beutl のコントロールはこれらを呼びます。`PreviewEdit(value, relative)` は、入力したテキストを `relative` が `false` で、ドラッグとホイールの操作を `true` でプレビューします。`GetIncrementValue(shown)` は次の操作の起点になる値を返し、`TryGetFocusedEditValue` と `PreviewFocusedEdit` は、欄にフォーカスがある間、式の下の値を表示し、受け取ります。独自のコントロールも同じように呼んでください。
+このコンテキストは、`Beutl.Controls.PropertyEditors` の `NumberEditor<double>` をコントロールにして、`RegisterValue<float, double>` で登録します。
 
-入力を欄の表示と比べるだけでは、欄にすでに表示されている値をユーザーが入力したとき、どの成分が入力されたのかを区別できません。preview.16 以降、どの欄を変更したかを知っているコントロールは、成分 `i` のビット `i` を立てた値でそれを `PreviewEdit(value, relative, editedComponents)` に渡します。Beutl のベクトル、相対位置、相対矩形のエディタはこの方法を使います。`PropertyEditorViewModel<TValue, TEdit>` から派生したコンテキストは、続けて `ReplaceUnderExpression(underlying, shown, input, editedComponents)` を呼び、これは既定では成分を受け取らないオーバーロードを呼びます。成分ごとに欄があるエディタは、これをオーバーライドして `ComponentAnimations.ReplaceEditedComponents(underlying, input, editedComponents)` を返してください。これは、印の付いた成分を `input` から取り、`underlying` のほかの成分を残します。
+preview.23 以降、コントロールは、どの種類の編集も `IValueEditorContext<TEdit>` の 1 つのメソッド `PreviewEdit(value, request)` でプレビューします。戻り値は表示する値です。`ValueEditRequest` は、値がどう編集されたかを伝えます。
+
+- `Relative` は、式の下の値をずらすドラッグやホイールの操作では `true`、入力したテキストでは `false` です。
+- `EditedComponents` は、ユーザーが編集した成分 `i` のビット `i` が立った値です。コントロールが伝えない場合は `null` です。
+- `Focused` は、式があるときにフォーカス中の欄へ入力した、式の下の値全体では `true` です。
+
+Beutl のコントロールが呼ぶほかの 2 つのメンバーには既定の実装がないため、インターフェースを自分で実装するコンテキストは両方を書きます。`TryGetFocusedEditValue` はフォーカス中の欄に表示する式の下の値を返し、`GetIncrementValue(shown)` は次の操作の起点になる値を返します。式の下を編集しないエディタは、前者で `false`、後者で `shown` を返せば足ります。`PropertyEditorViewModel<TValue, TEdit>` を継承するコンテキストは 3 つとも引き継ぎ、プレビューの適用方法を変える場合にだけ virtual の `PreviewEdit` をオーバーライドします。独自のコントロールも同じように呼んでください。
+
+入力を欄の表示と比べるだけでは、欄にすでに表示されている値をユーザーが入力したとき、どの成分が入力されたのかを区別できません。そのため、どの欄を変更したかを知っているコントロールは `EditedComponents` を設定します。Beutl のベクトル、相対位置、相対矩形のエディタはこの方法を使います。`PropertyEditorViewModel<TValue, TEdit>` から派生したコンテキストは、続けて `ReplaceUnderExpression(underlying, shown, input, editedComponents)` を呼び、これは既定では成分を受け取らないオーバーロードを呼びます。成分ごとに欄があるエディタは、これをオーバーライドして `ComponentAnimations.ReplaceEditedComponents(underlying, input, editedComponents)` を返してください。これは、印の付いた成分を `input` から取り、`underlying` のほかの成分を残します。
 
 ### リンクされたプロパティ [#linked-properties]
 
@@ -185,7 +193,7 @@ preview.22 以降、Beutl は各ツールを `<接頭辞>.<名前>` として一
 - **実行中の Beutl:** `InvokeAsync` は UI スレッドで呼ばれ、`McpToolCall.EditorContext` は、後述のとおり呼び出しが対象にするエディタです。
 - **インストール済みのサーバー:** `instanceId` のない呼び出しは、サーバー自身のプロセスのスレッドプールのスレッドで実行され、`McpToolCall.EditorContext` は `null` です。`instanceId` のある呼び出しは、その実行中の Beutl に渡され、そのエディタで実行されます。エディタを必要とするツールは、説明にそれを書き、`EditorContext` が `null` のときは例外を投げず `McpToolResult.Error(...)` を返してください。書き込み先のフォルダーのように、対象を引数から受け取るツールは、どちらでも使えます。
 
-インストール済みのサーバーは、起動時にインストール済みのすべての拡張機能パッケージのアセンブリを読み込みます。拡張機能が追加するドローアブルやエフェクトなど、プロジェクト内のオブジェクトの型を、エージェントがプロジェクトを開いたときに解決するためです。作成するのは、`McpToolExtension` を継承する公開の `[Export]` 型だけで、パッケージ名の順に作られます。ほかの拡張機能はエディタ用なので、`Load` は呼ばれず、それらが登録するライブラリ項目も提供されません。これはコードに次のように影響します。
+インストール済みのサーバーは、起動時にインストール済みのすべての拡張機能パッケージのアセンブリを読み込みます。拡張機能が追加するドローアブルやエフェクトなど、プロジェクト内のオブジェクトの型を、エージェントがプロジェクトを開いたときに解決するためです。作成するのは、`McpToolExtension` を継承する公開の `[Export]` 型だけで、パッケージ名の順に作られます。ほかの拡張機能はエディタ用なので、`Load` は呼ばれず、それらが登録するライブラリ項目も提供されません。preview.23 以降、サーバーは代わりに、それらのアセンブリにあるエンジンの型を自身のライブラリに追加し、`get_schema` などのスキーマ系ツールで説明できるようにします。対象は、`EngineObject`（ドローアブル、エフェクト、ブラシ、トランジションなど）または `Easing` を継承し、公開・非抽象・非ジェネリックで、公開の引数なしコンストラクタを持つクラスです。`Load` が実行されないため、これらの型はクラス名で一覧に載り、[設定済みのライブラリ項目](./engine-object.mdx#configured-library-items)は提供されません。これはコードに次のように影響します。
 
 - サーバーには UI がないため、パッケージを読み込むときに Avalonia などの UI の型を必要としてはいけません。読み込めないパッケージや `McpToolExtension` は、サーバーやほかのパッケージを止めることなく、スキップされてログに記録されます。型を読み込めなかったオブジェクトは、データとしてプロジェクトに残り、描画されません。パッケージの UI に依存するコードは、`McpToolExtension` の外に置いてください。
 - `Extension.Load` が受け取るコンテキストと `McpToolCall.Services` が提供するのは、拡張機能プロバイダーだけです。`TryGetService<IExtensionProvider>` で取得できます。エディタのサービスは取得できません。`Extension.Unload` は、サーバーの終了時に呼ばれます。
@@ -267,6 +275,8 @@ public static class ElementRequests
             cancellationToken);
 }
 ```
+
+preview.23 以降、保存、プル、ブランチの切り替えなどでエディタが一時停止している間、`AddAsync` は何も追加せず、結果の `Failure` は `ElementEditorSuspendedFailure`（`ElementAddFailureIds.EditorSuspended`）になります。`IsSuccess` を確認し、エディタが再び有効になってから要求し直してください。
 
 組み込みのファイルとエンジンオブジェクトのハンドラーは `Length` を必要とします。動画と音声のファイルは、代わりにそのメディアの長さになります。preview.11 以降、トランスフォームのグループが `Drawable` の作成した空のグループのままの新しい描画オブジェクトは、ユーザーが追加する描画オブジェクトと同じく `TranslateTransform`、`RotationTransform`、`ScaleTransform` を持った状態で始まり、`Position` はその `TranslateTransform` に入ります。独自のトランスフォームを設定した描画オブジェクトはそれを保ち、`Position` は `TranslateTransform` を追加します。既存の要素にオブジェクトを追加する `IElementObjectService.Add` と `InsertAt` も、空のグループを同じように埋めます。これらで追加する描画オブジェクトに、独自に `TranslateTransform` を追加しないでください。
 

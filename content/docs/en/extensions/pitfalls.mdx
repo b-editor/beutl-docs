@@ -3,7 +3,25 @@ title: "Pitfalls in Extension Development"
 description: "Behaviors of Beutl 2.x that are easy to miss when building, packaging and testing an extension, and how to work with them."
 ---
 
-This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.22; rebuild extensions against its SDK after migrating the APIs below.
+This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.23; rebuild extensions against its SDK after migrating the APIs below.
+
+## Migrating from preview.22 [#migrating-from-preview-22]
+
+Check these changes when you move an extension from preview.22. Most extensions only need a rebuild against the preview.23 SDK, with their test projects moved to Avalonia 12.2.2. An extension that previews value edits itself or implements one of the editor's service interfaces has to change. Removed APIs have no compatibility shims.
+
+- **Test projects:** The target framework stays `net11.0` and the file format floor stays at preview.22, so a project saved by preview.23 still opens in preview.22. A test project that pins Avalonia packages, such as `Avalonia.Headless`, to Beutl's version moves to 12.2.2. See the [version table](./version-mapping.mdx).
+- **Value editors:** The `PreviewEdit` overloads and `PreviewFocusedEdit` of `IValueEditorContext<TEdit>` and `PropertyEditorViewModel<TValue, TEdit>` are now one `PreviewEdit(value, ValueEditRequest)`, and `TryGetFocusedEditValue` and `GetIncrementValue` lost their default implementations. `PreviewEdit(value)` becomes a request with `Relative = true`, and `PreviewFocusedEdit(value)` one with `Focused = true`. See [editing under an expression](./editor-integration.mdx#editing-under-an-expression).
+- **Undo with uncommitted edits:** `HistoryManager.Undo()` and `Redo()` now only revert edits that are not committed yet, and return `true`; call again to move through the history. A test that writes a value without committing it and then undoes may need a second call.
+- **History transactions:** `ExecuteInTransaction` inside its own action joins the outer transaction instead of throwing, and several editor services now join it too. `Delete`, `Group` and `Ungroup` of `IElementStructureService` no longer take your uncommitted edits into their own history entry. See [one undo step for several changes](#one-undo-step-for-several-changes).
+- **Templates:** `ObjectTemplateItem.CreateInstance` returns an object with new IDs instead of the IDs saved in the template, so do not look up the instance by the template's IDs.
+- **Editor service interfaces:** A class that implements `IElementAttributeService` adds `ApplyTransition(element, edge, transitionType, libraryItemId)`. `IElementDuplicateService.DuplicateAtClickedPosition` has one form, which takes `sourceGroups` (`null` for the scene's groups), and `IElementResizeService.ResizeToOriginalDuration` has no default implementation; the protected `Decoders` of that interface is removed. `INodeGraphMutationService.TryDisconnect` is removed; call `DisconnectConnection` or `DisconnectAll`.
+- **Context commands and packages:** `ContextCommandManager.Register` and `Unregister` take an `Extension`, the manager's constructors and `ContextCommandSettingsStore` are no longer public, and `PackageManager.CheckUpdate(name, ...)` is removed. `new Package(...)` and `new PackageUninstallContext(...)` are no longer public either.
+- **Shader node graph:** The types that record a shader node are internal now, among them `ShaderGraphRecordingContext` and `ShaderPassRecording`, and another assembly cannot derive from `ShaderImageProducerNode`, `ShaderDynamicNode` or `ShaderLoopNode`. [Custom effects that record a shader graph](./implement-effect.mdx) with `context.ShaderGraph` are unaffected.
+- **Other removed members:** `PlayerMarkerEntry` has one constructor, which takes the name, the time, the time text and the color, and its `Time` is not nullable. The index helpers of `EditorConfig` are gone; set `ToneMappingMode` or `TimelineLayerSize`. `ColorGradingWheel.MaxChroma` and `MasterRange`, `ColorWheelsPanel.Spacing` and `MaxPadSize`, `ColorBalancePad.PuckBrush` and the frame-only members of `Player` are no longer public. Also no longer public: the constructor of `RenderTargetAllocationException`, `CombinedValueExpression.TryParse`, `MeshWarp.ResetMesh`, `GitRepositoryKinds` and the hosted Git client of `Beutl.Api`.
+- **Resource strings:** `Strings.CutDetection_NoDecoder`, `HostedGit_InvalidTokenName`, `HostedGit_InvalidTokenScope`, `StorageLocations` and `VersionControl_SetRemoteTitle`, and `SettingsStrings.SharedMediaFolder_ChooseRepository`, `SharedMediaFolder_CloneFromHostedGit`, `SharedMediaFolder_Cloning`, `SharedMediaFolder_Loading` and `SharedMediaFolder_NoHostedFolders` are gone. Provide your own strings.
+- **NAudio and Svg.Skia:** Beutl ships NAudio 3.4.0 and Svg.Skia 6.0.0, a new major version. A `WaveFormat` read from a WAV file can now be a `WaveFormatExtensible`, `AdpcmWaveFormat`, `Gsm610WaveFormat` or `Mp3WaveFormat` instead of a `WaveFormatExtraData`, and `WdlResamplingSampleProvider` resamples with `Sinc64` by default; pass `WdlResamplerQuality.Linear` for the earlier output.
+- **Rendering comparisons:** Pictures drawn at their original size stay sharp, and filters and node graphs draw the edges of partly visible or cropped pictures differently. Update the expected images of pixel tests that draw these.
+- **New, optional:** [Configured library items](./engine-object.mdx#configured-library-items), [flow input warnings](./engine-object.mdx#flow-input-warnings), saved [easing parameters](./engine-object.mdx#parameterized-easings), and `NotificationAction.MenuItems`, which makes a notification button open a menu of choices instead of running its own callback.
 
 ## Migrating from preview.21 [#migrating-from-preview-21]
 
@@ -354,6 +372,8 @@ Since preview.11, an explicit save writes only the elements whose properties cha
 
 A property editor can obtain `HistoryManager` from the `IServiceProvider` visitor passed to `IPropertyEditorContext.Accept`. For an explicit edit, call `BeginEdit`, change properties inside `edit.Enter()`, then call `Complete()`. Disposing an unfinished session cancels its changes.
 
+Since preview.23, `ExecuteInTransaction(action, name)` also groups calls of the editor's services into one undo step. Inside its action, `IElementStructureService`, `IElementSlipService`, `IElementGapService`, `IElementResizeService` and `IElementDuplicateService`, and a nested `ExecuteInTransaction`, join the outer transaction. The action is synchronous and must not call `Commit`, `Rollback`, `Undo` or `Redo`, and a service that commits by itself cannot be called there.
+
 Only one edit session may be open. Call `RunAfterEditAsync` on the UI thread to queue an independent writer behind the active session. Do not hold an `Enter()` scope across `await`.
 
 ```csharp
@@ -581,7 +601,7 @@ Since preview.11, on macOS a `ContextMenu`, or a `ContextFlyout` that is a `Menu
 - [`JsonSerializationContext.Deserialize.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/Serialization/JsonSerializationContext.Deserialize.cs)
 - [`ISplittable.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Engine/ISplittable.cs)
 - [`ITimeMappedSource.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Engine/ITimeMappedSource.cs)
-- [`HistoryManager.EditSessions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/HistoryManager.EditSessions.cs)
+- [`HistoryManager.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/HistoryManager.cs) and [`HistoryManager.EditSessions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/HistoryManager.EditSessions.cs)
 - [`EditSession.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/EditSession.cs)
 - [`EditedElements.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor/EditedElements.cs)
 - [`LibraryServiceExtensions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.ProjectSystem/Services/LibraryServiceExtensions.cs)

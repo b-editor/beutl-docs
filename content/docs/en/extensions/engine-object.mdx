@@ -308,8 +308,71 @@ Since preview.21, an easing can have values that change, as `SplineEasing` and t
 
 - When your code gives a keyframe's easing to another keyframe or property, pass `easing.Copy()`, so that the two do not change together.
 - If an easing of yours holds values that can change, override `Copy` and `ValuesEqual`, which by default return the same instance and compare only the type, and call `OnChanged()` after a change.
-- Beutl still saves only the type name of an easing of your own that derives from `Easing`, not its values, so it loads with the values of a new instance.
+- Since preview.23, Beutl saves the values that `ParameterNames` lists with each keyframe that uses the easing, read through `TryGetParameter` and set back through `TrySetParameter` on load. Keep a parameterless constructor. A value that is not finite, a name that `TryGetParameter` does not answer, or the name `$type` makes saving fail. A value that `ParameterNames` leaves out is not saved, so it loads with the value of a new instance.
 - Override `IntegrationPanels` when the curve oscillates quickly. Beutl uses it where it integrates an animated speed.
+
+### Configured library items [#configured-library-items]
+
+Since preview.23, a library item can create a configured instance, so one type can be listed several times with different settings. Give the item a stable ID that does not depend on the UI language and is unique in the whole library, the format that the item is listed under, the type, a display name and a factory that returns a new instance of that type on every call. `RegisterItems` adds the items as one registration and returns a `LibraryItemRegistration`: `Replace(items)` swaps the items that it added, for example when the user edits your presets, and `Remove()` or `Dispose()` takes them out. Neither touches the items of anyone else.
+
+```cs
+using Beutl.Extensibility;
+using Beutl.Graphics;
+using Beutl.Graphics.Effects;
+using Beutl.Services;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace MyExtension;
+
+[Export]
+public sealed class BlurPresets : Extension
+{
+    private LibraryItemRegistration? _registration;
+
+    public override void Load(IExtensionContext context)
+    {
+        var group = new GroupLibraryItem("Blur presets", null, "MyExtension.BlurPresets")
+            .AddConfigured(
+                id: "MyExtension.BlurPresets.Soft",
+                format: KnownLibraryItemFormats.FilterEffect,
+                implementationType: typeof(Blur),
+                displayName: "Soft blur",
+                instanceFactory: () => new Blur { Sigma = { Value = new Size(12, 12) } });
+
+        _registration = context.Services.GetRequiredService<LibraryService>()
+            .RegisterItems([group]);
+    }
+
+    public override void Unload(IExtensionContext context)
+    {
+        _registration?.Dispose();
+        _registration = null;
+    }
+}
+```
+
+The library, its search, the effect and object pickers, drag and drop and the thumbnails all create the item's instance through the factory. The project saves the object with its values, not the item. A configured item holds one format; use `KnownLibraryItemFormats.EngineObject` for one that the timeline adds. To create an instance yourself, call `library.CreateInstance(id, type)`, which falls back to the parameterless constructor of `type` when no configured item has that ID. A factory that returns another type throws, and so does registering an ID that the library already has.
+
+### Warnings for a missing flow input [#flow-input-warnings]
+
+An object that implements `IFlowOperator` consumes what flows into it on the timeline. Since preview.23, it can also implement `IFlowInputOperator` (`Beutl.Engine`) to get the warning that Beutl's own operators show on their clips while no compatible input reaches them anywhere in the clip. An object that implements only `IFlowOperator` shows no warning, as before.
+
+```cs
+using Beutl.Engine;
+using Beutl.Graphics;
+
+namespace MyExtension;
+
+public abstract partial class SoundMeterDrawable : Drawable, IFlowInputOperator
+{
+    FlowInputKind IFlowInputOperator.RequiredInput => FlowInputKind.Sound;
+
+    // {0} is the localized name of the object.
+    string IFlowInputOperator.MissingInputMessage => "{0} has no sound to measure.";
+}
+```
+
+`FlowInputKind` has `Drawable`, `Object3D`, `Light3D`, `Sound`, their union `Any`, and `None`, which turns the warning off. `ConsumedInputs`, which is `RequiredInput` by default, is what the object hides from the operators after it, and `HasNestedInput`, which is `false` by default, is `true` while the object's own content already supplies the input.
 
 ### Joining Beutl's groups [#library-group-ids]
 
@@ -336,6 +399,7 @@ public static class ColorEffectLibrary
 
 ## Source
 
+- [`IFlowOperator.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Engine/IFlowOperator.cs) and [`LibraryItemRegistration.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/Services/LibraryItemRegistration.cs)
 - [`IProperty.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/PropertySystem/IProperty.cs), [`Property.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/PropertySystem/Property.cs), and [`EnginePropertyExtensions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Engine/EnginePropertyExtensions.cs)
 - [`EngineObject.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Engine/EngineObject.cs) and [`ResourceClassEmitter.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine.SourceGenerators/Emit/ResourceClassEmitter.cs)
 - [`AudioVisualizerDrawable.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Graphics/AudioVisualizers/AudioVisualizerDrawable.cs)
