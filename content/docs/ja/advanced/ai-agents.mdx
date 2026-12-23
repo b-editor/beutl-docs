@@ -42,7 +42,7 @@ Beutl の更新後に連携を再インストールしてください。従来�
 
 アタッチ操作や共有のシーン選択状態はありません。通常、シーン操作は画面で選択中のエディターを切り替えません。**設定 → AI エージェント**の **Live MCP の編集を追跡（実験的）** を有効にすると、編集や静止画のレンダリングに合わせて、シーンタブ、選択、再生位置、プロパティエディターを表示します。追跡は、バックグラウンドのプロジェクトには移動しません。
 
-Live のツールは、画面に表示中のプロジェクトだけでなく、ウィンドウに読み込まれているすべてのプロジェクトのシーンを扱えます。`list_scenes` は各シーンのプロジェクトのパスと一緒に一覧表示します。`open_project` と `create_project` がプロジェクトを表示するのは、ウィンドウに何も表示していないときだけで、それ以外はバックグラウンドで読み込み、画面はそのままです。エージェントタブのスレッドが `sceneId` なしで呼び出す操作（AI 生成やブラウザタブを開くなど）は、そのスレッドのプロジェクトで実行されます。
+Live のツールは、画面に表示中のプロジェクトだけでなく、ウィンドウに読み込まれているすべてのプロジェクトのシーンを扱えます。`list_scenes` は各シーンのプロジェクトのパスと一緒に一覧表示します。`open_project` と `create_project` がプロジェクトを表示するのは、ウィンドウに何も表示していないときだけで、それ以外はバックグラウンドで読み込み、画面はそのままです。エージェントタブのスレッドが `sceneId` なしで呼び出す操作（ブラウザタブを開くなど）は、そのスレッドのプロジェクトで実行されます。
 
 エージェントやほかのプログラムが読み込み済みシーンのファイルを書き換えた後は、`reload_from_disk` で1回の取り消し単位として読み直せます。
 
@@ -94,13 +94,12 @@ Live のツールは、画面に表示中のプロジェクトだけでなく、
 | 字幕 | `import_subtitles`, `list_subtitles`, `export_subtitles` |
 | バージョン管理 | `read_version_control_status`, `read_version_control_history`, `commit_project` |
 | プロキシ（起動中のエディター） | `generate_proxies`, `read_proxy_status`, `remove_proxies` |
-| AI生成（起動中のエディター） | `list_ai_models`, `generate_image`, `edit_image`, `generate_video`, `edit_video`, `transcribe_audio`, `list_ai_jobs`, `read_ai_job`, `cancel_ai_job` |
 | ブラウザタブ（起動中のエディター） | `list_browser_tabs`, `open_browser_tab`, `close_browser_tab`, `browser_navigate`, `browser_read_page`, `browser_find`, `browser_click`, `browser_hover`, `browser_type`, `browser_press_key`, `browser_scroll`, `browser_fill_form`, `browser_wait_for`, `browser_handle_dialog`, `browser_console_messages`, `browser_evaluate`, `browser_screenshot`, `browser_network_requests`, `browser_download`, `browser_upload_file` |
 | 拡張機能（起動中のエディター） | `search_extensions`, `list_store_extensions`, `install_extension`, `list_installed_extensions` |
 | ストアへの公開（起動中のエディター） | `publish_extension`, `list_store_projects`, `read_store_project`, `update_store_project`, `update_store_release`, `delete_store_release`, `delete_store_project` |
 | フィードバック | `send_feedback` |
 
-AI生成は、起動中の Beutl にサインインしているアカウントとその AI クレジットを使用します。生成の呼び出しごとに課金対象のリクエストが発生します。生成メディアは対象シーンの隣に保存され、`apply_edit` で配置できます。タイムアウトした場合は生成を繰り返さず、`read_ai_job` で既存ジョブを確認するか `list_ai_jobs` で探してください。読み込んだ拡張機能が独自のツールを追加することもあります。
+読み込んだ拡張機能が独自のツールを追加することもあります。
 
 ストアへの公開のツールは、Beutl にサインインしているアカウントで実行され、**承認を求めません**。エージェントはリリースを公開でき（ストアのプロジェクトがなければ、非公開のプロジェクトを先に作成します）、ストアのプロジェクトとリリースの編集、公開と非公開の切り替え、削除もできます。削除はすぐに反映されます。削除したリリースのバージョンは同じプロジェクトに再び公開できず、一度でも公開したことのあるプロジェクトを削除すると、そのパッケージ ID は予約されたままになります。変更のたびに Beutl が通知を表示します。[パッケージの公開](../extensions/publish.mdx)を参照してください。
 
