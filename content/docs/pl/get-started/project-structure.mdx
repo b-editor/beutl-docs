@@ -49,7 +49,10 @@ Inny program, taki jak Git, narzędzie synchronizacji lub własne narzędzia age
 - Gdy projekt jest ponownie wyświetlany, a scena nie ma niezapisanych zmian, Beutl odczytuje pliki ponownie i informuje o tym. Możesz to cofnąć jednym krokiem.
 - Gdy scena ma niezapisane zmiany, pliki nie mogą zostać odczytane lub zmiana dotyczy zablokowanego elementu, ostrzeżenie **Zmieniono na dysku** oferuje **Odczytaj ponownie** i **Nadpisz**. To samo ostrzeżenie pojawia się zamiast zapisu, który nadpisałby cudzą zmianę.
 
-Plik projektu (`.bep`), w tym jego lista scen, nie jest odczytywany ponownie.
+Plik projektu (`.bep`), w tym jego lista scen, nie jest automatycznie odczytywany ponownie. Przed użyciem **Zapisz wszystko**, przed zapisem przy zamykaniu, przed dodaniem sceny i po powrocie do projektu Beutl sprawdza, czy inny program go zmienił, i pokazuje to samo ostrzeżenie:
+
+- **Odczytaj ponownie** otwiera projekt ponownie z dysku. Opcja jest dostępna tylko wtedy, gdy nie ma niezapisanych zmian i nie trwa eksport.
+- **Nadpisz** zastępuje plik projektem w postaci otwartej w Beutl. Jeśli w międzyczasie plik znów się zmieni, Beutl zapyta ponownie.
 
 ## Zgodność wersji [#version-compatibility]
 

@@ -45,6 +45,8 @@ L'easing predefinito è l'easing spline, che permette di regolare con precisione
 
 L'elenco degli easing comprende anche l'easing **Mantieni**, che mantiene un valore costante fino al fotogramma chiave successivo (interpolazione a gradini). Usalo quando vuoi passaggi istantanei da uno stato all'altro, senza movimento intermedio.
 
+L'easing **Molla** si muove come una molla: può superare il valore finale e poi assestarsi. Imposta **Massa**, **Rigidità**, **Smorzamento** e **Velocità iniziale**. Vedi [Easing Molla](../reference/tool-tabs/graph-editor.mdx#spring-easing).
+
 <video controls muted playsInline title="" src="../../en/get-started/_images/6.keyframe/easing.mp4" />
 
 <Callout type="idea">
@@ -120,16 +122,26 @@ La scheda **Aiuto** dell'editor elenca ciò che un'espressione può usare. Tra q
 | `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | Uno scostamento casuale morbido |
 | `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | `Value` con uno scostamento casuale morbido su ciascuno dei suoi componenti |
 | `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | I fotogrammi chiave ripetuti dopo l'ultimo, o prima del primo. Vedi [Ripetere i fotogrammi chiave](#looping-keyframes). |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | La posizione di una molla rilasciata da 0 verso 1, `t` secondi dopo il rilascio (0 prima). I parametri sono facoltativi e hanno gli stessi valori predefiniti dell'easing Molla, quindi gli stessi numeri danno lo stesso movimento in un fotogramma chiave e in un'espressione. A differenza dell'easing, nulla la porta esattamente a 1 in un momento prestabilito. |
+| `Ease(name, x)` | Il valore di un easing in `x` (limitato tra 0 e 1), indicato con il nome usato dai fotogrammi chiave, come `CubicEaseOut`. Maiuscole e minuscole non fanno differenza. |
+| `Marker(name)` | Il tempo del marcatore della scena con quel nome, sulla stessa base temporale di `Time`. `Time - Marker("hit")` conta i secondi trascorsi dal marcatore. Se più marcatori hanno quel nome, vale il primo in ordine di tempo. |
+| `Beat(n)` | Il tempo del battito `n` della griglia BPM della scena (sono ammesse le frazioni), sulla stessa base temporale di `Time`. Il battito 0 si trova all'offset della griglia, e un battito dura 60 / BPM secondi. |
 
 I tempi sono in secondi dall'inizio dell'elemento, come `Time`. `Value + 10` alza un'animazione di 10, e `ValueAtTime(Time - 0.5)` segue l'animazione della proprietà stessa con mezzo secondo di ritardo.
 
 Per collegare una proprietà a un'altra senza digitare la chiamata, scegli __Collega a un'altra proprietà__ nel suo menu, poi fai clic sulla proprietà da collegare, anche su un altro elemento. È possibile scegliere solo proprietà con lo stesso tipo di valore, e `Esc` annulla. Beutl imposta l'espressione sulla chiamata `GetProperty` corrispondente; __Elimina espressione__ rimuove il collegamento. La voce compare mentre è in modifica un solo elemento.
+
+Finché una proprietà è soltanto collegata a un'altra, la sua riga mostra l'editor della proprietà seguita. Digitare, trascinare, scegliere un file, ripristinare e usare il pulsante del fotogramma chiave modificano quella proprietà, in un unico passaggio di annullamento, quindi cambia anche tutto il resto che la segue. Il pulsante ︙ mostra un'icona di collegamento, con un badge quando la proprietà seguita ha fotogrammi chiave, e il suo tooltip indica il nome della proprietà e del suo elemento. La riga è di sola lettura mentre l'elemento seguito è bloccato e mentre il collegamento porta a una proprietà mancante o a un'altra scena, oppure forma un ciclo. Mentre sono selezionati più elementi, le righe non seguono i collegamenti.
+
+Per controllare più proprietà con un solo valore, collegale a un [input della scena](../reference/tool-tabs/scene-settings.mdx#scene-inputs): scegli **Collega all'input della scena** nel menu di una proprietà, poi un input dello stesso tipo oppure **Nuovo input**.
 
 `Wiggle` cambia circa `frequency` volte al secondo e resta entro `amplitude` in entrambe le direzioni, quindi `Value + Wiggle(2, 10)` scuote un valore fino a 10 attorno alla sua animazione. Più `octaves`, fino a 16, aggiungono dettaglio più fine. Ogni proprietà oscilla a modo suo, e oscilla allo stesso modo nell'anteprima e nell'esportazione. Per far oscillare insieme più proprietà, assegna loro lo stesso `seed`.
 
 `Wiggle` restituisce un singolo numero, e le chiamate con gli stessi argomenti restituiscono lo stesso numero, quindi aggiungerlo sia a X sia a Y sposta una posizione solo lungo una diagonale. `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` restituisce `Value` con uno scostamento separato su ciascuno dei suoi componenti, quindi `WiggleValue(2, 40)` su una posizione sposta X e Y in modo indipendente, ciascuno fino a 40. Funziona con i numeri e con i valori composti da numeri, come posizioni, dimensioni, rettangoli e colori, e interrompe l'espressione con un errore sugli altri tipi di valori. Un colore fa oscillare rosso, verde e blu fino a `amplitude` sulla scala da 0 a 255 e mantiene l'opacità. Su un singolo numero, `WiggleValue(2, 10)` dà lo stesso risultato di `Value + Wiggle(2, 10)`.
 
 In una riga che unisce più valori, `Value` li contiene insieme, ad esempio come un `Point` per una posizione, quindi `Value + new Point(10, 0)` sposta di 10 pixel a destra una posizione animata.
+
+`Marker` e `Beat` spostano il movimento quando cambiano il marcatore o i BPM: con `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)` un'animazione inizia dal marcatore chiamato `hit` e dura mezzo secondo, ovunque si trovi il marcatore. Funzionano solo su una proprietà in una scena e interrompono l'espressione con un errore quando nessun marcatore ha quel nome. Per spostare l'elemento stesso insieme a un marcatore, vedi [Seguire marcatori e battiti](../reference/tool-tabs/timeline.mdx#following-markers-and-beats).
 
 ### Fotogrammi chiave ed espressione insieme [#keyframes-and-expressions]
 

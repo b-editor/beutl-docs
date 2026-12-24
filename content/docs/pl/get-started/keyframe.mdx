@@ -45,6 +45,8 @@ Domyślnym easingiem jest easing typu spline, który pozwala precyzyjnie dostroi
 
 Lista easingów zawiera też easing **Przytrzymanie**, który utrzymuje stałą wartość do następnej klatki kluczowej (interpolacja schodkowa). Użyj go, gdy chcesz natychmiastowych przełączeń między stanami bez ruchu pośredniego.
 
+Easing **Sprężyna** porusza się jak sprężyna: może przekroczyć wartość docelową, a potem się ustabilizować. Ustaw jego parametry: **Masa**, **Sztywność**, **Tłumienie** i **Prędkość początkowa**. Zobacz [Easing Sprężyna](../reference/tool-tabs/graph-editor.mdx#spring-easing).
+
 <video controls muted playsInline title="" src="../../en/get-started/_images/6.keyframe/easing.mp4" />
 
 <Callout type="idea">
@@ -121,16 +123,26 @@ Karta **Pomoc** edytora wymienia to, czego może używać wyrażenie. Wśród ni
 | `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | Płynne losowe przesunięcie |
 | `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | `Value` z płynnym losowym przesunięciem każdej ze swoich składowych |
 | `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | Klatki kluczowe powtórzone po ostatniej lub przed pierwszą. Zobacz [Zapętlanie klatek kluczowych](#looping-keyframes). |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | Położenie sprężyny zwolnionej z 0 w stronę 1, `t` sekund po zwolnieniu (wcześniej 0). Parametry są opcjonalne i mają te same wartości domyślne co easing Sprężyna, więc te same liczby dają ten sam ruch w klatce kluczowej i w wyrażeniu. W odróżnieniu od easingu nic nie sprowadza jej dokładnie do 1 w ustalonym momencie. |
+| `Ease(name, x)` | Wartość easingu w punkcie `x` (ograniczonym do zakresu od 0 do 1). Nazwa jest taka, jakiej używają klatki kluczowe, na przykład `CubicEaseOut`. Wielkość liter nie ma znaczenia. |
+| `Marker(name)` | Czas znacznika sceny o tej nazwie, liczony tak samo jak `Time`. `Time - Marker("hit")` podaje liczbę sekund od znacznika. Jeśli jest kilka znaczników o tej nazwie, liczy się najwcześniejszy. |
+| `Beat(n)` | Czas uderzenia `n` w siatce BPM sceny (dozwolone są ułamki), liczony tak samo jak `Time`. Uderzenie 0 wypada w miejscu przesunięcia siatki, a jedno uderzenie trwa 60 / BPM sekund. |
 
 Czasy są podawane w sekundach od początku elementu, tak jak `Time`. `Value + 10` podnosi animację o 10, a `ValueAtTime(Time - 0.5)` podąża za własną animacją właściwości z półsekundowym opóźnieniem.
 
 Aby powiązać właściwość z inną bez wpisywania wywołania, wybierz w jej menu __Połącz z inną właściwością__, a następnie kliknij właściwość, z którą chcesz ją powiązać, także na innym elemencie. Można wybrać tylko właściwości z tym samym typem wartości, a `Esc` anuluje. Beutl ustawia wyrażenie na odpowiadające mu wywołanie `GetProperty`; __Usuń wyrażenie__ usuwa powiązanie. Pozycja pojawia się, gdy edytowany jest jeden element.
+
+Dopóki właściwość jest tylko powiązana z inną, jej wiersz pokazuje edytor właściwości, za którą podąża. Wpisywanie, przeciąganie, wybór pliku, resetowanie i przycisk klatki kluczowej zmieniają tamtą właściwość w jednym kroku cofania, więc zmienia się też wszystko inne, co za nią podąża. Przycisk ︙ pokazuje ikonę powiązania, z plakietką, gdy tamta właściwość ma klatki kluczowe, a jego etykietka podaje nazwę tej właściwości i jej elementu. Wiersz jest tylko do odczytu, dopóki element, za którym podąża, jest zablokowany oraz dopóki powiązanie prowadzi do nieistniejącej właściwości, do innej sceny lub tworzy pętlę. Dopóki zaznaczonych jest kilka elementów, wiersze nie podążają za powiązaniami.
+
+Aby sterować kilkoma właściwościami za pomocą jednej wartości, powiąż je z [wejściem sceny](../reference/tool-tabs/scene-settings.mdx#scene-inputs): wybierz **Połącz z wejściem sceny** w menu właściwości, a następnie wejście tego samego typu lub **Nowe wejście**.
 
 `Wiggle` zmienia się około `frequency` razy na sekundę i mieści się w zakresie `amplitude` w obie strony, więc `Value + Wiggle(2, 10)` potrząsa wartością do 10 wokół jej animacji. Więcej `octaves`, do 16, dodaje drobniejsze szczegóły. Każda właściwość drży na swój sposób i w taki sam sposób w podglądzie i w eksporcie. Aby kilka właściwości drżało razem, nadaj im to samo `seed`.
 
 `Wiggle` daje pojedynczą liczbę, a wywołania z tymi samymi argumentami dają tę samą, więc dodanie go do X i Y przesuwa położenie tylko po przekątnej. `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` zwraca `Value` z osobnym przesunięciem każdej składowej, więc `WiggleValue(2, 40)` na położeniu przesuwa X i Y niezależnie, każde o najwyżej 40. Działa na liczbach i wartościach złożonych z liczb, takich jak położenia, rozmiary, prostokąty i kolory, a dla innych rodzajów wartości zatrzymuje wyrażenie z błędem. Kolor drży w czerwieni, zieleni i błękicie o najwyżej `amplitude` w skali od 0 do 255 i zachowuje przezroczystość. Dla pojedynczej liczby `WiggleValue(2, 10)` daje taki sam wynik jak `Value + Wiggle(2, 10)`.
 
 W wierszu łączącym kilka wartości `Value` trzyma je razem, na przykład jako `Point` dla położenia, więc `Value + new Point(10, 0)` przesuwa animowane położenie o 10 pikseli w prawo.
+
+`Marker` i `Beat` przesuwają ruch, gdy zmieni się znacznik lub tempo: przy `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)` animacja zaczyna się na znaczniku o nazwie `hit` i trwa pół sekundy, gdziekolwiek ten znacznik się znajduje. Działają tylko na właściwości w scenie i zatrzymują wyrażenie z błędem, gdy żaden znacznik nie ma tej nazwy. Aby przesuwać sam element razem ze znacznikiem, zobacz [Podążanie za znacznikami i uderzeniami](../reference/tool-tabs/timeline.mdx#following-markers-and-beats).
 
 ### Klatki kluczowe i wyrażenie razem [#keyframes-and-expressions]
 

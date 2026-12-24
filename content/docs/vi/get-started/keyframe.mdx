@@ -45,6 +45,8 @@ Easing mặc định là spline easing, cho phép bạn tinh chỉnh độ tăng
 
 Danh sách easing cũng có easing **Giữ**, giữ nguyên một giá trị cho đến khung hình chính tiếp theo (nội suy bậc thang). Hãy dùng nó khi bạn muốn chuyển tức thời giữa các trạng thái mà không có chuyển động ở giữa.
 
+Easing **Lò xo** chuyển động như một chiếc lò xo: nó có thể vượt quá đích rồi mới ổn định. Hãy đặt **Khối lượng**, **Độ cứng**, **Giảm chấn** và **Vận tốc ban đầu**. Xem [Easing Lò xo](../reference/tool-tabs/graph-editor.mdx#spring-easing).
+
 <video controls muted playsInline title="" src="../../en/get-started/_images/6.keyframe/easing.mp4" />
 
 <Callout type="idea">
@@ -120,16 +122,26 @@ Tab **Trợ giúp** của trình chỉnh sửa liệt kê những gì biểu th�
 | `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | Độ lệch ngẫu nhiên mượt |
 | `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | `Value` với một độ lệch ngẫu nhiên mượt trên từng thành phần của nó |
 | `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | Các khung hình chính được lặp lại sau khung hình cuối, hoặc trước khung hình đầu. Xem [Lặp khung hình chính](#looping-keyframes). |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | Vị trí của một lò xo được thả từ 0 về phía 1, sau khi thả `t` giây (trước đó là 0). Các tham số là tùy chọn và có cùng giá trị mặc định với easing Lò xo, nên cùng những con số sẽ cho cùng một chuyển động trong khung hình chính lẫn trong biểu thức. Khác với easing, không có gì kéo nó về đúng 1 vào một thời điểm định sẵn. |
+| `Ease(name, x)` | Giá trị của một easing tại `x` (giới hạn từ 0 đến 1), theo tên mà các khung hình chính sử dụng, chẳng hạn `CubicEaseOut`. Không phân biệt chữ hoa chữ thường. |
+| `Marker(name)` | Thời điểm của điểm đánh dấu có tên đó trong cảnh, theo cùng mốc thời gian với `Time`. `Time - Marker("hit")` đếm số giây kể từ điểm đánh dấu. Nếu có nhiều điểm đánh dấu cùng tên, điểm sớm nhất được dùng. |
+| `Beat(n)` | Thời điểm của phách `n` trên lưới BPM của cảnh (cho phép số thập phân), theo cùng mốc thời gian với `Time`. Phách 0 nằm tại độ lệch của lưới, và mỗi phách dài 60 / BPM giây. |
 
 Thời gian tính bằng giây từ lúc phần tử bắt đầu, giống như `Time`. `Value + 10` nâng một hoạt ảnh lên 10, và `ValueAtTime(Time - 0.5)` bám theo hoạt ảnh của chính thuộc tính đó chậm nửa giây.
 
 Để liên kết một thuộc tính với thuộc tính khác mà không phải gõ lời gọi, hãy chọn __Liên kết với thuộc tính khác__ trong menu của nó, rồi nhấp vào thuộc tính cần liên kết, kể cả trên phần tử khác. Chỉ chọn được những thuộc tính có cùng kiểu giá trị, và `Esc` sẽ hủy. Beutl đặt biểu thức thành lời gọi `GetProperty` tương ứng; __Xóa biểu thức__ sẽ gỡ liên kết. Mục này xuất hiện khi đang chỉnh sửa một phần tử.
+
+Khi một thuộc tính chỉ liên kết đến thuộc tính khác, hàng của nó hiển thị trình chỉnh sửa của thuộc tính được liên kết. Việc nhập, kéo, chọn tệp, đặt lại và nút khung hình chính sẽ thay đổi thuộc tính đó trong một bước hoàn tác, nên mọi thứ khác bám theo nó cũng thay đổi. Nút ︙ hiển thị biểu tượng liên kết, kèm một huy hiệu khi thuộc tính được liên kết có khung hình chính, và chú giải công cụ của nút cho biết tên thuộc tính và phần tử của nó. Hàng ở chế độ chỉ đọc khi phần tử được liên kết bị khóa, và khi liên kết dẫn đến một thuộc tính không tồn tại, đến cảnh khác hoặc tạo thành vòng lặp. Khi đang chọn nhiều phần tử, các hàng không bám theo liên kết.
+
+Để điều khiển nhiều thuộc tính bằng một giá trị, hãy liên kết chúng với một [đầu vào của cảnh](../reference/tool-tabs/scene-settings.mdx#scene-inputs): chọn **Liên kết với đầu vào của cảnh** trong menu của một thuộc tính, rồi chọn một đầu vào cùng kiểu hoặc **Đầu vào mới**.
 
 `Wiggle` thay đổi khoảng `frequency` lần mỗi giây và nằm trong khoảng `amplitude` về cả hai phía, nên `Value + Wiggle(2, 10)` làm rung một giá trị tối đa 10 quanh hoạt ảnh của nó. Thêm `octaves`, tối đa 16, sẽ bổ sung chi tiết mịn hơn. Mỗi thuộc tính rung theo cách riêng của nó, và nó rung giống nhau trong bản xem trước lẫn khi xuất. Để nhiều thuộc tính rung cùng nhau, hãy cho chúng cùng một `seed`.
 
 `Wiggle` cho ra một số duy nhất, và các lời gọi có cùng đối số cho cùng một kết quả, nên cộng nó vào cả X lẫn Y chỉ làm vị trí di chuyển dọc theo đường chéo. `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` trả về `Value` với một độ lệch riêng trên từng thành phần, nên `WiggleValue(2, 40)` trên một vị trí di chuyển X và Y độc lập, mỗi bên tối đa 40. Nó hoạt động với các số và các giá trị tạo từ số, chẳng hạn vị trí, kích thước, hình chữ nhật và màu, và dừng biểu thức kèm lỗi với các loại giá trị khác. Một màu sẽ rung đỏ, xanh lục và xanh lam tối đa `amplitude` trên thang 0 đến 255 của chúng và giữ nguyên độ mờ đục. Với một số đơn lẻ, `WiggleValue(2, 10)` cho cùng kết quả như `Value + Wiggle(2, 10)`.
 
 Trong một hàng gộp nhiều giá trị, `Value` giữ chúng cùng nhau, chẳng hạn một `Point` cho vị trí, nên `Value + new Point(10, 0)` dịch một vị trí có hoạt ảnh sang phải 10 pixel.
+
+`Marker` và `Beat` làm chuyển động dịch theo khi điểm đánh dấu hoặc nhịp độ thay đổi: với `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)`, hoạt ảnh bắt đầu tại điểm đánh dấu có tên `hit` và kéo dài nửa giây, dù điểm đánh dấu nằm ở đâu. Chúng chỉ hoạt động trên thuộc tính trong một cảnh, và dừng biểu thức kèm lỗi khi không có điểm đánh dấu nào mang tên đó. Để di chuyển chính phần tử theo một điểm đánh dấu, hãy xem [Bám theo điểm đánh dấu và phách](../reference/tool-tabs/timeline.mdx#following-markers-and-beats).
 
 ### Khung hình chính và biểu thức cùng lúc [#keyframes-and-expressions]
 

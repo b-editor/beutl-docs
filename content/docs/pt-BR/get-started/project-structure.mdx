@@ -49,7 +49,10 @@ Outro programa, como o Git, uma ferramenta de sincronização ou as próprias fe
 - Quando o projeto é exibido de novo e a cena não tem edições não salvas, o Beutl lê os arquivos novamente e avisa. Você pode desfazer isso como uma única etapa.
 - Quando a cena tem edições não salvas, os arquivos não podem ser lidos ou a alteração afeta um elemento bloqueado, o aviso **Alterado no disco** oferece **Ler novamente** e **Sobrescrever**. O mesmo aviso aparece no lugar de um salvamento que gravaria por cima da outra alteração.
 
-O arquivo do projeto (`.bep`), incluindo a lista de cenas dele, não é lido novamente.
+O arquivo do projeto (`.bep`), incluindo a lista de cenas dele, não é lido novamente de forma automática. Antes de **Salvar tudo**, antes de salvar ao fechar, antes de adicionar uma cena e quando você volta ao projeto, o Beutl verifica se outro programa o alterou e mostra o mesmo aviso:
+
+- **Ler novamente** reabre o projeto a partir do disco. Só está disponível enquanto não há edições não salvas nem uma exportação em andamento.
+- **Sobrescrever** substitui o arquivo pelo projeto como ele está aberto no Beutl. Se o arquivo mudar de novo nesse meio-tempo, o Beutl pergunta outra vez.
 
 ## Compatibilidade de versões [#version-compatibility]
 

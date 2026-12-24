@@ -49,7 +49,10 @@ Một chương trình khác, chẳng hạn Git, công cụ đồng bộ hoặc c
 - Khi dự án được hiển thị lại và cảnh không có chỉnh sửa chưa lưu, Beutl đọc lại các tệp và thông báo điều đó. Bạn có thể hoàn tác việc này như một bước.
 - Khi cảnh có chỉnh sửa chưa lưu, không đọc được các tệp, hoặc thay đổi chạm đến một phần tử đã khóa, cảnh báo **Đã thay đổi trên đĩa** đưa ra các lựa chọn **Đọc lại** và **Ghi đè**. Cảnh báo tương tự xuất hiện thay cho một lần lưu sẽ ghi đè lên thay đổi kia.
 
-Tệp dự án (`.bep`), bao gồm danh sách các cảnh của nó, không được đọc lại.
+Tệp dự án (`.bep`), bao gồm danh sách các cảnh của nó, không được tự động đọc lại. Trước khi **Lưu tất cả**, trước khi lưu lúc đóng, trước khi thêm cảnh và khi bạn chuyển trở lại dự án, Beutl kiểm tra xem chương trình khác có thay đổi tệp hay không và hiển thị cảnh báo tương tự:
+
+- **Đọc lại** mở lại dự án từ đĩa. Tùy chọn này chỉ dùng được khi không có chỉnh sửa chưa lưu và không có quá trình xuất nào đang chạy.
+- **Ghi đè** thay thế tệp bằng dự án đang mở trong Beutl. Nếu trong lúc đó tệp lại thay đổi, Beutl sẽ hỏi lại.
 
 ## Tương thích phiên bản [#version-compatibility]
 
