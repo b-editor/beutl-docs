@@ -24,7 +24,6 @@ scripts/sync-preview.mjs             # Copies the unkernel browser runtime to pu
 scripts/effect-preview.mjs           # Builds the effect renderer, rootfs and posters
 scripts/postbuild.mjs                # Moves out/en to out/ so English is served without a prefix
 scripts/verify-build.sh              # Checks out/ on pull requests and before a deploy
-scripts/migrate-from-docusaurus.mjs  # Converts the former Docusaurus layout (docs/, i18n/) to content/docs
 tools/effect-preview/                # Beutl.Engine console renderer run inside unkernel for live previews
 wrangler.toml                        # Cloudflare Workers Static Assets
 .github/workflows/build.yml          # Test + build on pull requests
@@ -61,20 +60,11 @@ vp run build             # Static export to out/
 vp exec wrangler dev     # http://localhost:8787
 ```
 
+On macOS, `wrangler dev` stops with `spawn EBADF`, because the export has more than 10,000 files ([cloudflare/workers-sdk#16264](https://github.com/cloudflare/workers-sdk/issues/16264)). `CHOKIDAR_USEPOLLING=1 vp exec wrangler dev` works there, but keeps using the CPU while it runs.
+
 ## Deployment
 
 GitHub Actions runs `pnpm install`, `pnpm run build`, then `wrangler deploy` on every push to `main`. Required repository secrets:
 
 - `CLOUDFLARE_API_TOKEN` — minimum scope: `Account.Workers Scripts: Edit`
 - `CLOUDFLARE_ACCOUNT_ID`
-
-## Migrating a branch from Docusaurus
-
-A branch that still edits `docs/` or `i18n/` can be converted with:
-
-```bash
-node scripts/migrate-from-docusaurus.mjs              # reads docs/ and i18n/ in this checkout
-node scripts/migrate-from-docusaurus.mjs --src ../dir # reads them from another checkout
-```
-
-The script replaces `content/docs/` entirely.
