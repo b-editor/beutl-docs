@@ -8,7 +8,6 @@
     "dev": "node scripts/sync-media.mjs && node scripts/sync-preview.mjs && next dev",
     "build": "node scripts/sync-media.mjs && node scripts/sync-preview.mjs && next build && node scripts/postbuild.mjs",
     "typecheck": "next typegen && tsc --noEmit",
-    "migrate": "node scripts/migrate-from-docusaurus.mjs",
     "screenshots:list": "node scripts/screenshots.mjs list",
     "screenshots:render": "node scripts/screenshots.mjs render",
     "screenshots:update": "node scripts/screenshots.mjs update",
@@ -41,15 +40,14 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "gray-matter": "^4.0.3",
     "pngjs": "7.0.0",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "unist-util-visit": "^5.2.0",
-    "wrangler": "^4.85.0"
+    "wrangler": "^4.177.0"
   },
   "engines": {
-    "node": "^22.15.0 || >=23.5.0"
+    "node": "^22.19.0 || >=23.5.0"
   }
 }
