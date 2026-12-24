@@ -1,0 +1,7 @@
+# Cloudflare Workers Static Assets headers (https://developers.cloudflare.com/workers/static-assets/headers/)
+
+# The names of these files contain a hash of their content, so a copy in the browser never goes out
+# of date. It is kept for a day and not for a year ("immutable") because the rule also applies to
+# 404 answers: a browser that gets one while a deploy spreads would keep it just as long.
+/_next/static/*
+  Cache-Control: public, max-age=86400

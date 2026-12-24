@@ -16,6 +16,7 @@ components/                          # Home page, category index, MDX components
 lib/                                 # i18n, content source, UI translations, remark plugin for videos
 lib/effect-previews.json             # Live filter-effect preview definitions (controls, defaults)
 lib/effect-preview-runtime.ts        # Browser runtime: boots unkernel and talks to the guest renderer
+public/_headers                      # Cloudflare response headers (browser cache of /_next/static)
 public/_redirects                    # Cloudflare redirects (old URLs, retired 1.x docs)
 public/preview/                      # Effect preview assets: guest renderer, rootfs, posters, licences
 scripts/sync-media.mjs               # Copies videos from content/docs to public/media before a build
