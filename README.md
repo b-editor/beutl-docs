@@ -22,9 +22,11 @@ scripts/sync-media.mjs               # Copies videos from content/docs to public
 scripts/sync-preview.mjs             # Copies the unkernel browser runtime to public/preview/unkernel
 scripts/effect-preview.mjs           # Builds the effect renderer, rootfs and posters
 scripts/postbuild.mjs                # Moves out/en to out/ so English is served without a prefix
+scripts/verify-build.sh              # Checks out/ on pull requests and before a deploy
 scripts/migrate-from-docusaurus.mjs  # Converts the former Docusaurus layout (docs/, i18n/) to content/docs
 tools/effect-preview/                # Beutl.Engine console renderer run inside unkernel for live previews
 wrangler.toml                        # Cloudflare Workers Static Assets
+.github/workflows/build.yml          # Test + build on pull requests
 .github/workflows/deploy.yml         # Build + deploy on push to main
 ```
 
