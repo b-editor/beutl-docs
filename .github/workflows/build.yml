@@ -1,0 +1,38 @@
+name: Build
+
+# Runs everything deploy.yml runs before it publishes, so that a change that would stop the deploy
+# fails on its pull request and not on main.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm run preview:test
+
+      - run: pnpm run build
+
+      - name: Verify build output
+        run: bash scripts/verify-build.sh
