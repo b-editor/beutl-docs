@@ -53,8 +53,11 @@ Beutl 在此保存本地 UI 状态，包括停靠布局和编辑器视图状态�
 
 ## 版本兼容性 [#version-compatibility]
 
-**在 2.0.0-preview.17 或更高版本中保存的项目需要 2.0.0-preview.17 或更高版本。** 如果您需要在 preview.16 或更早版本中打开项目，请在升级之前备份整个项目文件夹。
+**在 2.0.0-preview.22 或更高版本中保存的项目需要 2.0.0-preview.22 或更高版本。** 如果您需要在更早的版本中打开项目，请在升级之前备份整个项目文件夹。
 
+- **preview.23（最低版本：2.0.0-preview.22）**：最低版本没有变化，因此 preview.22 可以打开在 preview.23 中保存的项目。从 preview.23 起，保存时不会仅为了提高最低版本而重写场景或元素文件。
+- **preview.22（最低版本：2.0.0-preview.22）**：[共享媒体文件夹](../settings/editor.mdx#shared-media-folders)中的媒体会保存为 `beutl-media:<名称>/<路径>`，更早的版本无法读取。因此提高了最低版本，preview.17 至 preview.21 会拒绝打开 preview.22 保存的所有文件，包括没有共享媒体的项目。请在升级之前备份项目文件夹。
+- **preview.21（最低版本：2.0.0-preview.17）**：最低版本没有变化。preview.21 之前的版本在保存时会保留场景的[输入](../reference/tool-tabs/scene-settings.mdx#scene-inputs)，但链接到这些输入的属性会显示为默认值。
 - **preview.20（最低版本：2.0.0-preview.17）**：最低版本没有变化，因此在 preview.20 中保存的项目仍可在 preview.17 中打开。preview.20 之前的版本会忽略[挤出](../reference/library/3d-objects/extrusion.mdx)的 **轮廓来源**，只会挤出形状和文本。
 - **preview.18（最低版本：2.0.0-preview.17）**：最低版本没有变化，因此 preview.17 可以打开在 preview.18 中保存的项目。它会忽略[挤出](../reference/library/3d-objects/extrusion.mdx)新增的倒角和 2D 绘制设置，并且无法绘制[显示自身](../reference/library/references/scene-reference-video.mdx#referenced-scene-referencedscene)的场景。
 - **preview.17（最低版本：2.0.0-preview.17）**：帧率、采样率和扬声器布局从项目级别移到了各个场景。提高了最低版本，是因为 preview.16 及更早版本会从项目文件中读取这些设置，否则会以 30 fps、44.1 kHz 和立体声播放所有场景。preview.17 打开旧项目时，没有自身设置的场景会继承项目的值，并在首次保存时更新项目文件的版本字段。
