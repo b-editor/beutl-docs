@@ -17,6 +17,8 @@ export async function GET(_req: Request, { params }: RouteContext<'/search-index
   const lang = file.replace(/\.json$/, '');
 
   const api = createSearchAPI('advanced', {
+    // The search dialog never sorts its results, and the data for sorting is over a third of the file.
+    sort: { enabled: false },
     indexes: () =>
       Promise.all(
         source.getPages(lang).map(async (page) => ({

@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# One deploy at a time: when two run together, the older build can finish last and stay live.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -67,3 +72,20 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy
           packageManager: pnpm
+
+      # Search in a language stops working when its index is not served, and nothing else on the
+      # site shows it. Comparing the content also catches an older build that is still live.
+      - name: Verify the live search indexes
+        env:
+          SITE: https://docs.beutl.beditor.net
+        run: |
+          for file in out/search-index/*.json; do
+            url=$SITE${file#out}
+            # The retries give a new version time to reach every Cloudflare location.
+            for _ in 1 2 3 4 5; do
+              curl --fail --silent --show-error --compressed --max-time 60 "$url" | cmp --silent - "$file" && continue 2
+              sleep 10
+            done
+            echo "::error::$url does not serve the deployed file"
+            exit 1
+          done

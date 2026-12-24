@@ -53,8 +53,11 @@ Git, 동기화 도구, AI 에이전트의 자체 도구 같은 다른 프로그�
 
 ## 버전 호환성 [#version-compatibility]
 
-**2.0.0-preview.17 이상에서 저장한 프로젝트를 열려면 2.0.0-preview.17 이상이 필요합니다.** preview.16 이하에서 프로젝트를 열어야 한다면 업그레이드하기 전에 프로젝트 폴더 전체를 백업하세요.
+**2.0.0-preview.22 이상에서 저장한 프로젝트를 열려면 2.0.0-preview.22 이상이 필요합니다.** 이전 버전에서 프로젝트를 열어야 한다면 업그레이드하기 전에 프로젝트 폴더 전체를 백업하세요.
 
+- **preview.23(최소 버전: 2.0.0-preview.22)**: 최소 버전은 바뀌지 않았으므로 preview.22에서도 preview.23에서 저장한 프로젝트를 열 수 있습니다. preview.23부터는 최소 버전을 올리기 위해서만 장면이나 요소 파일을 다시 쓰지 않습니다.
+- **preview.22(최소 버전: 2.0.0-preview.22)**: [공유 미디어 폴더](../settings/editor.mdx#shared-media-folders)의 미디어는 `beutl-media:<이름>/<경로>` 형식으로 저장되며, 이전 버전은 이를 읽을 수 없습니다. 그래서 최소 버전을 올렸으며, preview.17~preview.21은 공유 미디어가 없는 프로젝트를 포함해 preview.22에서 저장한 모든 파일의 열기를 거부합니다. 업그레이드하기 전에 프로젝트 폴더를 백업하세요.
+- **preview.21(최소 버전: 2.0.0-preview.17)**: 최소 버전은 바뀌지 않았습니다. preview.21 이전 버전은 저장할 때 장면의 [입력](../reference/tool-tabs/scene-settings.mdx#scene-inputs)을 유지하지만, 입력에 연결된 속성은 기본값으로 표시합니다.
 - **preview.20(최소 버전: 2.0.0-preview.17)**: 최소 버전은 바뀌지 않았으므로 preview.20에서 저장한 프로젝트도 preview.17에서 열 수 있습니다. preview.20 이전 버전은 [돌출](../reference/library/3d-objects/extrusion.mdx)의 **윤곽 소스**를 무시하고 도형과 텍스트만 돌출합니다.
 - **preview.18(최소 버전: 2.0.0-preview.17)**: 최소 버전은 바뀌지 않았으므로 preview.17에서도 preview.18에서 저장한 프로젝트를 열 수 있습니다. 다만 [돌출](../reference/library/3d-objects/extrusion.mdx)의 새 베벨 및 2D 그리기 설정은 무시하며, [자기 자신을 표시하는](../reference/library/references/scene-reference-video.mdx#referenced-scene-referencedscene) 장면은 그릴 수 없습니다.
 - **preview.17(최소 버전: 2.0.0-preview.17)**: 프레임 속도, 샘플 속도, 스피커 레이아웃이 프로젝트 수준에서 개별 장면으로 옮겨졌습니다. preview.16 이하는 이 값을 프로젝트 파일에서 읽기 때문에 그대로 두면 모든 장면을 30fps, 44.1kHz, 스테레오로 재생하게 되므로 최소 버전을 올렸습니다. preview.17에서 이전 프로젝트를 열면 자체 설정이 없는 장면은 프로젝트의 값을 이어받으며, 처음 저장할 때 프로젝트 파일의 버전 필드가 갱신됩니다.
