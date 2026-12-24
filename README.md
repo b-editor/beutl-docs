@@ -11,6 +11,7 @@ Documentation site for [Beutl](https://beutl.beditor.net), built with [Fumadocs]
 content/docs/<lang>/                 # Pages (.mdx), meta.json (sidebar titles and order), _images/
 app/[lang]/                          # Root layout and the page route
 app/search-index/[file]/route.ts     # Static search index per language (/search-index/<lang>.json)
+app/sitemap.ts                       # /sitemap.xml: every page, in the languages that have translated it
 components/                          # Home page, category index, MDX components, search dialog
 lib/                                 # i18n, content source, UI translations, remark plugin for videos
 lib/effect-previews.json             # Live filter-effect preview definitions (controls, defaults)
