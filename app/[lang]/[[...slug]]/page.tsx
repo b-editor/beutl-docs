@@ -7,7 +7,7 @@ import { getMDXComponents } from '@/components/mdx';
 import { CategoryIndex } from '@/components/category-index';
 import { EffectPreview } from '@/components/effect-preview';
 import { HomePage } from '@/components/home-page';
-import { source } from '@/lib/source';
+import { getLanguageAlternates, isTranslated, source } from '@/lib/source';
 import { i18n } from '@/lib/i18n';
 import { gitConfig } from '@/lib/shared';
 
@@ -63,15 +63,14 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const page = source.getPage(slug, lang);
   if (!page) notFound();
 
-  const languages: Record<string, string> = {};
-  for (const language of i18n.languages) {
-    const translated = source.getPage(page.slugs, language);
-    if (translated) languages[language] = translated.url;
-  }
+  const languages = getLanguageAlternates(page.slugs);
 
   return {
     title: page.slugs.length === 0 ? { absolute: page.data.title } : page.data.title,
     description: page.data.description,
-    alternates: { canonical: page.url, languages },
+    alternates: {
+      canonical: isTranslated(page) ? page.url : languages[i18n.defaultLanguage],
+      languages,
+    },
   };
 }

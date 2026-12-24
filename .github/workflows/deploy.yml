@@ -36,6 +36,8 @@ jobs:
           test -f out/404.html
           test -f out/ja.html
           test -f out/search-index/en.json
+          test -f out/sitemap.xml
+          test -f out/robots.txt
           test -f out/preview/renderer.json
           test -f out/preview/renderer.part0
           test -f out/preview/rootfs.erofs
