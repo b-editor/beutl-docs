@@ -49,7 +49,10 @@ Ein anderes Programm, etwa Git, ein Synchronisierungswerkzeug oder die eigenen W
 - Wird das Projekt wieder angezeigt und hat die Szene keine ungespeicherten Änderungen, liest Beutl die Dateien erneut ein und weist darauf hin. Dies können Sie in einem Schritt rückgängig machen.
 - Hat die Szene ungespeicherte Änderungen, lassen sich die Dateien nicht lesen oder betrifft die Änderung ein gesperrtes Element, bietet die Warnung **Auf dem Datenträger geändert** die Optionen **Erneut lesen** und **Überschreiben** an. Dieselbe Warnung erscheint anstelle eines Speichervorgangs, der die andere Änderung überschreiben würde.
 
-Die Projektdatei (`.bep`) einschließlich ihrer Szenenliste wird nicht erneut gelesen.
+Die Projektdatei (`.bep`) einschließlich ihrer Szenenliste wird nicht automatisch erneut gelesen. Vor **Alle speichern**, vor dem Speichern beim Schließen, vor dem Hinzufügen einer Szene und wenn Sie zum Projekt zurückwechseln, prüft Beutl, ob ein anderes Programm sie geändert hat, und zeigt dieselbe Warnung an:
+
+- **Erneut lesen** öffnet das Projekt erneut vom Datenträger. Die Option ist nur verfügbar, solange es keine ungespeicherten Änderungen gibt und kein Export läuft.
+- **Überschreiben** ersetzt die Datei durch das Projekt, wie es in Beutl geöffnet ist. Ändert sich die Datei in der Zwischenzeit erneut, fragt Beutl noch einmal nach.
 
 ## Versionskompatibilität [#version-compatibility]
 

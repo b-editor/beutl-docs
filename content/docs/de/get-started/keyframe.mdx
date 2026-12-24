@@ -43,7 +43,9 @@ Mit `<` oder `>` springen Sie zum vorherigen bzw. nächsten Keyframe.
 
 Das Standard-Easing ist das Spline-Easing, mit dem Sie Beschleunigung und Verzögerung über die grünen runden Kontrollpunkte fein einstellen können.
 
-Die Easing-Liste enthält außerdem das Easing **Hold**, das einen Wert bis zum nächsten Keyframe konstant hält (stufenweise Interpolation). Verwenden Sie es, wenn Zustände sofort und ohne Zwischenbewegung wechseln sollen.
+Die Easing-Liste enthält außerdem das Easing **Halten**, das einen Wert bis zum nächsten Keyframe konstant hält (stufenweise Interpolation). Verwenden Sie es, wenn Zustände sofort und ohne Zwischenbewegung wechseln sollen.
+
+Das Easing **Feder** bewegt sich wie eine Feder: Es kann über das Ziel hinausschwingen und pendelt sich dann ein. Stellen Sie **Masse**, **Steifigkeit**, **Dämpfung** und **Anfangsgeschwindigkeit** ein. Siehe [Easing „Feder“](../reference/tool-tabs/graph-editor.mdx#spring-easing).
 
 <video controls muted playsInline title="" src="../../en/get-started/_images/6.keyframe/easing.mp4" />
 
@@ -121,16 +123,26 @@ Der Tab **Hilfe** des Editors listet auf, was ein Ausdruck verwenden kann. Dazu 
 | `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | Ein sanfter Zufallsversatz |
 | `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | `Value` mit einem sanften Zufallsversatz auf jeder seiner Komponenten |
 | `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | Die Keyframes, nach dem letzten bzw. vor dem ersten wiederholt. Siehe [Keyframes wiederholen](#looping-keyframes). |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | Die Position einer Feder, die bei 0 in Richtung 1 losgelassen wird, `t` Sekunden nach dem Loslassen (davor 0). Die Parameter sind optional und haben dieselben Standardwerte wie das Easing „Feder“, sodass dieselben Zahlen in einem Keyframe und in einem Ausdruck dieselbe Bewegung ergeben. Anders als beim Easing wird der Wert nicht zu einem festen Zeitpunkt genau auf 1 gezogen. |
+| `Ease(name, x)` | Der Wert eines Easings an der Stelle `x` (auf 0 bis 1 begrenzt), angegeben mit dem Namen, den Keyframes verwenden, etwa `CubicEaseOut`. Groß- und Kleinschreibung spielt keine Rolle. |
+| `Marker(name)` | Die Zeit des Szenenmarkers mit diesem Namen, auf derselben Zeitbasis wie `Time`. `Time - Marker("hit")` zählt die Sekunden seit dem Marker. Gibt es mehrere Marker mit diesem Namen, zählt der früheste. |
+| `Beat(n)` | Die Zeit von Schlag `n` im BPM-Raster der Szene (Bruchteile sind erlaubt), auf derselben Zeitbasis wie `Time`. Schlag 0 liegt am Versatz des Rasters, und ein Schlag dauert 60 / BPM Sekunden. |
 
 Zeiten sind wie bei `Time` Sekunden seit dem Start des Elements. `Value + 10` hebt eine Animation um 10 an, und `ValueAtTime(Time - 0.5)` folgt der eigenen Animation der Eigenschaft eine halbe Sekunde verzögert.
 
 Um eine Eigenschaft mit einer anderen zu verknüpfen, ohne den Aufruf einzutippen, wählen Sie in ihrem Menü __Mit anderer Eigenschaft verknüpfen__ und klicken dann auf die Eigenschaft, mit der verknüpft werden soll – auch auf einem anderen Element. Es lassen sich nur Eigenschaften mit demselben Werttyp auswählen, und `Esc` bricht ab. Beutl setzt den Ausdruck auf den passenden Aufruf von `GetProperty`; __Ausdruck löschen__ entfernt die Verknüpfung. Der Eintrag erscheint, während ein einzelnes Element bearbeitet wird.
+
+Solange eine Eigenschaft nur mit einer anderen verknüpft ist, zeigt ihre Zeile den Editor der Eigenschaft, der sie folgt. Eingeben, Ziehen, Auswählen einer Datei, Zurücksetzen und die Keyframe-Schaltfläche ändern diese andere Eigenschaft in einem einzigen Rückgängig-Schritt, sodass sich auch alles andere ändert, was ihr folgt. Die Schaltfläche ︙ zeigt ein Verknüpfungssymbol, mit einem Badge, wenn die verknüpfte Eigenschaft Keyframes hat, und ihr Tooltip nennt die Eigenschaft und deren Element. Die Zeile ist schreibgeschützt, solange das verknüpfte Element gesperrt ist und solange die Verknüpfung zu einer fehlenden Eigenschaft, in eine andere Szene oder im Kreis führt. Solange mehrere Elemente ausgewählt sind, folgen die Zeilen keinen Verknüpfungen.
+
+Um mehrere Eigenschaften mit einem Wert zu steuern, verknüpfen Sie sie mit einer [Szeneneingabe](../reference/tool-tabs/scene-settings.mdx#scene-inputs): Wählen Sie im Menü einer Eigenschaft **Mit Szeneneingabe verknüpfen** und dann eine Eingabe desselben Typs oder **Neue Eingabe**.
 
 `Wiggle` ändert sich etwa `frequency`-mal pro Sekunde und bleibt in beide Richtungen innerhalb von `amplitude`, sodass `Value + Wiggle(2, 10)` einen Wert um bis zu 10 um seine Animation herum wackeln lässt. Mehr `octaves` (bis zu 16) fügen feinere Details hinzu. Jede Eigenschaft wackelt auf ihre eigene Weise, und zwar in der Vorschau und im Export gleich. Damit mehrere Eigenschaften gemeinsam wackeln, geben Sie ihnen denselben `seed`.
 
 `Wiggle` liefert eine einzelne Zahl, und Aufrufe mit denselben Argumenten liefern dieselbe. Addieren Sie sie zu X und Y, bewegt sich eine Position daher nur entlang einer Diagonalen. `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` gibt `Value` mit einem eigenen Versatz auf jeder Komponente zurück, sodass `WiggleValue(2, 40)` auf einer Position X und Y unabhängig voneinander um jeweils bis zu 40 bewegt. Es funktioniert bei Zahlen und bei aus Zahlen bestehenden Werten wie Positionen, Größen, Rechtecken und Farben und bricht den Ausdruck bei anderen Werttypen mit einem Fehler ab. Eine Farbe wackelt in Rot, Grün und Blau um bis zu `amplitude` auf ihrer Skala von 0 bis 255 und behält ihre Deckkraft. Bei einer einzelnen Zahl liefert `WiggleValue(2, 10)` dasselbe Ergebnis wie `Value + Wiggle(2, 10)`.
 
 In einer Zeile, die mehrere Werte verbindet, enthält `Value` sie gemeinsam, etwa als `Point` bei einer Position, sodass `Value + new Point(10, 0)` eine animierte Position um 10 Pixel nach rechts verschiebt.
+
+`Marker` und `Beat` verschieben die Bewegung, wenn sich der Marker oder das Tempo ändert: Mit `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)` beginnt eine Animation am Marker namens `hit` und dauert eine halbe Sekunde, egal, wo der Marker liegt. Sie funktionieren nur bei einer Eigenschaft in einer Szene und brechen den Ausdruck mit einem Fehler ab, wenn kein Marker diesen Namen hat. Wie Sie ein Element selbst mit einem Marker verschieben, steht unter [Markern und Schlägen folgen](../reference/tool-tabs/timeline.mdx#following-markers-and-beats).
 
 ### Keyframes und ein Ausdruck gleichzeitig [#keyframes-and-expressions]
 

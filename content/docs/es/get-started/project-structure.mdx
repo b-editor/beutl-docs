@@ -49,7 +49,10 @@ Otro programa, como Git, una herramienta de sincronización o las propias herram
 - Cuando el proyecto vuelve a mostrarse y la escena no tiene ediciones sin guardar, Beutl vuelve a leer los archivos y lo indica. Puedes deshacerlo como un solo paso.
 - Cuando la escena tiene ediciones sin guardar, no se pueden leer los archivos o el cambio afecta a un elemento bloqueado, la advertencia **Cambiado en el disco** ofrece **Volver a leer** y **Sobrescribir**. La misma advertencia aparece en lugar de un guardado que sobrescribiría el otro cambio.
 
-El archivo de proyecto (`.bep`), incluida su lista de escenas, no se vuelve a leer.
+El archivo de proyecto (`.bep`), incluida su lista de escenas, no se vuelve a leer automáticamente. Antes de **Guardar todo**, antes de guardar al cerrar, antes de agregar una escena y cuando vuelves al proyecto, Beutl comprueba si otro programa lo ha modificado y muestra la misma advertencia:
+
+- **Volver a leer** abre de nuevo el proyecto desde el disco. Solo está disponible mientras no hay ediciones sin guardar ni una exportación en curso.
+- **Sobrescribir** reemplaza el archivo por el proyecto tal como está abierto en Beutl. Si el archivo vuelve a cambiar entretanto, Beutl pregunta de nuevo.
 
 ## Compatibilidad de versiones [#version-compatibility]
 

@@ -45,6 +45,8 @@ L'accélération par défaut est l'accélération spline, qui permet d'affiner l
 
 La liste des accélérations comprend aussi l'accélération **Maintien**, qui garde une valeur constante jusqu'à l'image clé suivante (interpolation en escalier). Utilisez-la lorsque vous voulez des changements instantanés d'un état à l'autre, sans mouvement intermédiaire.
 
+L'accélération **Ressort** se comporte comme un ressort : elle peut dépasser la cible, puis se stabiliser. Réglez sa **Masse**, sa **Rigidité**, son **Amortissement** et sa **Vitesse initiale**. Voir [Accélération Ressort](../reference/tool-tabs/graph-editor.mdx#spring-easing).
+
 <video controls muted playsInline title="" src="../../en/get-started/_images/6.keyframe/easing.mp4" />
 
 <Callout type="idea">
@@ -121,16 +123,26 @@ L'onglet **Aide** de l'éditeur liste ce qu'une expression peut utiliser. Parmi 
 | `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | Un décalage aléatoire doux |
 | `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | `Value` avec un décalage aléatoire doux sur chacune de ses composantes |
 | `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | Les images clés répétées après la dernière, ou avant la première. Voir [Répéter des images clés](#looping-keyframes). |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | La position d'un ressort relâché de 0 vers 1, `t` secondes après son relâchement (0 avant). Les paramètres sont facultatifs et ont les mêmes valeurs par défaut que l'accélération Ressort ; les mêmes nombres donnent donc le même mouvement dans une image clé et dans une expression. Contrairement à l'accélération, rien ne l'amène exactement à 1 à un instant donné. |
+| `Ease(name, x)` | La valeur d'une accélération en `x` (limité entre 0 et 1), désignée par le nom qu'utilisent les images clés, comme `CubicEaseOut`. La casse n'a pas d'importance. |
+| `Marker(name)` | L'instant du marqueur de la scène portant ce nom, sur la même base de temps que `Time`. `Time - Marker("hit")` compte les secondes écoulées depuis le marqueur. Si plusieurs marqueurs portent ce nom, c'est le premier sur la timeline qui compte. |
+| `Beat(n)` | L'instant du temps `n` de la grille BPM de la scène (les fractions sont acceptées), sur la même base de temps que `Time`. Le temps 0 se trouve au décalage de la grille, et un temps dure 60 / BPM secondes. |
 
 Les durées sont exprimées en secondes depuis le début de l'élément, comme `Time`. `Value + 10` augmente une animation de 10, et `ValueAtTime(Time - 0.5)` suit l'animation propre à la propriété avec une demi-seconde de retard.
 
 Pour lier une propriété à une autre sans saisir l'appel, choisissez __Lier à une autre propriété__ dans son menu, puis cliquez sur la propriété à lier, y compris sur un autre élément. Seules les propriétés dont les valeurs sont du même type peuvent être choisies, et `Esc` annule. Beutl définit l'expression sur l'appel `GetProperty` correspondant ; __Supprimer l'expression__ supprime le lien. L'entrée apparaît lorsqu'un seul élément est en cours de modification.
+
+Tant qu'une propriété est seulement liée à une autre, sa ligne affiche l'éditeur de la propriété suivie. La saisie, le glissement, le choix d'un fichier, la réinitialisation et le bouton d'image clé modifient cette propriété, en une seule étape d'annulation ; tout ce qui la suit change donc aussi. Le bouton ︙ affiche une icône de lien, avec un badge lorsque la propriété suivie comporte des images clés, et son info-bulle indique le nom de la propriété et de son élément. La ligne est en lecture seule tant que l'élément suivi est verrouillé, et tant que le lien mène à une propriété manquante ou à une autre scène, ou forme une boucle. Tant que plusieurs éléments sont sélectionnés, les lignes ne suivent pas les liens.
+
+Pour piloter plusieurs propriétés avec une seule valeur, liez-les à une [entrée de la scène](../reference/tool-tabs/scene-settings.mdx#scene-inputs) : choisissez **Lier à une entrée de la scène** dans le menu d'une propriété, puis une entrée du même type ou **Nouvelle entrée**.
 
 `Wiggle` change environ `frequency` fois par seconde et reste dans la limite de `amplitude` de part et d'autre, de sorte que `Value + Wiggle(2, 10)` fait trembler une valeur de 10 au plus autour de son animation. Davantage d'`octaves`, jusqu'à 16, ajoutent des détails plus fins. Chaque propriété oscille à sa façon, et de la même façon dans l'aperçu et dans l'exportation. Pour faire osciller plusieurs propriétés ensemble, donnez-leur le même `seed`.
 
 `Wiggle` donne un seul nombre, et des appels avec les mêmes arguments donnent le même nombre ; l'ajouter à X et à Y ne déplace donc une position que le long d'une diagonale. `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` renvoie `Value` avec un décalage distinct sur chacune de ses composantes, de sorte que `WiggleValue(2, 40)` sur une position déplace X et Y indépendamment, de 40 au plus chacun. Elle fonctionne sur les nombres et sur les valeurs composées de nombres, comme les positions, les tailles, les rectangles et les couleurs, et interrompt l'expression avec une erreur sur les autres types de valeurs. Une couleur fait osciller son rouge, son vert et son bleu de `amplitude` au plus sur leur échelle de 0 à 255 et conserve son opacité. Sur un nombre unique, `WiggleValue(2, 10)` donne le même résultat que `Value + Wiggle(2, 10)`.
 
 Dans une ligne qui regroupe plusieurs valeurs, `Value` les contient ensemble, comme un `Point` pour une position ; `Value + new Point(10, 0)` déplace donc de 10 pixels vers la droite une position animée.
+
+`Marker` et `Beat` déplacent le mouvement lorsque le marqueur ou le tempo change : avec `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)`, une animation commence au marqueur nommé `hit` et dure une demi-seconde, où que se trouve le marqueur. Ils ne fonctionnent que sur une propriété dans une scène et interrompent l'expression avec une erreur lorsqu'aucun marqueur ne porte ce nom. Pour déplacer l'élément lui-même avec un marqueur, voir [Suivre les marqueurs et les temps](../reference/tool-tabs/timeline.mdx#following-markers-and-beats).
 
 ### Images clés et expression ensemble [#keyframes-and-expressions]
 

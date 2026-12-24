@@ -49,7 +49,10 @@ Un altro programma, come Git, uno strumento di sincronizzazione o gli strumenti 
 - Quando il progetto viene mostrato di nuovo e la scena non ha modifiche non salvate, Beutl rilegge i file e lo segnala. Puoi annullare l'operazione come un unico passaggio.
 - Quando la scena ha modifiche non salvate, i file non possono essere letti o la modifica riguarda un elemento bloccato, l'avviso **Modificato su disco** offre **Rileggi** e **Sovrascrivi**. Lo stesso avviso compare al posto di un salvataggio che sovrascriverebbe l'altra modifica.
 
-Il file di progetto (`.bep`), compreso l'elenco delle sue scene, non viene riletto.
+Il file di progetto (`.bep`), compreso l'elenco delle sue scene, non viene riletto automaticamente. Prima di **Salva tutto**, prima del salvataggio alla chiusura, prima di aggiungere una scena e quando torni al progetto, Beutl verifica se un altro programma lo ha modificato e mostra lo stesso avviso:
+
+- **Rileggi** riapre il progetto dal disco. È disponibile solo quando non ci sono modifiche non salvate e non è in corso un'esportazione.
+- **Sovrascrivi** sostituisce il file con il progetto così com'è aperto in Beutl. Se nel frattempo il file cambia di nuovo, Beutl ripete la domanda.
 
 ## Compatibilità delle versioni [#version-compatibility]
 

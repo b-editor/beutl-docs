@@ -49,7 +49,10 @@ Git, bir eşitleme aracı veya bir yapay zekâ ajanının kendi araçları gibi 
 - Proje yeniden gösterildiğinde ve sahnede kaydedilmemiş düzenleme yoksa Beutl dosyaları yeniden okur ve bunu belirtir. Bunu tek adımda geri alabilirsiniz.
 - Sahnede kaydedilmemiş düzenlemeler varsa, dosyalar okunamıyorsa veya değişiklik kilitli bir öğeye dokunuyorsa **Diskte değişti** uyarısı **Yeniden oku** ve **Üzerine yaz** seçeneklerini sunar. Aynı uyarı, diğer değişikliğin üzerine yazacak bir kaydetme yerine görünür.
 
-Sahne listesi dâhil proje dosyası (`.bep`) yeniden okunmaz.
+Sahne listesi dâhil proje dosyası (`.bep`) otomatik olarak yeniden okunmaz. **Tümünü kaydet**'ten önce, kapatırken yapılan kaydetmeden önce, sahne eklemeden önce ve projeye geri döndüğünüzde Beutl, başka bir programın dosyayı değiştirip değiştirmediğini denetler ve aynı uyarıyı gösterir:
+
+- **Yeniden oku**, projeyi diskten yeniden açar. Yalnızca kaydedilmemiş düzenleme yokken ve dışa aktarma çalışmıyorken kullanılabilir.
+- **Üzerine yaz**, dosyayı projenin Beutl'da açık olan hâliyle değiştirir. Bu sırada dosya yeniden değişirse Beutl tekrar sorar.
 
 ## Sürüm uyumluluğu [#version-compatibility]
 

@@ -45,6 +45,8 @@ A suavização padrão é a suavização spline, que permite ajustar com precis�
 
 A lista de suavizações também inclui a suavização **Manter**, que mantém um valor constante até o próximo quadro-chave (interpolação em degraus). Use-a quando quiser trocas instantâneas entre estados, sem movimento intermediário.
 
+A suavização **Mola** se move como uma mola: pode ultrapassar o alvo e depois se estabilizar. Defina **Massa**, **Rigidez**, **Amortecimento** e **Velocidade inicial**. Consulte [Suavização Mola](../reference/tool-tabs/graph-editor.mdx#spring-easing).
+
 <video controls muted playsInline title="" src="../../en/get-started/_images/6.keyframe/easing.mp4" />
 
 <Callout type="idea">
@@ -121,16 +123,26 @@ A aba **Ajuda** do editor lista o que uma expressão pode usar. Entre esses iten
 | `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | Um deslocamento aleatório suave |
 | `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | `Value` com um deslocamento aleatório suave em cada um dos componentes |
 | `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | Os quadros-chave repetidos depois do último ou antes do primeiro. Consulte [Repetir quadros-chave](#looping-keyframes). |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | A posição de uma mola solta de 0 em direção a 1, `t` segundos depois de ser solta (0 antes disso). Os parâmetros são opcionais e têm os mesmos valores padrão da suavização Mola, então os mesmos números produzem o mesmo movimento em um quadro-chave e em uma expressão. Diferentemente da suavização, nada a leva a exatamente 1 em um momento definido. |
+| `Ease(name, x)` | O valor de uma suavização em `x` (limitado entre 0 e 1), indicada pelo nome que os quadros-chave usam, como `CubicEaseOut`. Não há distinção entre maiúsculas e minúsculas. |
+| `Marker(name)` | O tempo do marcador da cena com esse nome, na mesma base de tempo de `Time`. `Time - Marker("hit")` conta os segundos desde o marcador. Se houver vários marcadores com esse nome, vale o primeiro na linha do tempo. |
+| `Beat(n)` | O tempo da batida `n` da grade de BPM da cena (frações são permitidas), na mesma base de tempo de `Time`. A batida 0 fica no deslocamento da grade, e uma batida dura 60 / BPM segundos. |
 
 Os tempos estão em segundos desde o início do elemento, como em `Time`. `Value + 10` aumenta uma animação em 10, e `ValueAtTime(Time - 0.5)` segue a animação da própria propriedade com meio segundo de atraso.
 
 Para vincular uma propriedade a outra sem digitar a chamada, escolha __Vincular a outra propriedade__ no menu dela e clique na propriedade a ser vinculada, inclusive em outro elemento. Só podem ser escolhidas propriedades com o mesmo tipo de valor, e `Esc` cancela. O Beutl define a expressão como a chamada `GetProperty` correspondente; __Excluir expressão__ remove o vínculo. O item aparece enquanto um único elemento está sendo editado.
+
+Enquanto uma propriedade está apenas vinculada a outra, a linha dela mostra o editor da propriedade seguida. Digitar, arrastar, escolher um arquivo, redefinir e usar o botão de quadro-chave alteram essa propriedade, em uma única etapa de desfazer, então tudo o mais que a segue também muda. O botão ︙ mostra um ícone de vínculo, com um selo quando a propriedade seguida tem quadros-chave, e a dica de ferramenta dele informa o nome da propriedade e do elemento dela. A linha fica somente leitura enquanto o elemento seguido está bloqueado e enquanto o vínculo leva a uma propriedade inexistente ou a outra cena, ou forma um ciclo. Enquanto vários elementos estão selecionados, as linhas não seguem os vínculos.
+
+Para controlar várias propriedades com um único valor, vincule-as a uma [entrada da cena](../reference/tool-tabs/scene-settings.mdx#scene-inputs): escolha **Vincular à entrada da cena** no menu de uma propriedade e, em seguida, uma entrada do mesmo tipo ou **Nova entrada**.
 
 `Wiggle` varia cerca de `frequency` vezes por segundo e permanece dentro de `amplitude` para os dois lados, então `Value + Wiggle(2, 10)` faz um valor tremer até 10 em torno da animação dele. Mais `octaves`, até 16, acrescentam detalhes mais finos. Cada propriedade oscila à sua maneira, e oscila do mesmo jeito na pré-visualização e na exportação. Para fazer várias propriedades oscilarem juntas, dê a elas o mesmo `seed`.
 
 `Wiggle` produz um único número, e chamadas com os mesmos argumentos produzem o mesmo número, então somá-lo ao X e ao Y move uma posição apenas ao longo de uma diagonal. `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` retorna `Value` com um deslocamento separado em cada um dos componentes, então `WiggleValue(2, 40)` em uma posição move X e Y de forma independente, cada um em até 40. Funciona com números e com valores compostos de números, como posições, tamanhos, retângulos e cores, e interrompe a expressão com um erro em outros tipos de valores. Uma cor faz o vermelho, o verde e o azul oscilarem em até `amplitude` na escala de 0 a 255 e mantém a opacidade. Em um único número, `WiggleValue(2, 10)` dá o mesmo resultado que `Value + Wiggle(2, 10)`.
 
 Em uma linha que reúne vários valores, `Value` os contém juntos, como um `Point` para uma posição, então `Value + new Point(10, 0)` move uma posição animada 10 pixels para a direita.
+
+`Marker` e `Beat` deslocam o movimento quando o marcador ou o andamento muda: com `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)`, uma animação começa no marcador chamado `hit` e dura meio segundo, onde quer que o marcador esteja. Eles só funcionam em uma propriedade dentro de uma cena e interrompem a expressão com um erro quando nenhum marcador tem esse nome. Para mover o próprio elemento com um marcador, consulte [Seguir marcadores e batidas](../reference/tool-tabs/timeline.mdx#following-markers-and-beats).
 
 ### Quadros-chave e uma expressão juntos [#keyframes-and-expressions]
 

@@ -49,7 +49,10 @@ Un autre programme, comme Git, un outil de synchronisation ou les outils propres
 - Lorsque le projet est de nouveau affiché et que la scène ne comporte aucune modification non enregistrée, Beutl relit les fichiers et vous en informe. Vous pouvez annuler cette opération en une seule étape.
 - Lorsque la scène comporte des modifications non enregistrées, que les fichiers ne peuvent pas être lus ou que le changement touche un élément verrouillé, l'avertissement **Modifié sur le disque** propose **Relire** et **Écraser**. Le même avertissement apparaît à la place d'un enregistrement qui écraserait l'autre modification.
 
-Le fichier de projet (`.bep`), y compris sa liste de scènes, n'est pas relu.
+Le fichier de projet (`.bep`), y compris sa liste de scènes, n'est pas relu automatiquement. Avant **Tout enregistrer**, avant l'enregistrement à la fermeture, avant l'ajout d'une scène et lorsque vous revenez au projet, Beutl vérifie si un autre programme l'a modifié et affiche le même avertissement :
+
+- **Relire** rouvre le projet depuis le disque. Cette option n'est disponible que s'il n'y a aucune modification non enregistrée et qu'aucune exportation n'est en cours.
+- **Écraser** remplace le fichier par le projet tel qu'il est ouvert dans Beutl. Si le fichier change à nouveau entre-temps, Beutl pose de nouveau la question.
 
 ## Compatibilité entre versions [#version-compatibility]
 

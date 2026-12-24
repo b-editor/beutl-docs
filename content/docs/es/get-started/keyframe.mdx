@@ -45,6 +45,8 @@ El suavizado predeterminado es el suavizado spline, que te permite afinar la ace
 
 La lista de suavizados también incluye el suavizado **Mantener**, que mantiene constante un valor hasta el siguiente fotograma clave (interpolación escalonada). Úsalo cuando quieras cambios instantáneos entre estados, sin movimiento intermedio.
 
+El suavizado **Resorte** se mueve como un resorte: puede sobrepasar el objetivo y luego estabilizarse. Define su **Masa**, **Rigidez**, **Amortiguación** y **Velocidad inicial**. Consulta [Suavizado Resorte](../reference/tool-tabs/graph-editor.mdx#spring-easing).
+
 <video controls muted playsInline title="" src="../../en/get-started/_images/6.keyframe/easing.mp4" />
 
 <Callout type="idea">
@@ -121,16 +123,26 @@ La pestaña **Ayuda** del editor lista lo que puede usar una expresión. Entre e
 | `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | Un desplazamiento aleatorio suave |
 | `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | `Value` con un desplazamiento aleatorio suave en cada uno de sus componentes |
 | `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | Los fotogramas clave repetidos después del último, o antes del primero. Consulta [Repetir fotogramas clave](#looping-keyframes). |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | La posición de un resorte soltado desde 0 hacia 1, `t` segundos después de soltarlo (0 antes). Los parámetros son opcionales y sus valores predeterminados son los del suavizado Resorte, así que los mismos números dan el mismo movimiento en un fotograma clave y en una expresión. A diferencia del suavizado, nada lo lleva exactamente a 1 en un momento fijo. |
+| `Ease(name, x)` | El valor de un suavizado en `x` (limitado entre 0 y 1), identificado por el nombre que usan los fotogramas clave, como `CubicEaseOut`. No se distingue entre mayúsculas y minúsculas. |
+| `Marker(name)` | El tiempo del marcador de la escena con ese nombre, en la misma base de tiempo que `Time`. `Time - Marker("hit")` cuenta los segundos desde el marcador. Si hay varios marcadores con ese nombre, se usa el que aparece antes. |
+| `Beat(n)` | El tiempo del pulso `n` de la cuadrícula BPM de la escena (se admiten fracciones), en la misma base de tiempo que `Time`. El pulso 0 está en el desplazamiento de la cuadrícula, y un pulso dura 60 / BPM segundos. |
 
 Los tiempos están en segundos desde el inicio del elemento, como `Time`. `Value + 10` eleva una animación en 10, y `ValueAtTime(Time - 0.5)` sigue la propia animación de la propiedad con medio segundo de retraso.
 
 Para vincular una propiedad con otra sin escribir la llamada, elige __Vincular a otra propiedad__ en su menú y haz clic en la propiedad a la que vincular, también en otro elemento. Solo se pueden elegir propiedades con el mismo tipo de valor, y `Esc` cancela. Beutl establece la expresión con la llamada `GetProperty` correspondiente; __Eliminar expresión__ quita el vínculo. El elemento aparece mientras se edita un solo elemento.
+
+Mientras una propiedad solo está vinculada a otra, su fila muestra el editor de la propiedad seguida. Escribir, arrastrar, elegir un archivo, restablecer y el botón de fotograma clave cambian esa propiedad, en un solo paso de deshacer, así que también cambia todo lo demás que la sigue. El botón ︙ muestra un icono de vínculo, con un distintivo cuando la propiedad seguida tiene fotogramas clave, y su descripción emergente indica el nombre de la propiedad y de su elemento. La fila es de solo lectura mientras el elemento seguido está bloqueado y mientras el vínculo lleva a una propiedad que no existe o a otra escena, o forma un ciclo. Mientras hay varios elementos seleccionados, las filas no siguen los vínculos.
+
+Para controlar varias propiedades con un solo valor, vincúlalas a una [entrada de la escena](../reference/tool-tabs/scene-settings.mdx#scene-inputs): elige **Vincular a una entrada de la escena** en el menú de una propiedad y, después, una entrada del mismo tipo o **Nueva entrada**.
 
 `Wiggle` cambia unas `frequency` veces por segundo y se mantiene dentro de `amplitude` en ambos sentidos, así que `Value + Wiggle(2, 10)` sacude un valor hasta 10 alrededor de su animación. Más `octaves`, hasta 16, añaden un detalle más fino. Cada propiedad oscila a su manera, y oscila igual en la vista previa y en la exportación. Para que varias propiedades oscilen juntas, dales la misma `seed`.
 
 `Wiggle` da un único número, y las llamadas con los mismos argumentos dan el mismo, por lo que sumarlo tanto a X como a Y mueve una posición solo a lo largo de una diagonal. `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` devuelve `Value` con un desplazamiento independiente en cada uno de sus componentes, así que `WiggleValue(2, 40)` en una posición mueve X e Y de forma independiente, cada uno hasta 40. Funciona con números y con valores formados por números, como posiciones, tamaños, rectángulos y colores, y detiene la expresión con un error en otros tipos de valores. Un color hace oscilar su rojo, verde y azul hasta `amplitude` en su escala de 0 a 255 y mantiene su opacidad. En un solo número, `WiggleValue(2, 10)` da el mismo resultado que `Value + Wiggle(2, 10)`.
 
 En una fila que une varios valores, `Value` los contiene juntos, como un `Point` para una posición, así que `Value + new Point(10, 0)` mueve 10 píxeles a la derecha una posición animada.
+
+`Marker` y `Beat` desplazan el movimiento cuando cambia el marcador o el tempo: con `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)`, una animación empieza en el marcador llamado `hit` y dura medio segundo, esté donde esté el marcador. Solo funcionan en una propiedad dentro de una escena y detienen la expresión con un error cuando ningún marcador tiene ese nombre. Para mover el propio elemento con un marcador, consulta [Seguir marcadores y pulsos](../reference/tool-tabs/timeline.mdx#following-markers-and-beats).
 
 ### Fotogramas clave y una expresión a la vez [#keyframes-and-expressions]
 

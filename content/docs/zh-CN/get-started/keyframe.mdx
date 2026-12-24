@@ -45,6 +45,8 @@ description: "如何在 Beutl 中使用关键帧动画"
 
 缓动列表中还包含 **保持** 缓动，它会让值在下一个关键帧之前保持不变（阶梯式插值）。当您希望状态之间瞬间切换、没有中间过渡时，可以使用它。
 
+**弹簧** 缓动像弹簧一样运动：可能会越过目标值，然后稳定下来。请设置它的 **质量**、**刚度**、**阻尼** 和 **初速度**。请参阅[弹簧缓动](../reference/tool-tabs/graph-editor.mdx#spring-easing)。
+
 <video controls muted playsInline title="" src="../../en/get-started/_images/6.keyframe/easing.mp4" />
 
 <Callout type="idea">
@@ -120,16 +122,26 @@ __取消分离分量__ 会保留当前时间的值，并删除各分量的关键
 | `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | 平滑的随机偏移 |
 | `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | 在 `Value` 的每个分量上都加上平滑随机偏移 |
 | `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`、`LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | 在最后一个关键帧之后或第一个关键帧之前重复关键帧。请参阅[循环关键帧](#looping-keyframes)。 |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | 从 0 向 1 释放的弹簧在释放后 `t` 秒时的位置（释放前为 0）。参数可以省略，默认值与弹簧缓动相同，因此相同的数值在关键帧和表达式中会产生相同的运动。与缓动不同，它不会在某个固定时刻被拉到恰好为 1。 |
+| `Ease(name, x)` | 缓动在 `x`（限制在 0 到 1 之间）处的值。名称使用关键帧所用的名称，例如 `CubicEaseOut`，不区分大小写。 |
+| `Marker(name)` | 具有该名称的场景标记的时间，与 `Time` 使用相同的时间基准。`Time - Marker("hit")` 表示自该标记起经过的秒数。如果有多个同名标记，则以最早的一个为准。 |
+| `Beat(n)` | 场景的 BPM 网格中第 `n` 拍的时间（`n` 可以是小数），与 `Time` 使用相同的时间基准。第 0 拍位于网格的偏移处，一拍的长度为 60 / BPM 秒。 |
 
 时间与 `Time` 一样，以自元素起点起的秒数表示。`Value + 10` 会让动画整体增加 10，`ValueAtTime(Time - 0.5)` 则让属性自身的动画延后半秒。
 
 要在不手写调用的情况下将一个属性链接到另一个属性，请在其菜单中选择 __链接到其他属性__，然后单击要链接的属性（也可以在其他元素上）。只能选择值类型相同的属性，按 `Esc` 可取消。Beutl 会将表达式设置为相应的 `GetProperty` 调用；__删除表达式__ 会移除该链接。该项仅在编辑单个元素时出现。
+
+当一个属性仅链接到另一个属性时，它所在的行会显示被链接属性的编辑器。输入、拖动、选择文件、重置以及关键帧按钮都会更改被链接的属性，并且只算作一个撤销步骤，因此跟随该属性的其他内容也会随之改变。︙ 按钮会显示链接图标，被链接的属性带有关键帧时还会显示徽标，其工具提示会给出该属性及其元素的名称。当被链接的元素已锁定，或者链接指向不存在的属性、指向其他场景或形成循环时，此行会变为只读。选中多个元素时，各行不会跟随链接。
+
+要用一个值驱动多个属性，请将它们链接到[场景输入](../reference/tool-tabs/scene-settings.mdx#scene-inputs)：在属性的菜单中选择 **链接到场景输入**，然后选择相同类型的输入或 **新输入**。
 
 `Wiggle` 每秒大约变化 `frequency` 次，并且在正负 `amplitude` 范围内波动，因此 `Value + Wiggle(2, 10)` 会让值在其动画周围最多抖动 10。`octaves` 越多（最多 16），细节越细腻。每个属性的抖动方式各不相同，并且在预览和导出中的抖动方式一致。若要让多个属性一起抖动，请给它们相同的 `seed`。
 
 `Wiggle` 只给出一个数值，且参数相同的调用得到的结果相同，因此将它同时加到 X 和 Y 上只会让位置沿对角线移动。`WiggleValue(frequency, amplitude, octaves = 1, seed = null)` 会返回在 `Value` 的每个分量上各加一个独立偏移的结果，因此在位置上使用 `WiggleValue(2, 40)` 时，X 和 Y 会各自独立移动，幅度最大为 40。它适用于数值以及由数值构成的值，例如位置、大小、矩形和颜色；对其他类型的值，表达式会因错误而停止。颜色会让其红、绿、蓝在 0 到 255 的范围内最多波动 `amplitude`，并保持其不透明度。对单个数值，`WiggleValue(2, 10)` 的结果与 `Value + Wiggle(2, 10)` 相同。
 
 在合并了多个值的行中，`Value` 会把它们作为一个整体，例如位置对应一个 `Point`，因此 `Value + new Point(10, 0)` 会让带动画的位置向右移动 10 像素。
+
+使用 `Marker` 和 `Beat` 时，标记或速度（BPM）改变后，运动也会随之移动：例如使用 `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)` 时，无论名为 `hit` 的标记位于何处，动画都会从该标记开始，持续半秒。它们只能用于场景中的属性；如果没有该名称的标记，表达式会因错误而停止。若要让元素本身随标记移动，请参阅[跟随标记和节拍](../reference/tool-tabs/timeline.mdx#following-markers-and-beats)。
 
 ### 关键帧与表达式并用 [#keyframes-and-expressions]
 

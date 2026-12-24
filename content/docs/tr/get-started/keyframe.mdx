@@ -45,6 +45,8 @@ Varsayılan yumuşatma, yeşil yuvarlak kontrol noktalarıyla hızlanmayı ve ya
 
 Yumuşatma listesinde ayrıca, değeri bir sonraki anahtar kareye kadar sabit tutan (basamaklı ara değerleme) **Sabit tut** yumuşatması da bulunur. Aradaki hareket olmadan durumlar arasında anlık geçiş istediğinizde kullanın.
 
+**Yay** yumuşatması bir yay gibi hareket eder: hedefi aşıp sonra yerine oturabilir. **Kütle**, **Sertlik**, **Sönümleme** ve **İlk hız** değerlerini ayarlayın. Bkz. [Yay yumuşatması](../reference/tool-tabs/graph-editor.mdx#spring-easing).
+
 <video controls muted playsInline title="" src="../../en/get-started/_images/6.keyframe/easing.mp4" />
 
 <Callout type="idea">
@@ -121,16 +123,26 @@ Düzenleyicinin **Yardım** sekmesi, bir ifadenin kullanabileceklerini listeler.
 | `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | Düzgün rastgele bir sapma |
 | `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | Bileşenlerinin her birine düzgün rastgele bir sapma eklenmiş `Value` |
 | `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | Son anahtar kareden sonra veya ilkinden önce tekrarlanan anahtar kareler. Bkz. [Anahtar kareleri döngüye alma](#looping-keyframes). |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | 0'dan 1'e doğru bırakılan bir yayın, bırakıldıktan `t` saniye sonraki konumu (öncesinde 0). Parametreler isteğe bağlıdır ve varsayılan değerleri Yay yumuşatmasınınkilerle aynıdır; bu nedenle aynı sayılar bir anahtar karede ve bir ifadede aynı hareketi verir. Yumuşatmadan farklı olarak, onu belirli bir anda tam olarak 1'e çeken bir şey yoktur. |
+| `Ease(name, x)` | Bir yumuşatmanın `x` noktasında (0 ile 1 arasına sınırlanır) verdiği değer. Ad, anahtar karelerin kullandığı addır, örneğin `CubicEaseOut`. Büyük/küçük harf fark etmez. |
+| `Marker(name)` | Bu ada sahip sahne işaretçisinin zamanı; `Time` ile aynı zaman ölçeğindedir. `Time - Marker("hit")`, işaretçiden bu yana geçen saniyeleri verir. Aynı ada sahip birden fazla işaretçi varsa en erken olanı geçerlidir. |
+| `Beat(n)` | Sahnenin BPM ızgarasındaki `n` numaralı vuruşun zamanı (kesirli değerler kullanılabilir); `Time` ile aynı zaman ölçeğindedir. 0 numaralı vuruş ızgaranın kaydırma değerindedir ve bir vuruş 60 / BPM saniye sürer. |
 
 Zamanlar `Time` gibi öğenin başlangıcından itibaren saniye cinsindendir. `Value + 10` bir animasyonu 10 yükseltir ve `ValueAtTime(Time - 0.5)` özelliğin kendi animasyonunu yarım saniye geriden izler.
 
 Çağrıyı yazmadan bir özelliği başkasına bağlamak için özelliğin menüsünden __Başka bir özelliğe bağla__'yı seçin, ardından bağlanacak özelliğe (başka bir öğedekine de) tıklayın. Yalnızca aynı değer türüne sahip özellikler seçilebilir ve `Esc` iptal eder. Beutl ifadeyi eşleşen `GetProperty` çağrısına ayarlar; __İfadeyi sil__ bağlantıyı kaldırır. Bu öğe, tek bir öğe düzenlenirken görünür.
+
+Bir özellik yalnızca başka bir özelliğe bağlıyken satırı, izlenen özelliğin düzenleyicisini gösterir. Yazma, sürükleme, dosya seçme, sıfırlama ve anahtar kare düğmesi o özelliği tek bir geri alma adımında değiştirir; bu nedenle onu izleyen diğer her şey de değişir. ︙ düğmesi bir bağlantı simgesi gösterir, izlenen özelliğin anahtar kareleri varsa simgede bir rozet bulunur ve araç ipucu özelliğin ve öğesinin adını belirtir. İzlenen öğe kilitliyken ve bağlantı var olmayan bir özelliğe veya başka bir sahneye gittiği ya da bir döngü oluşturduğu sürece satır salt okunurdur. Birden fazla öğe seçiliyken satırlar bağlantıları izlemez.
+
+Birden fazla özelliği tek bir değerle yönetmek için onları bir [sahne girişine](../reference/tool-tabs/scene-settings.mdx#scene-inputs) bağlayın: bir özelliğin menüsünde **Sahne girişine bağla**'yı seçin, ardından aynı türde bir giriş veya **Yeni giriş**'i seçin.
 
 `Wiggle`, saniyede yaklaşık `frequency` kez değişir ve her iki yönde de `amplitude` sınırı içinde kalır; bu nedenle `Value + Wiggle(2, 10)`, bir değeri animasyonunun çevresinde en fazla 10 kadar sarsar. 16'ya kadar daha fazla `octaves` daha ince ayrıntı ekler. Her özellik kendine özgü şekilde titrer ve önizlemede ile dışa aktarmada aynı şekilde titrer. Birkaç özelliği birlikte titretmek için onlara aynı `seed` değerini verin.
 
 `Wiggle` tek bir sayı verir ve aynı bağımsız değişkenlerle yapılan çağrılar aynı sayıyı verir; dolayısıyla onu hem X'e hem Y'ye eklemek bir konumu yalnızca çapraz bir doğru boyunca hareket ettirir. `WiggleValue(frequency, amplitude, octaves = 1, seed = null)`, bileşenlerinin her birine ayrı bir sapma eklenmiş `Value` döndürür; bu nedenle bir konumda `WiggleValue(2, 40)`, X ve Y'yi birbirinden bağımsız olarak, her biri en fazla 40 kadar hareket ettirir. Sayılarda ve konumlar, boyutlar, dikdörtgenler ve renkler gibi sayılardan oluşan değerlerde çalışır; diğer değer türlerinde ifadeyi bir hatayla durdurur. Bir renk, kırmızı, yeşil ve mavi değerlerini 0 ile 255 ölçeğinde en fazla `amplitude` kadar titretir ve opaklığını korur. Tek bir sayıda `WiggleValue(2, 10)`, `Value + Wiggle(2, 10)` ile aynı sonucu verir.
 
 Birden fazla değeri birleştiren bir satırda `Value`, onları bir arada tutar; örneğin bir konum için bir `Point` olarak. Bu nedenle `Value + new Point(10, 0)`, canlandırılmış bir konumu 10 piksel sağa taşır.
+
+`Marker` ve `Beat`, işaretçi veya tempo değiştiğinde hareketi de kaydırır: `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)` ile bir animasyon, işaretçi nerede olursa olsun `hit` adlı işaretçide başlar ve yarım saniye sürer. Yalnızca bir sahnedeki özelliklerde çalışırlar ve bu ada sahip bir işaretçi yoksa ifadeyi bir hatayla durdururlar. Öğenin kendisini bir işaretçiyle birlikte hareket ettirmek için bkz. [İşaretçileri ve vuruşları izleme](../reference/tool-tabs/timeline.mdx#following-markers-and-beats).
 
 ### Anahtar kareler ve bir ifade birlikte [#keyframes-and-expressions]
 
