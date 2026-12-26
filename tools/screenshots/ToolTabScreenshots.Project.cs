@@ -468,10 +468,12 @@ internal static partial class ToolTabScreenshots
         {
             project.Editor.HistoryManager.Commit();
             Settle();
-            // The picture is hashed in the background, and a save writes the hashes there are. Wait for the one of the
-            // picture itself: a scan that began before it was added ends without it.
+            // The picture is hashed in the background, and only a save after that writes the file with the hashes. Save
+            // here, so that the version that adds the picture holds the file.
             await HeadlessTestHelpers.WaitUntilAsync(() => project.Scene.MediaFingerprints.Count > 0, TimeSpan.FromSeconds(30),
                 "The sample picture was not hashed.");
+            if (!await project.Editor.SaveAsync() || Directory.GetFiles(project.ProjectFolder, "media-fingerprints.json", SearchOption.AllDirectories).Length != 1)
+                throw new InvalidOperationException("The hash of the sample picture was not saved.");
             await (Task)commit.Invoke(coordinator, [message, CancellationToken.None])!;
             SetCommitTime(time);
         }
