@@ -145,6 +145,8 @@ async function main(args) {
   const runRoot = await mkdtemp(path.join(cache, 'run-'));
   // The workflows share one build. On a computer, each script keeps its own, because both can run at the same time.
   const buildRoot = path.resolve(process.env.DESKTOP_BUILD ?? path.join(cache, 'build'));
+  // Set when DESKTOP_BUILD already holds a build of this desktop: only the tool itself is compiled then.
+  const built = process.env.DESKTOP_BUILT === 'true' ? ['-p:BuildProjectReferences=false'] : [];
   const env = { ...process.env, DOTNET_CLI_TELEMETRY_OPTOUT: '1',
     DOTNET_CLI_HOME: path.join(cache, 'dotnet-home'), NUGET_HTTP_CACHE_PATH: path.join(cache, 'nuget-http'),
     NUGET_PACKAGES: process.env.NUGET_PACKAGES ?? path.join(os.homedir(), '.nuget/packages'),
@@ -155,7 +157,7 @@ async function main(args) {
   if (sdk.status !== 0) throw new Error('Install the .NET SDK required by the desktop global.json.');
   await run('dotnet', ['build', path.join(projectRoot, 'Beutl.Docs.Screenshots.csproj'),
     '-c', 'Release', '--artifacts-path', buildRoot, `-p:BeutlSource=${source}`, '-p:NuGetAudit=false',
-    '-m:1', '--disable-build-servers', '--nologo', '-v', 'minimal'], { env, cwd: source });
+    ...built, '-m:1', '--disable-build-servers', '--nologo', '-v', 'minimal'], { env, cwd: source });
   const renderer = path.join(buildRoot, 'bin/Beutl.Docs.Screenshots/release/Beutl.Docs.Screenshots.dll');
   // A fresh process for each culture prevents static localized strings and singleton settings leaking.
   await settleAll([...new Set(captures.map(capture => capture.locale))].map(async locale => {

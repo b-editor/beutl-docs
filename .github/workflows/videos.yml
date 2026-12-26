@@ -58,8 +58,8 @@ jobs:
           echo "ref=${REQUESTED:-$(jq -r .desktop.commit screenshots/generated.json)}" >> "$GITHUB_OUTPUT"
           echo "pinned=${{ !(github.event.client_payload.desktop_ref || inputs.desktop_ref) }}" >> "$GITHUB_OUTPUT"
 
-      # The desktop takes minutes to build and does not change between pull requests. The archive keeps the times of the
-      # files, so the build finds everything but the screenshot tool up to date.
+      # The desktop takes minutes to build and does not change between pull requests. With a cached build, only the
+      # screenshot tool is compiled.
       - name: Restore the desktop build
         id: build
         if: steps.desktop.outputs.pinned == 'true'
@@ -87,6 +87,7 @@ jobs:
       - name: Record English and Japanese videos
         env:
           DESKTOP_BUILD: .cache/desktop-build
+          DESKTOP_BUILT: ${{ steps.build.outputs.cache-hit }}
         run: node scripts/videos.mjs render --beutl-source .cache/desktop --output .cache/videos/artifact
 
       - name: Upload videos and desktop revision report
