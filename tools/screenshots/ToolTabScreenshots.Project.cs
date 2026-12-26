@@ -468,8 +468,10 @@ internal static partial class ToolTabScreenshots
         {
             project.Editor.HistoryManager.Commit();
             Settle();
-            // New media are hashed in the background. The version that adds them then holds the file with the hashes.
-            await (Task)DesktopInternals.Method(typeof(EditViewModel), "WaitForMediaFingerprintsAsync").Invoke(project.Editor, null)!;
+            // The picture is hashed in the background, and a save writes the hashes there are. Wait for the one of the
+            // picture itself: a scan that began before it was added ends without it.
+            await HeadlessTestHelpers.WaitUntilAsync(() => project.Scene.MediaFingerprints.Count > 0, TimeSpan.FromSeconds(30),
+                "The sample picture was not hashed.");
             await (Task)commit.Invoke(coordinator, [message, CancellationToken.None])!;
             SetCommitTime(time);
         }
