@@ -20,6 +20,8 @@ Düzeni, [proje oluştururken](./create-project.mdx) (ilk sahne için) veya yeni
 
 Her sesin, [Öğe özelliği](../reference/tool-tabs/element-property.mdx) sekmesinde ses efektlerinin altında bir **Panlayıcı** bölümü vardır. Sahnenin düzenine ait bir hoparlör şemasını ve sürüklenebilir bir düğmeyi görmek için bölümü genişletin.
 
+![Bir 5.1 sahnesinin panlayıcısı; düğme solda ve biraz geride](../../en/get-started/_images/multichannel-audio/panner.png)
+
 - **Pan** ve **Ön / arka** değerlerini tek bir geri alma adımında birlikte ayarlamak için düğmeyi sürükleyin. İkisini de `0` değerine sıfırlamak için şemaya çift tıklayın.
 - Kesin değerler, anahtar kareler ve ifadeler için şemanın altındaki sayısal alanları kullanın. **Pan** veya **Ön / arka** üzerinde bir ifade ayarlamak, düğmeyi sürüklemeyi devre dışı bırakır. Anahtar karelendiğinde sürükleme, geçerli zamandaki veya sonrasındaki anahtar kareyi günceller.
 
@@ -48,6 +50,8 @@ Yerleşik kod çözücüler bir kaynak dosyadaki tüm kanalları okur ve panlay�
 1. Bir **Biçim** seçin: **Otomatik** (varsayılan, kaynağın kanallarını korur), **Mono**, **Stereo**, **5.1ch** veya **7.1ch**.
 2. Beutl, o biçim için varsayılan bir eşleme oluşturur (Mono 1. kanalı kullanır; Stereo 1. ve 2. kanalları ya da mono kaynaklarda her iki tarafta 1. kanalı kullanır; 5.1 ve 7.1 her hoparlörü kendi karşılık gelen kanalına eşler).
 3. Herhangi bir satırı, farklı bir kaynak kanalı seçmek veya sessizlik için **Yok**'u seçmek üzere değiştirin. Kaynak kanalları, mümkünse hoparlör etiketleriyle (`3 (Ls)` gibi), aksi hâlde düz sayılarla gösterilir. Her değişiklik tek bir geri alma adımı olarak kaydedilir.
+
+![Stereo biçiminde kanal ataması; her taraf kendi kaynak kanalını kullanır](../../en/get-started/_images/multichannel-audio/channel-assignment.png)
 
 Eksik veya okunamayan kaynaklarda yalnızca **Otomatik** sunulur. Her atama kaynağın kanal düzenini depoladığından, dosyayı farklı bir kanal yapılandırmasına sahip bir dosyayla değiştirmek, yeniden atanana kadar **Otomatik**'e döner; böylece kayıtlı bir "3. kanal"ın sessizce yanlış parçayı okuması önlenir.
 

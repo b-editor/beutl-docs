@@ -20,6 +20,8 @@ Select the layout under **Audio channels** when [creating a project](./create-pr
 
 Each sound has a **Panner** section below its audio effects in the [Element Property](../reference/tool-tabs/element-property.mdx) tab. Expand it to view a speaker diagram for the scene's layout along with a draggable puck.
 
+![The panner of a 5.1 scene, with the puck to the left and partly to the back](_images/multichannel-audio/panner.png)
+
 - Drag the puck to adjust **Pan** and **Front / back** together in one undo step. Double-click the diagram to reset both to `0`.
 - Use the numeric fields below the diagram for exact values, keyframes, and expressions. Setting an expression on **Pan** or **Front / back** disables puck dragging. When keyframed, dragging updates the keyframe at or after the current time.
 
@@ -48,6 +50,8 @@ Built-in decoders read all channels from a source file and preserve them until t
 1. Select a **Format**: **Auto** (default, keeps the source's channels), **Mono**, **Stereo**, **5.1ch**, or **7.1ch**.
 2. Beutl populates a default mapping for that format (Mono uses channel 1; Stereo uses channels 1 and 2, or channel 1 on both sides for mono sources; 5.1 and 7.1 map each speaker to its matching channel).
 3. Change any row to select a different source channel or **None** for silence. Source channels display with speaker labels when available (such as `3 (Ls)`), or as plain numbers otherwise. Each change is recorded as one undo step.
+
+![Channel assignment with the Stereo format, which takes each side from its own source channel](_images/multichannel-audio/channel-assignment.png)
 
 Missing or unreadable sources offer **Auto** only. Because each assignment stores the source's channel layout, replacing the file with one that has a different channel configuration falls back to **Auto** until reassigned—preventing a saved "channel 3" from silently reading the wrong track.
 

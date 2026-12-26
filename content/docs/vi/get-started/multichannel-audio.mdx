@@ -20,6 +20,8 @@ Chọn bố cục ở mục **Kênh âm thanh** khi [tạo dự án](./create-pr
 
 Mỗi âm thanh có một mục **Panner** bên dưới các hiệu ứng âm thanh của nó trong tab [Thuộc tính phần tử](../reference/tool-tabs/element-property.mdx). Hãy mở rộng mục này để xem sơ đồ loa theo bố cục của cảnh cùng một nút tròn có thể kéo.
 
+![Panner của một cảnh 5.1, với nút tròn ở bên trái và hơi lùi về phía sau](../../en/get-started/_images/multichannel-audio/panner.png)
+
 - Kéo nút tròn để điều chỉnh đồng thời **Pan** và **Trước / sau** trong một bước hoàn tác. Nhấp đúp vào sơ đồ để đặt lại cả hai về `0`.
 - Dùng các trường số bên dưới sơ đồ để nhập giá trị chính xác, khung hình chính và biểu thức. Đặt biểu thức cho **Pan** hoặc **Trước / sau** sẽ vô hiệu hóa việc kéo nút tròn. Khi có khung hình chính, việc kéo sẽ cập nhật khung hình chính tại hoặc sau thời điểm hiện tại.
 
@@ -48,6 +50,8 @@ Các bộ giải mã có sẵn đọc tất cả các kênh từ một tệp ngu
 1. Chọn một **Định dạng**: **Tự động** (mặc định, giữ các kênh của nguồn), **Mono**, **Stereo**, **5.1 kênh** hoặc **7.1 kênh**.
 2. Beutl điền sẵn một ánh xạ mặc định cho định dạng đó (Mono dùng kênh 1; Stereo dùng kênh 1 và 2, hoặc kênh 1 cho cả hai bên với nguồn mono; 5.1 và 7.1 ánh xạ mỗi loa vào kênh tương ứng).
 3. Đổi bất kỳ hàng nào để chọn một kênh nguồn khác hoặc **Không có** để im lặng. Các kênh nguồn hiển thị kèm nhãn loa khi có (chẳng hạn `3 (Ls)`), hoặc chỉ là số nếu không. Mỗi thay đổi được ghi lại thành một bước hoàn tác.
+
+![Gán kênh với định dạng Stereo, mỗi bên lấy kênh nguồn riêng của mình](../../en/get-started/_images/multichannel-audio/channel-assignment.png)
 
 Các nguồn bị thiếu hoặc không đọc được chỉ có tùy chọn **Tự động**. Vì mỗi phép gán lưu bố cục kênh của nguồn, việc thay tệp bằng một tệp có cấu hình kênh khác sẽ quay về **Tự động** cho đến khi bạn gán lại — nhờ đó một "kênh 3" đã lưu sẽ không âm thầm đọc nhầm track.
 

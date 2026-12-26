@@ -5,6 +5,10 @@ description: "Brick-wall peak limiter with optional lookahead."
 
 A brick-wall peak limiter that keeps the output from exceeding `Threshold`. Attack is instantaneous, `Release` controls how quickly the gain recovers, and `Lookahead` lets the limiter catch peaks slightly before they arrive at the cost of a fixed delay.
 
+![The waveform of music before and after the limiter](_images/limiter.png)
+
+Above, music before the effect. Below, the same with a threshold of -6 dB and 6 dB of makeup gain: the peaks are held at one level while the rest gets louder.
+
 ## Library location
 
 Library → Audio Effect → Dynamics → Limiter

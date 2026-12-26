@@ -26,6 +26,8 @@ Open it from the menu bar via **View → Tools → Timeline**.
 
 You can drag the splitters between the columns to change their widths.
 
+![Clips, titles, music, and a narration on named layers, with two markers on the scale](_images/timeline/layers.png)
+
 ## Working with elements
 
 ### Placing, moving, and resizing
@@ -121,6 +123,8 @@ Commands can ask for text or a selection inside the palette. For example, open a
 
 ### Element right-click menu
 
+![The right-click menu of a video element](_images/timeline/element-menu.png)
+
 - Toggle **Enable Element**
 - Toggle **Lock** (a locked element cannot be moved, trimmed, split, or deleted)
 - **Editing Mode** submenu: the same tool modes and **Ripple Edit** as in the [empty-area menu](#right-click-menu-on-empty-area)
@@ -153,11 +157,15 @@ An element can follow a marker or a beat of the scene's grid, so that moving the
 - Dragging a following element, or typing its start in the Element Property tab, changes its offset and keeps it following. Choose **Stop following** to detach it and keep its start.
 - Marker and tempo changes and the elements they move are one undo step.
 
+![One element that follows the marker Drop, and one that follows beat 10 of the grid](_images/timeline/follow.png)
+
 The BPM, subdivisions and offset of the grid are saved in the scene, so agents and the `Beat(n)` function of expressions can read them. See [Expressions](../../get-started/keyframe.mdx#expressions).
 
 ## Element transitions [#clip-transitions]
 
 Right-click an element and choose **Transition → Start Transition** or **End Transition** to open the [Transition](./transition.mdx) tab. If that edge has no transition, this adds a cross dissolve. Double-click a shared boundary between adjacent elements on the same layer to add a cross dissolve, or double-click an existing transition ramp to edit it. Drag a ramp's handle to adjust its duration.
+
+![Ramps on both sides of a cut, and a fade at the end of the second element](_images/timeline/transition.png)
 
 ## Track mattes
 
@@ -178,6 +186,8 @@ When there is no source element at a frame, **Alpha** and **Luma** show nothing 
 A matte source ignores **Solo** and **Show in Output**, but a layer with **Video** (video mute) on supplies nothing. **Show in Output** affects the picture only, so a hidden element's audio still plays. The masked element keeps its blend mode against the layers below it.
 
 An element with a matte shows its source on the timeline: **↑** for the layer above, **↓** for the layer below, or an arrow and a layer number such as **↑ 3** for a specific layer. All of these settings are recorded in the undo history and are unavailable on a locked element.
+
+![A video whose arrow shows that it takes its matte from the layer above](_images/timeline/track-matte.png)
 
 ## Saving elements as a template [#saving-clips-as-a-template]
 
@@ -228,9 +238,13 @@ Each layer header includes four toggle buttons:
 - **Audio** (audio mute): the layer is skipped when compositing audio; its video is still shown.
 - **Solo**: when at least one layer is soloed, layers that are not soloed are neither shown nor heard. You can solo multiple layers at the same time.
 
+![A locked layer, a layer without video, a layer without audio, and one with every toggle off](_images/timeline/layer-headers.png)
+
 ## Element warnings [#element-warnings]
 
 An element that needs your attention shows an icon before its name. Point at the element to read what the icon is about.
+
+![A group with nothing to take in, and an element that holds data Beutl cannot show](_images/timeline/warning.png)
 
 - An outlined warning sign means that part of the element could not be loaded, so the element is read-only. See [Recovering damaged elements](../../get-started/edit-element.mdx#recovering-damaged-elements).
 - A document with an error mark means that the element holds data this build of Beutl cannot show, such as an object from an extension that is not installed, data that failed to load, or Beutl 1.x content that was not migrated. The tooltip lists each kind with how many there are. Open the [Undisplayable data](./undisplayable-data.mdx) tab to see each item; its **Locate** button selects the element and scrolls the timeline to it.
@@ -254,6 +268,8 @@ Zooming with the wheel or a pinch keeps the time under the pointer in place.
 **Fit All** (`F`) zooms and scrolls so the whole scene, from its start to its end, fills the width of the timeline. **Fit Selection** (`Shift + F`) does the same for the selected elements, from the first start to the last end, and also scrolls to the topmost selected layer when it is out of view; it is unavailable while nothing is selected. Both are at the top of the **Zoom** submenu in the empty-area right-click menu, and in the command palette.
 
 ### Right-click menu on empty area
+
+![The right-click menu of an empty area](_images/timeline/panel-menu.png)
 
 - **Editing Mode** submenu: toggle **Razor Tool** / **Slip Tool** / **Roll Tool** / **Slide Tool** / **Ripple Edit**
 - **Add Element** / **Add from Template** (pick from items registered in the library)
@@ -298,6 +314,8 @@ This feature shows a property-specific lane directly under an element so you can
 
 An element marks the time of each of its keyframes with a small diamond along its bottom edge. The marks cover every animated property of the element, including those of its transforms, brushes, and effects, and they follow the keyframes as you add, move, or remove them. Keyframes that would be drawn too close together share one diamond, so a zoomed-out element stays readable. To edit the keyframes, open their lanes from the element's **Animation** submenu.
 
+![Diamonds along the bottom edge of an element with two animated properties](_images/timeline/keyframe-marks.png)
+
 ### Opening and closing
 
 - Click the **vertical three-dot menu (⋮)** to the right of a property and choose **Edit Animation in Inline View** to add an inline lane below that element.
@@ -307,6 +325,8 @@ An element marks the time of each of its keyframes with a small diamond along it
 - The element's right-click menu → **Animation → Finish editing** closes all of that element's inlines at once.
 
 ### Inline lane layout
+
+![Lanes for the width and the opacity of a rectangle, each with its graph and keyframes](_images/timeline/inline-animation.png)
 
 - **Header (layer-header side)**
   - Reorder handle (drag vertically to change the order of inlines within the same element)

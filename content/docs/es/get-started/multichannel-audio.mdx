@@ -20,6 +20,8 @@ Selecciona la disposición en **Canales de audio** al [crear un proyecto](./crea
 
 Cada sonido tiene una sección **Panoramizador** debajo de sus efectos de audio en la pestaña [Propiedad del elemento](../reference/tool-tabs/element-property.mdx). Despliégala para ver un diagrama de altavoces de la disposición de la escena junto con un disco que se puede arrastrar.
 
+![El panoramizador de una escena 5.1, con el punto a la izquierda y algo hacia atrás](../../en/get-started/_images/multichannel-audio/panner.png)
+
 - Arrastra el disco para ajustar **Panorama** y **Delante / detrás** a la vez en un único paso de deshacer. Haz doble clic en el diagrama para restablecer ambos a `0`.
 - Usa los campos numéricos que hay debajo del diagrama para valores exactos, fotogramas clave y expresiones. Al establecer una expresión en **Panorama** o en **Delante / detrás**, se desactiva el arrastre del disco. Cuando hay fotogramas clave, al arrastrar se actualiza el fotograma clave en el instante actual o el posterior a él.
 
@@ -48,6 +50,8 @@ Los decodificadores integrados leen todos los canales de un archivo de origen y 
 1. Selecciona un **Formato**: **Automático** (predeterminado, conserva los canales del origen), **Mono**, **Estéreo**, **5.1ch** o **7.1ch**.
 2. Beutl rellena una asignación predeterminada para ese formato (Mono usa el canal 1; Estéreo usa los canales 1 y 2, o el canal 1 en ambos lados para orígenes mono; 5.1 y 7.1 asignan cada altavoz a su canal correspondiente).
 3. Cambia cualquier fila para seleccionar otro canal de origen o **Ninguno** para silencio. Los canales de origen se muestran con etiquetas de altavoz cuando están disponibles (como `3 (Ls)`) o, en caso contrario, como números simples. Cada cambio se registra como un paso de deshacer.
+
+![Asignación de canales con el formato Estéreo, en la que cada lado toma su propio canal de origen](../../en/get-started/_images/multichannel-audio/channel-assignment.png)
 
 Los orígenes que faltan o que no se pueden leer ofrecen solo **Automático**. Como cada asignación almacena la disposición de canales del origen, al reemplazar el archivo por otro con una configuración de canales distinta se vuelve a **Automático** hasta que se reasigne, lo que evita que un «canal 3» guardado lea en silencio la pista equivocada.
 

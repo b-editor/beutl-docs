@@ -7,6 +7,8 @@ Filter effects that post-process a drawable's rendered output. Effects can be ch
 
 ## Blur & Sharpen
 
+<EffectGallery effects="blur sharpen radial-blur motion-blur bokeh" />
+
 - [**Blur**](./blur.mdx) — Applies a Gaussian blur to the layer.
 - [**Sharpen**](./sharpen.mdx) — Makes details stand out by strengthening the difference between each pixel and its surroundings.
 - [**Radial Blur**](./radial-blur.mdx) — Blurs outward from, or around, a center point.
@@ -14,6 +16,8 @@ Filter effects that post-process a drawable's rendered output. Effects can be ch
 - [**Bokeh**](./bokeh.mdx) — Blurs the layer into the shape of a lens aperture, so bright points stand out as circles or polygons.
 
 ## Color Correction
+
+<EffectGallery effects="brightness high-contrast lighting gamma hue-rotate saturate lumacolor threshold color-grading curves lut-cube-file invert negaposi" />
 
 - [**Brightness**](./brightness.mdx) — Adjusts overall brightness.
 - [**High Contrast**](./high-contrast.mdx) — Increases contrast with optional grayscale or invert modes.
@@ -32,6 +36,8 @@ Filter effects that post-process a drawable's rendered output. Effects can be ch
 
 ## Light & Shadow
 
+<EffectGallery effects="bloom light-rays drop-shadow inner-shadow flat-shadow vignette" />
+
 - [**Bloom**](./bloom.mdx) — Adds a linear-light glow around the bright parts of the layer.
 - [**Light Rays**](./light-rays.mdx) — Stretches the layer's highlights away from a center point.
 - [**Drop Shadow**](./drop-shadow.mdx) — Casts a shadow behind the layer.
@@ -41,6 +47,8 @@ Filter effects that post-process a drawable's rendered output. Effects can be ch
 
 ## Masking & Keying
 
+<EffectGallery effects="clipping diagonal-clipping chroma-key color-key luma-key" />
+
 - [**Clipping**](./clipping.mdx) — Clips the layer to a rectangular region.
 - [**Diagonal Clipping**](./diagonal-clipping.mdx) — Clips the layer along an angled line or band.
 - [**Chroma Key**](./chroma-key.mdx) — Removes a hue range to perform green/blue screen keying.
@@ -49,6 +57,8 @@ Filter effects that post-process a drawable's rendered output. Effects can be ch
 - **Depth Mask** — Masks a 3D scene by distance from the camera, or outputs its depth map.
 
 ## Transform & Distort
+
+<EffectGallery effects="transform split-equally split-by-parts repeat wave-refraction polar-coordinates displacement-map mesh-warp corner-pin puppet" />
 
 - [**Transform**](./transform.mdx) — Applies a 2D transform as a filter effect (separately from the layer's own Transform).
 - [**Split Equally**](./split-equally.mdx) — Splits the layer into a regular grid of tiles with spacing.
@@ -63,6 +73,8 @@ Filter effects that post-process a drawable's rendered output. Effects can be ch
 
 ## Time & Animation
 
+<EffectGallery effects="echo stepped-motion shake path-follow text-on-path delay-animation range-animator" />
+
 - [**Echo**](./echo.mdx) — Draws fading copies of the layer from earlier or later moments together with the current one.
 - [**Stepped Motion**](./stepped-motion.mdx) — Holds each picture of the layer for a while, so it moves in steps like stop-motion.
 - [**Shake**](./shake.mdx) — Applies a randomized shake / jitter to the layer.
@@ -72,6 +84,8 @@ Filter effects that post-process a drawable's rendered output. Effects can be ch
 - [**Range Animator**](./range-animator.mdx) — Moves, scales, rotates, fades, blurs or tints a selected range of the layer's parts, such as the characters of a split text.
 
 ## Stylize
+
+<EffectGallery effects="stroke dilate erode edge-detection film-grain mosaic color-shift lens-chromatic-aberration pixel-sort" />
 
 - [**Outline**](./stroke.mdx) — Draws an outline (stroke) around the layer.
 - [**Dilate**](./dilate.mdx) — Expands opaque regions (morphological dilation).
@@ -85,11 +99,15 @@ Filter effects that post-process a drawable's rendered output. Effects can be ch
 
 ## Compositing
 
+<EffectGallery effects="opacity blend layer" />
+
 - [**Opacity**](./opacity.mdx) — Makes the layer more transparent, as a filter effect that can fade each part on its own.
 - [**Blend**](./blend.mdx) — Composites the layer with a configurable blend mode.
 - [**Layer**](./layer.mdx) — Applies a chain of filter effects to a referenced layer instead of the current one.
 
 ## Scripts & Nodes
+
+<EffectGallery effects="node-graph-effect csharp-script sksl-script glsl-script" />
 
 - [**Node Graph (Effect)**](./node-graph-effect.mdx) — Uses a node graph as a custom filter effect.
 - [**C# Script**](./script/csharp-script.mdx) — Defines a custom filter effect in C#.

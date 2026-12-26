@@ -20,6 +20,8 @@ Sélectionnez la disposition sous **Canaux audio** lors de la [création d'un pr
 
 Chaque son possède une section **Panoramique** sous ses effets audio, dans l'onglet [Propriété de l'élément](../reference/tool-tabs/element-property.mdx). Développez-la pour afficher un schéma des haut-parleurs correspondant à la disposition de la scène, avec un curseur que vous pouvez faire glisser.
 
+![Le panoramique d'une scène 5.1, avec le palet à gauche et un peu vers l'arrière](../../en/get-started/_images/multichannel-audio/panner.png)
+
 - Faites glisser le curseur pour ajuster **Panoramique** et **Avant / arrière** ensemble, en une seule étape d'annulation. Double-cliquez sur le schéma pour réinitialiser les deux à `0`.
 - Utilisez les champs numériques situés sous le schéma pour des valeurs exactes, des images clés et des expressions. Définir une expression sur **Panoramique** ou **Avant / arrière** désactive le glissement du curseur. Lorsque la propriété a des images clés, le glissement met à jour l'image clé située à l'instant actuel ou après.
 
@@ -48,6 +50,8 @@ Les décodeurs intégrés lisent tous les canaux d'un fichier source et les pré
 1. Sélectionnez un **Format** : **Auto** (par défaut, conserve les canaux de la source), **Mono**, **Stéréo**, **5.1ch** ou **7.1ch**.
 2. Beutl renseigne une association par défaut pour ce format (Mono utilise le canal 1 ; Stéréo utilise les canaux 1 et 2, ou le canal 1 des deux côtés pour les sources mono ; 5.1 et 7.1 associent chaque haut-parleur au canal correspondant).
 3. Modifiez n'importe quelle ligne pour sélectionner un autre canal source ou **Aucun** pour le silence. Les canaux source s'affichent avec les libellés des haut-parleurs lorsqu'ils sont disponibles (comme `3 (Ls)`), ou sous forme de simples numéros sinon. Chaque modification est enregistrée comme une étape d'annulation.
+
+![Affectation des canaux au format Stéréo, où chaque côté prend son propre canal source](../../en/get-started/_images/multichannel-audio/channel-assignment.png)
 
 Les sources manquantes ou illisibles ne proposent que **Auto**. Comme chaque affectation stocke la disposition des canaux de la source, remplacer le fichier par un autre dont la configuration de canaux est différente revient à **Auto** jusqu'à une nouvelle affectation, ce qui évite qu'un « canal 3 » enregistré ne lise silencieusement la mauvaise piste.
 

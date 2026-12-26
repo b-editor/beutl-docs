@@ -143,6 +143,8 @@ void main() {
 }
 ```
 
+![A fullscreen pass between Effect input and Graph output, with its code and ports](_images/node-graph/shader.png)
+
 **A pass's code declares its ports.** A pass compiles its GLSL and shows what it finds: samplers, images, and buffers as wire ports, block members and specialization constants as value ports, and what it writes as outputs. A port keeps its value and connections while its name and type stay the same. Code that does not compile keeps every port and connection, and the node shows the compiler's message.
 
 The nodes are grouped as follows:

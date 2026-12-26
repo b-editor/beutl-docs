@@ -7,6 +7,8 @@ description: "描画結果に対して後段で適用されるフィルターエ
 
 ## ぼかし・シャープ
 
+<EffectGallery effects="blur sharpen radial-blur motion-blur bokeh" />
+
 - [**ぼかし**](./blur.mdx) — レイヤーにガウスぼかしを適用します。
 - [**シャープ**](./sharpen.mdx) — 各ピクセルと周囲との差を強めて、細部を際立たせます。
 - [**放射ブラー**](./radial-blur.mdx) — 中心から外側へ、または中心の周囲を回るようにぼかします。
@@ -14,6 +16,8 @@ description: "描画結果に対して後段で適用されるフィルターエ
 - [**ボケ**](./bokeh.mdx) — レンズの絞りの形にレイヤーをぼかし、明るい点を円形や多角形として目立たせます。
 
 ## 色補正
+
+<EffectGallery effects="brightness high-contrast lighting gamma hue-rotate saturate lumacolor threshold color-grading curves lut-cube-file invert negaposi" />
 
 - [**輝度**](./brightness.mdx) — 全体の輝度を調整します。
 - [**ハイコントラスト**](./high-contrast.mdx) — コントラストを強調します。グレースケールや反転モードも併用できます。
@@ -32,6 +36,8 @@ description: "描画結果に対して後段で適用されるフィルターエ
 
 ## 光・影
 
+<EffectGallery effects="bloom light-rays drop-shadow inner-shadow flat-shadow vignette" />
+
 - [**ブルーム**](./bloom.mdx) — レイヤーの明るい部分の周囲にリニア光の発光を加えます。
 - [**光線**](./light-rays.mdx) — レイヤーのハイライトを中心から外側へ伸ばします。
 - [**ドロップシャドウ**](./drop-shadow.mdx) — レイヤーの背後に影を落とします。
@@ -41,6 +47,8 @@ description: "描画結果に対して後段で適用されるフィルターエ
 
 ## 切り抜き・キーイング
 
+<EffectGallery effects="clipping diagonal-clipping chroma-key color-key luma-key" />
+
 - [**クリッピング**](./clipping.mdx) — レイヤーを矩形領域でクリップします。
 - [**斜めクリッピング**](./diagonal-clipping.mdx) — 角度を付けた直線や帯に沿ってレイヤーを切り抜きます。
 - [**クロマキー**](./chroma-key.mdx) — 色相範囲を抜いてグリーン／ブルーバックを除去します。
@@ -49,6 +57,8 @@ description: "描画結果に対して後段で適用されるフィルターエ
 - **深度マスク** — 3D シーンをカメラからの距離でマスクするか、深度マップを出力します。
 
 ## 変形・歪み
+
+<EffectGallery effects="transform split-equally split-by-parts repeat wave-refraction polar-coordinates displacement-map mesh-warp corner-pin puppet" />
 
 - [**トランスフォーム**](./transform.mdx) — レイヤー本体の Transform とは独立に、フィルターとして 2D トランスフォームを適用します。
 - [**均等に分割**](./split-equally.mdx) — レイヤーを等間隔のタイルに分割します。
@@ -63,6 +73,8 @@ description: "描画結果に対して後段で適用されるフィルターエ
 
 ## 時間・アニメーション
 
+<EffectGallery effects="echo stepped-motion shake path-follow text-on-path delay-animation range-animator" />
+
 - [**エコー**](./echo.mdx) — 過去や未来の時刻のレイヤーのコピーを、だんだん薄くしながら現在のレイヤーと一緒に描画します。
 - [**コマ撮り風**](./stepped-motion.mdx) — レイヤーの絵を一定間隔で保持し、コマ撮りのように段階的に動かします。
 - [**振動**](./shake.mdx) — レイヤーにランダムな振動（シェイク）を加えます。
@@ -72,6 +84,8 @@ description: "描画結果に対して後段で適用されるフィルターエ
 - [**範囲アニメーター**](./range-animator.mdx) — 分割したテキストの文字など、レイヤーのパーツのうち選んだ範囲に、移動、拡大縮小、回転、フェード、ぼかし、色付けを適用します。
 
 ## スタイライズ
+
+<EffectGallery effects="stroke dilate erode edge-detection film-grain mosaic color-shift lens-chromatic-aberration pixel-sort" />
 
 - [**アウトライン**](./stroke.mdx) — レイヤーの周囲にアウトライン（ストローク）を描画します。
 - [**膨張**](./dilate.mdx) — 不透明な領域を膨張させます（モルフォロジーの膨張処理）。
@@ -85,11 +99,15 @@ description: "描画結果に対して後段で適用されるフィルターエ
 
 ## 合成
 
+<EffectGallery effects="opacity blend layer" />
+
 - [**不透明度**](./opacity.mdx) — パーツごとにフェードできるフィルターエフェクトとして、レイヤーを透明にします。
 - [**ブレンド**](./blend.mdx) — 指定したブレンドモードでレイヤーを合成します。
 - [**レイヤー**](./layer.mdx) — 現在のレイヤーではなく、参照した別のレイヤーにフィルターエフェクトのチェーンを適用します。
 
 ## スクリプト・ノード
+
+<EffectGallery effects="node-graph-effect csharp-script sksl-script glsl-script" />
 
 - [**ノードグラフ（エフェクト）**](./node-graph-effect.mdx) — ノードグラフをカスタムフィルターエフェクトとして利用します。
 - [**C#スクリプト**](./script/csharp-script.mdx) — C# でカスタムフィルターエフェクトを定義します。

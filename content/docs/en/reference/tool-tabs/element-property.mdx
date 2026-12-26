@@ -75,17 +75,23 @@ The `+` button and drops always add. On a **Transform**, **Filter Effect**, or *
 
 The picker that the `+` button opens on a **Filter Effect** section shows the effects as tiles. Each tile has a moving thumbnail of the effect on the object you add it to, as the object looks at the playhead, drawn on its own. A tile plays while you point at it or while it is selected, and the arrow keys move between tiles and rows. The grid button at the top of the picker switches between tiles and a list, and Beutl remembers the choice for every picker. With nothing to draw, the tiles use sample pictures that come with Beutl.
 
+![Tiles that show each filter effect on the picture it would be added to](_images/element-property/effect-picker.png)
+
 The [Transition](./transition.mdx) tab's type picker shows its transitions the same way, on the elements at the edge it sets. Pickers for other kinds of items, such as transforms and audio effects, show a list.
 
 ### Transforms in a list
 
 An open transform shows its first property beside its type's icon, in place of a name row, and its other properties below it, beside a line. Click the icon to close or open the transform, and drag the icon to reorder it. Right-click anywhere on the transform for **Visible** and **Remove**, along with copy, paste, and templates. A hidden transform is dimmed.
 
+![Position, rotation, and scale, each beside the icon of its transform](_images/element-property/transforms.png)
+
 A closed transform, a group, and a transform whose type could not be loaded keep the row with the name, the eye, and the trash button. In a node, a transform also keeps that row.
 
 ### Editing an effect's handles in the preview [#effect-handles]
 
 Some effects have handles of their own in the preview, such as the control points of [Mesh Warp](../library/filter-effects/mesh-warp.mdx), the corners of [Corner Pin](../library/filter-effects/corner-pin.mdx), the pins of [Puppet](../library/filter-effects/puppet.mdx), and the handles of some extensions' effects. Such an effect shows a crosshair button, **Edit in Frame**, left of its eye, both in a list and as the only effect of a section. Click it to select the effect. The preview then shows the effect's handles and hides the object's transform handles and pivot, so a drag edits only the effect. Click the object in the preview to select its element again and bring the transform handles back. The button is hidden while the tab edits several elements.
+
+![The four corners of Corner Pin as handles in the preview](_images/preview/effect-handles.png)
 
 When effects come after Mesh Warp, Corner Pin, or Puppet, the preview hides them while that effect is selected, the **Move** tool is active, and playback is stopped. The effect's handles then stay on the picture that the effect makes, even when a later effect would move or reshape it, and a note at the bottom of the preview says that later effects are hidden. The export always includes every effect.
 
@@ -129,6 +135,8 @@ While the text cannot be calculated, as with `1 / 0`, the box is marked as inval
 
 ### Picking colors and palettes
 
+![The color picker with the spectrum, hue, opacity, and hex value](_images/element-property/color-picker.png)
+
 A color field opens Beutl's color picker. The same picker opens for element, layer, and marker colors, gradient stops, the preview guide color, and the accent color. Its palette tab lists, under a **New palette** button:
 
 - **Recent colors**: the last 20 colors a picker applied, newest first.
@@ -137,6 +145,8 @@ A color field opens Beutl's color picker. The same picker opens for element, lay
 - **Default palette**: the CSS named colors and Transparent, from neutrals through red, orange, yellow, green, cyan, blue, purple, and pink, each from light to dark.
 
 Click a color to pick it. Colors equal to the current one are ringed, a tooltip shows the color's name and hex value, and translucent colors show a checkerboard. In the brush editor, picking a color while the brush is unset makes a solid brush of it.
+
+![The palette tab with the default palette](_images/element-property/color-palette.png)
 
 - **New palette** adds one of your own palettes, named **Palette 1**, **Palette 2**, and so on.
 - **+** on a palette adds the current color.
@@ -151,6 +161,8 @@ From the keyboard, `Tab` stops once in each palette, at the color focused last. 
 ## Editing several elements together [#editing-several-elements]
 
 When several elements are selected on the timeline, a tab that is not pinned edits them together. It shows one of them with the same panels and editors as a single element, and each edit reaches every selected element as one undo step. A pinned tab keeps showing its own element.
+
+![Two selected texts. The size and the text differ, so their rows have a dot](_images/element-property/several-elements.png)
 
 - **Only what every element has is shown.** Properties match by name and type. Effects, transforms, and other list items match by type, in the order each element holds them, so the first blur of one element stands for the first blur of another. When a text and a rectangle are selected, the properties of a drawable that they share appear under a header such as **Text / Rectangle**.
 - **Each element takes an edit as its own editor would.** Times move with the element: a value goes to the keyframe as far into each element as the playhead is into the one shown, or at the playhead itself in an animation that uses **Use the Global Clock**. When no keyframe sits at that time, the value goes to the next one, as it does when you edit one element. An element whose value an expression gives keeps its expression, and the edit goes to the value under it, where that kind of editor can [edit under an expression](../../get-started/keyframe.mdx#editing-under-an-expression); otherwise that element keeps its value. Adding a keyframe or setting an expression works on each element's own values.

@@ -5,6 +5,12 @@ description: "Dynamic-range compressor that attenuates the signal above a thresh
 
 A dynamic-range compressor that reduces the level of the signal once it rises above `Threshold`. The amount of reduction is set by `Ratio`, `Attack` and `Release` shape how quickly compression follows the signal, `Knee` controls how gradually it engages around the threshold, and `Makeup Gain` brings the overall level back up afterwards.
 
+![The curve and the values of a compressor with a threshold of -26 dB and a ratio of 8](_images/compressor-editor.png)
+
+![The waveform of a narration before and after compression](_images/compressor.png)
+
+Above, a narration before the effect. Below, the same with the values shown in the editor: the attack lets the start of each syllable through, and the rest is held down and raised as a whole.
+
 ## Library location
 
 Library → Audio Effect → Dynamics → Compressor

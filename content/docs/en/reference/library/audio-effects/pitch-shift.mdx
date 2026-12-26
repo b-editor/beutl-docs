@@ -5,6 +5,10 @@ description: "Raises or lowers the pitch of the audio signal without changing it
 
 Raises or lowers the pitch of the audio signal while keeping its speed. The sound is stretched with WSOLA, which joins short grains where their waveforms agree, and then played back at the rate the pitch asks for. The input is read ahead rather than delayed, so the effect adds no latency and the sound stays in time with the picture.
 
+![Spectrograms of a tone before and after the pitch shift](_images/pitch-shift.png)
+
+Spectrograms of a steady tone, above, and of the same tone raised by 12 semitones, one octave, below. Higher in each picture is a higher frequency.
+
 ## Library location
 
 Library → Audio Effect → Time & Pitch → Pitch Shift

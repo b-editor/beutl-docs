@@ -20,6 +20,8 @@ Seleziona la disposizione in **Canali audio** quando [crei un progetto](./create
 
 Ogni suono ha una sezione **Panner** sotto i suoi effetti audio nella scheda [Proprietà dell'elemento](../reference/tool-tabs/element-property.mdx). Espandila per vedere un diagramma degli altoparlanti per la disposizione della scena insieme a un puntatore trascinabile.
 
+![Il panner di una scena 5.1, con il cursore a sinistra e un po’ indietro](../../en/get-started/_images/multichannel-audio/panner.png)
+
 - Trascina il puntatore per regolare **Pan** e **Avanti / indietro** insieme in un unico passaggio di annullamento. Fai doppio clic sul diagramma per riportare entrambi a `0`.
 - Usa i campi numerici sotto il diagramma per valori esatti, fotogrammi chiave ed espressioni. Impostare un'espressione su **Pan** o **Avanti / indietro** disabilita il trascinamento del puntatore. Con i fotogrammi chiave, il trascinamento aggiorna il fotogramma chiave al tempo corrente o subito dopo.
 
@@ -48,6 +50,8 @@ I decodificatori integrati leggono tutti i canali da un file sorgente e li conse
 1. Seleziona un **Formato**: **Auto** (predefinito, mantiene i canali della sorgente), **Mono**, **Stereo**, **5.1ch** o **7.1ch**.
 2. Beutl compila una mappatura predefinita per quel formato (Mono usa il canale 1; Stereo usa i canali 1 e 2, oppure il canale 1 su entrambi i lati per le sorgenti mono; 5.1 e 7.1 associano ogni altoparlante al canale corrispondente).
 3. Cambia qualsiasi riga per selezionare un altro canale sorgente oppure **Nessuno** per il silenzio. I canali sorgente vengono mostrati con le etichette degli altoparlanti quando disponibili (ad esempio `3 (Ls)`), oppure come semplici numeri. Ogni modifica viene registrata come un passaggio di annullamento.
+
+![Assegnazione dei canali con il formato Stereo, in cui ogni lato usa il proprio canale sorgente](../../en/get-started/_images/multichannel-audio/channel-assignment.png)
 
 Le sorgenti mancanti o illeggibili offrono solo **Auto**. Poiché ogni assegnazione memorizza la disposizione dei canali della sorgente, sostituendo il file con uno con una configurazione di canali diversa si torna a **Auto** finché non si riassegna, evitando che un "canale 3" salvato legga in silenzio la traccia sbagliata.
 
