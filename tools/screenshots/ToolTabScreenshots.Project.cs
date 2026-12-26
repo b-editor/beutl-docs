@@ -226,18 +226,22 @@ internal static partial class ToolTabScreenshots
         Settle();
         var figure = editor.FindPathFigureContext(geometry.Figures[0])
             ?? throw new InvalidOperationException("The path has no editor.");
-        await Capture(project.Editor, PathEditorTabExtension.Instance, 900, 520, output, (context, view, host) =>
+        await Capture(project.Editor, PathEditorTabExtension.Instance, 900, 520, output, async (context, view, host) =>
         {
             var model = (PathEditorTabViewModel)context;
             model.StartOrFinishEdit(figure);
             Settle();
+            // The geometry is made on the render thread, and the outline is drawn after the next preview.
+            await HeadlessTestHelpers.WaitUntilAsync(() => model.GeometryResource.Value != null, message: "The path has no geometry.");
+            await project.RenderPreviewAsync(1);
+            var outline = view.FindControl<Avalonia.Controls.Shapes.Path>("path")!;
+            await HeadlessTestHelpers.WaitUntilAsync(() => outline.Data != null, message: "The outline of the path was not drawn.");
             var fit = view.GetVisualDescendants().OfType<Button>()
                 .Single(button => Equals(Avalonia.Automation.AutomationProperties.GetName(button), Strings.PathEditor_Fit));
             HeadlessTestHelpers.Click(fit);
             host.MovePointerAway();
             model.SelectedOperation.Value = geometry.Figures[0].Segments[1];
             Settle();
-            return Task.CompletedTask;
         });
     }
 
