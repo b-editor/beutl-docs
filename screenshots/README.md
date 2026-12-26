@@ -29,13 +29,13 @@ pnpm screenshots:test
 
 `BEUTL_SOURCE` 環境変数でもソースを指定できます。pnpm を使わず `node scripts/screenshots.mjs update` などを実行することもできます。
 
-生成画像は既存の相対パスに保存するため、Markdown の画像参照を変更する必要はありません。全対象の描画と PNG の検証が成功してから画像を置き換えます。描画に失敗した場合、保存済み画像は更新されません。1 つのシナリオが失敗しても残りの描画は続け、最後に失敗したシナリオの一覧を表示します。ビルド・プレビューは `.cache/screenshots/` に保存し、デスクトップのソースや通常の `bin`・`obj` を変更しません。
+生成画像は既存の相対パスに保存するため、Markdown の画像参照を変更する必要はありません。全対象の描画と PNG の検証が成功してから画像を置き換えます。描画に失敗した場合、保存済み画像は更新されません。1 つのシナリオが失敗しても残りの描画は続け、最後に失敗したシナリオの一覧を表示します。プレビューは `.cache/screenshots/`、ビルドはスクリーンショットと動画で共通の `.cache/desktop-build/` に保存し、デスクトップのソースや通常の `bin`・`obj` を変更しません。
 
 `screenshots/generated.json` に各画像のサイズ、SHA-256、デスクトップのコミット、未コミットの変更の有無、OS・アーキテクチャ・.NET SDK を記録します。部分更新では、対象外の画像の生成元を保持します。デスクトップに未コミットの変更がある場合、その変更も描画対象になるため、コミット ID だけでは再現できません。
 
 ## GitHub Actions
 
-**Desktop screenshots** ワークフローを手動実行し、`desktop_ref` にデスクトップのブランチ・タグ・コミットを指定します。コミットを指定すると生成元を固定できます。プルリクエストでは、`generated.json` に記録された保存済み画像の生成元コミットを描画します。生成された `desktop-screenshots` artifact には `content/docs/`、`generated.json` が入ります。
+**Desktop screenshots** ワークフローを手動実行し、`desktop_ref` にデスクトップのブランチ・タグ・コミットを指定します。コミットを指定すると生成元を固定できます。プルリクエストでは、`generated.json` に記録された保存済み画像の生成元コミットを描画します。このコミットのビルドはキャッシュし、動画のワークフローと共有します。`main` で生成元が変わると、画像 1 枚だけを描画してキャッシュを作り直します。生成された `desktop-screenshots` artifact には `content/docs/`、`generated.json` が入ります。
 
 画像を確認した後、artifact 内の `content/docs/` をリポジトリにコピーし、`generated.json` を `screenshots/generated.json` に保存してコミットしてください。サイトは通常のデプロイワークフローで更新されます。
 

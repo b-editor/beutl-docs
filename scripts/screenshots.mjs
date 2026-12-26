@@ -143,7 +143,8 @@ async function main(args) {
   const cache = path.join(repoRoot, '.cache/screenshots');
   await mkdir(cache, { recursive: true });
   const runRoot = await mkdtemp(path.join(cache, 'run-'));
-  const buildRoot = path.join(cache, 'build');
+  // The screenshots and the videos build the same project, so they share its output.
+  const buildRoot = path.join(repoRoot, '.cache/desktop-build');
   const env = { ...process.env, DOTNET_CLI_TELEMETRY_OPTOUT: '1',
     DOTNET_CLI_HOME: path.join(cache, 'dotnet-home'), NUGET_HTTP_CACHE_PATH: path.join(cache, 'nuget-http'),
     NUGET_PACKAGES: process.env.NUGET_PACKAGES ?? path.join(os.homedir(), '.nuget/packages'),
