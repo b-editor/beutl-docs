@@ -35,7 +35,7 @@ pnpm videos:test
 
 ## GitHub Actions
 
-**Desktop videos** ワークフローを手動実行し、`desktop_ref` にデスクトップのブランチ・タグ・コミットを指定します。コミットを指定すると生成元を固定できます。生成された `desktop-videos` artifact には `content/docs/`、`generated.json` が入ります。
+**Desktop videos** ワークフローを手動実行し、`desktop_ref` にデスクトップのブランチ・タグ・コミットを指定します。コミットを指定すると生成元を固定できます。プルリクエストでは、`screenshots/generated.json` に記録された、保存済みスクリーンショットの生成元コミットを使います。生成された `desktop-videos` artifact には `content/docs/`、`generated.json` が入ります。
 
 動画を確認した後、artifact 内の `content/docs/` をリポジトリにコピーし、`generated.json` を `videos/generated.json` に保存してコミットしてください。サイトは通常のデプロイワークフローで更新されます。
 
