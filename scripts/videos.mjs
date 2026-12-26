@@ -143,8 +143,8 @@ async function main(args) {
   const cache = path.join(repoRoot, '.cache/videos');
   await mkdir(cache, { recursive: true });
   const runRoot = await mkdtemp(path.join(cache, 'run-'));
-  // The screenshots and the videos build the same project, so they share its output.
-  const buildRoot = path.join(repoRoot, '.cache/desktop-build');
+  // The workflows share one build. On a computer, each script keeps its own, because both can run at the same time.
+  const buildRoot = path.resolve(process.env.DESKTOP_BUILD ?? path.join(cache, 'build'));
   const env = { ...process.env, DOTNET_CLI_TELEMETRY_OPTOUT: '1',
     DOTNET_CLI_HOME: path.join(cache, 'dotnet-home'), NUGET_HTTP_CACHE_PATH: path.join(cache, 'nuget-http'),
     NUGET_PACKAGES: process.env.NUGET_PACKAGES ?? path.join(os.homedir(), '.nuget/packages'),

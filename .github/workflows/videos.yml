@@ -85,6 +85,8 @@ jobs:
           global-json-file: .cache/desktop/global.json
 
       - name: Record English and Japanese videos
+        env:
+          DESKTOP_BUILD: .cache/desktop-build
         run: node scripts/videos.mjs render --beutl-source .cache/desktop --output .cache/videos/artifact
 
       - name: Upload videos and desktop revision report

@@ -88,6 +88,8 @@ jobs:
           global-json-file: .cache/desktop/global.json
 
       - name: Render English and Japanese screenshots
+        env:
+          DESKTOP_BUILD: .cache/desktop-build
         run: node scripts/screenshots.mjs render --beutl-source .cache/desktop --output .cache/screenshots/artifact ${{ github.event_name == 'push' && '--scenario gpu-settings' || '' }}
 
       - name: Upload images and desktop revision report
