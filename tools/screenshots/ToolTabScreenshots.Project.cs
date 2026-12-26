@@ -464,6 +464,8 @@ internal static partial class ToolTabScreenshots
         {
             project.Editor.HistoryManager.Commit();
             Settle();
+            // New media are hashed in the background. The version that adds them then holds the file with the hashes.
+            await (Task)DesktopInternals.Method(typeof(EditViewModel), "WaitForMediaFingerprintsAsync").Invoke(project.Editor, null)!;
             await (Task)commit.Invoke(coordinator, [message, CancellationToken.None])!;
             SetCommitTime(time);
         }

@@ -34,30 +34,31 @@ internal static class Program
                 await session.Dispatch(async () =>
                 {
                     foreach (var capture in request.Captures)
-                    {
-                        Console.WriteLine($"Rendering {request.Culture}/{capture.Id}");
-                        try
-                        {
-                            await Scenarios.Render(capture.Id, capture.Output);
-                        }
-                        catch (Exception exception)
-                        {
-                            // The scenarios do not depend on each other, so one run finds every one that needs a fix.
-                            Console.Error.WriteLine(exception);
-                            failed.Add(capture.Id);
-                        }
-                    }
-                    if (failed.Count > 0) return 1;
+                        await Run("Rendering", capture.Id, () => Scenarios.Render(capture.Id, capture.Output));
                     foreach (var video in request.Videos ?? [])
                     {
                         // Reduced motion makes UiMotion settle in place instead of travelling:
                         // fractional offsets rasterize differently per run, in-place fades do not.
                         ((ScreenshotApp)Avalonia.Application.Current!).Configuration.ViewConfig.ReduceMotion.Value = true;
-                        Console.WriteLine($"Recording {request.Culture}/{video.Id}");
-                        await VideoScenarios.Record(video.Id, video.Output);
+                        await Run("Recording", video.Id, () => VideoScenarios.Record(video.Id, video.Output));
                     }
                     ((ScreenshotApp)Avalonia.Application.Current!).Stop();
                     return 0;
+
+                    // The scenarios do not depend on each other, so one run finds every one that needs a fix.
+                    async Task Run(string activity, string id, Func<Task> scenario)
+                    {
+                        Console.WriteLine($"{activity} {request.Culture}/{id}");
+                        try
+                        {
+                            await scenario();
+                        }
+                        catch (Exception exception)
+                        {
+                            Console.Error.WriteLine(exception);
+                            failed.Add(id);
+                        }
+                    }
                 }, timeout.Token);
             }
             finally
