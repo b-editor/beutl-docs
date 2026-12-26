@@ -20,6 +20,8 @@ Wählen Sie die Belegung unter **Audiokanäle**, wenn Sie [ein Projekt erstellen
 
 Jeder Sound hat im Tab [Elementeigenschaft](../reference/tool-tabs/element-property.mdx) unterhalb seiner Audioeffekte einen Abschnitt **Panner**. Klappen Sie ihn auf, um ein Lautsprecherdiagramm für die Belegung der Szene samt einem ziehbaren Puck zu sehen.
 
+![Der Panner einer 5.1-Szene mit dem Punkt links und etwas nach hinten versetzt](../../en/get-started/_images/multichannel-audio/panner.png)
+
 - Ziehen Sie den Puck, um **Panorama** und **Vorn / hinten** gemeinsam in einem Rückgängig-Schritt anzupassen. Ein Doppelklick auf das Diagramm setzt beide auf `0` zurück.
 - Mit den Zahlenfeldern unter dem Diagramm legen Sie genaue Werte, Keyframes und Ausdrücke fest. Wenn Sie für **Panorama** oder **Vorn / hinten** einen Ausdruck setzen, lässt sich der Puck nicht mehr ziehen. Bei vorhandenen Keyframes aktualisiert das Ziehen den Keyframe zur aktuellen Zeit oder den nächsten danach.
 
@@ -48,6 +50,8 @@ Die integrierten Decoder lesen alle Kanäle einer Quelldatei und erhalten sie, b
 1. Wählen Sie ein **Format**: **Auto** (Standard, behält die Kanäle der Quelle), **Mono**, **Stereo**, **5.1ch** oder **7.1ch**.
 2. Beutl füllt eine Standardzuordnung für dieses Format aus (Mono verwendet Kanal 1; Stereo verwendet die Kanäle 1 und 2 bzw. bei Mono-Quellen Kanal 1 auf beiden Seiten; 5.1 und 7.1 ordnen jeden Lautsprecher seinem passenden Kanal zu).
 3. Ändern Sie eine beliebige Zeile, um einen anderen Quellkanal oder **Keine** für Stille auszuwählen. Quellkanäle werden, sofern verfügbar, mit Lautsprecherbezeichnungen angezeigt (etwa `3 (Ls)`), sonst als einfache Zahlen. Jede Änderung wird als ein Rückgängig-Schritt aufgezeichnet.
+
+![Kanalzuweisung im Format „Stereo“, bei der jede Seite ihren eigenen Quellkanal erhält](../../en/get-started/_images/multichannel-audio/channel-assignment.png)
 
 Bei fehlenden oder unlesbaren Quellen steht nur **Auto** zur Verfügung. Da jede Zuweisung die Kanalbelegung der Quelle speichert, fällt sie beim Ersetzen der Datei durch eine mit anderer Kanalkonfiguration auf **Auto** zurück, bis sie neu zugewiesen wird. So liest ein gespeicherter „Kanal 3“ nicht unbemerkt die falsche Spur.
 

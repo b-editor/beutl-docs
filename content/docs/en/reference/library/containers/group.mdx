@@ -5,6 +5,10 @@ description: "Transforms its children around a shared origin. Opacity and blendi
 
 Groups child drawables so that they transform around a shared origin. Opacity and blending apply to the whole group, and effects on the group can use the bounds of all its children. You can also combine it with [Portal](../portal/portal-object.mdx): objects flowing from the portal render behind the objects in `Children`.
 
+![Three squares in a group on the left, and in a decorator on the right](_images/group-decorator.png)
+
+The same rotation of 30 degrees on a **Group**, on the left, and on a [**Decorator**](./decorator.mdx), on the right. A group turns its children as one, and a decorator turns each around its own origin. The faint squares show the original.
+
 ## Library location
 
 Library → Group

@@ -75,3 +75,8 @@ html > body[data-scroll-locked] {
   height: auto;
   border-radius: var(--radius-lg);
 }
+
+/* A picture in a table cell has the cell's own padding around it. */
+.prose td img {
+  margin-block: 0;
+}

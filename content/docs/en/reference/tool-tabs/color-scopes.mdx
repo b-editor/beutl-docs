@@ -29,6 +29,8 @@ Switch types using the dropdown at the left of the toolbar.
 Samples the image horizontally and plots the luminance/color distribution of each column on the vertical axis.
 Useful for checking highlight and shadow balance, and overall white-balance tendencies.
 
+![Waveform of a sunset over a lake](_images/color-scopes/waveform.png)
+
 Mode selector (toolbar):
 
 - **Luma**: Show luminance only
@@ -39,6 +41,8 @@ Mode selector (toolbar):
 
 Displays the luminance distribution of each channel as bars. Use it to check for clipping and to gauge overall contrast.
 
+![Histogram of the same picture](_images/color-scopes/histogram.png)
+
 Mode selector (toolbar):
 
 - **RGB Overlay**: Show red, green, and blue overlaid
@@ -48,6 +52,8 @@ Mode selector (toolbar):
 
 Displays the color distribution in CbCr color space as a circular plot. Use it to check hue and saturation bias, and to verify the skin-tone line.
 
+![Vectorscope with the colors of the picture gathered between red and blue](_images/color-scopes/vectorscope.png)
+
 - A center crosshair, an outer circle, and a 75% inner-circle grid are drawn.
 - Small target boxes are drawn for red, green, blue, cyan, magenta, and yellow.
 
@@ -56,10 +62,14 @@ Displays the color distribution in CbCr color space as a circular plot. Use it t
 Displays an exposure map that maps luminance to a 9-step color ramp (purple, blue, green, gray, pink, yellow, orange, red, white).
 Use it to align the skin-tone exposure target (roughly the gray band) or to spot highlight clipping at a glance.
 
+![The picture painted by brightness in False Color](_images/color-scopes/false-color.png)
+
 ### Zebra
 
 Overlays diagonal stripes on pixels whose luminance is **above the high threshold** or **below the low threshold**.
 Over-exposure is shown as black/white stripes, while under-exposure is shown as black/red stripes.
+
+![Stripes over the brightest and the darkest parts of the picture](_images/color-scopes/zebra.png)
 
 From the toolbar **settings button** (gear icon), you can adjust the following thresholds in the range 0.00 to 1.00.
 

@@ -20,6 +20,8 @@ Wybierz układ w polu **Kanały dźwięku** podczas [tworzenia projektu](./creat
 
 Każdy dźwięk ma sekcję **Panorama** pod swoimi efektami dźwiękowymi na karcie [Właściwości elementu](../reference/tool-tabs/element-property.mdx). Rozwiń ją, aby zobaczyć schemat głośników dla układu sceny wraz z przeciągalnym punktem.
 
+![Panorama sceny 5.1 z punktem po lewej stronie, nieco przesuniętym do tyłu](../../en/get-started/_images/multichannel-audio/panner.png)
+
 - Przeciągnij punkt, aby dostosować **Panoramę** i **Przód / tył** razem w jednym kroku cofania. Kliknij schemat dwukrotnie, aby zresetować obie wartości do `0`.
 - Użyj pól liczbowych pod schematem dla dokładnych wartości, klatek kluczowych i wyrażeń. Ustawienie wyrażenia dla **Panoramy** lub **Przód / tył** wyłącza przeciąganie punktu. Gdy są klatki kluczowe, przeciąganie aktualizuje klatkę kluczową w bieżącym czasie lub po nim.
 
@@ -48,6 +50,8 @@ Wbudowane dekodery odczytują wszystkie kanały z pliku źródłowego i zachowuj
 1. Wybierz **Format**: **Auto** (domyślnie, zachowuje kanały źródła), **Mono**, **Stereo**, **5.1ch** lub **7.1ch**.
 2. Beutl wypełnia domyślne mapowanie dla tego formatu (Mono używa kanału 1; Stereo używa kanałów 1 i 2 albo kanału 1 po obu stronach dla źródeł mono; 5.1 i 7.1 mapują każdy głośnik na odpowiadający mu kanał).
 3. Zmień dowolny wiersz, aby wybrać inny kanał źródłowy lub **Brak** dla ciszy. Kanały źródłowe są wyświetlane z etykietami głośników, jeśli są dostępne (na przykład `3 (Ls)`), a w przeciwnym razie jako zwykłe liczby. Każda zmiana jest zapisywana jako jeden krok cofania.
+
+![Przypisanie kanałów w formacie Stereo, w którym każda strona korzysta z własnego kanału źródłowego](../../en/get-started/_images/multichannel-audio/channel-assignment.png)
 
 Brakujące lub nieczytelne źródła oferują tylko **Auto**. Ponieważ każde przypisanie zapisuje układ kanałów źródła, zastąpienie pliku innym o innej konfiguracji kanałów wraca do **Auto** do czasu ponownego przypisania — dzięki temu zapisany „kanał 3” nie odczyta po cichu niewłaściwej ścieżki.
 

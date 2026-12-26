@@ -61,6 +61,29 @@ C# スクリプトが毎フレーム絵を描く描画オブジェクトです�
 
 スクリプトのコンパイルに失敗したり例外を投げたりすると、そのフレームは何も描かれず、エラーはログに書かれます。スクリプトは、C# スクリプトフィルターエフェクトと同様に完全な信頼で実行されます。
 
+### スクリプトの例
+
+次のスクリプトは、キャンバスの中央を囲むようにバーを描き、`Time` に応じて長さを変えます。
+
+```csharp
+var count = 48;
+Canvas.Translate(Width / 2, Height / 2);
+Canvas.LineWidth = 10;
+Canvas.LineCap = StrokeCap.Round;
+for (int i = 0; i < count; i++)
+{
+    var wave = 0.5f + 0.5f * (float)Math.Sin(i * 0.8 + Time * 4);
+    Canvas.StrokeStyle = i % 2 == 0 ? Colors.Turquoise : Colors.HotPink;
+    Canvas.BeginPath();
+    Canvas.MoveTo(0, -90);
+    Canvas.LineTo(0, -110 - 90 * wave);
+    Canvas.Stroke();
+    Canvas.Rotate(2 * Math.PI / count);
+}
+```
+
+![長さの異なる青緑とピンクのバーを環状に並べた図形](../../../../../en/reference/library/drawables/scripted/_images/csharp-script-drawing.png)
+
 ## ソース
 
 [`src/Beutl.Engine/Graphics/CSharpScriptDrawable.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/CSharpScriptDrawable.cs)

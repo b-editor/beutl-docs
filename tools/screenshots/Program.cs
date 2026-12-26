@@ -20,6 +20,7 @@ internal static class Program
             CultureInfo.CurrentCulture = CultureInfo.DefaultThreadCurrentCulture = culture;
             CultureInfo.CurrentUICulture = CultureInfo.DefaultThreadCurrentUICulture = culture;
 
+            var failed = new List<string>();
             BeutlHomeIsolation.Begin("beutl-docs-screenshots");
             try
             {
@@ -29,30 +30,43 @@ internal static class Program
                     AvaloniaTestIsolationLevel.PerAssembly);
                 // Recording a locale's videos takes minutes of frame-by-frame rendering and encoding.
                 using var timeout = new CancellationTokenSource(
-                    TimeSpan.FromMinutes(request.Videos is { Length: > 0 } ? 20 : 2));
+                    TimeSpan.FromMinutes(request.Videos is { Length: > 0 } ? 20 : 2) + request.Captures.Length * TimeSpan.FromSeconds(10));
                 await session.Dispatch(async () =>
                 {
                     foreach (var capture in request.Captures)
-                    {
-                        Console.WriteLine($"Rendering {request.Culture}/{capture.Id}");
-                        await Scenarios.Render(capture.Id, capture.Output);
-                    }
+                        await Run("Rendering", capture.Id, () => Scenarios.Render(capture.Id, capture.Output));
                     foreach (var video in request.Videos ?? [])
                     {
                         // Reduced motion makes UiMotion settle in place instead of travelling:
                         // fractional offsets rasterize differently per run, in-place fades do not.
                         ((ScreenshotApp)Avalonia.Application.Current!).Configuration.ViewConfig.ReduceMotion.Value = true;
-                        Console.WriteLine($"Recording {request.Culture}/{video.Id}");
-                        await VideoScenarios.Record(video.Id, video.Output);
+                        await Run("Recording", video.Id, () => VideoScenarios.Record(video.Id, video.Output));
                     }
                     ((ScreenshotApp)Avalonia.Application.Current!).Stop();
                     return 0;
+
+                    // The scenarios do not depend on each other, so one run finds every one that needs a fix.
+                    async Task Run(string activity, string id, Func<Task> scenario)
+                    {
+                        Console.WriteLine($"{activity} {request.Culture}/{id}");
+                        try
+                        {
+                            await scenario();
+                        }
+                        catch (Exception exception)
+                        {
+                            Console.Error.WriteLine(exception);
+                            failed.Add(id);
+                        }
+                    }
                 }, timeout.Token);
             }
             finally
             {
                 BeutlHomeIsolation.End();
             }
+            if (failed.Count > 0)
+                throw new InvalidOperationException($"Failed scenarios in {request.Culture}: {string.Join(", ", failed)}");
             return 0;
         }
         catch (Exception exception)

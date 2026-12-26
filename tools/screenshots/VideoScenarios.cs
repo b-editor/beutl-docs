@@ -111,10 +111,10 @@ internal static class VideoScenarios
         await session.ClickControlAsync(addElement, seconds: 0.6);
         await session.WaitUntilAsync(() =>
             session.Window.GetVisualDescendants().OfType<FAMenuFlyoutItem>()
-                .Any(item => item.IsEffectivelyVisible && item.Tag is Type type && type == typeof(RectShape)),
+                .Any(item => item.IsEffectivelyVisible && item.Text == GraphicsStrings.RectShape),
             "The Add Element submenu did not list Rectangle.");
         var rectangle = session.Window.GetVisualDescendants().OfType<FAMenuFlyoutItem>()
-            .Single(item => item.IsEffectivelyVisible && item.Tag is Type type && type == typeof(RectShape));
+            .Single(item => item.IsEffectivelyVisible && item.Text == GraphicsStrings.RectShape);
         await session.ClickControlAsync(rectangle, seconds: 0.6);
         await session.WaitUntilAsync(() => fixture.Scene.Children.Count == 1, "The menu did not create an element.");
         await session.SeekPreviewAsync(3);

@@ -65,6 +65,10 @@ Pivot point used by `Transform`, expressed as a relative point (0–1).
 - **Default:** `RelativePoint.Center`
 - **Animatable:** Yes
 
+![The same card turned around three origins](_images/transform-origin.png)
+
+The same rotation of 25 degrees around the center, the top left corner, and the bottom right corner. The dot marks the origin.
+
 ### Filter Effect (FilterEffect)
 
 Optional chain of filter effects applied after rendering. The constructor instantiates an empty `FilterEffectGroup` so effects can be appended.
@@ -80,6 +84,10 @@ Blend mode used to composite this drawable onto the canvas.
 - **Type:** `BlendMode`
 - **Default:** `Graphics.BlendMode.SrcOver`
 - **Animatable:** Yes
+
+![A gradient disc over a picture in eight blend modes](_images/blend-mode.png)
+
+Top row, from left to right: **Foreground Over**, **Multiply Colors**, **Screen**, and **Overlay**. Bottom row: **Darken**, **Lighten**, **Color Dodge**, and **Difference**.
 
 ### Opacity
 
@@ -104,6 +112,10 @@ Outline pen (stroke). When `null`, no outline is drawn.
 
 The pen's **Stroke order** (`StrokeOrder`), right under **Location** in the pen editor, chooses whether the stroke is drawn on top of the fill. **Above fill** (`AboveFill`) is the default. **Below fill** (`BelowFill`) draws it under the fill, for an outlined look where a thick stroke never eats into the shape. It cannot be animated.
 
+![Stroke caps, joins, locations, dashes, and trimming](_images/stroke.png)
+
+Top left: the caps **Flat**, **Round**, and **Square**, where the thin line is the path itself. Top right: the joins **Mitered join**, **Circular join**, and **Beveled join**. Bottom left: the locations **Inside**, **Center**, and **Outside**. Bottom right: a dashed stroke, and one shortened with **Trim end**.
+
 ### Fill
 
 Brush used to fill the interior. When `null`, the shape is hollow.
@@ -113,6 +125,10 @@ Brush used to fill the interior. When `null`, the shape is hollow.
 - **Animatable:** No
 
 A gradient brush also chooses how it mixes the colors between its stops. **Interpolation** (`InterpolationSpace`) is **Linear sRGB** (`LinearSrgb`, the default), which mixes light, so the middle of black and white is 188 in 8-bit sRGB; **sRGB** (`Srgb`), which mixes the stored values as CSS does by default, so the middle is 128; or **OKLab** (`Oklab`), whose lightness changes evenly to the eye and whose colors in between stay clean. **Interpolate Premultiplied** (`InterpolatePremultiplied`, off by default) mixes the colors premultiplied by alpha, so a transparent stop brings no color of its own into the blend. Neither can be animated. The brush editor's swatch and stop bar show the gradient as it renders. Declared in [`GradientBrush.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Media/Brushes/GradientBrush.cs).
+
+![Six squares, each filled with a different brush](_images/fill.png)
+
+From left to right: a solid color, a linear gradient, a radial gradient, a conic gradient, an image, and Perlin noise.
 
 ## Sound
 

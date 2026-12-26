@@ -90,6 +90,10 @@ How far a surface darkens its neighbors, in the scene's units.
 
 Ambient occlusion sees only what is on screen: an object outside the view or hidden behind another one has no effect.
 
+![The same three objects without and with ambient occlusion](_images/ambient-occlusion.png)
+
+Without ambient occlusion on the left, and with it on the right: the floor and the sides darken where the objects meet.
+
 ### Background Color (BackgroundColor)
 
 Background fill color of the rendered scene.
@@ -122,6 +126,8 @@ A skybox can also light the objects, so that metal has something to reflect. All
 
 An animated skybox, or one whose texture is a drawable, is captured again on every frame, which makes rendering slower.
 
+![A metal sphere that reflects the sky and the ground of a procedural skybox, between a cube and a torus](_images/skybox.png)
+
 ### Shadow Resolution (ShadowResolution)
 
 The detail of the shadows in this scene. **Low** uses shadow maps half the width and height of **Standard**, and **High** twice. Higher settings give sharper shadows but use more GPU memory and time. The blur set by a light's [Shadow Softness](../common-properties.mdx#shadow-softness) keeps its width.
@@ -133,6 +139,8 @@ The detail of the shadows in this scene. **Low** uses shadow maps half the width
 ## Depth of field [#depth-of-field]
 
 The **Depth of Field** group of a Perspective Camera blurs objects by their distance from the focus plane.
+
+![A sphere in focus, with more spheres behind it that are blurred the farther away they are](_images/depth-of-field.png)
 
 - **Depth of Field** (`DepthOfField`): turns it on. Default off.
 - **Focus Mode** (`FocusMode`): **Target** (default) focuses at the distance of the camera's target. **Distance** uses **Focus Distance**.

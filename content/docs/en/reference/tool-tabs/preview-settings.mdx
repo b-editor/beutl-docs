@@ -40,6 +40,8 @@ The change takes effect on the next frame without reloading the project. The sam
 
 Overlays neighboring frames as translucent ghosts so you can see motion across frames — useful for hand-drawn animation and timing. Toggle it from this tab, with the **Onion skin** button on the preview, or with the **`Alt + O`** shortcut.
 
+![A ball in flight with ghosts of three previous and two next frames](_images/preview/onion-skin.png)
+
 - **Onion skin** — master switch (off by default).
 - **Previous frames** — how many frames before the current one to overlay (default `1`).
 - **Next frames** — how many frames after the current one to overlay (default `0`).
@@ -51,6 +53,8 @@ Overlays neighboring frames as translucent ghosts so you can see motion across f
 Draws safe areas and composition guides over the preview so you can check framing while you edit. Toggle them from this tab, with the **Guides** button on the preview, or with the **`Alt + G`** shortcut. Guides are off by default. The same settings are on the [Preview settings](../../settings/preview.mdx#guides) page.
 
 Guides are drawn over the editor's preview only, including the HDR preview. They never appear in an export, the [preview window](#show-the-preview-in-another-window), or the [mobile preview](./mobile-preview.mdx).
+
+![The title safe and action safe areas, the thirds, and the center cross over a picture](_images/preview/guides.png)
 
 - **Title safe** — the centered 90% of the frame (on by default).
 - **Action safe** — the centered 95% of the frame (on by default).
@@ -67,6 +71,8 @@ Guides are drawn over the editor's preview only, including the HDR preview. They
 ## Controls on the preview [#controls-on-the-preview]
 
 The preview has its own controls for the settings you change most often.
+
+![The tools on the left, the overlays on the right, and the seek bar with two markers](_images/preview/controls.png)
 
 - **Zoom box** (beside the transport buttons): Shows the current zoom. Choose **Fit preview** to fit the frame to the panel, or `10%` to `800%`. At `100%`, one pixel of the frame takes one pixel of the screen.
 - **Resolution box**: The same choices as [Preview render quality](#preview-render-quality). **Fit to previewer** shows as **Auto** in the box.
@@ -98,6 +104,8 @@ The keys work while the preview has the focus, so click the frame first. This al
 
 With **3D camera control**, you can select the objects of a 3D Scene on the preview and move, rotate, or scale them with the gizmo. The column on the left of the frame adds these controls.
 
+![A selected cube with the Translate gizmo, and its values in the bar at the bottom](_images/preview/3d-editing.png)
+
 | Control | What it does | Key |
 |---------|--------------|-----|
 | **Translate** / **Rotate** / **Scale** | Chooses the gizmo. | `W` / `E` / `R` |
@@ -121,6 +129,8 @@ The orthographic views change only the preview. The scene's camera, with its set
 
 The **Checkerboard** button, or **`Alt + T`**, shows the frame's transparent parts over a checkerboard instead of black, so they stand apart from black ones. The squares are 8 pixels on screen in two grays, keep their size at any zoom, and move with the frame. Only the editor's preview changes: the preview window, exports, and saved images keep their transparency as before. The setting applies to every editor and is off by default.
 
+![A title over the checkerboard, which marks the transparent parts of the frame](_images/preview/checkerboard.png)
+
 ### Frame only view [#frame-only-view]
 
 The **Frame only** button after the resolution box, **`Alt + P`**, or **Frame only** in the frame's right-click menu shows only the frame across the whole preview tab, so you can watch a cut larger without leaving the dock. The area around the frame turns black. The playback bar lies over the bottom of the frame while the pointer moves, and fades out about two seconds after the pointer stops.
@@ -130,6 +140,8 @@ The view is for watching: it shows the output without handles, guides, or the on
 ### Comparing a filter effect [#compare-a-filter-effect]
 
 **Compare Filter Effect**, a button in the column right of the frame (**`Alt + C`**), shows the frame with and without one filter effect. When the preview asks, click the effect's header in the property editor; an effect inside an effect group works too. The preview then splits at a divider that you can drag. The left side, **Before:** and the effect's name, is drawn with only that effect turned off; the right side, **After**, is drawn as it is. Editing the effect updates both sides, also during playback.
+
+![The frame without Color Grading on the left of the divider, and with it on the right](_images/preview/effect-comparison.png)
 
 The comparison affects only the preview: the effect stays on in the project and in exports. The onion skin is not drawn while it is shown. Press the button or **`Esc`** to end it. Deleting the effect also ends it.
 

@@ -5,6 +5,7 @@ import { DocsBody, DocsDescription, DocsPage, DocsTitle, EditOnGitHub } from 'fu
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getMDXComponents } from '@/components/mdx';
 import { CategoryIndex } from '@/components/category-index';
+import { EffectGallery } from '@/components/effect-gallery';
 import { EffectPreview } from '@/components/effect-preview';
 import { HomePage } from '@/components/home-page';
 import { getLanguageAlternates, isTranslated, source } from '@/lib/source';
@@ -30,6 +31,7 @@ export default async function Page(props: Props) {
     a: createRelativeLink(source, page),
     HomePage: () => <HomePage lang={lang} />,
     CategoryIndex: () => <CategoryIndex lang={lang} url={page.url} />,
+    EffectGallery: ({ effects }: { effects: string }) => <EffectGallery lang={lang} url={page.url} effects={effects} />,
     EffectPreview: () => <EffectPreview lang={lang} slug={page.slugs.at(-1) ?? ''} />,
   });
 

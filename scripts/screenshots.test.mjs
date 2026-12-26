@@ -22,6 +22,18 @@ test('both locales target current documentation and filters reject typos', () =>
   assert.throws(() => planCaptures(manifest, { scenario: 'view-setting' }), /Unknown scenario/);
 });
 
+test('several scenarios can be selected, and one without words is rendered for a single locale', () => {
+  const shared = { ...manifest, scenarios: [...manifest.scenarios,
+    { id: 'shape-rectangle', path: 'reference/_images/rectangle.png', locales: ['en'] },
+    { id: 'export-tab', path: 'reference/_images/export.png' }] };
+  assert.deepEqual(planCaptures(shared).filter(capture => capture.id === 'shape-rectangle').map(capture => capture.locale), ['en']);
+  assert.equal(planCaptures(shared, { scenario: ['shape-rectangle', 'export-tab'] }).length, 3);
+  assert.throws(() => planCaptures(shared, { locale: 'ja', scenario: ['shape-rectangle'] }), /No image of shape-rectangle/);
+  assert.throws(() => planCaptures(shared, { scenario: ['export-tab', 'export'] }), /Unknown scenario: export$/);
+  for (const locales of [[], ['fr']])
+    assert.throws(() => planCaptures({ ...manifest, scenarios: [{ ...manifest.scenarios[0], locales }] }), /Invalid locales/);
+});
+
 test('invalid manifests cannot overwrite historical docs or unrelated files', () => {
   for (const root of ['versioned_docs/version-1', 'content/docs', 'content/docs/en/../../../docs', '../docs']) {
     assert.throws(() => planCaptures({ ...manifest, locales: { en: { culture: 'en-US', root } } }));

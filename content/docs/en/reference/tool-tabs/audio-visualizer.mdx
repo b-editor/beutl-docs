@@ -36,12 +36,16 @@ Switch between modes using the dropdown on the left of the toolbar. Hovering ove
 
 A time-domain L/R waveform of the most recent audio.
 
+![Waveform mode, with the left channel above the right one](_images/audio-visualizer/waveform.png)
+
 - The upper trace is the left channel and the lower trace is the right channel; both share a center axis line.
 - Useful for spotting transients, clipping, asymmetry between channels, DC offset, and confirming at a glance that audio is actually flowing.
 
 ### Spectrum
 
 A real-time FFT frequency spectrum.
+
+![Spectrum mode, with the frequency along the bottom and the level in dB up the side](_images/audio-visualizer/spectrum.png)
 
 - The horizontal axis is logarithmic frequency (roughly 50 Hz to the Nyquist frequency), with `50 / 100 / 200 / 500 / 1k / 2k / 5k / 10k / 20k` gridlines drawn as dashed lines with numeric labels.
 - The vertical axis is energy in dB (lower at the bottom, higher at the top); the lower bound is determined by the **Min dB** setting.
@@ -59,6 +63,8 @@ The available shapes are:
 
 A level meter that combines several broadcast-standard readouts. Mono and stereo scenes show L and R bars. Scenes with more than two channels show one bar per channel in channel order, labeled `L`, `R`, `C`, `LFE`, `Ls`, `Rs`, and so on.
 
+![Meter mode, with a bar for each channel above the loudness and the true peak](_images/audio-visualizer/meter.png)
+
 - **Bars**: RMS (short-term average level). The scale runs from 0 dB at the top to about −60 dB at the bottom, with `0 / -3 / -6 / -12 / -24 / -36 / -48 / -60` dB gridlines on the right.
 - **Peak-hold marker**: Drawn over each bar, decaying at about 6 dB/sec. It turns red as it approaches 0 dB.
 - **Clip LED (red strip at the top of each bar)**: Latches on for about 2 seconds when the channel reaches 0 dBFS (±1.0).
@@ -70,6 +76,8 @@ A level meter that combines several broadcast-standard readouts. Mono and stereo
 
 A time–frequency heatmap of roughly the last 4 seconds of audio.
 
+![Spectrogram mode, with the time along the bottom and the frequency up the side](_images/audio-visualizer/spectrogram.png)
+
 - The horizontal axis is time (older on the left, newer on the right).
 - The vertical axis is logarithmic frequency (low at the bottom, high at the top).
 - Brightness (opacity) represents energy in dB above the noise floor.
@@ -79,6 +87,8 @@ A time–frequency heatmap of roughly the last 4 seconds of audio.
 ### Phase Scope
 
 A phase monitor that displays stereo as a 45°-rotated Lissajous figure (goniometer).
+
+![Phase Scope mode, with the stereo image drawn as a cloud of points](_images/audio-visualizer/phase-scope.png)
 
 - The diamond at the center is the display boundary; its four corners are labeled as follows:
   - **M (top)**: Pure mono. Audio with L=R traces a vertical line along this axis.

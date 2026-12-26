@@ -20,6 +20,8 @@ Selecione a disposição em **Canais de áudio** ao [criar um projeto](./create-
 
 Cada som tem uma seção **Panorâmica** abaixo dos efeitos de áudio na aba [Propriedade do elemento](../reference/tool-tabs/element-property.mdx). Expanda-a para ver um diagrama de alto-falantes da disposição da cena, junto com um botão arrastável.
 
+![A panorâmica de uma cena 5.1, com o botão à esquerda e um pouco para trás](../../en/get-started/_images/multichannel-audio/panner.png)
+
 - Arraste o botão para ajustar **Pan** e **Frente / trás** juntos em uma única etapa de desfazer. Clique duas vezes no diagrama para redefinir ambos para `0`.
 - Use os campos numéricos abaixo do diagrama para valores exatos, quadros-chave e expressões. Definir uma expressão em **Pan** ou **Frente / trás** desativa o arraste do botão. Com quadros-chave, o arraste atualiza o quadro-chave no instante atual ou depois dele.
 
@@ -48,6 +50,8 @@ Os decodificadores integrados leem todos os canais de um arquivo de origem e os 
 1. Selecione um **Formato**: **Auto** (padrão, mantém os canais da origem), **Mono**, **Estéreo**, **5.1ch** ou **7.1ch**.
 2. O Beutl preenche um mapeamento padrão para esse formato (Mono usa o canal 1; Estéreo usa os canais 1 e 2, ou o canal 1 nos dois lados para origens mono; 5.1 e 7.1 mapeiam cada alto-falante para o canal correspondente).
 3. Altere qualquer linha para selecionar outro canal de origem ou **Nenhum** para silêncio. Os canais de origem são exibidos com rótulos de alto-falante quando disponíveis (como `3 (Ls)`) ou como números simples, caso contrário. Cada alteração é registrada como uma etapa de desfazer.
+
+![Atribuição de canais no formato Estéreo, em que cada lado usa o próprio canal de origem](../../en/get-started/_images/multichannel-audio/channel-assignment.png)
 
 Origens ausentes ou ilegíveis oferecem apenas **Auto**. Como cada atribuição armazena a disposição de canais da origem, substituir o arquivo por outro com configuração de canais diferente volta para **Auto** até que seja atribuída de novo, impedindo que um "canal 3" salvo leia silenciosamente a faixa errada.
 

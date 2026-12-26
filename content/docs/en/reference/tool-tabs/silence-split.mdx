@@ -18,6 +18,8 @@ Right-click an element on the [Timeline](./timeline.mdx) and choose **Auto Split
 
 The tab analyzes the element's composed audio, including sound group processing and the referenced scene, and shows the waveform with the detected intervals. It reads both stereo channels, so opposite-phase audio and brief peaks are not mistaken for silence. If a source cannot be read, analysis stops rather than treating that part as silence.
 
+![The waveform of a narration with the silent intervals marked, above the detection settings](_images/silence-split.png)
+
 | Setting | Default | Meaning |
 |---------|---------|---------|
 | **Threshold (dB)** | `-40` | Audio at or below this peak level counts as silence. Must be from `-120` to `0`. |

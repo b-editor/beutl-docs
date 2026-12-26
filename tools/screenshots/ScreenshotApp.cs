@@ -164,6 +164,25 @@ internal static class DesktopInternals
         (T)(instance.GetType().GetProperty(name, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
             ?.GetValue(instance) ?? throw new InvalidOperationException($"Desktop property changed: {instance.GetType().FullName}.{name}"));
 
+    public static T Field<T>(object instance, string name) =>
+        (T)(FindField(instance, name).GetValue(instance) ?? throw new InvalidOperationException($"Desktop field is not set: {instance.GetType().FullName}.{name}"));
+
+    public static void SetField(object instance, string name, object value) => FindField(instance, name).SetValue(instance, value);
+
+    // A type does not list the private fields of its base types.
+    private static FieldInfo FindField(object instance, string name)
+    {
+        for (var type = instance.GetType(); type != null; type = type.BaseType)
+        {
+            if (type.GetField(name, BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly) is { } field)
+                return field;
+        }
+        throw new InvalidOperationException($"Desktop field changed: {instance.GetType().FullName}.{name}");
+    }
+
+    // True from the request of a preview until its frame is there. An edit, a seek and a selection request one.
+    public static bool IsRenderingPreview(PlayerViewModel player) => Field<bool>(player, "_previewRenderScheduled");
+
     public static IScheduler UiScheduler => (IScheduler)Type("Beutl.Helpers.UiThreadScheduler")
         .GetProperty("Instance", BindingFlags.Static | BindingFlags.Public)!.GetValue(null)!;
 
@@ -176,14 +195,18 @@ internal static class DesktopInternals
         BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance)
         ?? throw new InvalidOperationException($"Desktop initialization method changed: {type.FullName}.{name}");
 
-    public static T Create<T>(params object[] args) => (T)Create(typeof(T), args);
+    public static T Create<T>(params object?[] args) => (T)Create(typeof(T), args);
 
-    public static object Create(Type type, params object[] args)
+    public static object Create(Type type, params object?[] args)
     {
-        Type[] types = [.. args.Select(arg => arg.GetType())];
-        var constructor = type.GetConstructor(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, types)
-            ?? throw new InvalidOperationException(
-                $"Desktop constructor changed: {type.FullName}({string.Join(", ", types.Select(argument => argument.Name))})");
-        return constructor.Invoke(args);
+        try
+        {
+            return Activator.CreateInstance(type, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance, null, args, null)!;
+        }
+        catch (MissingMethodException exception)
+        {
+            throw new InvalidOperationException(
+                $"Desktop constructor changed: {type.FullName}({string.Join(", ", args.Select(arg => arg?.GetType().Name ?? "null"))})", exception);
+        }
     }
 }

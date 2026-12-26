@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -6,8 +8,11 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Beutl.Api.Services;
 using Beutl.Controls;
+using Beutl.Controls.Curves;
+using Beutl.Editor.Components.ColorScopesTab.Views.Scopes;
 using Beutl.Editor.Components.DockLayoutTab;
 using Beutl.Editor.Components.Helpers;
+using Beutl.Editor.Components.TimelineTab.Views;
 using Beutl.Extensibility;
 using Beutl.Extensions.FFmpeg.Decoding;
 using Beutl.Language;
@@ -27,6 +32,17 @@ namespace Beutl.Docs.Screenshots;
 
 internal static class Scenarios
 {
+    // Scenarios by what they show. The ones that are not in a group are in Render below and in EditorScreenshots.
+    private static readonly IReadOnlyDictionary<string, Func<string, Task>>[] s_groups =
+    [
+        ToolTabScreenshots.All,
+        TimelineScreenshots.All,
+        PreviewScreenshots.All,
+        PropertyScreenshots.All,
+        SettingsScreenshots.All,
+        LibrarySamples.All
+    ];
+
     public static async Task Render(string id, string output)
     {
         switch (id)
@@ -164,12 +180,16 @@ internal static class Scenarios
             case "editor-settings":
             case "frame-cache":
             case "node-cache":
+            case "gpu-settings":
+            case "proxy-settings":
             case "property-editor":
             {
                 // Since b-editor/beutl#4664 the caches are on the Performance page, and the Editor page's Timeline
                 // section holds the rows its Editor section had.
                 var configuration = ScreenshotApp.Instance.Configuration;
-                bool performance = id is "frame-cache" or "node-cache";
+                // The default folder is in the isolated BEUTL_HOME of this run.
+                using var proxies = SampleProject.Set(configuration.ProxyStoreConfig.StoreRootPath, "/home/user/.beutl/proxies");
+                bool performance = id is "frame-cache" or "node-cache" or "gpu-settings" or "proxy-settings";
                 using IDisposable model = performance
                     ? new PerformanceSettingsPageViewModel(configuration)
                     : new EditorSettingsPageViewModel(configuration);
@@ -181,6 +201,8 @@ internal static class Scenarios
                 {
                     "frame-cache" => Strings.FrameCache,
                     "node-cache" => SettingsStrings.NodeCache,
+                    "gpu-settings" => SettingsStrings.Graphics,
+                    "proxy-settings" => SettingsStrings.ProxyMedia,
                     "property-editor" => SettingsStrings.PropertyEditor,
                     _ => Strings.Timeline
                 };
@@ -265,7 +287,9 @@ internal static class Scenarios
                 break;
             }
             default:
-                await EditorScreenshots.Render(id, output);
+                await (s_groups.FirstOrDefault(group => group.ContainsKey(id)) is { } scenarios
+                    ? scenarios[id](output)
+                    : EditorScreenshots.Render(id, output));
                 break;
         }
     }
@@ -330,6 +354,64 @@ internal static class Scenarios
         {
             await SettleMotionAsync();
             Save(output, crop());
+        }
+
+        // Previews, thumbnails, waveforms and scopes are drawn on other threads. Waits until all of them are there and
+        // the window stops changing.
+        public async Task WaitUntilStableAsync()
+        {
+            byte[]? previous = null;
+            int unchanged = 0;
+            // A software renderer takes seconds for the first thumbnail of some effects.
+            for (var elapsed = Stopwatch.StartNew(); elapsed.Elapsed < TimeSpan.FromMinutes(2); await Task.Delay(100))
+            {
+                DisableAnimations();
+                Settle();
+                byte[] pixels = HeadlessTestHelpers.CaptureFramePixels(Window).Pixels;
+                unchanged = previous != null && pixels.AsSpan().SequenceEqual(previous) && !IsDrawing() ? unchanged + 1 : 0;
+                if (unchanged == 8) return;
+                previous = pixels;
+            }
+            throw new TimeoutException("The window did not stop changing.");
+        }
+
+        private bool IsDrawing() => Window.GetVisualDescendants().OfType<Control>().Where(control => control.IsEffectivelyVisible).Any(control => control switch
+        {
+            PlayerView { DataContext: PlayerViewModel player } => DesktopInternals.IsRenderingPreview(player),
+            ScopeControlBase scope => DesktopInternals.Field<SemaphoreSlim>(scope, "_renderLock").CurrentCount == 0,
+            // The histogram behind the curves.
+            CurveEditor { VisualizationRenderer: { } histogram } => DesktopInternals.Field<bool>(histogram, "_isCounting"),
+            // Only the ones on screen load their picture.
+            AnimatedThumbnail thumbnail => thumbnail.Source is { Still: null } && DesktopInternals.Property<bool>(thumbnail, "IsOnScreen"),
+            // The pictures and the waveform of an element on the timeline, which come in parts.
+            TimelineMediaControl media => DesktopInternals.Method(media.GetType(), "ComputeVisibleRangeCore").Invoke(media, null) is (int start, int end)
+                && start <= end && ((List<int>)DesktopInternals.Method(media.GetType(), "GetMissingIndices").Invoke(media, [start, end])!).Count > 0,
+            _ => false
+        });
+
+        // Shows a sample path wherever the window names a file of the sample project, which is in the temporary folder
+        // of this run.
+        public void ShowSamplePaths(string projectFolder)
+        {
+            foreach (var control in Window.GetVisualDescendants())
+            {
+                if (control is TextBox { Text: { } path } box && path.StartsWith(projectFolder, StringComparison.Ordinal))
+                    box.Text = Sample(path);
+                else if (control is TextBlock { Text: { } text } block && text.StartsWith(projectFolder, StringComparison.Ordinal))
+                    block.Text = Sample(text);
+            }
+            Settle();
+
+            // An element's file is named after its ID, which is new in every run.
+            string Sample(string path) => "/home/user/Videos/Storyboard" + Regex.Replace(path[projectFolder.Length..].Replace('\\', '/'),
+                "[0-9a-f]{32}", "0123456789abcdef0123456789abcdef");
+        }
+
+        // Takes the pointer off the control clicked last, which would show as hovered and with its tooltip.
+        public void MovePointerAway()
+        {
+            Window.MouseMove(new Point(Window.ClientSize.Width - 1, Window.ClientSize.Height - 1));
+            Settle();
         }
 
         // Beutl's UI motion (UiMotion, ImplicitMotion, RevealMotion; 250 ms at most) and FluentAvalonia's dialog fade

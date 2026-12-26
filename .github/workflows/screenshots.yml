@@ -44,11 +44,19 @@ jobs:
       - name: Verify screenshot updater
         run: node --test scripts/screenshots.test.mjs
 
+      - name: Choose the desktop revision
+        id: desktop
+        env:
+          REQUESTED: ${{ github.event.client_payload.desktop_ref || inputs.desktop_ref }}
+        # A pull request renders the release that the checked-in images come from. The docs describe that release, and
+        # the interface on main can already differ from it.
+        run: echo "ref=${REQUESTED:-$(jq -r .desktop.commit screenshots/generated.json)}" >> "$GITHUB_OUTPUT"
+
       - name: Checkout desktop source
         uses: actions/checkout@v4
         with:
           repository: b-editor/beutl
-          ref: ${{ github.event.client_payload.desktop_ref || inputs.desktop_ref || 'main' }}
+          ref: ${{ steps.desktop.outputs.ref }}
           path: .cache/screenshots/desktop
           submodules: recursive
           persist-credentials: false

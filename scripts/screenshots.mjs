@@ -27,6 +27,9 @@ export function planCaptures(manifest, { locale, scenario } = {}) {
       throw new Error(`Invalid or duplicate scenario: ${item.id}`);
     if (!safeRelative(item.path) || !item.path.includes('/_images/') || !item.path.endsWith('.png') || paths.has(item.path))
       throw new Error(`Invalid or duplicate screenshot path: ${item.path}`);
+    // A picture without words of the interface is rendered once, and the other languages link to it.
+    if (item.locales && (!item.locales.length || item.locales.some(name => !manifest.locales[name])))
+      throw new Error(`Invalid locales of ${item.id}: ${item.locales}`);
     ids.add(item.id);
     paths.add(item.path);
   }
@@ -37,10 +40,14 @@ export function planCaptures(manifest, { locale, scenario } = {}) {
       throw new Error(`Screenshots can only update current documentation: ${entry.root}`);
   }
   if (locale && !manifest.locales[locale]) throw new Error(`Unknown locale: ${locale}`);
-  if (scenario && !ids.has(scenario)) throw new Error(`Unknown scenario: ${scenario}`);
-  return Object.entries(manifest.locales).filter(([name]) => !locale || locale === name)
-    .flatMap(([name, entry]) => manifest.scenarios.filter(item => !scenario || scenario === item.id)
+  const selected = scenario === undefined ? null : new Set([scenario].flat());
+  for (const id of selected ?? []) if (!ids.has(id)) throw new Error(`Unknown scenario: ${id}`);
+  const captures = Object.entries(manifest.locales).filter(([name]) => !locale || locale === name)
+    .flatMap(([name, entry]) => manifest.scenarios
+      .filter(item => (!selected || selected.has(item.id)) && (!item.locales || item.locales.includes(name)))
       .map(item => ({ id: item.id, locale: name, culture: entry.culture, path: `${entry.root}/${item.path}` })));
+  if (!captures.length) throw new Error(`No image of ${[...selected ?? []].join(', ')} is rendered in ${locale}.`);
+  return captures;
 }
 
 export function prepareAppXaml(source) {
@@ -94,6 +101,12 @@ function run(command, args, options = {}) {
   });
 }
 
+// Waits for all of them, so that no renderer goes on in the background after a failure.
+async function settleAll(promises) {
+  const failed = (await Promise.allSettled(promises)).find(result => result.status === 'rejected');
+  if (failed) throw failed.reason;
+}
+
 function git(source, args) {
   const result = spawnSync('git', ['-C', source, ...args], { encoding: 'utf8' });
   if (result.status !== 0) throw new Error('The desktop source must be a Git checkout.');
@@ -102,12 +115,12 @@ function git(source, args) {
 
 async function main(args) {
   const { values, positionals } = parseArgs({ args, allowPositionals: true, options: {
-    'beutl-source': { type: 'string' }, locale: { type: 'string' }, scenario: { type: 'string' },
+    'beutl-source': { type: 'string' }, locale: { type: 'string' }, scenario: { type: 'string', multiple: true },
     output: { type: 'string' }, help: { type: 'boolean' }
   } });
   const [mode] = positionals;
   if (values.help) {
-    console.log('node scripts/screenshots.mjs <list|render|update|check> [--beutl-source ../beutl] [--locale en|ja] [--scenario ID] [--output DIR]');
+    console.log('node scripts/screenshots.mjs <list|render|update|check> [--beutl-source ../beutl] [--locale en|ja] [--scenario ID]... [--output DIR]');
     return;
   }
   if (positionals.length !== 1 || !['list', 'render', 'update', 'check'].includes(mode))
@@ -144,13 +157,13 @@ async function main(args) {
     '-m:1', '--disable-build-servers', '--nologo', '-v', 'minimal'], { env, cwd: source });
   const renderer = path.join(buildRoot, 'bin/Beutl.Docs.Screenshots/release/Beutl.Docs.Screenshots.dll');
   // A fresh process for each culture prevents static localized strings and singleton settings leaking.
-  for (const locale of new Set(captures.map(capture => capture.locale))) {
+  await settleAll([...new Set(captures.map(capture => capture.locale))].map(async locale => {
     const selected = captures.filter(capture => capture.locale === locale);
     const request = path.join(runRoot, `${locale}.json`);
     await writeFile(request, JSON.stringify({ culture: selected[0].culture,
       captures: selected.map(capture => ({ id: capture.id, output: path.join(runRoot, capture.path) })) }));
-    await run('dotnet', [renderer, request], { env, timeout: 180_000 });
-  }
+    await run('dotnet', [renderer, request], { env, timeout: 180_000 + selected.length * 10_000 });
+  }));
   const rendered = await inspectCaptures(captures, runRoot);
   const report = {
     desktop: { repository: 'https://github.com/b-editor/beutl', commit: sourceCommit, dirty: sourceDirty },

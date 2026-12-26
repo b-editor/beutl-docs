@@ -29,13 +29,13 @@ pnpm videos:test
 
 `BEUTL_SOURCE` 環境変数でもソースを指定できます。FFmpeg のパスは `BEUTL_DOCS_FFMPEG` で、ffprobe のパスは `BEUTL_DOCS_FFPROBE` で変更できます（`BEUTL_DOCS_FFMPEG` が `ffmpeg` 以外の名前の場合は PATH の `ffprobe` を使います）。pnpm を使わず `node scripts/videos.mjs update` などを実行することもできます。
 
-生成動画は既存の相対パスに保存するため、Markdown の動画参照を変更する必要はありません。全対象の録画と MP4 の検証が成功してから動画を置き換えます。録画に失敗した場合、保存済み動画は更新されません。ビルド・プレビューは `.cache/videos/` に保存し、デスクトップのソースや通常の `bin`・`obj` を変更しません。
+生成動画は既存の相対パスに保存するため、Markdown の動画参照を変更する必要はありません。全対象の録画と MP4 の検証が成功してから動画を置き換えます。録画に失敗した場合、保存済み動画は更新されません。1 つのシナリオが失敗しても同じ言語の残りの録画は続け、最後に失敗したシナリオの一覧を表示します。ビルド・プレビューは `.cache/videos/` に保存し、デスクトップのソースや通常の `bin`・`obj` を変更しません。
 
 `videos/generated.json` に各動画のサイズ、フレーム数、再生時間、SHA-256、デスクトップのコミット、未コミットの変更の有無、OS・アーキテクチャ・.NET SDK・FFmpeg のバージョンを記録します。部分更新では、対象外の動画の生成元を保持します。
 
 ## GitHub Actions
 
-**Desktop videos** ワークフローを手動実行し、`desktop_ref` にデスクトップのブランチ・タグ・コミットを指定します。コミットを指定すると生成元を固定できます。生成された `desktop-videos` artifact には `content/docs/`、`generated.json` が入ります。
+**Desktop videos** ワークフローを手動実行し、`desktop_ref` にデスクトップのブランチ・タグ・コミットを指定します。コミットを指定すると生成元を固定できます。プルリクエストでは、`screenshots/generated.json` に記録された、保存済みスクリーンショットの生成元コミットを使います。生成された `desktop-videos` artifact には `content/docs/`、`generated.json` が入ります。
 
 動画を確認した後、artifact 内の `content/docs/` をリポジトリにコピーし、`generated.json` を `videos/generated.json` に保存してコミットしてください。サイトは通常のデプロイワークフローで更新されます。
 

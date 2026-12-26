@@ -5,6 +5,10 @@ description: "Noise gate that attenuates the signal while it stays below a thres
 
 A noise gate that closes and attenuates the signal while it stays below `Threshold`, and opens again once the signal rises above it. `Attack` and `Release` shape how quickly the gate opens and closes, `Hold` keeps it open for a while after the signal drops back below the threshold, and `Range` sets how much attenuation is applied while the gate is closed.
 
+![The waveform of a noisy narration before and after the gate](_images/gate.png)
+
+Above, a narration with background noise. Below, the same with a threshold of -24 dB: the noise between the phrases is gone.
+
 ## Library location
 
 Library → Audio Effect → Dynamics → Gate
