@@ -54,23 +54,41 @@ jobs:
           REQUESTED: ${{ github.event.client_payload.desktop_ref || inputs.desktop_ref }}
         # A pull request records the release that the checked-in screenshots come from, which the docs describe. The
         # interface on main can already differ from it.
-        run: echo "ref=${REQUESTED:-$(jq -r .desktop.commit screenshots/generated.json)}" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "ref=${REQUESTED:-$(jq -r .desktop.commit screenshots/generated.json)}" >> "$GITHUB_OUTPUT"
+          echo "pinned=${{ !(github.event.client_payload.desktop_ref || inputs.desktop_ref) }}" >> "$GITHUB_OUTPUT"
+
+      # The desktop takes minutes to build and does not change between pull requests. With a cached build, only the
+      # screenshot tool is compiled.
+      - name: Restore the desktop build
+        id: build
+        if: steps.desktop.outputs.pinned == 'true'
+        uses: actions/cache@v6
+        with:
+          path: |
+            .cache/desktop
+            .cache/desktop-build
+          key: desktop-build-${{ runner.os }}-${{ steps.desktop.outputs.ref }}
 
       - name: Checkout desktop source
+        if: steps.build.outputs.cache-hit != 'true'
         uses: actions/checkout@v4
         with:
           repository: b-editor/beutl
           ref: ${{ steps.desktop.outputs.ref }}
-          path: .cache/videos/desktop
+          path: .cache/desktop
           submodules: recursive
           persist-credentials: false
 
       - uses: actions/setup-dotnet@v4
         with:
-          global-json-file: .cache/videos/desktop/global.json
+          global-json-file: .cache/desktop/global.json
 
       - name: Record English and Japanese videos
-        run: node scripts/videos.mjs render --beutl-source .cache/videos/desktop --output .cache/videos/artifact
+        env:
+          DESKTOP_BUILD: .cache/desktop-build
+          DESKTOP_BUILT: ${{ steps.build.outputs.cache-hit }}
+        run: node scripts/videos.mjs render --beutl-source .cache/desktop --output .cache/videos/artifact
 
       - name: Upload videos and desktop revision report
         uses: actions/upload-artifact@v4

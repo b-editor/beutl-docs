@@ -10,6 +10,13 @@ on:
         type: string
   repository_dispatch:
     types: [desktop-ui-changed]
+  # Pull requests can only use the build that a run on main has cached.
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/screenshots.yml
+      - screenshots/generated.json
+      - tools/screenshots/Beutl.Docs.Screenshots.csproj
   pull_request:
     paths:
       - .github/workflows/screenshots.yml
@@ -50,23 +57,41 @@ jobs:
           REQUESTED: ${{ github.event.client_payload.desktop_ref || inputs.desktop_ref }}
         # A pull request renders the release that the checked-in images come from. The docs describe that release, and
         # the interface on main can already differ from it.
-        run: echo "ref=${REQUESTED:-$(jq -r .desktop.commit screenshots/generated.json)}" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "ref=${REQUESTED:-$(jq -r .desktop.commit screenshots/generated.json)}" >> "$GITHUB_OUTPUT"
+          echo "pinned=${{ !(github.event.client_payload.desktop_ref || inputs.desktop_ref) }}" >> "$GITHUB_OUTPUT"
+
+      # The desktop takes minutes to build and does not change between pull requests. With a cached build, only the
+      # screenshot tool is compiled.
+      - name: Restore the desktop build
+        id: build
+        if: steps.desktop.outputs.pinned == 'true'
+        uses: actions/cache@v6
+        with:
+          path: |
+            .cache/desktop
+            .cache/desktop-build
+          key: desktop-build-${{ runner.os }}-${{ steps.desktop.outputs.ref }}
 
       - name: Checkout desktop source
+        if: steps.build.outputs.cache-hit != 'true'
         uses: actions/checkout@v4
         with:
           repository: b-editor/beutl
           ref: ${{ steps.desktop.outputs.ref }}
-          path: .cache/screenshots/desktop
+          path: .cache/desktop
           submodules: recursive
           persist-credentials: false
 
       - uses: actions/setup-dotnet@v4
         with:
-          global-json-file: .cache/screenshots/desktop/global.json
+          global-json-file: .cache/desktop/global.json
 
       - name: Render English and Japanese screenshots
-        run: node scripts/screenshots.mjs render --beutl-source .cache/screenshots/desktop --output .cache/screenshots/artifact
+        env:
+          DESKTOP_BUILD: .cache/desktop-build
+          DESKTOP_BUILT: ${{ steps.build.outputs.cache-hit }}
+        run: node scripts/screenshots.mjs render --beutl-source .cache/desktop --output .cache/screenshots/artifact ${{ github.event_name == 'push' && '--scenario gpu-settings' || '' }}
 
       - name: Upload images and desktop revision report
         uses: actions/upload-artifact@v4

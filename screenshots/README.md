@@ -35,7 +35,7 @@ pnpm screenshots:test
 
 ## GitHub Actions
 
-**Desktop screenshots** ワークフローを手動実行し、`desktop_ref` にデスクトップのブランチ・タグ・コミットを指定します。コミットを指定すると生成元を固定できます。プルリクエストでは、`generated.json` に記録された保存済み画像の生成元コミットを描画します。生成された `desktop-screenshots` artifact には `content/docs/`、`generated.json` が入ります。
+**Desktop screenshots** ワークフローを手動実行し、`desktop_ref` にデスクトップのブランチ・タグ・コミットを指定します。コミットを指定すると生成元を固定できます。プルリクエストでは、`generated.json` に記録された保存済み画像の生成元コミットを描画します。このコミットのビルドはキャッシュし、動画のワークフローと共有します。`main` で生成元が変わると、画像 1 枚だけを描画してキャッシュを作り直します。生成された `desktop-screenshots` artifact には `content/docs/`、`generated.json` が入ります。
 
 画像を確認した後、artifact 内の `content/docs/` をリポジトリにコピーし、`generated.json` を `screenshots/generated.json` に保存してコミットしてください。サイトは通常のデプロイワークフローで更新されます。
 
