@@ -20,6 +20,7 @@ internal static class Program
             CultureInfo.CurrentCulture = CultureInfo.DefaultThreadCurrentCulture = culture;
             CultureInfo.CurrentUICulture = CultureInfo.DefaultThreadCurrentUICulture = culture;
 
+            var failed = new List<string>();
             BeutlHomeIsolation.Begin("beutl-docs-screenshots");
             try
             {
@@ -29,14 +30,24 @@ internal static class Program
                     AvaloniaTestIsolationLevel.PerAssembly);
                 // Recording a locale's videos takes minutes of frame-by-frame rendering and encoding.
                 using var timeout = new CancellationTokenSource(
-                    TimeSpan.FromMinutes(request.Videos is { Length: > 0 } ? 20 : 2));
+                    TimeSpan.FromMinutes(request.Videos is { Length: > 0 } ? 20 : 2) + request.Captures.Length * TimeSpan.FromSeconds(10));
                 await session.Dispatch(async () =>
                 {
                     foreach (var capture in request.Captures)
                     {
                         Console.WriteLine($"Rendering {request.Culture}/{capture.Id}");
-                        await Scenarios.Render(capture.Id, capture.Output);
+                        try
+                        {
+                            await Scenarios.Render(capture.Id, capture.Output);
+                        }
+                        catch (Exception exception)
+                        {
+                            // The scenarios do not depend on each other, so one run finds every one that needs a fix.
+                            Console.Error.WriteLine(exception);
+                            failed.Add(capture.Id);
+                        }
                     }
+                    if (failed.Count > 0) return 1;
                     foreach (var video in request.Videos ?? [])
                     {
                         // Reduced motion makes UiMotion settle in place instead of travelling:
@@ -53,6 +64,8 @@ internal static class Program
             {
                 BeutlHomeIsolation.End();
             }
+            if (failed.Count > 0)
+                throw new InvalidOperationException($"Failed scenarios in {request.Culture}: {string.Join(", ", failed)}");
             return 0;
         }
         catch (Exception exception)

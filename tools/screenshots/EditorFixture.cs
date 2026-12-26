@@ -40,6 +40,7 @@ internal sealed class EditorFixture : IAsyncDisposable
 
     private static bool Japanese => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ja";
 
+    public MainViewModel Main => _main;
     public EditViewModel Editor { get; }
     public Scene Scene { get; }
     public Element? RectangleElement { get; }
