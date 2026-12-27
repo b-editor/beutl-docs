@@ -12,7 +12,8 @@ Beutlでは、以下の拡張ポイントを使って機能を追加できます
 | [DecodingExtension](./media-providers.mdx#decoders) | 動画・音声のデコードや入力ファイル対応を追加します |
 | [ControllableEncodingExtension](./media-providers.mdx) | 動画・音声のエンコードや出力ファイル対応を追加します |
 | EditorExtension | ファイルの編集 UI を追加します |
-| OutputExtension | **「書き出し」** タブにプロファイルの種類を追加します |
+| [OutputExtension](./editor-integration.mdx#outputs) | 書き出しパネルに書き出しの種類を追加します |
+| [RuntimeComponentExtension](./runtime-components.mdx) | 拡張機能が必要とするソフトウェアを Beutl にインストールさせます（preview.24 以降） |
 | [Extension](./sample-extensions.mdx#sugarshaker) | 拡張機能の基底クラスです（`Load(IExtensionContext)` をオーバーライドして機能を登録します） |
 | [ToolWindowExtension](./editor-integration.mdx#commands) | 「表示」メニューに並ぶツールウィンドウを追加します（preview.17 以降は独自のキーボードコマンドも登録できます） |
 | [PropertyEditorExtension](./editor-integration.mdx#property-editors) | 特定のプロパティ型向けの編集 UI を追加します |

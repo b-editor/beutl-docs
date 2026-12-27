@@ -3,7 +3,7 @@ title: "Integrating with the Editor"
 description: "Register commands, property editors, MCP tools and element sources, and take over browser downloads, using the public extension contracts."
 ---
 
-Beutl 2.0.0-preview.23 exposes these contracts through `Beutl.Extensibility`. Use the [preview.23 SDK](./create-csproj.mdx) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
+Beutl 2.0.0-preview.24 exposes these contracts through `Beutl.Extensibility`. Use the [preview.24 SDK](./create-csproj.mdx) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
 
 ## Commands [#commands]
 
@@ -122,6 +122,16 @@ public sealed class WrappedTextContext(
 
 For an editor that writes several properties, use a [history edit session](./pitfalls.mdx#one-undo-step-for-several-changes). Do not share an Avalonia control instance between editor surfaces.
 
+### Fields of the Element Property tab [#element-fields]
+
+Since preview.24, the **Element Property** tab shows an element as a panel of fields, two in a row where there is room; **All properties** keeps the list. A registration made with `Register`, `RegisterGroup` or `RegisterValue` also supplies the editor in the panel.
+
+- A control that derives from `PropertyEditor` gets `EditorStyle = PropertyEditorStyle.Field` there: a filled box with the name at its start and the value at its end. A control with a template of its own needs a look for this style, the `:field` pseudo class. `PropertyFieldPanel` in `Beutl.Controls.PropertyEditors` lays out the inside of a field: the name, what follows the name, and the value at the end.
+- `PropertyEditor.UnitSymbol` is shown right after the value in this style. For a context that derives from `PropertyEditorViewModel`, Beutl sets it from the `[Unit]` attribute of the property (`PropertyUnit.Percent`, `Degrees` or `Ratio`) and sets `Header` to the name without the unit.
+- `PropertyEditor.NameContent` is what a field shows behind its name. Beutl uses it for the curve of a value that moves.
+- A `StorageFileEditor` with a `Preview` shows that picture with the file name, the text of `Details` and a button that picks another file, in place of the path.
+- The panel turns the groups that an object gives its properties (`Display.GroupName`) into sections with their names.
+
 ### Several selected elements [#several-selected-elements]
 
 Since preview.13, when several elements are selected on the timeline, the property panel edits them together. It shows a copy of one of them, with only the properties that every selected element has, and creates your context for the copy's property as it would for one element. Each change written to the copy is repeated on the matching property of every selected element, in one undo step. Write through the property adapter you were given; a change made to another object, such as one you look up in the project, is not repeated.
@@ -166,6 +176,13 @@ The other two members that Beutl's controls call have no default implementations
 
 Comparing typed input with what the fields show cannot tell which component the user typed in when the user types the value that a field already shows. A control that knows which fields it changed therefore sets `EditedComponents`, as Beutl's vector, relative point and relative rectangle editors do. A context that derives from `PropertyEditorViewModel<TValue, TEdit>` then calls `ReplaceUnderExpression(underlying, shown, input, editedComponents)`, which calls the overload without the components by default. An editor with a field per component overrides it to return `ComponentAnimations.ReplaceEditedComponents(underlying, input, editedComponents)`, which takes the marked components from `input` and keeps the others of `underlying`.
 
+### Values that move [#values-that-move]
+
+Since preview.24, a row shows what the keyframes make at the playhead, and an edit between two keyframes, before the first or after the last adds a keyframe there.
+
+- `PropertyEditorViewModel.EditingKeyFrame` is `null` there, where it held the next or the last keyframe before. Read the shown value, and write through `SetValue` or `SetCurrentValueAndGetCoerced`, which add the keyframe.
+- `IComponentAnimation<T>.GetEditingValue(time)` returns, for each component, the value of its keyframe at `time` or what its keyframes make there. `SetValue(value, time)` still adds no keyframe.
+
 ### Linked properties [#linked-properties]
 
 A property is linked when its expression only reads another property, as **Link to another property** and **Link to Scene Input** set it. Since preview.21, while a property is linked, its row in the property panel shows the editor of the property at the end of its links, so that an edit changes that property. Beutl creates that editor through the same registrations, yours included, and keeps the row's own name and menu.
@@ -175,6 +192,14 @@ This works for contexts that derive from `PropertyEditorViewModel`. When the con
 - It can be created for a property of another object than the selected one. Resolve services, such as the `Element`, through `GetService` after `Accept`; they belong to the edited property.
 - The row is read-only while the followed element is locked. Check `IsElementEditable` before a write, and, under an expression, `BlocksValueEdit`, which is `true` for a property that is itself linked.
 - `PropertyEditorViewModel.IsLinked` is `true` for the context of a linked row, and for the one that takes its place.
+
+## Outputs [#outputs]
+
+An `OutputExtension` adds a kind of output. Since preview.24, Beutl exports from a panel in the title bar instead of the Output tab. The panel lists your output as a purpose of its own under the extension's `DisplayName`, shows the control that `TryCreateControl` creates, and runs it in the export queue.
+
+- The control needs no start or stop button of its own, because the panel has them. A control that does start the output must go through the `IOutputExecutionController` it is given, never call `IOutputContext.RunAsync` directly, and the run may begin later, when its turn in the queue comes.
+- The task of `RunAsync` must not complete until the output's I/O and cleanup have finished.
+- `ISupportOutputPreset` does nothing for the output of an extension, because the panel has presets for its own output only. Presets saved for one stay in the file.
 
 ## MCP tools [#mcp-tools]
 
@@ -193,10 +218,10 @@ Since preview.22, Beutl lists each tool as `<prefix>.<name>`, so that tools of d
 - **In a running Beutl:** `InvokeAsync` runs on the UI thread, and `McpToolCall.EditorContext` is the editor of the call, as described below.
 - **In the installed server:** a call without an `instanceId` runs in the server's own process, on a thread pool thread, and `McpToolCall.EditorContext` is `null`. A call with an `instanceId` goes to that running Beutl and runs there with its editor. A tool that needs the editor should say so in its description and return `McpToolResult.Error(...)` when `EditorContext` is `null`, and must not throw. A tool that takes what it works on from its arguments, such as the folder to write to, serves both.
 
-When the installed server starts, it loads the assemblies of every installed extension package, so that the types of the objects in a project, such as the drawables and effects an extension adds, resolve when an agent opens the project. It creates only the public `[Export]` types that derive from `McpToolExtension`, in the order of the package names; other extensions are for the editor, so their `Load` does not run there and the library items they register are not offered. Since preview.23, the server adds the engine types of those assemblies to its own library instead, so that `get_schema` and the other schema tools describe them: every public, non-abstract, non-generic class with a public parameterless constructor that derives from `EngineObject`, such as a drawable, an effect, a brush or a transition, or from `Easing`. Because `Load` does not run, such a type is listed under its class name, and a [configured library item](./engine-object.mdx#configured-library-items) is not offered. This has consequences for your code:
+When the installed server starts, it loads the assemblies of every installed extension package, so that the types of the objects in a project, such as the drawables and effects an extension adds, resolve when an agent opens the project. It creates only the public `[Export]` types that derive from `McpToolExtension` and, since preview.24, those of the same package that derive from [`RuntimeComponentExtension`](./runtime-components.mdx), in the order of the package names; other extensions are for the editor, so their `Load` does not run there and the library items they register are not offered. Since preview.23, the server adds the engine types of those assemblies to its own library instead, so that `get_schema` and the other schema tools describe them: every public, non-abstract, non-generic class with a public parameterless constructor that derives from `EngineObject`, such as a drawable, an effect, a brush or a transition, or from `Easing`. Because `Load` does not run, such a type is listed under its class name, and a [configured library item](./engine-object.mdx#configured-library-items) is not offered. This has consequences for your code:
 
 - The server has no UI, so loading your package there must not need Avalonia or other UI types. A package, or an `McpToolExtension`, that cannot load is skipped and logged, without stopping the server or the other packages. An object in a project whose type could not load stays in the project as data and is not drawn. Keep the UI-dependent code of a package out of its `McpToolExtension`s.
-- The context that `Extension.Load` receives, and `McpToolCall.Services`, offer only the extension provider, which `TryGetService<IExtensionProvider>` resolves. No editor service resolves there. `Extension.Unload` runs when the server ends.
+- The context that `Extension.Load` receives, and `McpToolCall.Services`, offer only the extension provider (`IExtensionProvider`) and, since preview.24, the [`RuntimeComponentManager`](./runtime-components.mdx#asking-for-it). No editor service resolves there. `Extension.Unload` runs when the server ends.
 - The server reads the installed packages once, when it starts, so a package installed afterwards is listed from the next start. On Windows, the files of a loaded package stay locked while an agent keeps the server running, so removing or updating the package can finish only after the server ends.
 - Standard output carries the protocol, so the server redirects `Console.Out` to standard error. Do not write to the process's raw standard output from a tool.
 
@@ -414,6 +439,9 @@ Unread members of saved objects are retained and written back on the next save. 
 
 ## Source
 
+- [`OutputExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/OutputExtension.cs)
+- [`PropertyEditor.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/PropertyEditors/PropertyEditor.cs), [`PropertyFieldPanel.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/PropertyEditors/PropertyFieldPanel.cs) and [`StorageFileEditor.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Controls/PropertyEditors/StorageFileEditor.cs)
+- [`UnitAttribute.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/UnitAttribute.cs)
 - [`ContextCommands.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ContextCommands.cs) and [`ToolWindowExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/ToolWindowExtension.cs)
 - [`IContextCommandInteraction.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/IContextCommandInteraction.cs)
 - [`PropertyEditorExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/PropertyEditorExtension.cs)

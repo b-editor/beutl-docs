@@ -1,0 +1,142 @@
+---
+title: "拡張機能がインストールするソフトウェア"
+description: "拡張機能が必要とするプログラムやライブラリを、Beutl にダウンロード・更新・削除させます。"
+---
+
+preview.24 以降、パッケージに入れるには大きすぎるプログラムやライブラリを必要とする拡張機能は、そのインストールを Beutl に任せられます。ユーザーは **「設定」** の **「追加コンポーネント」** で、FFmpeg など Beutl 自身がインストールするソフトウェアと並んだ項目を見つけ、インストール、更新、アンインストールを行います。進行状況と失敗の理由はタイトルバーに表示されます。
+
+## ソフトウェアを記述する [#describing-the-software]
+
+`RuntimeComponentExtension`（`Beutl.Extensibility`）を継承し、ソフトウェアを `RuntimeComponent`（名前空間 `Beutl.RuntimeComponents`）で記述します。
+
+```csharp
+using System.Security.Cryptography;
+using Beutl;
+using Beutl.Extensibility;
+using Beutl.RuntimeComponents;
+
+[Export]
+public sealed class WaveToolExtension : RuntimeComponentExtension
+{
+    // 設定画面では、ソフトウェアを必要とするものとしてこの名前が並びます。
+    public override string DisplayName => "Wave Tools";
+
+    public override RuntimeComponent GetComponent() => new WaveTool();
+}
+
+internal sealed class WaveTool : RuntimeComponent
+{
+    private const string Version = "1.4.0";
+
+    private static string Folder => Path.Combine(BeutlEnvironment.GetHomeDirectoryPath(), "wavetool");
+
+    public override string Id => "vendor.wavetool";
+
+    public override string DisplayName => "wavetool";
+
+    public override RuntimeComponentFailure? FindObstacle()
+        => OperatingSystem.IsWindows()
+            ? null
+            : new RuntimeComponentFailure(RuntimeComponentFailureKind.Unsupported, "There is no wavetool for this system.");
+
+    public override Task<RuntimeComponentInfo?> FindInstalledAsync(CancellationToken cancellationToken)
+        => Task.FromResult(File.Exists(Path.Combine(Folder, "wavetool.exe")) ? new RuntimeComponentInfo(Version, Folder) : null);
+
+    public override async Task InstallAsync(RuntimeComponentInstallContext context, CancellationToken cancellationToken)
+    {
+        string work = context.CreateWorkDirectory(Path.GetDirectoryName(Folder)!);
+        string archive = Path.Combine(work, "wavetool.zip");
+        await context.DownloadAsync(
+            new RuntimeComponentDownload($"https://example.com/wavetool/{Version}/wavetool.zip")
+            {
+                Checksum = RuntimeComponentChecksum.FromHex(HashAlgorithmName.SHA256, "<the checksum of the archive>"),
+            },
+            archive, cancellationToken);
+        string files = Path.Combine(work, "files");
+        await context.ExtractAsync(archive, files, cancellationToken);
+        await context.MoveIntoPlaceAsync(files, Folder, cancellationToken);
+    }
+
+    public override Task UninstallAsync(CancellationToken cancellationToken)
+        => RuntimeComponentFiles.DeleteDirectoryAsync(Folder, cancellationToken);
+}
+```
+
+## ソフトウェアを要求する [#asking-for-it]
+
+ソフトウェアを必要とするすべての処理には 1 つのインストーラーが応じます。コンポーネントのメソッドを自分で呼ばず、そのインストーラーに要求してください。`RuntimeComponentManager` は、`Load` では `IExtensionContext.Services` から、エディターのコンテキストでは `GetService` から、[エージェント向けツール](./editor-integration.mdx#mcp-tools)では `McpToolCall.Services` から取得します。
+
+```csharp
+using Beutl.Extensibility;
+using Beutl.RuntimeComponents;
+using Microsoft.Extensions.DependencyInjection;
+
+[Export]
+public sealed class WaveStatusTool : McpToolExtension
+{
+    public override IReadOnlyList<McpToolDefinition> Tools { get; } =
+    [
+        new("prepare_wavetool", "Install wavetool if it is missing.")
+    ];
+
+    public override async ValueTask<McpToolResult> InvokeAsync(
+        McpToolCall call, CancellationToken cancellationToken)
+    {
+        if (!call.Services.TryGetService<RuntimeComponentManager>(out var components)
+            || components.Find("vendor.wavetool") is not { } installer)
+        {
+            return McpToolResult.Error("wavetool is not registered.");
+        }
+
+        RuntimeComponentResult result = await installer.EnsureInstalledAsync(cancellationToken);
+        return result.IsInstalled
+            ? McpToolResult.Text("wavetool is installed.")
+            : McpToolResult.Error(result.Failure!.Message);
+    }
+}
+```
+
+- `EnsureInstalledAsync` は、ソフトウェアがなければインストールして完了を待ちます。失敗は例外ではなく戻り値です。トークンをキャンセルすると待機だけが終わり、インストールは続きます。
+- `Start` は同じことを待たずに行います。ソフトウェアがなくてもひとまず進められる処理に使います。インストールされると `Installed` が発生します。
+- `InstallAsync` は、拡張機能独自のボタンをユーザーがクリックしたときに使います。失敗の後でもすぐに試します。
+- 失敗の後 5 分間、`EnsureInstalledAsync` と `Start` は再試行せず、同じ失敗を返します。ユーザーがインストールをキャンセルするかソフトウェアをアンインストールした後は、ユーザーがインストールするか Beutl を起動し直すまで `Declined` を返します。`AtStartup` でインストールするソフトウェアは、ユーザーがアンインストールすると、再起動した後もインストールされません。更新が失敗またはキャンセルされた場合は、以前のバージョンが使われます。
+- `Status` と `StatusChanged` で実行中の処理が分かります。イベントはスレッドプールのスレッドで発生します。
+
+## インストールされるタイミング [#when-it-is-installed]
+
+`AutoInstall` は、ユーザーが操作しなくても Beutl がインストールするタイミングを指定します。
+
+| 値 | インストールされるとき |
+| --- | --- |
+| `WhenNeeded`（既定） | `EnsureInstalledAsync` または `Start` が呼ばれたとき |
+| `AtStartup` | Beutl の起動時、または拡張機能の読み込み時（ユーザーがアンインストールした場合を除く） |
+| `Never` | ユーザーがインストールしたときだけ |
+
+できるだけ `WhenNeeded` を使ってください。`AtStartup` は、使うかどうかにかかわらず、拡張機能を入れた全員にダウンロードさせます。
+
+描画済みのフレームや開いているファイルの見え方がインストール後に変わる場合は、`Refresh` をオーバーライドします。`Frames` は開いているエディターに再描画させ、`Media` はデコーダーのように必要な場合にメディアも開き直させます。
+
+## ユーザーに見えるもの [#what-users-see]
+
+- **設定画面の行** は **「拡張機能が使うソフトウェア」** に並び、ソフトウェアの名前、拡張機能の `DisplayName`、バージョン、フォルダーのサイズを表示します。行でできる操作は `FindInstalledAsync` の戻り値で決まります。アンインストールできるのは由来（origin）が `Beutl` のものだけで、`Bundled` にはインストールするものがありません。
+- **更新の有無とダウンロードサイズ** は `FindReleaseAsync` から取得します。Beutl は設定画面に行を表示している間だけ呼ぶので、サーバーに問い合わせてもかまいません。更新を提示するには `IsUpdate: true` を返します。更新は既存のものに上書きでインストールされます。
+- **失敗** は、`RuntimeComponentException.Kind` が Beutl の知る種類であればユーザーの言語で表示されます。`Other` ではメッセージがそのまま表示され、エージェントとログにも渡るため、人が読んで分かる文にしてください。`DownloadAsync`、`ExtractAsync`、`MoveIntoPlaceAsync` は適切な種類を設定して例外を投げます。
+- **拡張機能をアンインストールしても** ソフトウェアは残ります。設定画面は未使用として表示し、削除ボタンを出します。これが働くのは、origin が `Beutl` の `RuntimeComponentInfo.Directory` が指す、Beutl のホーム以下のフォルダーで、サイドロードした拡張機能は対象外です。
+
+## ルール [#rules]
+
+- `Id` は保存されるため、すべての拡張機能の中で一意にする必要があります。パッケージ ID で始めてください。同じ `Id` のコンポーネントを 2 つ登録すると例外になります。
+- `FindInstalledAsync` はソフトウェアが必要になるたびに、要求した側のスレッド（UI スレッドの場合もあります）で呼ばれます。ファイルを確認して完了済みのタスクを返し、ここでプログラムを起動したりサーバーに問い合わせたりしないでください。例外を投げると、インストールされていないとみなされます。
+- すべてを `CreateWorkDirectory` のフォルダーで準備し、最後に `MoveIntoPlaceAsync` を呼んでください。失敗やキャンセルでは何も残らず、以前のものが保たれます。Windows では、開かれたままのファイルがあるとフォルダーを置き換えたり削除したりできず、`InUse` で失敗します。そのフォルダーから実行中のプログラムは妨げになりません。古いファイルのまま動き続け、そのファイルは後で削除されます。
+- 配布元がチェックサムを公開している場合は必ず指定してください。指定しないと、ファイルを保証するのは通信経路だけです。
+- `InstallAsync`、`UninstallAsync`、`FindReleaseAsync` は UI スレッドでは呼ばれないため、UI を操作しないでください。
+- インストール済みの MCP サーバーは、[エージェント向けツール](./editor-integration.mdx#mcp-tools)を提供するパッケージの `RuntimeComponentExtension` を読み込むので、ツールはそこでもソフトウェアを要求できます。`AutoInstall` の値にかかわらず、サーバーの起動時には何もインストールしません。
+
+## ソース
+
+- [`RuntimeComponentExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensibility/RuntimeComponentExtension.cs)
+- [`RuntimeComponent.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/RuntimeComponents/RuntimeComponent.cs)
+- [`RuntimeComponentInstaller.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/RuntimeComponents/RuntimeComponentInstaller.cs)
+- [`RuntimeComponentInstallContext.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/RuntimeComponents/RuntimeComponentInstallContext.cs)
+- [`RuntimeComponentManager.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Core/RuntimeComponents/RuntimeComponentManager.cs)
+- [`runtime-components.md`](https://github.com/b-editor/beutl/blob/main/docs/extension-authoring/runtime-components.md)

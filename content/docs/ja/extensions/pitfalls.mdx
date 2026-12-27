@@ -3,7 +3,33 @@ title: "拡張機能開発の注意点"
 description: "拡張機能のビルド・パッケージ作成・テストで見落としやすい Beutl 2.x の動作と、その対処方法をまとめます。"
 ---
 
-API からは読み取りにくく、拡張機能の作者が実際につまずいた動作をまとめたページです。Beutl 本体で直すべきものには、対応する Issue へのリンクを付けています。対象は Beutl 2.0.0-preview.23 です。以下の API を移行してから、対応する SDK で拡張機能を再ビルドしてください。
+API からは読み取りにくく、拡張機能の作者が実際につまずいた動作をまとめたページです。Beutl 本体で直すべきものには、対応する Issue へのリンクを付けています。対象は Beutl 2.0.0-preview.24 です。以下の API を移行してから、対応する SDK で拡張機能を再ビルドしてください。
+
+## preview.23 からの移行 [#migrating-from-preview-23]
+
+preview.23 の拡張機能を移行するときは、次の変更を確認してください。ほとんどの拡張機能は preview.24 の SDK で再ビルドするだけで済みます。ターゲットフレームワークは `net11.0`、Avalonia は 12.2.2、ファイル形式の下限は preview.22 のままです。削除された API に互換用の代替はありません。
+
+- **クラウド AI の削除**: `Beutl.Api` の `Ai*` と `IAi*` のすべての型、`IAuthenticatedContentService`、`ApiErrorCode` の `Ai*` メンバーが削除され、`AuthenticationRequiredException` は `Exception` から派生します。`Beutl.NodeGraph` では、名前空間 `Beutl.NodeGraph.Generative` と `Beutl.NodeGraph.Nodes.Generative`、`INodeMonitor.IsBusy` と `BusyText`、`NodeMonitor<T>.SetBusy`、`GroupNodeTemplates.RenewRequestKeys` が削除されました。`Beutl.Editor.Services.AI` の AI 関連の型、`Beutl.Controls.RevealStackPanel`、`Beutl.AgentToolkit.ErrorCode` の AI 関連のコード、AI 関連のリソース文字列も削除されています。残った AI 字幕用の文字列は `Strings.Subtitles`、`Subtitle_Template`、`Subtitle_DefaultTemplate` に改名されました。削除された型の代替はありません。
+- **動いている値**: `PropertyEditorViewModel.EditingKeyFrame` は、キーフレームの間、最初より前、最後より後では `null` です。`IComponentAnimation<T>.GetEditingValue(time)` は `time` の値を返します。[動いている値](./editor-integration.mdx#values-that-move)を参照してください。
+- **書き出し**: 「書き出し」タブが廃止され、`OutputTabExtension`、`OutputPickerFlyout`、`OutputPickerFlyoutPresenter`、`OutputService.AddItem`・`SelectedItem`・`GetExtensions`、書き出しとプリセットの文字列が削除されました。`OutputExtension` は書き出しパネルから引き続き使えます。[書き出し](./editor-integration.mdx#outputs)を参照してください。
+- **ブラシエディターのコントロール**: `BrushEditorFlyout` や `BrushEditorFlyoutPresenter` を自分で使っている場合は、ブラシが描くものを新しい `Fields` プロパティに入れてください。`DrawableName`、`CanEditDrawable`、`ChangeDrawableClicked`、`EditDrawableClicked`、`SetColorPaletteItem`、以前のタブとボタンのテンプレートパーツは削除されました。`BrushTypeChanged` は `BrushType.PerlinNoiseBrush` も通知します。Beutl が作るブラシ用エディターは変更不要です。
+- **同梱されなくなったライブラリ**: SignalR、Razor、MVC など Beutl が使わない ASP.NET Core の部分と、Windows Forms はパッケージに含まれません。`Beutl.Controls` は Windows Forms のフレームワーク参照も持ち込みません。使う拡張機能は、必要なアセンブリを自分で同梱してください。
+- **LiveMarkdown.Avalonia 3.2.0**: 2.8.0 から更新されました。`MarkdownRenderer` は `<StyleInclude Source="avares://LiveMarkdown.Avalonia/Styles.axaml" />` がないと何も表示せず、サブクラスは `StyleKeyOverride` をオーバーライドして `typeof(MarkdownRenderer)` を返す必要があります。独自の `CodeBlock` テンプレートは、`PART_CodeTextBlock` の代わりに `<ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" />` で内容を表示してください。以前の要素を探すスタイルやコードは、新しいコントロールに置き換えます。
+
+  | 2.8.0 | 3.2.0 |
+  | --- | --- |
+  | `Border.Table`, `Border.TableCell` | `MarkdownTable`, `MarkdownTableCell` |
+  | `Border.QuoteBlock` | `MarkdownQuote` |
+  | `TextBlock.ListBlockBullet`, `TextBlock.ListBlockNumber` | `MarkdownListMarker`（`IsOrdered` で区別） |
+  | `Border.Heading1Block` 〜 `Border.Heading6Block` | `MarkdownHeading`（`Level` で区別） |
+
+  詳しくはライブラリの[移行ガイド](https://github.com/DearVa/LiveMarkdown.Avalonia/releases/tag/v3.0.0)を参照してください。
+- **フォント**: `UiFonts.CreateFontManagerOptions` は非公開になりました。ヘッドレスのテストホストなどでは `AppBuilder.UseUiFonts(culture)` を呼んでください。Noto Sans JP、KR、SC は可変フォントになり、Noto Sans SC と KR の SemiBold はサイズの 16% 下に描かれるため、テキストを描くテストの期待画像を更新してください。
+- **FFmpeg などのインストーラー**: `FFmpegInstallService`、`CefInstaller`、`HtmlRenderer*` の文字列は削除されました。FFmpeg が必要な拡張機能は `RuntimeComponentManager.Find("ffmpeg")` に要求します。[拡張機能がインストールするソフトウェア](./runtime-components.mdx#asking-for-it)を参照してください。
+- **グループ**: `Strings.SelectGroupElements` は削除されたので、`Strings.SelectLinkedElements` を使ってください。`IElementStructureService.Group` と `Ungroup` は、引き続き要素のリンクと解除を行います。
+- **その他のリソース文字列**: `DockStrings.DragPreviewControlDockString` と `DragPreviewControlNoneString`、`SettingsStrings` にある以前のエージェント設定画面の `AiAgents_*` は削除されました。
+- **フレームとアニメーション**: キーフレームアニメーションは、0 秒より前では最初のキーフレームの値を保ちます。開始位置がフレームの間にあるシーンは、プレビューと同じフレームを書き出し、`ISceneTimeRangeService` は開始位置をフレーム上に保存します。
+- **任意で使える新機能**: [拡張機能がインストールするソフトウェア](./runtime-components.mdx)と[要素プロパティタブのフィールド](./editor-integration.mdx#element-fields)です。
 
 ## preview.22 からの移行 [#migrating-from-preview-22]
 
@@ -250,7 +276,7 @@ preview.11 以降は、ライブラリが `AssemblyLoadContext.Default` に要�
 
 ### ホストのサービス [#services-from-the-host]
 
-preview.14 以降、Beutl は `Load` と `Unload` に `IExtensionContext` を渡します。その `Services` はホストの `IServiceProvider` で、`LibraryService`、`ObjectTemplateService`、`GlobalConfiguration`、`FontManager`、`INotificationService`、`ITutorialService` と、preview.15 以降は `DecoderRegistry` を提供します。サービスは型が完全に一致するものだけが見つかるため、`GlobalConfiguration` を取得してから、`EditorConfig` などのセクションを読んでください。`GetRequiredService<T>()` は `Microsoft.Extensions.DependencyInjection` にあり、SDK の参照に含まれています。
+preview.14 以降、Beutl は `Load` と `Unload` に `IExtensionContext` を渡します。その `Services` はホストの `IServiceProvider` で、`LibraryService`、`ObjectTemplateService`、`GlobalConfiguration`、`FontManager`、`INotificationService`、`ITutorialService` 、preview.15 以降は `DecoderRegistry`、preview.24 以降は [`RuntimeComponentManager`](./runtime-components.mdx#asking-for-it) を提供します。サービスは型が完全に一致するものだけが見つかるため、`GlobalConfiguration` を取得してから、`EditorConfig` などのセクションを読んでください。`GetRequiredService<T>()` は `Microsoft.Extensions.DependencyInjection` にあり、SDK の参照に含まれています。
 
 ```csharp
 using Beutl.Extensibility;

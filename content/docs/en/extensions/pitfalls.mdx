@@ -3,7 +3,33 @@ title: "Pitfalls in Extension Development"
 description: "Behaviors of Beutl 2.x that are easy to miss when building, packaging and testing an extension, and how to work with them."
 ---
 
-This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.23; rebuild extensions against its SDK after migrating the APIs below.
+This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.24; rebuild extensions against its SDK after migrating the APIs below.
+
+## Migrating from preview.23 [#migrating-from-preview-23]
+
+Check these changes when you move an extension from preview.23. Most extensions only need a rebuild against the preview.24 SDK. The target framework stays `net11.0`, Avalonia stays at 12.2.2 and the file format floor stays at preview.22. Removed APIs have no compatibility shims.
+
+- **Cloud AI is removed:** In `Beutl.Api`, every `Ai*` and `IAi*` type, `IAuthenticatedContentService` and the `Ai*` members of `ApiErrorCode` are gone, and `AuthenticationRequiredException` derives from `Exception`. In `Beutl.NodeGraph`, the namespaces `Beutl.NodeGraph.Generative` and `Beutl.NodeGraph.Nodes.Generative`, `INodeMonitor.IsBusy` and `BusyText`, `NodeMonitor<T>.SetBusy` and `GroupNodeTemplates.RenewRequestKeys` are gone. The AI types of `Beutl.Editor.Services.AI`, `Beutl.Controls.RevealStackPanel`, the AI codes of `Beutl.AgentToolkit.ErrorCode` and the AI resource strings are removed too. The strings for AI subtitles that remain are now `Strings.Subtitles`, `Subtitle_Template` and `Subtitle_DefaultTemplate`. There is no replacement for the removed types.
+- **Values that move:** `PropertyEditorViewModel.EditingKeyFrame` is `null` between keyframes, before the first and after the last, and `IComponentAnimation<T>.GetEditingValue(time)` returns the value at `time`. See [values that move](./editor-integration.mdx#values-that-move).
+- **Export:** The Output tab is gone, with `OutputTabExtension`, `OutputPickerFlyout`, `OutputPickerFlyoutPresenter`, `OutputService.AddItem`, `SelectedItem` and `GetExtensions`, and the output and preset strings. An `OutputExtension` keeps working from the export panel. See [outputs](./editor-integration.mdx#outputs).
+- **Brush editor controls:** If you use `BrushEditorFlyout` or `BrushEditorFlyoutPresenter` yourself, put what the brush draws into the new `Fields` property. `DrawableName`, `CanEditDrawable`, `ChangeDrawableClicked`, `EditDrawableClicked`, `SetColorPaletteItem` and the old tab and button template parts are gone, and `BrushTypeChanged` can report `BrushType.PerlinNoiseBrush`. Editors that Beutl creates for a brush need no change.
+- **Libraries no longer shipped:** The parts of ASP.NET Core that Beutl does not use, such as SignalR, Razor and MVC, are not in the packages, and neither is Windows Forms, whose framework reference `Beutl.Controls` no longer brings. An extension that uses them has to ship those assemblies itself.
+- **LiveMarkdown.Avalonia 3.2.0:** Beutl moves from 2.8.0. A `MarkdownRenderer` shows nothing without `<StyleInclude Source="avares://LiveMarkdown.Avalonia/Styles.axaml" />`, and a subclass of it has to override `StyleKeyOverride` to return `typeof(MarkdownRenderer)`. A custom `CodeBlock` template has to present the content with `<ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" />` in place of `PART_CodeTextBlock`. Styles and code that look for the old elements need the new controls:
+
+  | With 2.8.0 | With 3.2.0 |
+  | --- | --- |
+  | `Border.Table`, `Border.TableCell` | `MarkdownTable`, `MarkdownTableCell` |
+  | `Border.QuoteBlock` | `MarkdownQuote` |
+  | `TextBlock.ListBlockBullet`, `TextBlock.ListBlockNumber` | `MarkdownListMarker`, with `IsOrdered` |
+  | `Border.Heading1Block` to `Border.Heading6Block` | `MarkdownHeading`, with `Level` |
+
+  See the library's [migration guide](https://github.com/DearVa/LiveMarkdown.Avalonia/releases/tag/v3.0.0).
+- **Fonts:** `UiFonts.CreateFontManagerOptions` is no longer public; call `AppBuilder.UseUiFonts(culture)`, for example in a headless test host. Noto Sans JP, KR and SC are variable fonts, and SemiBold text in Noto Sans SC and KR is drawn lower by 16% of its size, so update the expected images of tests that draw text.
+- **FFmpeg and other installers:** `FFmpegInstallService` and `CefInstaller` are gone, with the `HtmlRenderer*` strings. An extension that needs FFmpeg asks `RuntimeComponentManager.Find("ffmpeg")` for it. See [software an extension installs](./runtime-components.mdx#asking-for-it).
+- **Groups:** `Strings.SelectGroupElements` is removed; use `Strings.SelectLinkedElements`. `IElementStructureService.Group` and `Ungroup` still link and unlink elements.
+- **Other resource strings:** `DockStrings.DragPreviewControlDockString` and `DragPreviewControlNoneString`, and the `AiAgents_*` strings of the old agent settings page in `SettingsStrings`, are gone.
+- **Frames and animation:** Keyframe animations hold the first keyframe's value before 0 s. A scene that starts between two frames exports the frames that the preview shows, and `ISceneTimeRangeService` stores a start on a frame.
+- **New, optional:** [Software an extension installs](./runtime-components.mdx) and the [fields of the Element Property tab](./editor-integration.mdx#element-fields).
 
 ## Migrating from preview.22 [#migrating-from-preview-22]
 
@@ -250,7 +276,7 @@ Since preview.11, when a library asks `AssemblyLoadContext.Default` for an assem
 
 ### Services from the host [#services-from-the-host]
 
-Since preview.14, Beutl passes an `IExtensionContext` to `Load` and `Unload`. Its `Services` is the host's `IServiceProvider`, which provides `LibraryService`, `ObjectTemplateService`, `GlobalConfiguration`, `FontManager`, `INotificationService` and `ITutorialService`, and since preview.15 `DecoderRegistry`. It finds a service by its exact type, so ask for `GlobalConfiguration` and read a section such as `EditorConfig` from it. `GetRequiredService<T>()` is in `Microsoft.Extensions.DependencyInjection`, which the SDK's references bring.
+Since preview.14, Beutl passes an `IExtensionContext` to `Load` and `Unload`. Its `Services` is the host's `IServiceProvider`, which provides `LibraryService`, `ObjectTemplateService`, `GlobalConfiguration`, `FontManager`, `INotificationService` and `ITutorialService`, since preview.15 `DecoderRegistry`, and since preview.24 [`RuntimeComponentManager`](./runtime-components.mdx#asking-for-it). It finds a service by its exact type, so ask for `GlobalConfiguration` and read a section such as `EditorConfig` from it. `GetRequiredService<T>()` is in `Microsoft.Extensions.DependencyInjection`, which the SDK's references bring.
 
 ```csharp
 using Beutl.Extensibility;
