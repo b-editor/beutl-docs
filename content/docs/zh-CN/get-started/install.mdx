@@ -1,15 +1,24 @@
 ---
 title: "安装"
-description: "如何安装和更新 Beutl"
+description: "如何安装 Beutl 和 FFmpeg，以及如何更新 Beutl"
 ---
 
-本页介绍如何安装和更新 Beutl。
+请从[下载页面](https://beutl.beditor.net/en#download)下载文件，并按照适用于您系统的步骤进行安装。[GitHub 发布页面](https://github.com/b-editor/beutl/releases)提供所有版本和文件。
+
+- [Windows](#for-windows)
+- [macOS](#for-macos)
+- [Debian 和 Ubuntu](#for-debian-and-ubuntu)
+- [其他 Linux 发行版（Flatpak）](#for-linux-flatpak)
+
+安装 Beutl 后，还请确认 [FFmpeg](#ffmpeg) 是否已准备就绪。Beutl 使用它来读取和导出视频。
 
 在下面的命令中，请将 `{version}` 替换为您要安装的 Beutl 版本。
 
 ## 系统要求 [#system-requirements]
 
-Beutl 支持 x64 和 ARM64 电脑。在 x64 上，处理器必须支持 x86-64-v2（CX16、POPCNT、SSE3、SSSE3、SSE4.1 和 SSE4.2 指令）。制造商仍在支持的所有 Intel 和 AMD 处理器都包含这些指令；缺少这些指令的最后一批处理器大约在 2013 年停止支持。由于内置的 .NET 11 运行时[要求具备这些指令](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements)，Beutl 2.0.0-preview.12 及更高版本无法在不支持 x86-64-v2 的 x64 处理器上启动。ARM64 的要求没有变化。
+Beutl 可以在 x64 和 ARM64 电脑上运行。Intel 和 AMD 仍在支持的处理器都可以使用。
+
+从 2.0.0-preview.12 起，Beutl 无法在较旧的 x64 处理器（大约在 2013 年停止支持）上启动。内置的 .NET 11 运行时[要求](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements)处理器具备 x86-64-v2 指令（CX16、POPCNT、SSE3、SSSE3、SSE4.1 和 SSE4.2）。
 
 ## Windows [#for-windows]
 
@@ -30,13 +39,19 @@ Windows 版本同时提供 x64 和 ARM64 构建。在 ARM64 设备上，请使�
 
 所有发行包都内置 .NET 运行时。不再分发轻量安装程序和依赖框架的压缩包；如果您是从旧的轻量版或便携版 Windows 安装更新，请改为下载独立安装程序。
 
+## macOS [#for-macos]
+
+1. 下载 `Beutl.osx_arm64.app.zip`（Apple 芯片）或 `Beutl.osx_x64.app.zip`（Intel）。
+2. 双击下载的压缩包将其解压。
+3. 双击 `Beutl.app` 启动 Beutl。
+
 ## Debian 和 Ubuntu [#for-debian-and-ubuntu]
 
 Debian 软件包支持 Ubuntu 22.04、24.04 和 26.04，以及 Debian 12 和 13。
 
 ### 从 Debian 软件包安装 [#installing-from-debian-package]
 
-1. x64 请下载 `beutl_{version}_amd64.deb`，ARM64 请下载 `beutl_{version}_arm64.deb`。请根据您下载的文件调整下面命令中的文件名。
+1. 从 [GitHub 发布页面](https://github.com/b-editor/beutl/releases)下载 `beutl_{version}_amd64.deb`（x64）或 `beutl_{version}_arm64.deb`（ARM64）。请根据您下载的文件调整下面命令中的文件名。
 2. 运行以下命令：
 ```sh
 sudo apt update
@@ -60,7 +75,7 @@ sudo apt install ./beutl_{version}_amd64.deb
 
 </Callout>
 
-1. 从发布页面下载 `Beutl-{version}.flatpak`（x64）或 `Beutl-arm64-{version}.flatpak`（ARM64）。请根据您下载的文件调整下面命令中的文件名。
+1. 从 [GitHub 发布页面](https://github.com/b-editor/beutl/releases)下载 `Beutl-{version}.flatpak`（x64）或 `Beutl-arm64-{version}.flatpak`（ARM64）。请根据您下载的文件调整下面命令中的文件名。
 2. 为当前用户安装该软件包：
 ```sh
 flatpak install --user Beutl-{version}.flatpak
@@ -78,11 +93,16 @@ Beutl 内置的更新程序会下载新的 Flatpak 软件包，并将其安装�
 
 系统范围的安装（`flatpak install` 和 GNOME 软件的默认方式）需要管理员权限。单击 **安装** 后，桌面环境会提示您输入一次密码。如果您取消或验证失败，请单击 **重试**，或打开 **发行说明** 手动下载并安装更新。
 
-## macOS [#for-macos]
+## 安装 FFmpeg [#ffmpeg]
 
-1. 下载 `Beutl.osx_arm64.app.zip`（Apple 芯片）或 `Beutl.osx_x64.app.zip`（Intel）。
-2. 双击下载的压缩包将其解压。
-3. 双击 `Beutl.app` 启动 Beutl。
+Beutl 使用 [FFmpeg](https://ffmpeg.org/) 读取和导出视频与音频。如果找不到 FFmpeg，Beutl 会在启动时显示 **FFmpeg 错误** 通知。
+
+1. 单击通知中的 **安装**。
+2. 等待显示 **FFmpeg 已成功安装。**
+
+在 Windows 和 Linux 上，Beutl 会将 FFmpeg 下载到其主文件夹（默认为 `~/.beutl`）中。在 macOS 上，Beutl 会通过 Homebrew 安装 FFmpeg；如果没有 Homebrew，则会先安装 Homebrew。
+
+如果您关闭了通知，请重新启动 Beutl，通知会再次显示。如果安装后提示验证失败，也请重新启动 Beutl。
 
 ## 更新 Beutl [#updating-beutl]
 
@@ -110,6 +130,8 @@ Flatpak 安装则显示 **安装** 和 **发行说明**。请参阅[更新 Flatp
 
 **自 preview.12 起，x64 版本要求处理器支持 x86-64-v2。** 请参阅[系统要求](#system-requirements)。
 
+### 从 preview.15 或更早版本更新 [#updating-from-preview-15]
+
 更新到 preview.16 后，请检查项目中使用了以下功能的部分：
 
 - **视频**：对速度设置了关键帧的视频，显示的源帧可能略有不同，因为速度曲线现在是精确积分的。请参阅[视频](../reference/library/drawables/sources/video.mdx)。
@@ -123,13 +145,17 @@ Flatpak 安装则显示 **安装** 和 **发行说明**。请参阅[更新 Flatp
 - **使用[传送门](../reference/library/portal/portal-object.mdx)的组之间的转场** 会以同样的方式混合所捕获的下方图层。
 - **图像画笔和 3D 纹理中的 SVG** 现在以显示密度渲染，可能显得更清晰。请参阅 [SVG 文件](../reference/library/drawables/sources/image.mdx#svg-files)。
 
-关键帧和表达式现在可以配合使用：为带有表达式的属性添加关键帧会保留该表达式，添加表达式也会保留现有的关键帧。请参阅[表达式](./keyframe.mdx#expressions)。
+关键帧和表达式现在可以配合使用：为带有表达式的属性添加关键帧会保留该表达式，添加表达式也会保留现有的关键帧。请参阅[表达式](../advanced/expressions.mdx#keyframes-and-expressions)。
 
 在 Windows 上，**重新启动并更新** 现在无需显示安装向导即可安装，并自动重新启动 Beutl（更新 *到* preview.15 时仍会显示向导，因为是由旧版本启动安装程序）。新安装默认仅供当前用户使用，而现有的所有用户安装仍保持系统范围。请参阅 [Windows](#for-windows)。
 
 在 Windows 11 上，精确式触摸板的捏合手势现在可以缩放时间轴、图形编辑器、节点图、预览、路径编辑器以及 **按静音自动分割** 的波形，与 macOS 触控板的行为一致。在窗口的其他位置，捏合不再触发 `Ctrl` + 滚轮（避免意外更改数值或滚动列表）。在 Windows 10 上，捏合仍相当于 `Ctrl` + 滚轮。
 
 如果您使用 AI 编码代理，请在更新后[重新安装其 Beutl 集成](../advanced/ai-agents.mdx)。
+
+## 接下来 [#next-steps]
+
+安装好 Beutl 后，请继续阅读[制作第一个视频](./first-video.mdx)。
 
 ## 源代码 [#source]
 
@@ -151,3 +177,4 @@ Flatpak 安装则显示 **安装** 和 **发行说明**。请参阅[更新 Flatp
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Core/Serialization/FileFormat.cs) / [`ElementTransitions.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.ProjectSystem/ProjectSystem/ElementTransitions.cs) / [`NativeScrollInput.Windows.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/Helpers/NativeScrollInput.Windows.cs)
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Core/Serialization/FileFormat.cs)
 - [`net.beditor.Beutl.yml`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/packages/flatpak/net.beditor.Beutl.yml)
+- [`FFmpegInstallNotifier.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallNotifier.cs) / [`FFmpegInstallService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallService.cs) （安装 FFmpeg）

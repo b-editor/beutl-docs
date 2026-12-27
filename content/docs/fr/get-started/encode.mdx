@@ -1,37 +1,55 @@
 ---
 title: "Exporter une vidéo"
-description: "Comment exporter un projet Beutl vers un fichier vidéo"
+description: "Comment exporter un projet terminé vers un fichier vidéo, par exemple MP4"
 ---
 
-<Callout type="info">
+Une fois le montage terminé, exportez la scène vers un fichier vidéo. L'exportation utilise [FFmpeg](./install.mdx#ffmpeg).
 
-Travail en cours
+## Vérifier d'abord la durée [#check-length]
 
-</Callout>
+Une exportation couvre la scène de son début à sa fin. Une nouvelle scène dure cinq minutes ; si votre vidéo est plus courte, retirez donc la partie vide à la fin.
 
-Cette page explique comment exporter un projet créé dans Beutl vers un fichier vidéo.
+1. Ouvrez **Scène > Paramètres de la scène** dans la barre de menus.
+2. Saisissez la durée de la vidéo pour **Durée**.
+3. Cliquez sur **Appliquer**.
 
-1. Sélectionnez **Affichage > Outils > Exportation** pour ouvrir l'onglet Exportation.
-2. Choisissez le chemin du fichier de destination.
-3. Sélectionnez un encodeur et ajustez les paramètres détaillés si nécessaire.
-4. Cliquez sur le bouton **Exporter** pour lancer l'exportation.
+Vous pouvez aussi faire glisser la barre de fin rouge sur la règle de la timeline.
+
+## Exporter vers un fichier vidéo [#export]
+
+1. Ouvrez l'onglet **Exportation**. Si vous ne le trouvez pas, choisissez **Affichage > Outils > Exportation**.
+2. Cliquez sur le bouton à l'extrémité droite de **Destination d'enregistrement**, puis choisissez un dossier et un nom de fichier. Si vous hésitez sur le format, utilisez `.mp4`.
+3. Sélectionnez un **Encodeur**. La liste n'affiche que ceux qui prennent en charge l'extension du fichier de destination.
+4. Cliquez sur **Exporter**.
 
 ![L'onglet Exportation avec la destination, l'encodeur et le bouton Exporter](../../en/reference/tool-tabs/_images/output/export.png)
 
-Pendant l'exportation, vous pouvez continuer à monter. L'onglet Exportation affiche la progression, le temps écoulé et restant, le nombre d'images et la taille de la sortie, et le bouton **Exporter** devient **Annuler** jusqu'à la fin de l'exportation. Voir [Exportation](../reference/tool-tabs/output.mdx#progress).
+La cadence d'images, les canaux audio et les réglages similaires reprennent au départ les valeurs de la scène. Pour tout régler d'un coup selon une qualité ou une plateforme donnée, utilisez un [préréglage intégré](../reference/tool-tabs/output.mdx#built-in-presets).
+
+## Suivre l'exportation [#progress]
+
+L'onglet Exportation affiche la progression, le temps restant et la taille du fichier. Cliquez sur **Annuler** pour arrêter.
 
 ![Une exportation en cours, avec le bouton Annuler au-dessus des durées, du nombre d'images et des tailles](../../en/reference/tool-tabs/_images/output/progress.png)
 
-Une exportation en cours apparaît également dans **État** dans la barre de titre, où vous pouvez l'arrêter, et elle se poursuit si vous fermez son onglet ou sa scène. Beutl demande confirmation avant de se fermer pendant qu'une exportation est en cours. Voir [Suivre les exportations dans la barre de titre](../reference/tool-tabs/output.mdx#title-bar).
+Vous pouvez continuer à monter pendant une exportation. La vidéo exportée montre la scène telle qu'elle était au lancement de l'exportation. L'exportation se poursuit si vous fermez son onglet ou sa scène, et vous pouvez la suivre et l'arrêter depuis **État** dans la barre de titre.
 
-Si une scène contient du contenu 3D qui ne peut pas être rendu — par exemple parce que Vulkan n'est pas disponible ou qu'une scène 3D nécessite un tampon plus grand que celui que prend en charge le GPU —, l'exportation s'arrête avec une erreur qui en explique la cause, au lieu d'écrire des images sans le contenu 3D.
+## Lorsqu'une exportation ne fonctionne pas [#troubleshooting]
 
-Les nouveaux paramètres d'encodeur reprennent la fréquence d'images, la fréquence d'échantillonnage audio et les canaux audio de la scène ; les scènes 5.1 et 7.1 [exportent donc leurs canaux surround](./multichannel-audio.mdx#export-it) par défaut. FFmpeg propose un sélecteur de codec avec recherche et des éditeurs d'options propres à chaque codec, et Windows prend également en charge l'encodage avec Media Foundation. Voir [Exportation](../reference/tool-tabs/output.mdx) pour toutes les options et tous les préréglages.
+- **Vous ne pouvez pas cliquer sur « Exporter »** : vérifiez que **Destination d'enregistrement** et **Encodeur** sont tous deux définis.
+- **« Erreur FFmpeg » apparaît** : installez FFmpeg comme indiqué dans [Installer FFmpeg](./install.mdx#ffmpeg).
+- **La vidéo continue sans rien montrer** : vérifiez la [durée de la scène](#check-length).
+- **Une scène avec de la 3D s'arrête sur une erreur** : lorsque Vulkan n'est pas disponible ou qu'une scène 3D dépasse les limites du GPU, Beutl arrête l'exportation au lieu d'écrire une vidéo sans le contenu 3D. L'erreur en explique la cause.
+
+## En savoir plus [#learn-more]
+
+- Codecs, préréglages et exportation avec plusieurs réglages : [l'onglet Exportation](../reference/tool-tabs/output.mdx)
+- Exporter en 5.1 ou 7.1 : [Audio multicanal](./multichannel-audio.mdx#export-it)
 
 ## Sources [#source]
 
 - [`OutputViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/ViewModels/Tools/OutputViewModel.cs)
-- [`Scene3DRenderNode.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Engine/Graphics3D/Scene3DRenderNode.cs) (3D content that cannot be rendered)
+- [`Scene3DRenderNode.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Engine/Graphics3D/Scene3DRenderNode.cs) (contenu 3D qui ne peut pas être rendu)
 - [`MFEncodingExtension.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Extensions.MediaFoundation/Encoding/MFEncodingExtension.cs)
 - [`EncoderOptionsEditor.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Extensions.FFmpeg/PropertyEditors/EncoderOptionsEditor.cs)
 - [`CodecPickerViewModel.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Extensions.FFmpeg/PropertyEditors/CodecPickerViewModel.cs)

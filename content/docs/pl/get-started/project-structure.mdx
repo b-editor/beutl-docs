@@ -3,6 +3,8 @@ title: "Struktura projektu"
 description: "Wyjaśnienie plików generowanych w projekcie Beutl"
 ---
 
+Ta strona jest dla osób, które chcą utworzyć kopię zapasową projektu, przenieść go na inny komputer lub zarządzać nim za pomocą Git. Do edycji filmów nie jest potrzebna.
+
 Gdy tworzysz projekt o nazwie `MyProject`, Beutl tworzy taką strukturę katalogów:
 
 ```text
@@ -64,8 +66,8 @@ Plik projektu (`.bep`), w tym jego lista scen, nie jest automatycznie odczytywan
 - **preview.20 (minimum: 2.0.0-preview.17)**: Wersja minimalna się nie zmieniła, więc projekty zapisane w preview.20 nadal otwierają się w preview.17. Wersje wcześniejsze niż preview.20 ignorują **Źródło konturu** w [Wytłoczeniu](../reference/library/3d-objects/extrusion.mdx) i wytłaczają tylko kształty i tekst.
 - **preview.18 (dolna granica: 2.0.0-preview.17)**: Wersja minimalna się nie zmieniła, więc preview.17 otwiera projekty zapisane w preview.18. Ignoruje nowe ustawienia fazowania i rysowania 2D w [Wytłoczeniu](../reference/library/3d-objects/extrusion.mdx) i nie potrafi narysować sceny, która [pokazuje samą siebie](../reference/library/references/scene-reference-video.mdx#referenced-scene-referencedscene).
 - **preview.17 (minimum: 2.0.0-preview.17)**: Liczba klatek na sekundę, częstotliwość próbkowania i układ głośników zostały przeniesione z poziomu projektu do poszczególnych scen. Wersję minimalną podniesiono, ponieważ preview.16 i wcześniejsze odczytują je z pliku projektu i inaczej odtwarzałyby wszystkie sceny w 30 kl./s, 44,1 kHz i stereo. Gdy preview.17 otwiera starszy projekt, sceny bez własnych ustawień dziedziczą wartości projektu, a pierwszy zapis aktualizuje pola wersji w pliku projektu.
-- **preview.16 (minimum: 2.0.0-preview.15)**: Wyrażenia na rozdzielonych składowych mogą teraz odwoływać się do `Value` i `ValueAtTime`, które preview.14 i wcześniejsze odrzucałyby przy zapisie. Zobacz [Rozdziel składowe](./keyframe.mdx#separate-components).
-- **preview.11 – preview.15 (minimum: 2.0.0-preview.11)**: Połączone wiersze właściwości (takie jak X i Y przesunięcia) zapisują swoje wyrażenie w nowym formacie, które starsze wersje utraciłyby przy zapisie. Pliki projektu, sceny i elementów zapisują minimalną wymaganą wersję, więc starsze kompilacje odmawiają ich otwarcia, nawet jeśli nie użyto połączonego wyrażenia. Zobacz [Wartości pokazane w jednym wierszu](./keyframe.mdx#joined-rows).
+- **preview.16 (minimum: 2.0.0-preview.15)**: Wyrażenia na rozdzielonych składowych mogą teraz odwoływać się do `Value` i `ValueAtTime`, które preview.14 i wcześniejsze odrzucałyby przy zapisie. Zobacz [Rozdziel składowe](../advanced/component-animation.mdx#separate-components).
+- **preview.11 – preview.15 (minimum: 2.0.0-preview.11)**: Połączone wiersze właściwości (takie jak X i Y przesunięcia) zapisują swoje wyrażenie w nowym formacie, które starsze wersje utraciłyby przy zapisie. Pliki projektu, sceny i elementów zapisują minimalną wymaganą wersję, więc starsze kompilacje odmawiają ich otwarcia, nawet jeśli nie użyto połączonego wyrażenia. Zobacz [Wartości pokazane w jednym wierszu](../advanced/component-animation.mdx#joined-rows).
 - **preview.10**: Kolejność rysowania efektu [Kontur](../reference/library/filter-effects/stroke.mdx) została przeniesiona z `Style` do **Kolejność obrysu** pióra. Zapisane wartości `Style` są konwertowane przy wczytaniu, ale starsze wersje ignorują nowe ustawienie i rysują obrysy nad zawartością. Ponieważ **Kolejność obrysu** nie jest animowalna, animowane właściwości `Style` są wczytywane z wartością bazową.
 - **preview.9**: Czasy osi czasu i multimediów są przechowywane wewnętrznie jako całkowite liczby flicków (starsze ciągi czasu są konwertowane przy wczytaniu, a edytor nadal pokazuje czytelne czasy). Od preview.9 do preview.16 liczba klatek na sekundę i częstotliwość próbkowania były przechowywane jako ustawienia projektu, z zachowaniem ułamkowych liczb klatek jako liczb wymiernych.
 

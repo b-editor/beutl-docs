@@ -1,0 +1,54 @@
+---
+title: "Komponenten animieren"
+description: "So animieren Sie die einzelnen Werte einer Eigenschaft für sich, etwa X und Y einer Position, und so funktionieren in einer Zeile angezeigte Werte"
+---
+
+Die einzelnen Werte einer Eigenschaft, etwa X und Y einer Position oder Rot, Grün und Blau einer Farbe, heißen ihre **Komponenten**. Diese Seite erklärt, wie Sie sie für sich animieren und wie sich zusammengehörige Werte eine Zeile teilen. Die Grundlagen zu Keyframes finden Sie unter [Keyframes](../get-started/keyframe.mdx).
+
+## Komponenten getrennt animieren [#separate-components]
+
+Eigenschaften mit mehreren Werten, etwa X und Y einer Position oder die Kanäle einer Farbe, teilen sich standardmäßig einen Satz von Keyframe-Zeiten und Easings. So geben Sie jedem Wert eine eigene Animation:
+
+1. Klicken Sie bei der Eigenschaft auf ︙. Ist sie bereits animiert, klicken Sie stattdessen mit der rechten Maustaste auf ◇.
+2. Klicken Sie auf **Komponenten trennen**.
+
+Jede Komponente hat dann eine eigene Zeile und ein eigenes Menü für Keyframes, Easing und Ausdrücke. Vorhandene Keyframes und Easings bleiben erhalten. Punkte und Rechtecke mit relativen Werten behalten eine gemeinsame Einheitenauswahl, **Relativ (1 = 100 %)** oder **Absolut (px)**.
+
+**Komponenten zusammenführen** behält den Wert zur aktuellen Zeit und entfernt die Keyframes und Ausdrücke der Komponenten. Mit Rückgängig stellen Sie sie wieder her.
+
+Im [Graph-Editor](../reference/tool-tabs/graph-editor.mdx#properties-with-multiple-components) bewirkt der Schalter links neben der Timer-Schaltfläche einer Eigenschaft dasselbe.
+
+## In einer Zeile angezeigte Werte [#joined-rows]
+
+Manche zusammengehörigen Werte werden als getrennte Eigenschaften gespeichert, etwa X und Y einer Verschiebung oder Breite und Höhe einer Form. Der Tab „Elementeigenschaft“ zeigt sie in einer Zeile mit je einem Feld, und die Inline-Ansicht sowie der [Graph-Editor](../reference/tool-tabs/graph-editor.mdx) zeigen sie als eine Spur bzw. Zeile mit je einem Kanal pro Wert. Jede Eigenschaft behält weiterhin ihren eigenen Wert, ihre eigenen Keyframes und ihren eigenen Ausdruck.
+
+- Ein eingegebener Wert geht an seine eigene Eigenschaft und folgt deren Wertebereich.
+- Zurücksetzen und die Keyframe-Befehle der Zeile (die Schaltfläche ◇, die Schaltflächen `<` und `>` sowie das Bearbeiten oder Löschen der Animation) wirken als ein einziger Rückgängig-Schritt auf alle Werte.
+- Eine Zeile nimmt einen Ausdruck entgegen, der die Werte gemeinsam zurückgibt, etwa `new Point(Sin(Time) * 100, 0)` für eine Position oder `new Size(Sin(Time) * 100, 100)` für eine Größe. Die drei Werte einer Rotation 3D nehmen einen `System.Numerics.Vector3` entgegen, etwa `new System.Numerics.Vector3((float)Sin(Time) * 100, 100, 100)`.
+- Im Menü der Zeile öffnen **Eigenschaftspfad kopieren** und **GetProperty-Code kopieren** ein Untermenü, das jede Eigenschaft auflistet.
+
+Unterscheiden sich die Werte in Keyframe-Zeiten, Easings oder Zeitgeber oder teilen sie keinen gemeinsamen Ausdruck, stehen sie für sich: Der Tab „Elementeigenschaft“ listet sie dann als einfache Zeilen auf, etwa **Breite** und **Höhe**, und die Inline-Ansicht sowie der Graph-Editor zeigen für jeden eine Spur oder Zeile. Sobald sie wieder übereinstimmen, werden sie erneut zusammengeführt. Sie können auch im Menü der Zeile **Komponenten trennen** wählen, um sie getrennt darzustellen; das ändert nur die Ansicht und erzeugt keinen Rückgängig-Schritt. Um sie wieder zusammenzuführen, wählen Sie im Menü einer der beiden Zeilen **Komponenten zusammenführen**. Das ist möglich, solange die Werte dieselben Keyframe-Zeiten und Easings haben und einen gemeinsamen Ausdruck teilen oder keinen haben, und es behält jeden Wert und jeden Keyframe bei. In einem Knotengraphen behält jede Eigenschaft eine eigene Zeile und einen eigenen Port.
+
+| Zeile | Eigenschaften | Objekte |
+|-------|---------------|---------|
+| Position | X, Y | Verschiebung, Verschiebung der Verschiebungsmap |
+| Skalierung XY | Skalierung X, Skalierung Y | Skalierung, Skalierung der Verschiebungsmap |
+| Neigung | Neigung X, Neigung Y | Neigung |
+| Rotation | Rotation X, Rotation Y, Rotation Z | Rotation 3D |
+| Mitte | Mitte X, Mitte Y (und Mitte Z) | Rotation 3D, Skalierung und Rotation der Verschiebungsmap |
+| Größe | Breite, Höhe | Rechteck, Ellipse, Abgerundetes Rechteck, deren Geometrien, Audio-Visualisierungen, Ebene |
+| Emittergröße | Emitterbreite, Emitterhöhe | Partikelemitter |
+| Rendergröße | Renderbreite, Renderhöhe | 3D-Szene |
+| Texturgröße | Texturbreite, Texturhöhe | Drawable-Textur |
+| Radius | Radius X, Radius Y | Dilatation, Erosion |
+| Stärke | Stärke X, Stärke Y | Wackeln |
+| Basisfrequenz | Basisfrequenz X, Basisfrequenz Y | Perlin-Rauschen-Pinsel |
+
+Ein verbundener Ausdruck wird als neue Art von Ausdruck gespeichert. Deshalb lassen sich mit 2.0.0-preview.11 gespeicherte Projekte in früheren Versionen nicht öffnen. Siehe [Versionskompatibilität](../get-started/project-structure.mdx#version-compatibility).
+
+## Quelle [#source]
+
+- [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Animation/ComponentAnimations.cs)
+- [`PropertyEditorMenu.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml)
+- [`CombinedEditorAttribute.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Core/CombinedEditorAttribute.cs) / [`PropertyPair.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/PropertyEditors/ViewModels/PropertyPair.cs)
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)

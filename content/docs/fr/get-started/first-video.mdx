@@ -1,0 +1,89 @@
+---
+title: "Créer votre première vidéo"
+description: "Du nouveau projet au fichier exporté, réalisez une vidéo de cinq secondes"
+---
+
+Sur cette page, vous créez une vidéo de cinq secondes dans laquelle un texte apparaît en fondu, puis vous l'exportez vers un fichier MP4. Vous n'avez besoin d'aucune séquence vidéo. À la fin, vous aurez parcouru toutes les étapes du montage d'une vidéo dans Beutl.
+
+Si vous n'avez pas encore Beutl, commencez par l'[Installation](./install.mdx).
+
+<Callout type="info">
+
+Si une notification **Erreur FFmpeg** apparaît au démarrage de Beutl, cliquez sur **Installer** dans cette notification. FFmpeg est nécessaire pour exporter. Voir [Installer FFmpeg](./install.mdx#ffmpeg).
+
+</Callout>
+
+## 1. Créer un projet [#create]
+
+1. Cliquez sur **Créer un projet** sur l'écran de démarrage.
+2. Sélectionnez le modèle **Paysage Full HD**.
+3. Saisissez un **Nom** et une **Position**, puis cliquez sur **Nouveau**.
+
+![La boîte de dialogue Créer un projet, avec les modèles à gauche, le nom et l'emplacement à droite](../../en/get-started/_images/2.create-project/name-location.png)
+
+## 2. Découvrir l'interface [#screen]
+
+Un projet s'ouvre avec quatre zones. Cette image les montre après l'ajout d'une forme et d'un texte.
+
+![L'éditeur avec la bibliothèque en haut à gauche, l'aperçu au milieu, l'onglet Propriété de l'élément en haut à droite et la timeline en bas](../../en/get-started/_images/editor-overview.png)
+
+| Zone | Où | À quoi elle sert |
+|------|----|------------------|
+| Bibliothèque | En haut à gauche | Choisir ce que vous ajoutez à la vidéo |
+| Aperçu | Au milieu | Vérifier l'aspect de la vidéo |
+| Propriété de l'élément | En haut à droite | Modifier les réglages de l'élément sélectionné |
+| Timeline | En bas | Organiser les éléments dans le temps |
+
+Le texte, les images, les vidéos et tout ce que vous placez sur la timeline s'appellent des **éléments**. La ligne verticale bleue est la **tête de lecture**, et l'aperçu montre la vidéo à cet instant.
+
+## 3. Ajouter du texte [#add-text]
+
+1. Faites glisser **Texte** depuis la bibliothèque jusqu'à l'extrémité gauche de la timeline. Cela crée un élément qui dure cinq secondes.
+2. Cliquez sur le nouvel élément pour le sélectionner.
+3. Dans **Propriété de l'élément**, à droite, saisissez `Hello, Beutl!` dans le champ **Texte**.
+
+L'aperçu reste vide tant que vous n'avez rien saisi.
+
+La vidéo suivante ajoute un rectangle, mais les étapes sont les mêmes.
+
+<video controls muted playsInline title="Faire glisser un objet de la bibliothèque vers la timeline pour ajouter un élément" src="../../en/get-started/_images/4.add-element/timeline-drag-and-drop.mp4" />
+
+## 4. Faire apparaître le texte en fondu [#animate]
+
+Faites passer l'**Opacité** de `0` à `100` en une seconde. Les repères qui définissent une valeur à un instant donné s'appellent des **images clés**.
+
+1. Cliquez sur l'extrémité gauche de la règle au-dessus de la timeline pour placer la tête de lecture au début.
+2. Cliquez sur ︙ à côté de **Opacité** dans **Propriété de l'élément**, puis choisissez **Modifier l'animation dans la vue en ligne**. L'icône ︙ se transforme en losange, et une image clé apparaît au début.
+3. Saisissez `0` pour **Opacité**.
+4. Sur la règle, cliquez à la position d'une seconde pour y placer la tête de lecture.
+5. Cliquez sur l'icône en losange pour ajouter une image clé, puis saisissez `100` pour **Opacité**.
+
+## 5. Lire la vidéo [#play]
+
+Ramenez la tête de lecture au début et cliquez sur le bouton de lecture sous l'aperçu. La barre d'espace (`Espace`) lance et met aussi en pause la lecture. Si le texte apparaît progressivement en une seconde, c'est réussi.
+
+## 6. Régler la durée de la vidéo [#length]
+
+Une nouvelle scène dure cinq minutes. Si vous l'exportiez maintenant, la vidéo continuerait sans rien montrer après la fin du texte. Ramenez la durée à cinq secondes.
+
+1. Ouvrez **Scène > Paramètres de la scène** dans la barre de menus.
+2. Saisissez `00:00:05` pour **Durée**.
+3. Cliquez sur **Appliquer**.
+
+## 7. Exporter vers un fichier vidéo [#export]
+
+1. Ouvrez l'onglet **Exportation** en haut à droite. Si vous ne le trouvez pas, choisissez **Affichage > Outils > Exportation**.
+2. Cliquez sur le bouton à l'extrémité droite de **Destination d'enregistrement**, choisissez un dossier et nommez le fichier `first-video.mp4`.
+3. Sélectionnez **Encodeur FFmpeg** pour **Encodeur**. Vous pouvez laisser les autres réglages tels quels.
+4. Cliquez sur **Exporter**.
+
+![L'onglet Exportation avec la destination, l'encodeur et le bouton Exporter](../../en/reference/tool-tabs/_images/output/export.png)
+
+Une fois l'exportation terminée, le fichier vidéo se trouve dans le dossier que vous avez choisi. Votre première vidéo est prête.
+
+## Pour aller plus loin [#next-steps]
+
+- Utiliser vos propres vidéos et images : [Ajouter des éléments](./add-element.mdx)
+- Raccourcir, diviser et ajouter des effets : [Modifier des éléments](./edit-element.mdx)
+- Animer aussi la position et la taille : [Images clés](./keyframe.mdx)
+- S'entraîner avec un guide à l'écran : **Aide > Tutoriels…** dans Beutl

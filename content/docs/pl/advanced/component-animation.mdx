@@ -1,0 +1,54 @@
+---
+title: "Animowanie składowych"
+description: "Jak osobno animować każdą wartość właściwości, na przykład X i Y położenia, oraz jak działają wartości pokazane w jednym wierszu"
+---
+
+Poszczególne wartości jednej właściwości, na przykład X i Y położenia albo czerwień, zieleń i błękit koloru, to jej **składowe**. Ta strona wyjaśnia, jak animować je osobno i jak wartości, które do siebie należą, są pokazywane w jednym wierszu. Podstawy klatek kluczowych znajdziesz na stronie [Klatki kluczowe](../get-started/keyframe.mdx).
+
+## Animowanie składowych osobno [#separate-components]
+
+Właściwości z kilkoma wartościami, takie jak X i Y położenia albo kanały koloru, domyślnie mają wspólny zestaw czasów klatek kluczowych i easingów. Aby nadać każdej wartości własną animację:
+
+1. Kliknij ︙ przy właściwości. Jeśli jest już animowana, kliknij zamiast tego prawym przyciskiem myszy ◇.
+2. Kliknij **Rozdziel składowe**.
+
+Każda składowa ma wtedy własny wiersz i własne menu klatek kluczowych, easingu i wyrażeń. Istniejące klatki kluczowe i easing są zachowywane. Punkty i prostokąty z wartościami względnymi zachowują wspólny wybór jednostki, **Względna (1 = 100%)** lub **Bezwzględna (px)**.
+
+**Połącz składowe** zachowuje wartość w bieżącym czasie i usuwa klatki kluczowe oraz wyrażenia składowych. Cofnięcie je przywraca.
+
+W [Edytorze wykresów](../reference/tool-tabs/graph-editor.mdx#properties-with-multiple-components) przełącznik po lewej stronie przycisku zegara właściwości robi to samo.
+
+## Wartości pokazane w jednym wierszu [#joined-rows]
+
+Niektóre wartości, które do siebie należą, są przechowywane jako osobne właściwości, takie jak X i Y przesunięcia albo Szerokość i Wysokość kształtu. Karta Właściwości elementu pokazuje je w jednym wierszu z polem dla każdej, a widok wbudowany i [Edytor wykresów](../reference/tool-tabs/graph-editor.mdx) pokazują je jako jeden pas lub wiersz z kanałem dla każdej wartości. Każda właściwość nadal zachowuje własną wartość, klatki kluczowe i wyrażenie.
+
+- Wpisana wartość trafia do własnej właściwości i podlega jej zakresowi.
+- Resetowanie i polecenia klatek kluczowych wiersza (przycisk ◇, przyciski `<` i `>` oraz edycja lub usuwanie animacji) działają na wszystkie wartości jako jeden krok cofania.
+- Wiersz przyjmuje jedno wyrażenie, które zwraca wartości razem, takie jak `new Point(Sin(Time) * 100, 0)` dla położenia lub `new Size(Sin(Time) * 100, 100)` dla rozmiaru. Trzy wartości Obrotu 3D przyjmują `System.Numerics.Vector3`, na przykład `new System.Numerics.Vector3((float)Sin(Time) * 100, 100, 100)`.
+- W menu wiersza **Kopiuj ścieżkę właściwości** i **Kopiuj kod GetProperty** otwierają podmenu z listą każdej właściwości.
+
+Gdy wartości różnią się czasami klatek kluczowych, easingami lub zegarem albo nie mają wspólnego wyrażenia, są rozdzielone: karta Właściwości elementu wyświetla je jako zwykłe wiersze, takie jak **Szerokość** i **Wysokość**, a widok wbudowany i Edytor wykresów pokazują pas lub wiersz dla każdej z nich. Łączą się ponownie, gdy znów się zgadzają. Możesz też wybrać **Rozdziel składowe** z menu wiersza, aby pokazać je osobno; zmienia to tylko widok i nie tworzy kroku cofania. Aby połączyć je ponownie, wybierz **Połącz składowe** z menu któregokolwiek wiersza. Jest to dostępne, gdy wartości mają te same czasy klatek kluczowych i easingi i mają jedno wspólne wyrażenie albo żadnego, i zachowuje każdą wartość oraz klatkę kluczową. W grafie węzłów każda właściwość zachowuje własny wiersz i port.
+
+| Wiersz | Właściwości | Obiekty |
+|--------|-------------|---------|
+| Położenie | X, Y | Przesunięcie, przesunięcie w Mapie przemieszczeń |
+| Skala XY | Skala X, Skala Y | Skala, skala w Mapie przemieszczeń |
+| Pochylenie | Pochylenie X, Pochylenie Y | Pochylenie |
+| Obrót | Obrót X, Obrót Y, Obrót Z | Obrót 3D |
+| Środek | Środek X, Środek Y (i Środek Z) | Obrót 3D, skala i obrót w Mapie przemieszczeń |
+| Rozmiar | Szerokość, Wysokość | Prostokąt, Elipsa, Prostokąt z zaokrąglonymi rogami, ich geometrie, wizualizatory dźwięku, Płaszczyzna |
+| Rozmiar emitera | Szerokość emitera, Wysokość emitera | Emiter cząsteczek |
+| Rozmiar renderowania | Szerokość renderowania, Wysokość renderowania | Scena 3D |
+| Rozmiar tekstury | Szerokość tekstury, Wysokość tekstury | Tekstura obiektu rysowalnego |
+| Promień | Promień X, Promień Y | Rozszerzanie, Erozja |
+| Siła | Siła X, Siła Y | Drżenie |
+| Częstotliwość bazowa | Częstotliwość bazowa X, Częstotliwość bazowa Y | Pędzel szumu Perlina |
+
+Połączone wyrażenie jest zapisywane jako nowy rodzaj wyrażenia, dlatego projekty zapisane w 2.0.0-preview.11 nie otwierają się we wcześniejszych wersjach. Zobacz [Zgodność wersji](../get-started/project-structure.mdx#version-compatibility).
+
+## Źródło [#source]
+
+- [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Animation/ComponentAnimations.cs)
+- [`PropertyEditorMenu.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml)
+- [`CombinedEditorAttribute.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Core/CombinedEditorAttribute.cs) / [`PropertyPair.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/PropertyEditors/ViewModels/PropertyPair.cs)
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)

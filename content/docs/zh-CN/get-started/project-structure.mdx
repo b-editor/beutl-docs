@@ -3,6 +3,8 @@ title: "项目结构"
 description: "说明 Beutl 项目中生成的文件"
 ---
 
+本页面向想要备份项目、将项目移到另一台电脑或用 Git 管理项目的用户。编辑视频时无需了解这些内容。
+
 创建名为 `MyProject` 的项目时，Beutl 会创建如下目录结构：
 
 ```text
@@ -64,8 +66,8 @@ Beutl 在此保存本地 UI 状态，包括停靠布局和编辑器视图状态�
 - **preview.20（最低版本：2.0.0-preview.17）**：最低版本没有变化，因此在 preview.20 中保存的项目仍可在 preview.17 中打开。preview.20 之前的版本会忽略[挤出](../reference/library/3d-objects/extrusion.mdx)的 **轮廓来源**，只会挤出形状和文本。
 - **preview.18（最低版本：2.0.0-preview.17）**：最低版本没有变化，因此 preview.17 可以打开在 preview.18 中保存的项目。它会忽略[挤出](../reference/library/3d-objects/extrusion.mdx)新增的倒角和 2D 绘制设置，并且无法绘制[显示自身](../reference/library/references/scene-reference-video.mdx#referenced-scene-referencedscene)的场景。
 - **preview.17（最低版本：2.0.0-preview.17）**：帧率、采样率和扬声器布局从项目级别移到了各个场景。提高了最低版本，是因为 preview.16 及更早版本会从项目文件中读取这些设置，否则会以 30 fps、44.1 kHz 和立体声播放所有场景。preview.17 打开旧项目时，没有自身设置的场景会继承项目的值，并在首次保存时更新项目文件的版本字段。
-- **preview.16（最低版本：2.0.0-preview.15）**：拆分分量上的表达式现在可以引用 `Value` 和 `ValueAtTime`，而 preview.14 及更早版本在保存时会丢弃它们。请参阅[拆分分量](./keyframe.mdx#separate-components)。
-- **preview.11 – preview.15（最低版本：2.0.0-preview.11）**：合并的属性行（如平移 X 和 Y）以新格式保存其表达式，旧版本在保存时会丢失这些表达式。项目、场景和元素文件会记录所需的最低版本，因此即使没有使用合并表达式，旧版本也会拒绝打开它们。请参阅[在一行中显示的值](./keyframe.mdx#joined-rows)。
+- **preview.16（最低版本：2.0.0-preview.15）**：拆分分量上的表达式现在可以引用 `Value` 和 `ValueAtTime`，而 preview.14 及更早版本在保存时会丢弃它们。请参阅[拆分分量](../advanced/component-animation.mdx#separate-components)。
+- **preview.11 – preview.15（最低版本：2.0.0-preview.11）**：合并的属性行（如平移 X 和 Y）以新格式保存其表达式，旧版本在保存时会丢失这些表达式。项目、场景和元素文件会记录所需的最低版本，因此即使没有使用合并表达式，旧版本也会拒绝打开它们。请参阅[在一行中显示的值](../advanced/component-animation.mdx#joined-rows)。
 - **preview.10**：[轮廓](../reference/library/filter-effects/stroke.mdx)效果的绘制顺序从 `Style` 移到了画笔的 **描边顺序**。已保存的 `Style` 值会在加载时转换，但旧版本会忽略新设置，并将描边绘制在内容之上。由于 **描边顺序** 无法添加动画，带动画的 `Style` 属性会使用其基础值加载。
 - **preview.9**：时间轴和媒体的时间在内部以整数 flick 计数存储（旧的时间字符串会在加载时转换，而编辑器仍显示易读的时间）。从 preview.9 到 preview.16，帧率和采样率作为项目设置存储，小数帧率以有理数形式保留。
 

@@ -1,0 +1,54 @@
+---
+title: "为分量制作动画"
+description: "如何为属性的每个值（例如位置的 X 和 Y）分别制作动画，以及在一行中显示的值如何工作"
+---
+
+一个属性中各自独立的值，例如位置的 X 和 Y，或颜色的红、绿、蓝，称为该属性的 **分量**。本页介绍如何分别为它们制作动画，以及属于一组的值如何共用一行。关键帧的基础知识请参阅[关键帧](../get-started/keyframe.mdx)。
+
+## 分别为各分量制作动画 [#separate-components]
+
+包含多个值的属性，例如位置的 X 和 Y 或颜色的各通道，默认共用同一组关键帧时间和缓动。若要让每个值拥有各自的动画：
+
+1. 单击该属性上的 ︙。如果它已有动画，请改为右键单击 ◇。
+2. 单击 **分离分量**。
+
+此后每个分量都有自己的行，以及用于关键帧、缓动和表达式的菜单。现有的关键帧和缓动会保留。使用相对值的点和矩形会保留一个共用的单位选择器，即 **相对 (1 = 100%)** 或 **绝对 (px)**。
+
+**取消分离分量** 会保留当前时间的值，并删除各分量的关键帧和表达式。撤销可将它们恢复。
+
+在[图形编辑器](../reference/tool-tabs/graph-editor.mdx#properties-with-multiple-components)中，属性计时器按钮左侧的开关具有相同的作用。
+
+## 在一行中显示的值 [#joined-rows]
+
+某些属于一组的值是作为单独的属性存储的，例如平移的 X 和 Y，或形状的宽度和高度。“元素属性”选项卡会将它们显示在同一行，每个值各占一个输入框；内联视图和[图形编辑器](../reference/tool-tabs/graph-editor.mdx)则将它们显示为一条轨道或一行，每个值各占一个通道。每个属性仍保留各自的值、关键帧和表达式。
+
+- 输入的值会写入其对应的属性，并遵循该属性的范围。
+- 重置以及该行的关键帧命令（◇ 按钮、`<` 和 `>` 按钮，以及编辑或删除动画）会对所有值作为一个撤销步骤统一执行。
+- 一行只接受一个能同时返回这些值的表达式，例如位置可用 `new Point(Sin(Time) * 100, 0)`，大小可用 `new Size(Sin(Time) * 100, 100)`。3D 旋转的三个值接受 `System.Numerics.Vector3`，例如 `new System.Numerics.Vector3((float)Sin(Time) * 100, 100, 100)`。
+- 在该行的菜单中，**复制属性路径** 和 **复制 GetProperty 代码** 会打开一个子菜单，其中列出每个属性。
+
+当这些值的关键帧时间、缓动或时钟不同，或者没有共用同一个表达式时，它们会分开显示：“元素属性”选项卡将它们列为普通的行，例如 **宽度** 和 **高度**，内联视图和图形编辑器则为每个值显示一条轨道或一行。当它们重新一致时，又会合并显示。您也可以在该行的菜单中选择 **分离分量** 来分开显示；这只会改变视图，不占用撤销步骤。若要重新合并，请在任一行的菜单中选择 **取消分离分量**。当这些值的关键帧时间和缓动相同，并且共用同一个表达式或都没有表达式时，该选项可用，并且会保留每个值和关键帧。在节点图中，每个属性都保留各自的行和端口。
+
+| 行 | 属性 | 对象 |
+|-----|------------|---------|
+| 位置 | X、Y | 平移、置换贴图的平移 |
+| 缩放 XY | 缩放 X、缩放 Y | 缩放、置换贴图的缩放 |
+| 倾斜 | 倾斜 X、倾斜 Y | 倾斜 |
+| 旋转 | 旋转 X、旋转 Y、旋转 Z | 3D 旋转 |
+| 中心 | 中心 X、中心 Y（以及中心 Z） | 3D 旋转、置换贴图的缩放和旋转 |
+| 大小 | 宽度、高度 | 矩形、椭圆、圆角矩形、它们的几何图形、音频可视化、平面 |
+| 发射器大小 | 发射器宽度、发射器高度 | 粒子发射器 |
+| 渲染大小 | 渲染宽度、渲染高度 | 3D 场景 |
+| 纹理大小 | 纹理宽度、纹理高度 | 可绘制纹理 |
+| 半径 | 半径 X、半径 Y | 膨胀、腐蚀 |
+| 强度 | 强度 X、强度 Y | 抖动 |
+| 基础频率 | 基础频率 X、基础频率 Y | 柏林噪声画笔 |
+
+合并表达式会保存为一种新的表达式类型，因此 2.0.0-preview.11 保存的项目无法在更早的版本中打开。请参阅[版本兼容性](../get-started/project-structure.mdx#version-compatibility)。
+
+## 源代码 [#source]
+
+- [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Animation/ComponentAnimations.cs)
+- [`PropertyEditorMenu.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml)
+- [`CombinedEditorAttribute.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Core/CombinedEditorAttribute.cs) / [`PropertyPair.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/PropertyEditors/ViewModels/PropertyPair.cs)
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)

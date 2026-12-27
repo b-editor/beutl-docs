@@ -1,15 +1,24 @@
 ---
 title: "Instalação"
-description: "Como instalar e atualizar o Beutl"
+description: "Como instalar o Beutl e o FFmpeg e como atualizar o Beutl"
 ---
 
-Esta página explica como instalar e atualizar o Beutl.
+Baixe um arquivo da [página de downloads](https://beutl.beditor.net/en#download) e instale-o com os passos do seu sistema. A [página de versões no GitHub](https://github.com/b-editor/beutl/releases) tem todas as versões e todos os arquivos.
+
+- [Windows](#for-windows)
+- [macOS](#for-macos)
+- [Debian e Ubuntu](#for-debian-and-ubuntu)
+- [Outras distribuições Linux (Flatpak)](#for-linux-flatpak)
+
+Depois de instalar o Beutl, verifique se o [FFmpeg](#ffmpeg) também está pronto. O Beutl o usa para ler e exportar vídeos.
 
 Nos comandos abaixo, substitua `{version}` pela versão do Beutl que você está instalando.
 
 ## Requisitos do sistema [#system-requirements]
 
-O Beutl é compatível com computadores x64 e ARM64. Em x64, o processador precisa oferecer suporte ao x86-64-v2 (as instruções CX16, POPCNT, SSE3, SSSE3, SSE4.1 e SSE4.2). Todos os processadores Intel e AMD ainda suportados pelos fabricantes incluem essas instruções; os últimos processadores sem elas deixaram de ter suporte por volta de 2013. Como o runtime .NET 11 incluído [as exige](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements), o Beutl 2.0.0-preview.12 e posteriores não iniciam em processadores x64 sem o x86-64-v2. Os requisitos do ARM64 não mudaram.
+O Beutl funciona em computadores x64 e ARM64. Qualquer processador que a Intel e a AMD ainda suportam serve.
+
+Em processadores x64 mais antigos, cujo suporte terminou por volta de 2013, o Beutl não inicia desde a 2.0.0-preview.12. O runtime .NET 11 incluído [exige](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements) as instruções x86-64-v2 (CX16, POPCNT, SSE3, SSSE3, SSE4.1 e SSE4.2).
 
 ## Para Windows [#for-windows]
 
@@ -30,13 +39,19 @@ Se o Beutl já estiver instalado, o instalador mantém o escopo de instalação 
 
 Todos os pacotes de versão incluem o runtime do .NET. Os instaladores leves e os arquivos dependentes de framework não são mais distribuídos; se você está atualizando de uma instalação leve ou portátil mais antiga no Windows, baixe o instalador independente.
 
+## Para macOS [#for-macos]
+
+1. Baixe `Beutl.osx_arm64.app.zip` (Apple Silicon) ou `Beutl.osx_x64.app.zip` (Intel).
+2. Clique duas vezes no arquivo baixado para extraí-lo.
+3. Clique duas vezes em `Beutl.app` para iniciar o Beutl.
+
 ## Para Debian e Ubuntu [#for-debian-and-ubuntu]
 
 O pacote Debian é compatível com Ubuntu 22.04, 24.04 e 26.04, além de Debian 12 e 13.
 
 ### Instalando pelo pacote Debian [#installing-from-debian-package]
 
-1. Baixe `beutl_{version}_amd64.deb` para x64 ou `beutl_{version}_arm64.deb` para ARM64. Ajuste o nome do arquivo no comando abaixo para corresponder ao que você baixou.
+1. Baixe `beutl_{version}_amd64.deb` para x64 ou `beutl_{version}_arm64.deb` para ARM64 na [página de versões no GitHub](https://github.com/b-editor/beutl/releases). Ajuste o nome do arquivo no comando abaixo para corresponder ao que você baixou.
 2. Execute os comandos a seguir:
 ```sh
 sudo apt update
@@ -60,7 +75,7 @@ Requer o `flatpak` com o repositório remoto Flathub configurado. Na primeira in
 
 </Callout>
 
-1. Baixe `Beutl-{version}.flatpak` para x64 ou `Beutl-arm64-{version}.flatpak` para ARM64 na página de versões. Ajuste o nome do arquivo no comando abaixo para corresponder ao que você baixou.
+1. Baixe `Beutl-{version}.flatpak` para x64 ou `Beutl-arm64-{version}.flatpak` para ARM64 na [página de versões no GitHub](https://github.com/b-editor/beutl/releases). Ajuste o nome do arquivo no comando abaixo para corresponder ao que você baixou.
 2. Instale o bundle para o usuário atual:
 ```sh
 flatpak install --user Beutl-{version}.flatpak
@@ -76,39 +91,46 @@ Após a instalação, o Beutl também aparece no menu de aplicativos do seu ambi
 
 O atualizador integrado do Beutl baixa o novo bundle Flatpak e o instala sobre a sua instalação de usuário ou de sistema existente para a arquitetura atual. Como nas outras atualizações (consulte [Atualizando o Beutl](#updating-beutl)), o bundle é baixado em segundo plano e a instalação aguarda a sua confirmação: clique em **Instalar** na notificação de atualização pronta ou na caixa de diálogo de atualização. Escolher **Mais tarde** mantém o bundle baixado até você sair do Beutl, e você pode instalá-lo depois pela caixa de diálogo de atualização (acessível pelo pop-up de [Status](../reference/index.mdx#application-status)). Quando a atualização terminar, reinicie o Beutl para usar a nova versão. A atualização para a preview.20 também baixa uma vez o runtime GNOME 51 (cerca de 166 MB), a menos que ele já esteja instalado.
 
-As instalações em todo o sistema (o padrão do `flatpak install` e do GNOME Software) exigem privilégios de administrador. Depois de clicar em **Instalar**, o seu ambiente de desktop pede a senha uma vez. Se você cancelar ou a autenticação falhar, clique em **Tentar novamente** ou abra as **Notas de versão** para baixar e instalar a atualização manualmente.
+As instalações em todo o sistema (o padrão do `flatpak install` e do GNOME Software) exigem privilégios de administrador. Depois de clicar em **Instalar**, o seu ambiente de desktop pede a senha uma vez. Se você cancelar ou a autenticação falhar, clique em **Tentar novamente** ou abra as **Notas da versão** para baixar e instalar a atualização manualmente.
 
-## Para macOS [#for-macos]
+## Instalando o FFmpeg [#ffmpeg]
 
-1. Baixe `Beutl.osx_arm64.app.zip` (Apple Silicon) ou `Beutl.osx_x64.app.zip` (Intel).
-2. Clique duas vezes no arquivo baixado para extraí-lo.
-3. Clique duas vezes em `Beutl.app` para iniciar o Beutl.
+O Beutl usa o [FFmpeg](https://ffmpeg.org/) para ler e exportar vídeo e áudio. Se não encontrar o FFmpeg, uma notificação **Erro do FFmpeg** aparece quando ele inicia.
+
+1. Clique em **Instalar** na notificação.
+2. Aguarde até que ela mostre **O FFmpeg foi instalado com sucesso.**
+
+No Windows e no Linux, o Beutl baixa o FFmpeg para a pasta pessoal dele (`~/.beutl` por padrão). No macOS, ele instala o FFmpeg com o Homebrew e, se você não tiver o Homebrew, o instala antes.
+
+Se você fechou a notificação, reinicie o Beutl para vê-la de novo. Reinicie o Beutl também se ela informar que a verificação falhou depois da instalação.
 
 ## Atualizando o Beutl [#updating-beutl]
 
-Quando o Beutl detecta uma nova versão na inicialização, ele baixa a atualização em segundo plano para que você possa continuar editando. Uma breve notificação **Baixando a atualização** (com um link para as **Notas de versão**) aparece, e o botão [Status](../reference/index.mdx#application-status) na barra de título exibe o progresso do download. As atualizações obrigatórias são baixadas da mesma forma, com **É necessário atualizar para continuar usando** acrescentado à notificação.
+Quando o Beutl detecta uma nova versão na inicialização, ele baixa a atualização em segundo plano para que você possa continuar editando. Uma breve notificação **Baixando a atualização** (com um link para as **Notas da versão**) aparece, e o botão [Status](../reference/index.mdx#application-status) na barra de título exibe o progresso do download. As atualizações obrigatórias são baixadas da mesma forma, com **É necessário atualizar para continuar usando** acrescentado à notificação.
 
-Se você prefere aprovar os downloads manualmente, desative **Baixar atualizações automaticamente** na página **Informações** das Configurações. O Beutl passa a exibir uma notificação com os botões **Baixar** e **Notas de versão**. Quando várias instâncias do Beutl estão em execução, apenas uma baixa automaticamente, enquanto as demais mostram um botão **Baixar**. Você pode abrir a caixa de diálogo de atualização a qualquer momento pelo pop-up de Status; clique em **Executar em segundo plano** para ocultá-la ou pressione `Esc` para cancelar a atualização.
+Se você prefere aprovar os downloads manualmente, desative **Baixar atualizações automaticamente** na página **Informações** das Configurações. O Beutl passa a exibir uma notificação com os botões **Baixar** e **Notas da versão**. Quando várias instâncias do Beutl estão em execução, apenas uma baixa automaticamente, enquanto as demais mostram um botão **Baixar**. Você pode abrir a caixa de diálogo de atualização a qualquer momento pelo pop-up de Status; clique em **Executar em segundo plano** para ocultá-la ou pressione `Esc` para cancelar a atualização.
 
 Quando a atualização está pronta, uma notificação exibe a versão com as seguintes opções:
 
 - **Reiniciar e atualizar**: fecha o Beutl, instala a atualização e inicia o Beutl novamente. No Windows, o instalador é executado silenciosamente, sem assistente, e mostra apenas o progresso e os erros. Nos pacotes Debian, esta opção aparece como **Iniciar instalador**: o Beutl é fechado e instala a atualização com o `apt` em um terminal (pedindo a sua senha), e depois você pode iniciar o Beutl novamente.
 - **Atualizar ao sair**: instala a atualização depois que você salva o trabalho e sai do Beutl, deixando o Beutl fechado.
-- **Notas de versão**: abre a página da versão e mantém a notificação visível.
+- **Notas da versão**: abre a página da versão e mantém a notificação visível.
 
-As instalações Flatpak mostram **Instalar** e **Notas de versão**. Consulte [Atualizando uma instalação Flatpak](#updating-a-flatpak-installation).
+As instalações Flatpak mostram **Instalar** e **Notas da versão**. Consulte [Atualizando uma instalação Flatpak](#updating-a-flatpak-installation).
 
 Se as extensões instaladas estão sendo atualizadas junto com o Beutl, a notificação inclui a contagem, como **Atualizações de extensões incluídas (2)**. Consulte [Momento da atualização](../settings/extension.mdx#update-timing).
 
 Se você adiar uma atualização, o Beutl reutiliza o arquivo em cache após uma reinicialização, em vez de baixá-lo novamente (os bundles Flatpak são baixados de novo). Se o download ou a preparação da atualização falhar, tanto a notificação quanto a caixa de diálogo exibem **Tentar novamente** junto com a etapa que falhou.
 
-Na primeira vez que você inicia uma versão recém-publicada, uma notificação oferece um botão **Notas de versão** para abrir a página dessa versão.
+Na primeira vez que você inicia uma versão recém-publicada, uma notificação oferece um botão **Notas da versão** para abrir a página dessa versão.
 
 ## Antes de atualizar [#before-updating]
 
 **Os projetos salvos na 2.0.0-preview.22 ou posterior exigem a 2.0.0-preview.22 ou posterior.** Se talvez você precise voltar para a preview.21 ou anterior, faça backup de toda a pasta do projeto antes de atualizar. Consulte [Estrutura do projeto](./project-structure.mdx#version-compatibility).
 
 **Desde a preview.12, as compilações x64 exigem um processador com suporte ao x86-64-v2.** Consulte [Requisitos do sistema](#system-requirements).
+
+### Atualizando da preview.15 ou anterior [#updating-from-preview-15]
 
 Depois de atualizar para a preview.16, verifique as partes do projeto que usam estes recursos:
 
@@ -123,13 +145,17 @@ Os projetos existentes também podem ter aparência diferente após a atualizaç
 - **Transições entre grupos que usam um [Portal](../reference/library/portal/portal-object.mdx)** combinam da mesma forma as camadas subjacentes capturadas.
 - **SVGs em pincéis de imagem e texturas 3D** agora são renderizados na densidade da tela e podem parecer mais nítidos. Consulte [Arquivos SVG](../reference/library/drawables/sources/image.mdx#svg-files).
 
-Os quadros-chave e as expressões agora funcionam juntos: adicionar quadros-chave a uma propriedade com expressão preserva a expressão, e adicionar uma expressão preserva os quadros-chave existentes. Consulte [Expressões](./keyframe.mdx#expressions).
+Os quadros-chave e as expressões agora funcionam juntos: adicionar quadros-chave a uma propriedade com expressão preserva a expressão, e adicionar uma expressão preserva os quadros-chave existentes. Consulte [Expressões](../advanced/expressions.mdx#keyframes-and-expressions).
 
 No Windows, **Reiniciar e atualizar** agora instala sem exibir o assistente de instalação e reinicia o Beutl automaticamente (a atualização *para* a preview.15 ainda mostra o assistente, porque a versão mais antiga é quem inicia o instalador). As novas instalações usam o usuário atual por padrão, enquanto as instalações para todos os usuários já existentes continuam em todo o sistema. Consulte [Para Windows](#for-windows).
 
 No Windows 11, os gestos de pinça do touchpad de precisão agora aplicam zoom na linha do tempo, no Editor de gráfico, no grafo de nós, na pré-visualização, no editor de caminhos e na forma de onda de **Dividir automaticamente por silêncio**, como no trackpad do macOS. No restante da janela, a pinça não aciona mais `Ctrl` + roda do mouse (evitando alterações involuntárias de números ou a rolagem de listas). No Windows 10, a pinça ainda funciona como `Ctrl` + roda do mouse.
 
 Se você usa um agente de programação com IA, [reinstale a integração dele com o Beutl](../advanced/ai-agents.mdx) após a atualização.
+
+## Próximos passos [#next-steps]
+
+Com o Beutl instalado, continue em [Criar o seu primeiro vídeo](./first-video.mdx).
 
 ## Fonte [#source]
 
@@ -151,3 +177,4 @@ Se você usa um agente de programação com IA, [reinstale a integração dele c
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Core/Serialization/FileFormat.cs) / [`ElementTransitions.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.ProjectSystem/ProjectSystem/ElementTransitions.cs) / [`NativeScrollInput.Windows.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/Helpers/NativeScrollInput.Windows.cs)
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Core/Serialization/FileFormat.cs)
 - [`net.beditor.Beutl.yml`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/packages/flatpak/net.beditor.Beutl.yml)
+- [`FFmpegInstallNotifier.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallNotifier.cs) / [`FFmpegInstallService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallService.cs) (instalação do FFmpeg)

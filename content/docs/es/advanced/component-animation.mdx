@@ -1,0 +1,54 @@
+---
+title: "Animar componentes"
+description: "Cómo animar por separado cada valor de una propiedad, como la X y la Y de una posición, y cómo funcionan los valores que se muestran en una sola fila"
+---
+
+Los distintos valores de una propiedad, como la X y la Y de una posición o el rojo, el verde y el azul de un color, se llaman sus **componentes**. Esta página explica cómo animarlos por separado y cómo los valores que van juntos comparten una sola fila. Para los conceptos básicos, consulta [Fotogramas clave](../get-started/keyframe.mdx).
+
+## Animar los componentes por separado [#separate-components]
+
+Las propiedades con varios valores, como la X y la Y de una posición o los canales de un color, comparten de forma predeterminada un único conjunto de tiempos de fotogramas clave y de suavizados. Para dar a cada valor su propia animación:
+
+1. Haz clic en ︙ en la propiedad. Si ya está animada, haz clic con el botón derecho en ◇.
+2. Haz clic en **Separar componentes**.
+
+Cada componente tiene entonces su propia fila y su propio menú para fotogramas clave, suavizado y expresiones. Se conservan los fotogramas clave y el suavizado existentes. Los puntos y los rectángulos con valores relativos mantienen un selector de unidad compartido, **Relativa (1 = 100%)** o **Absoluta (px)**.
+
+**Deshacer separación de componentes** conserva el valor en el instante actual y elimina los fotogramas clave y las expresiones de los componentes. Deshacer los restaura.
+
+En el [Editor de gráficos](../reference/tool-tabs/graph-editor.mdx#properties-with-multiple-components), el interruptor situado a la izquierda del botón del temporizador de una propiedad hace lo mismo.
+
+## Valores mostrados en una sola fila [#joined-rows]
+
+Algunos valores que van juntos se almacenan como propiedades independientes, como la X y la Y de una Traslación o el Ancho y la Altura de una forma. La pestaña Propiedad del elemento los muestra en una sola fila, con un cuadro para cada uno, y la vista en línea y el [Editor de gráficos](../reference/tool-tabs/graph-editor.mdx) los muestran como un solo carril o fila con un canal para cada valor. Cada propiedad sigue conservando su propio valor, sus fotogramas clave y su expresión.
+
+- Un valor escrito va a su propia propiedad y sigue el rango de esa propiedad.
+- Restablecer y los comandos de fotogramas clave de la fila (el botón ◇, los botones `<` y `>`, y editar o eliminar la animación) actúan sobre todos los valores como un único paso de deshacer.
+- Una fila admite una expresión que devuelve los valores juntos, como `new Point(Sin(Time) * 100, 0)` para una posición o `new Size(Sin(Time) * 100, 100)` para un tamaño. Los tres valores de una Rotación 3D admiten un `System.Numerics.Vector3`, como `new System.Numerics.Vector3((float)Sin(Time) * 100, 100, 100)`.
+- En el menú de la fila, **Copiar ruta de propiedad** y **Copiar código GetProperty** abren un submenú que lista cada propiedad.
+
+Cuando los valores difieren en los tiempos de los fotogramas clave, en los suavizados o en el reloj, o no comparten una misma expresión, quedan separados: la pestaña Propiedad del elemento los lista como filas independientes, como **Ancho** y **Altura**, y la vista en línea y el Editor de gráficos muestran un carril o una fila para cada uno. Vuelven a unirse cuando coinciden. También puedes elegir **Separar componentes** en el menú de la fila para mostrarlos por separado; esto solo cambia la vista y no genera ningún paso de deshacer. Para volver a unirlos, elige **Deshacer separación de componentes** en el menú de cualquiera de las dos filas. Está disponible mientras los valores tengan los mismos tiempos de fotogramas clave y los mismos suavizados y compartan una expresión o no tengan ninguna, y conserva todos los valores y fotogramas clave. En un grafo de nodos, cada propiedad conserva su propia fila y su propio puerto.
+
+| Fila | Propiedades | Objetos |
+|-----|------------|---------|
+| Posición | X, Y | Traslación, traslación del Mapa de desplazamiento |
+| Escala XY | Escala X, Escala Y | Escala, escala del Mapa de desplazamiento |
+| Sesgo | Sesgo X, Sesgo Y | Sesgar |
+| Rotación | Rotación X, Rotación Y, Rotación Z | Rotación 3D |
+| Centro | Centro X, Centro Y (y Centro Z) | Rotación 3D, escala y rotación del Mapa de desplazamiento |
+| Tamaño | Ancho, Altura | Rectángulo, Elipse, Rectángulo redondeado, sus geometrías, visualizadores de audio, Plano |
+| Tamaño del emisor | Ancho del emisor, Altura del emisor | Emisor de partículas |
+| Tamaño de renderizado | Ancho de renderizado, Altura de renderizado | Escena 3D |
+| Tamaño de textura | Ancho de textura, Altura de textura | Textura dibujable |
+| Radio | Radio X, Radio Y | Dilatar, Erosionar |
+| Fuerza | Fuerza X, Fuerza Y | Sacudida |
+| Frecuencia base | Frecuencia base X, Frecuencia base Y | Pincel de ruido de Perlin |
+
+Una expresión unida se guarda como un nuevo tipo de expresión, y por eso los proyectos guardados con 2.0.0-preview.11 no se abren en versiones anteriores. Consulta [Compatibilidad de versiones](../get-started/project-structure.mdx#version-compatibility).
+
+## Código fuente [#source]
+
+- [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Animation/ComponentAnimations.cs)
+- [`PropertyEditorMenu.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml)
+- [`CombinedEditorAttribute.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Core/CombinedEditorAttribute.cs) / [`PropertyPair.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/PropertyEditors/ViewModels/PropertyPair.cs)
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)

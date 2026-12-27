@@ -1,0 +1,108 @@
+---
+title: "İfadeler"
+description: "Değerleri sarsmak, döngüye almak veya özellikleri birbirine bağlamak için bir özelliğin değerinin kısa bir C# satırıyla nasıl hesaplanacağı"
+---
+
+Bir ifade, bir özelliğin değerini `Sin(Time) * 100` gibi bir C# satırıyla hesaplar. Bir değeri anahtar kare olmadan sarsmak, birkaç anahtar kareyi döngüye almak veya bir özelliğin başka birini izlemesini sağlamak için ifade kullanın.
+
+## İfade ayarlama [#set-an-expression]
+
+1. Özelliğin ︙ simgesine tıklayın. Özellik canlandırılmışsa bunun yerine ◇ simgesine sağ tıklayın.
+2. **İfadeyi düzenle…**'ye tıklayın, ifadeyi yazın ve ✓ ile veya `Ctrl + Enter` (macOS'ta `Cmd + Enter`) ile onaylayın.
+
+![fx simgesinden açılan genişlik ifadesi düzenleyicisi](../../en/get-started/_images/6.keyframe/expression.png)
+
+Anahtar karesi olmayan bir özellikte ︙ simgesi bunun ardından fx simgesine dönüşür; ifadeyi yeniden düzenlemek için ona tıklayın. Boş bir ifadeyi onaylamak, menüdeki **İfadeyi sil** gibi ifadeyi kaldırır.
+
+## Bir ifadenin kullanabilecekleri [#available-names]
+
+Düzenleyicinin **Yardım** sekmesi, bir ifadenin kullanabileceklerini listeler. Bunlardan bazıları:
+
+| Ad | Anlamı |
+|----|--------|
+| `Value` | Özelliğin ifade olmadan değeri: geçerli zamandaki anahtar kareleri veya anahtar karesi yoksa ayarlanmış değeri |
+| `ValueAtTime(time)` | Aynısı başka bir zamanda |
+| `Time`, `Start`, `Duration` | Öğenin başlangıcından itibaren geçen zaman, öğenin başlangıcı ve uzunluğu (saniye cinsinden) |
+| `Progress` | Geçerli zamanın öğenin içinde ne kadar ilerlediği, `0` ile `1` arasında |
+| `GetProperty<T>(path)`, `GetProperty<T>(path, time)` | Başka bir özelliğin değeri, şimdi veya başka bir zamanda. Bir özelliğin menüsündeki **GetProperty kodunu kopyala** onun için çağrıyı kopyalar. |
+| `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | Düzgün rastgele bir sapma |
+| `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | Bileşenlerinin her birine düzgün rastgele bir sapma eklenmiş `Value` |
+| `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | Son anahtar kareden sonra veya ilkinden önce tekrarlanan anahtar kareler. Bkz. [Anahtar kareleri döngüye alma](#looping-keyframes). |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | 0'dan 1'e doğru bırakılan bir yayın, bırakıldıktan `t` saniye sonraki konumu (öncesinde 0). Parametreler isteğe bağlıdır ve varsayılan değerleri Yay yumuşatmasınınkilerle aynıdır; bu nedenle aynı sayılar bir anahtar karede ve bir ifadede aynı hareketi verir. Yumuşatmadan farklı olarak, onu belirli bir anda tam olarak 1'e çeken bir şey yoktur. |
+| `Ease(name, x)` | Bir yumuşatmanın `x` noktasında (0 ile 1 arasına sınırlanır) verdiği değer. Ad, anahtar karelerin kullandığı addır, örneğin `CubicEaseOut`. Büyük/küçük harf fark etmez. |
+| `Marker(name)` | Bu ada sahip sahne işaretçisinin zamanı; `Time` ile aynı zaman ölçeğindedir. `Time - Marker("hit")`, işaretçiden bu yana geçen saniyeleri verir. Aynı ada sahip birden fazla işaretçi varsa en erken olanı geçerlidir. |
+| `Beat(n)` | Sahnenin BPM ızgarasındaki `n` numaralı vuruşun zamanı (kesirli değerler kullanılabilir); `Time` ile aynı zaman ölçeğindedir. 0 numaralı vuruş ızgaranın kaydırma değerindedir ve bir vuruş 60 / BPM saniye sürer. |
+
+Zamanlar `Time` gibi öğenin başlangıcından itibaren saniye cinsindendir. `Value + 10` bir animasyonu 10 yükseltir ve `ValueAtTime(Time - 0.5)` özelliğin kendi animasyonunu yarım saniye geriden izler.
+
+## Başka bir özelliğe bağlama [#link-properties]
+
+Çağrıyı yazmadan bir özelliği başkasına bağlamak için özelliğin menüsünden **Başka bir özelliğe bağla**'yı seçin, ardından bağlanacak özelliğe (başka bir öğedekine de) tıklayın. Yalnızca aynı değer türüne sahip özellikler seçilebilir ve `Esc` iptal eder. Beutl ifadeyi eşleşen `GetProperty` çağrısına ayarlar; **İfadeyi sil** bağlantıyı kaldırır. Bu menü seçeneği, tek bir öğe düzenlenirken görünür.
+
+Bir özellik yalnızca başka bir özelliğe bağlıyken satırı, izlenen özelliğin düzenleyicisini gösterir. Yazma, sürükleme, dosya seçme, sıfırlama ve anahtar kare düğmesi o özelliği tek bir geri alma adımında değiştirir; bu nedenle onu izleyen diğer her şey de değişir. ︙ düğmesi bir bağlantı simgesi gösterir, izlenen özelliğin anahtar kareleri varsa simgede bir rozet bulunur ve araç ipucu özelliğin ve öğesinin adını belirtir. İzlenen öğe kilitliyken ve bağlantı var olmayan bir özelliğe veya başka bir sahneye gittiği ya da bir döngü oluşturduğu sürece satır salt okunurdur. Birden fazla öğe seçiliyken satırlar bağlantıları izlemez.
+
+Birden fazla özelliği tek bir değerle yönetmek için onları bir [sahne girişine](../reference/tool-tabs/scene-settings.mdx#scene-inputs) bağlayın: bir özelliğin menüsünde **Sahne girişine bağla**'yı seçin, ardından aynı türde bir giriş veya **Yeni giriş**'i seçin.
+
+## Bir değeri sarsma [#wiggle]
+
+`Wiggle`, saniyede yaklaşık `frequency` kez değişir ve her iki yönde de `amplitude` sınırı içinde kalır; bu nedenle `Value + Wiggle(2, 10)`, bir değeri animasyonunun çevresinde en fazla 10 kadar sarsar. 16'ya kadar daha fazla `octaves` daha ince ayrıntı ekler. Her özellik kendine özgü bir şekilde titrer; bu titreme önizlemede ve dışa aktarmada aynıdır. Birkaç özelliği birlikte titretmek için onlara aynı `seed` değerini verin.
+
+`Wiggle` tek bir sayı verir ve aynı bağımsız değişkenlerle yapılan çağrılar aynı sayıyı verir; dolayısıyla onu hem X'e hem Y'ye eklemek bir konumu yalnızca çapraz bir doğru boyunca hareket ettirir. `WiggleValue(frequency, amplitude, octaves = 1, seed = null)`, bileşenlerinin her birine ayrı bir sapma eklenmiş `Value` döndürür; bu nedenle bir konumda `WiggleValue(2, 40)`, X ve Y'yi birbirinden bağımsız olarak, her biri en fazla 40 kadar hareket ettirir. Sayılarda ve konumlar, boyutlar, dikdörtgenler ve renkler gibi sayılardan oluşan değerlerde çalışır; diğer değer türlerinde ifadeyi bir hatayla durdurur. Bir renk, kırmızı, yeşil ve mavi değerlerini 0 ile 255 ölçeğinde en fazla `amplitude` kadar titretir ve opaklığını korur. Tek bir sayıda `WiggleValue(2, 10)`, `Value + Wiggle(2, 10)` ile aynı sonucu verir.
+
+Birden fazla değeri birleştiren bir satırda `Value`, onları bir arada tutar; örneğin bir konum için bir `Point` olarak. Bu nedenle `Value + new Point(10, 0)`, canlandırılmış bir konumu 10 piksel sağa taşır.
+
+## İşaretçileri ve tempoyu izleme [#markers-and-beats]
+
+`Marker` ve `Beat`, işaretçi veya tempo değiştiğinde hareketi de kaydırır: `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)` ile bir animasyon, işaretçi nerede olursa olsun `hit` adlı işaretçide başlar ve yarım saniye sürer. Yalnızca bir sahnedeki özelliklerde çalışırlar ve bu ada sahip bir işaretçi yoksa ifadeyi bir hatayla durdururlar. Öğenin kendisini bir işaretçiyle birlikte hareket ettirmek için bkz. [İşaretçileri ve vuruşları izleme](../reference/tool-tabs/timeline.mdx#following-markers-and-beats).
+
+## Anahtar kareler ve bir ifade birlikte [#keyframes-and-expressions]
+
+Bir özelliğin aynı anda hem anahtar kareleri hem de bir ifadesi olabilir. İfadesi olan bir özelliğe anahtar kare eklemek ifadeyi korur ve ilk anahtar kare, altındaki değeri alır; böylece ekranda hiçbir şey değişmez. Bir ifade ayarlamak anahtar kareleri korur. Değeri ifade belirler; anahtar kareler üzerine inşa etmek için ifadeye `Value` yazın.
+
+Bu durumda özelliğin düğmesi, küçük bir fx rozetiyle ◇ gösterir ve araç ipucu her ikisinin de ayarlandığını belirtir. Düğmeye tıklamak yine oynatma kafasındaki anahtar kareyi ekler veya kaldırır; sağ tıklamak menüyü açar. [Grafik düzenleyicide](../reference/tool-tabs/graph-editor.mdx) özellik ağacı, ifadesi olan bir özelliği de fx ile işaretler.
+
+## Anahtar kareleri döngüye alma [#looping-keyframes]
+
+`LoopOut` bir özelliğin anahtar karelerini son anahtar kareden sonra, `LoopIn` ise ilkinden önce tekrarlar; böylece birkaç anahtar kare bir hareketi öğenin tamamı boyunca sürdürebilir. Bunlardan birini anahtar kareleri olan bir özelliğin ifadesi olarak ayarlayın:
+
+- `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`
+- `LoopIn(mode = LoopMode.Cycle, keyframes = 0)`
+
+`LoopOut` son anahtar kareye kadar `Value` döndürür, `LoopIn` ise ilk anahtar kareden itibaren; böylece anahtar kareler olduğu gibi oynatılır. `mode`, animasyonun bunların ötesinde nasıl süreceğini seçer:
+
+- `LoopMode.Cycle`: Anahtar kareleri tekrar tekrar oynatır.
+- `LoopMode.PingPong`: Bunları sırayla geriye ve ileriye oynatır.
+- `LoopMode.Offset`: Bunları yeniden oynatır; her seferinde bir önceki turun bittiği yerden başlar, böylece değişim birikir.
+- `LoopMode.Continue`: Animasyonun son anahtar karedeki (`LoopIn` için ilk anahtar karedeki) hızıyla ve yönüyle hareket etmeyi sürdürür. Animasyon orada yavaşlayarak duruyorsa değer yerinde kalır.
+
+`keyframes`, döngüyü `LoopOut` için sondan, `LoopIn` için baştan o kadar anahtar kare zamanıyla sınırlar; `0` hepsini kullanır. Bileşenler ayrı canlandırıldığında veya bir satır birden fazla değeri birleştirdiğinde hepsinin anahtar kare zamanları birlikte sayılır. İki anahtar kare zamanından azı varsa her iki işlev de `Value` döndürür.
+
+Örneğin:
+
+- `LoopOut()` tüm animasyonu öğe bitene kadar tekrarlar.
+- `LoopOut(LoopMode.PingPong)` ilk ve son anahtar kare arasında ileri geri salınır.
+- `0` ile `90` arasında anahtar kareli bir döndürmede `LoopOut(LoopMode.Offset)` her seferinde 90 derece daha dönmeyi sürdürür.
+- `LoopOut(LoopMode.Cycle, 2)` önceki anahtar kareleri bir kez oynatır ve ardından yalnızca son ikisini tekrarlar.
+- `LoopIn(LoopMode.Continue)` bir hareketi ilk anahtar kareden önce başlangıç hızıyla sürdürür.
+
+`Offset` ve `Continue` değerleri toplar; bu nedenle sayılarda ve konumlar, boyutlar ve renkler gibi sayılardan oluşan değerlerde çalışır. Anahtarlar gibi diğer değer türlerinde ifadeyi bir hatayla durdurur ve özellik değerini ifade olmadan gösterir. `Cycle` ve `PingPong` her tür değerde çalışır.
+
+## Bir ifadenin altındaki değeri düzenleme [#editing-under-an-expression]
+
+Bir özelliğin ifadesi varken alanı ifadenin sonucunu gösterir ve altındaki değeri yine de düzenleyebilirsiniz:
+
+- Yazdığınız veya seçtiğiniz bir değer, ifadenin altındaki değerin yerini alır: oynatma kafasındaki anahtar kare, anahtar kareler arasındaysanız sonraki anahtar kare veya anahtar kare yoksa ayarlanmış değer. Anahtar kareler arasında alan, düzenlediği anahtar karedeki sonucu gösterir.
+- Bir nokta, boyut veya dikdörtgenin tek bir kutusuna ya da bir renk çarkının R, G ve B kutularından birine yazmak, ifadenin altındaki değerin yalnızca o bileşenini değiştirir. Diğer bileşenler kendi değerlerini korur.
+- Bir kutuyu sürüklemek, ifadenin altındaki değeri sürüklediğiniz miktar kadar kaydırır. `100` üzerinde `Value + 50` varken alan `150` gösterir ve onu `160`'a sürüklemek değeri `110` yapar.
+- Yazmak için bir kutuya tıkladığınızda kutu ifadenin altındaki değeri gösterir ve kutudan ayrıldığınızda yine sonucu gösterir.
+
+Bu; sayılar, noktaların, boyutların ve dikdörtgenlerin kutuları, renkler ve [Renk derecelendirme](../reference/tool-tabs/color-grading.mdx) sekmesinin renk çarkları, anahtarlar, seçenekler, zamanlar, yazı tipleri ve yumuşatmalar için çalışır. Fırçalar, kalemler, dönüşümler ve listeler gibi bir nesneyi değiştiren düzenleyiciler ile metin alanları, ifade ayarlıyken devre dışı kalır.
+
+## Kaynak [#source]
+
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)
+- [`ExpressionGlobals.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals.cs) / [`ExpressionGlobals{T}.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals%7BT%7D.cs) / [`WiggleNoise.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/WiggleNoise.cs)
+- [`ExpressionGlobals{T}.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals%7BT%7D.cs) / [`LoopMode.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/LoopMode.cs) / [`KeyFrameContinuation.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Animation/KeyFrameContinuation.cs) / [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Animation/ComponentAnimations.cs) (`LoopOut`, `LoopIn` ve `WiggleValue`)
+- [`VectorValues.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/VectorValues.cs) / [`GradingColorComponentsEditor.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/GradingColorComponentsEditor.cs) (bir ifadenin altında tek bir bileşeni düzenleme)
+- [`PropertyEditorMenu.axaml.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml.cs) / [`ExpressionEditorFlyout.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/ExpressionEditorFlyout.cs) / [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
+- [`Strings.resx`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Language/Strings.resx)

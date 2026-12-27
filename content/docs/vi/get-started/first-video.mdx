@@ -1,0 +1,89 @@
+---
+title: "Tạo video đầu tiên"
+description: "Đi từ một dự án mới đến tệp đã xuất và hoàn thành một video dài năm giây"
+---
+
+Trong trang này, bạn sẽ tạo một video dài năm giây với văn bản hiện dần lên, rồi xuất nó ra tệp MP4. Bạn không cần chuẩn bị sẵn cảnh quay nào. Khi làm xong, bạn đã đi qua toàn bộ các bước chỉnh sửa một video trong Beutl.
+
+Nếu bạn chưa có Beutl, hãy bắt đầu với trang [Cài đặt](./install.mdx).
+
+<Callout type="info">
+
+Nếu thông báo **Lỗi FFmpeg** xuất hiện khi Beutl khởi động, hãy nhấp **Cài đặt** trong thông báo đó. Bạn cần FFmpeg để xuất video. Xem [Cài đặt FFmpeg](./install.mdx#ffmpeg).
+
+</Callout>
+
+## 1. Tạo dự án [#create]
+
+1. Nhấp **Tạo dự án mới** trên màn hình khởi động.
+2. Chọn mẫu **Ngang Full HD**.
+3. Nhập **Tên** và **Vị trí**, rồi nhấp **Tạo mới**.
+
+![Hộp thoại Tạo dự án mới với các mẫu ở bên trái, tên và vị trí ở bên phải](../../en/get-started/_images/2.create-project/name-location.png)
+
+## 2. Làm quen với màn hình [#screen]
+
+Dự án mở ra với bốn khu vực. Hình này cho thấy chúng sau khi đã thêm một hình và một đoạn văn bản.
+
+![Trình chỉnh sửa với Thư viện ở phía trên bên trái, Xem trước ở giữa, Thuộc tính phần tử ở phía trên bên phải và Timeline ở phía dưới](../../en/get-started/_images/editor-overview.png)
+
+| Khu vực | Vị trí | Dùng để làm gì |
+|---------|--------|----------------|
+| Thư viện | Phía trên bên trái | Chọn những gì cần thêm vào video |
+| Xem trước | Ở giữa | Kiểm tra video trông như thế nào |
+| Thuộc tính phần tử | Phía trên bên phải | Thay đổi các cài đặt của phần tử đã chọn |
+| Timeline | Phía dưới | Sắp xếp các phần tử theo thời gian |
+
+Văn bản, ảnh, video và mọi thứ khác bạn đặt lên timeline được gọi là **phần tử**. Đường dọc màu xanh lam là **đầu phát**, và bản xem trước hiển thị video tại thời điểm của đầu phát.
+
+## 3. Thêm văn bản [#add-text]
+
+1. Kéo **Văn bản** từ Thư viện vào đầu bên trái của timeline. Thao tác này tạo một phần tử dài năm giây.
+2. Nhấp vào phần tử mới để chọn nó.
+3. Trong **Thuộc tính phần tử** ở bên phải, nhập `Hello, Beutl!` vào trường **Văn bản**.
+
+Bản xem trước vẫn trống cho đến khi bạn nhập nội dung.
+
+Video sau đây thêm một hình chữ nhật, nhưng các bước đều giống nhau.
+
+<video controls muted playsInline title="Kéo một mục từ Thư viện vào timeline để thêm phần tử" src="../../en/get-started/_images/4.add-element/timeline-drag-and-drop.mp4" />
+
+## 4. Làm văn bản hiện dần lên [#animate]
+
+Thay đổi **Độ mờ đục** từ `0` thành `100` trong một giây. Các dấu đặt một giá trị tại một thời điểm nhất định được gọi là **khung hình chính**.
+
+1. Nhấp vào đầu bên trái của thước thời gian phía trên timeline để đưa đầu phát về đầu.
+2. Nhấp vào ︙ bên cạnh **Độ mờ đục** trong **Thuộc tính phần tử** và chọn **Sửa hoạt ảnh trong khung nội tuyến**. ︙ chuyển thành biểu tượng hình thoi, và một khung hình chính xuất hiện ở đầu.
+3. Nhập `0` cho **Độ mờ đục**.
+4. Nhấp vào vị trí một giây trên thước thời gian để đưa đầu phát đến đó.
+5. Nhấp vào biểu tượng hình thoi để thêm một khung hình chính, rồi nhập `100` cho **Độ mờ đục**.
+
+## 5. Phát video [#play]
+
+Đưa đầu phát về đầu và nhấn nút phát bên dưới bản xem trước. Phím `Space` cũng dùng để phát và tạm dừng. Nếu văn bản hiện dần lên trong một giây thì bạn đã làm đúng.
+
+## 6. Đặt độ dài của video [#length]
+
+Một cảnh mới dài năm phút. Nếu bạn xuất ngay bây giờ, video sẽ tiếp tục chạy mà không có gì để xem sau khi văn bản kết thúc. Hãy đổi độ dài thành năm giây.
+
+1. Mở **Cảnh > Cài đặt cảnh** từ thanh menu.
+2. Nhập `00:00:05` cho **Thời lượng**.
+3. Nhấp **Áp dụng**.
+
+## 7. Xuất ra tệp video [#export]
+
+1. Mở tab **Xuất** ở phía trên bên phải. Nếu không tìm thấy, hãy chọn **Xem > Công cụ > Xuất**.
+2. Nhấp nút ở đầu bên phải của **Nơi lưu**, chọn một thư mục và đặt tên tệp là `first-video.mp4`.
+3. Ở mục **Bộ mã hóa**, chọn **Bộ mã hóa FFmpeg**. Bạn có thể giữ nguyên các cài đặt khác.
+4. Nhấp **Xuất**.
+
+![Tab Xuất với nơi lưu, bộ mã hóa và nút Xuất](../../en/reference/tool-tabs/_images/output/export.png)
+
+Khi quá trình xuất hoàn tất, tệp video nằm trong thư mục bạn đã chọn. Video đầu tiên của bạn đã xong.
+
+## Bước tiếp theo [#next-steps]
+
+- Dùng video và ảnh của riêng bạn: [Thêm phần tử](./add-element.mdx)
+- Cắt ngắn, tách và thêm hiệu ứng: [Chỉnh sửa phần tử](./edit-element.mdx)
+- Tạo hoạt ảnh cho cả vị trí và kích thước: [Khung hình chính](./keyframe.mdx)
+- Luyện tập với hướng dẫn trên màn hình: **Trợ giúp > Hướng dẫn…** trong Beutl

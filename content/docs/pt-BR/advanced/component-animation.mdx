@@ -1,0 +1,54 @@
+---
+title: "Animar componentes"
+description: "Como animar cada valor de uma propriedade separadamente, como o X e o Y de uma posição, e como funcionam os valores exibidos em uma única linha"
+---
+
+Os valores separados de uma propriedade, como o X e o Y de uma posição ou o vermelho, o verde e o azul de uma cor, são chamados de **componentes**. Esta página explica como animá-los separadamente e como os valores que andam juntos compartilham uma única linha. Para o básico, consulte [Quadros-chave](../get-started/keyframe.mdx).
+
+## Animar os componentes separadamente [#separate-components]
+
+As propriedades com vários valores, como o X e o Y de uma posição ou os canais de uma cor, compartilham por padrão um único conjunto de tempos de quadros-chave e suavizações. Para dar a cada valor a própria animação:
+
+1. Clique no ︙ da propriedade. Se ela já estiver animada, clique com o botão direito no ◇.
+2. Clique em **Separar componentes**.
+
+Cada componente passa a ter a própria linha e o próprio menu para quadros-chave, suavização e expressões. Os quadros-chave e as suavizações existentes são mantidos. Pontos e retângulos com valores relativos mantêm um seletor de unidade compartilhado, **Relativo (1 = 100%)** ou **Absoluto (px)**.
+
+**Reunir componentes** mantém o valor no instante atual e remove os quadros-chave e as expressões dos componentes. Desfazer os restaura.
+
+No [Editor de gráfico](../reference/tool-tabs/graph-editor.mdx#properties-with-multiple-components), o botão à esquerda do botão de cronômetro de uma propriedade faz o mesmo.
+
+## Valores exibidos em uma única linha [#joined-rows]
+
+Alguns valores que andam juntos são armazenados como propriedades separadas, como o X e o Y de uma Translação ou a Largura e a Altura de uma forma. A aba Propriedade do elemento os mostra em uma única linha, com uma caixa para cada um, e a exibição embutida e o [Editor de gráfico](../reference/tool-tabs/graph-editor.mdx) os mostram como uma única faixa ou linha, com um canal para cada valor. Cada propriedade continua tendo o próprio valor, os próprios quadros-chave e a própria expressão.
+
+- Um valor digitado vai para a própria propriedade e respeita o intervalo dela.
+- Redefinir e os comandos de quadro-chave da linha (o botão ◇, os botões `<` e `>`, e editar ou excluir a animação) atuam sobre todos os valores como uma única etapa de desfazer.
+- Uma linha aceita uma expressão que retorna os valores juntos, como `new Point(Sin(Time) * 100, 0)` para uma posição ou `new Size(Sin(Time) * 100, 100)` para um tamanho. Os três valores de uma Rotação 3D aceitam um `System.Numerics.Vector3`, como `new System.Numerics.Vector3((float)Sin(Time) * 100, 100, 100)`.
+- No menu da linha, **Copiar caminho da propriedade** e **Copiar código GetProperty** abrem um submenu que lista cada propriedade.
+
+Quando os valores diferem nos tempos de quadros-chave, nas suavizações ou no relógio, ou não compartilham uma única expressão, eles ficam separados: a aba Propriedade do elemento os lista como linhas simples, como **Largura** e **Altura**, e a exibição embutida e o Editor de gráfico mostram uma faixa ou uma linha para cada um. Eles voltam a se juntar quando passam a coincidir. Você também pode escolher **Separar componentes** no menu da linha para mostrá-los separados; isso só altera a exibição e não cria etapa de desfazer. Para juntá-los novamente, escolha **Reunir componentes** no menu de qualquer uma das linhas. A opção fica disponível enquanto os valores têm os mesmos tempos de quadros-chave e suavizações e compartilham uma única expressão ou não têm nenhuma, e mantém todos os valores e quadros-chave. Em um grafo de nós, cada propriedade mantém a própria linha e a própria porta.
+
+| Linha | Propriedades | Objetos |
+|-------|--------------|---------|
+| Posição | X, Y | Translação, translação do Mapa de deslocamento |
+| Escala XY | Escala X, Escala Y | Escala, escala do Mapa de deslocamento |
+| Inclinação | Inclinação X, Inclinação Y | Inclinação |
+| Rotação | Rotação X, Rotação Y, Rotação Z | Rotação 3D |
+| Centro | Centro X, Centro Y (e Centro Z) | Rotação 3D, escala e rotação do Mapa de deslocamento |
+| Tamanho | Largura, Altura | Retângulo, Elipse, Retângulo arredondado, suas geometrias, visualizadores de áudio, Plano |
+| Tamanho do emissor | Largura do emissor, Altura do emissor | Emissor de partículas |
+| Tamanho da renderização | Largura da renderização, Altura da renderização | Cena 3D |
+| Tamanho da textura | Largura da textura, Altura da textura | Textura de drawable |
+| Raio | Raio X, Raio Y | Expandir, Contrair |
+| Intensidade | Intensidade X, Intensidade Y | Tremor |
+| Frequência base | Frequência base X, Frequência base Y | Pincel de ruído de Perlin |
+
+Uma expressão combinada é salva como um novo tipo de expressão, e é por isso que os projetos salvos pela 2.0.0-preview.11 não abrem em versões anteriores. Consulte [Compatibilidade de versões](../get-started/project-structure.mdx#version-compatibility).
+
+## Fonte [#source]
+
+- [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Animation/ComponentAnimations.cs)
+- [`PropertyEditorMenu.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml)
+- [`CombinedEditorAttribute.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Core/CombinedEditorAttribute.cs) / [`PropertyPair.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/PropertyEditors/ViewModels/PropertyPair.cs)
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)

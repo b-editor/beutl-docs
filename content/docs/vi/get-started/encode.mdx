@@ -1,32 +1,50 @@
 ---
 title: "Xuất video"
-description: "Cách xuất một dự án Beutl ra tệp video"
+description: "Cách xuất một dự án đã hoàn thành ra tệp video như MP4"
 ---
 
-<Callout type="info">
+Khi đã chỉnh sửa xong, hãy xuất cảnh ra tệp video. Việc xuất cần có [FFmpeg](./install.mdx#ffmpeg).
 
-Đang hoàn thiện
+## Kiểm tra độ dài trước [#check-length]
 
-</Callout>
+Quá trình xuất bao gồm toàn bộ cảnh từ đầu đến cuối. Một cảnh mới dài năm phút, nên nếu video của bạn ngắn hơn, hãy cắt bỏ phần trống ở cuối.
 
-Trang này giải thích cách xuất một dự án được tạo trong Beutl ra tệp video.
+1. Mở **Cảnh > Cài đặt cảnh** từ thanh menu.
+2. Nhập độ dài của video cho **Thời lượng**.
+3. Nhấp **Áp dụng**.
 
-1. Chọn **Xem > Công cụ > Xuất** để mở tab Xuất.
-2. Chọn đường dẫn tệp đích.
-3. Chọn một bộ mã hóa và điều chỉnh các cài đặt chi tiết nếu cần.
-4. Nhấp nút **Xuất** để bắt đầu xuất.
+Bạn cũng có thể kéo thanh kết thúc màu đỏ trên thước thời gian của timeline.
 
-![Tab Xuất với tệp đích, bộ mã hóa và nút Xuất](../../en/reference/tool-tabs/_images/output/export.png)
+## Xuất ra tệp video [#export]
 
-Trong khi xuất, bạn vẫn có thể tiếp tục chỉnh sửa. Tab Xuất hiển thị tiến độ, thời gian đã trôi qua và còn lại, số khung hình và dung lượng đầu ra, đồng thời nút **Xuất** đổi thành **Hủy** cho đến khi quá trình xuất kết thúc. Xem [Xuất](../reference/tool-tabs/output.mdx#progress).
+1. Mở tab **Xuất**. Nếu không tìm thấy, hãy chọn **Xem > Công cụ > Xuất**.
+2. Nhấp nút ở đầu bên phải của **Nơi lưu**, rồi chọn thư mục và tên tệp. Nếu không chắc nên dùng định dạng nào, hãy dùng `.mp4`.
+3. Chọn một **Bộ mã hóa**. Danh sách chỉ hiển thị những bộ mã hóa hỗ trợ phần mở rộng của tệp sẽ lưu.
+4. Nhấp **Xuất**.
+
+![Tab Xuất với nơi lưu, bộ mã hóa và nút Xuất](../../en/reference/tool-tabs/_images/output/export.png)
+
+Tốc độ khung hình, kênh âm thanh và các cài đặt tương tự ban đầu lấy theo giá trị của cảnh. Để đặt mọi thứ cùng lúc cho một mức chất lượng hoặc nền tảng nhất định, hãy dùng một [cài đặt sẵn đi kèm Beutl](../reference/tool-tabs/output.mdx#built-in-presets).
+
+## Theo dõi quá trình xuất [#progress]
+
+Tab Xuất hiển thị tiến độ, thời gian còn lại và dung lượng tệp. Nhấp **Hủy** để dừng.
 
 ![Quá trình xuất đang chạy, với nút Hủy phía trên thời gian, số khung hình và dung lượng](../../en/reference/tool-tabs/_images/output/progress.png)
 
-Một lượt xuất đang chạy cũng xuất hiện trong **Trạng thái** ở thanh tiêu đề, nơi bạn có thể dừng nó, và nó vẫn tiếp tục khi bạn đóng tab hoặc cảnh của nó. Beutl sẽ hỏi trước khi thoát nếu đang có lượt xuất chạy. Xem [Theo dõi quá trình xuất trên thanh tiêu đề](../reference/tool-tabs/output.mdx#title-bar).
+Bạn có thể tiếp tục chỉnh sửa trong khi xuất. Video được xuất thể hiện cảnh đúng như lúc bắt đầu xuất. Quá trình xuất vẫn tiếp tục khi bạn đóng tab hoặc cảnh của nó, và bạn có thể theo dõi hoặc dừng nó từ **Trạng thái** trên thanh tiêu đề.
 
-Nếu một cảnh chứa nội dung 3D không thể kết xuất — ví dụ do không có Vulkan hoặc cảnh 3D cần bộ đệm lớn hơn mức GPU hỗ trợ — thì quá trình xuất sẽ dừng lại kèm lỗi giải thích nguyên nhân, thay vì ghi ra các khung hình thiếu nội dung 3D.
+## Khi không xuất được [#troubleshooting]
 
-Các cài đặt bộ mã hóa mới kế thừa tốc độ khung hình, tần số lấy mẫu âm thanh và số kênh âm thanh của cảnh, nên các cảnh 5.1 và 7.1 mặc định sẽ [xuất ra các kênh surround](./multichannel-audio.mdx#export-it). FFmpeg cung cấp bộ chọn codec có thể tìm kiếm và trình chỉnh sửa tùy chọn riêng cho từng codec, và Windows cũng hỗ trợ mã hóa bằng Media Foundation. Xem [Xuất](../reference/tool-tabs/output.mdx) để biết đầy đủ các tùy chọn và cấu hình sẵn.
+- **Không nhấn được nút "Xuất"**: Kiểm tra xem đã đặt cả **Nơi lưu** và **Bộ mã hóa** chưa.
+- **"Lỗi FFmpeg" xuất hiện**: Cài đặt FFmpeg theo hướng dẫn trong [Cài đặt FFmpeg](./install.mdx#ffmpeg).
+- **Video tiếp tục chạy mà không có gì để xem**: Kiểm tra [độ dài của cảnh](#check-length).
+- **Cảnh có nội dung 3D dừng lại kèm lỗi**: Khi không có Vulkan hoặc một cảnh 3D vượt quá giới hạn của GPU, Beutl dừng quá trình xuất thay vì ghi ra một video thiếu nội dung 3D. Thông báo lỗi giải thích nguyên nhân.
+
+## Tìm hiểu thêm [#learn-more]
+
+- Codec, cài đặt sẵn và xuất với nhiều cấu hình: [tab Xuất](../reference/tool-tabs/output.mdx)
+- Xuất ở dạng 5.1 hoặc 7.1: [Âm thanh đa kênh](./multichannel-audio.mdx#export-it)
 
 ## Nguồn [#source]
 

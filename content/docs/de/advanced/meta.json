@@ -1,9 +1,11 @@
 {
   "title": "Fortgeschritten",
   "pages": [
+    "component-animation",
+    "expressions",
+    "ai-agents",
     "rendering-process",
     "render-cache",
-    "supported-types-by-property-editor",
-    "ai-agents"
+    "supported-types-by-property-editor"
   ]
 }

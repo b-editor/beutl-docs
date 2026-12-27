@@ -1,0 +1,108 @@
+---
+title: "Expressões"
+description: "Como calcular o valor de uma propriedade com uma linha curta de C# para criar tremores, repetições ou vínculos entre propriedades"
+---
+
+Uma expressão calcula o valor de uma propriedade com uma linha de C#, como `Sin(Time) * 100`. Use uma para fazer um valor tremer sem quadros-chave, para repetir alguns quadros-chave ou para fazer uma propriedade seguir outra.
+
+## Definir uma expressão [#set-an-expression]
+
+1. Clique no ︙ da propriedade. Se ela estiver animada, clique com o botão direito no ◇.
+2. Clique em **Editar expressão…**, digite a expressão e confirme com ✓ ou `Ctrl + Enter` (`Cmd + Enter` no macOS).
+
+![O editor de expressão da largura, aberto pelo ícone fx](../../en/get-started/_images/6.keyframe/expression.png)
+
+Em uma propriedade sem quadros-chave, o ︙ então se transforma em um ícone fx; clique nele para editar a expressão novamente. Confirmar uma expressão vazia a remove, assim como **Excluir expressão** no menu.
+
+## O que uma expressão pode usar [#available-names]
+
+A aba **Ajuda** do editor lista o que uma expressão pode usar. Entre esses itens:
+
+| Nome | Significado |
+|------|-------------|
+| `Value` | O valor da propriedade sem a expressão: seus quadros-chave no instante atual ou o valor definido, quando ela não tem nenhum |
+| `ValueAtTime(time)` | O mesmo em outro instante |
+| `Time`, `Start`, `Duration` | O tempo desde o início do elemento, o início do elemento e a duração dele, em segundos |
+| `Progress` | Quanto do elemento o instante atual já percorreu, de `0` a `1` |
+| `GetProperty<T>(path)`, `GetProperty<T>(path, time)` | O valor de outra propriedade, agora ou em outro instante. **Copiar código GetProperty** no menu de uma propriedade copia a chamada correspondente. |
+| `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | Um deslocamento aleatório suave |
+| `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | `Value` com um deslocamento aleatório suave em cada um dos componentes |
+| `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | Os quadros-chave repetidos depois do último ou antes do primeiro. Consulte [Repetir quadros-chave](#looping-keyframes). |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | A posição de uma mola solta de 0 em direção a 1, `t` segundos depois de ser solta (0 antes disso). Os parâmetros são opcionais e têm os mesmos valores padrão da suavização Mola, então os mesmos números produzem o mesmo movimento em um quadro-chave e em uma expressão. Diferentemente da suavização, nada a leva a exatamente 1 em um momento definido. |
+| `Ease(name, x)` | O valor de uma suavização em `x` (limitado entre 0 e 1), indicada pelo nome que os quadros-chave usam, como `CubicEaseOut`. Não há distinção entre maiúsculas e minúsculas. |
+| `Marker(name)` | O tempo do marcador da cena com esse nome, na mesma base de tempo de `Time`. `Time - Marker("hit")` conta os segundos desde o marcador. Se houver vários marcadores com esse nome, vale o primeiro na linha do tempo. |
+| `Beat(n)` | O tempo da batida `n` da grade de BPM da cena (frações são permitidas), na mesma base de tempo de `Time`. A batida 0 fica no deslocamento da grade, e uma batida dura 60 / BPM segundos. |
+
+Os tempos estão em segundos desde o início do elemento, como em `Time`. `Value + 10` aumenta uma animação em 10, e `ValueAtTime(Time - 0.5)` segue a animação da própria propriedade com meio segundo de atraso.
+
+## Vincular a outra propriedade [#link-properties]
+
+Para vincular uma propriedade a outra sem digitar a chamada, escolha **Vincular a outra propriedade** no menu dela e clique na propriedade a ser vinculada, inclusive em outro elemento. Só podem ser escolhidas propriedades com o mesmo tipo de valor, e `Esc` cancela. O Beutl define a expressão como a chamada `GetProperty` correspondente; **Excluir expressão** remove o vínculo. O item aparece enquanto um único elemento está sendo editado.
+
+Enquanto uma propriedade está apenas vinculada a outra, a linha dela mostra o editor da propriedade seguida. Digitar, arrastar, escolher um arquivo, redefinir e usar o botão de quadro-chave alteram essa propriedade, em uma única etapa de desfazer, então tudo o mais que a segue também muda. O botão ︙ mostra um ícone de vínculo, com um selo quando a propriedade seguida tem quadros-chave, e a dica de ferramenta dele informa o nome da propriedade e do elemento dela. A linha fica somente leitura enquanto o elemento seguido está bloqueado e enquanto o vínculo leva a uma propriedade inexistente ou a outra cena, ou forma um ciclo. Enquanto vários elementos estão selecionados, as linhas não seguem os vínculos.
+
+Para controlar várias propriedades com um único valor, vincule-as a uma [entrada da cena](../reference/tool-tabs/scene-settings.mdx#scene-inputs): escolha **Vincular à entrada da cena** no menu de uma propriedade e, em seguida, uma entrada do mesmo tipo ou **Nova entrada**.
+
+## Fazer um valor tremer [#wiggle]
+
+`Wiggle` varia cerca de `frequency` vezes por segundo e permanece dentro de `amplitude` para os dois lados, então `Value + Wiggle(2, 10)` faz um valor tremer até 10 em torno da animação dele. Mais `octaves`, até 16, acrescentam detalhes mais finos. Cada propriedade oscila à sua maneira, e oscila do mesmo jeito na pré-visualização e na exportação. Para fazer várias propriedades oscilarem juntas, dê a elas o mesmo `seed`.
+
+`Wiggle` produz um único número, e chamadas com os mesmos argumentos produzem o mesmo número, então somá-lo ao X e ao Y move uma posição apenas ao longo de uma diagonal. `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` retorna `Value` com um deslocamento separado em cada um dos componentes, então `WiggleValue(2, 40)` em uma posição move X e Y de forma independente, cada um em até 40. Funciona com números e com valores compostos de números, como posições, tamanhos, retângulos e cores, e interrompe a expressão com um erro em outros tipos de valores. Uma cor faz o vermelho, o verde e o azul oscilarem em até `amplitude` na escala de 0 a 255 e mantém a opacidade. Em um único número, `WiggleValue(2, 10)` dá o mesmo resultado que `Value + Wiggle(2, 10)`.
+
+Em uma linha que reúne vários valores, `Value` os contém juntos, como um `Point` para uma posição, então `Value + new Point(10, 0)` move uma posição animada 10 pixels para a direita.
+
+## Seguir os marcadores e o andamento [#markers-and-beats]
+
+`Marker` e `Beat` deslocam o movimento quando o marcador ou o andamento muda: com `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)`, uma animação começa no marcador chamado `hit` e dura meio segundo, onde quer que o marcador esteja. Eles só funcionam em uma propriedade dentro de uma cena e interrompem a expressão com um erro quando nenhum marcador tem esse nome. Para mover o próprio elemento com um marcador, consulte [Seguir marcadores e batidas](../reference/tool-tabs/timeline.mdx#following-markers-and-beats).
+
+## Quadros-chave e uma expressão juntos [#keyframes-and-expressions]
+
+Uma propriedade pode ter quadros-chave e uma expressão ao mesmo tempo. Adicionar quadros-chave a uma propriedade com expressão mantém a expressão, e o primeiro quadro-chave assume o valor que está por baixo, então nada muda na tela. Definir uma expressão mantém os quadros-chave. A expressão decide o valor; escreva `Value` nela para se basear nos quadros-chave.
+
+O botão da propriedade passa então a mostrar o ◇ com um pequeno selo fx, e a dica dele informa que ambos estão definidos. Um clique nele ainda adiciona ou remove o quadro-chave no indicador de reprodução, e um clique com o botão direito abre o menu. No [Editor de gráfico](../reference/tool-tabs/graph-editor.mdx), a árvore de propriedades também marca com fx uma propriedade que tem uma expressão.
+
+## Repetir quadros-chave [#looping-keyframes]
+
+`LoopOut` repete os quadros-chave de uma propriedade depois do último quadro-chave, e `LoopIn` antes do primeiro, de modo que poucos quadros-chave podem manter um movimento durante todo o elemento. Defina um deles como a expressão de uma propriedade com quadros-chave:
+
+- `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`
+- `LoopIn(mode = LoopMode.Cycle, keyframes = 0)`
+
+`LoopOut` retorna `Value` até o último quadro-chave, e `LoopIn` a partir do primeiro, de modo que os quadros-chave são reproduzidos como estão. `mode` escolhe como a animação continua além deles:
+
+- `LoopMode.Cycle`: reproduz os quadros-chave repetidamente.
+- `LoopMode.PingPong`: reproduz-os para trás e para a frente, alternadamente.
+- `LoopMode.Offset`: reproduz-os de novo, cada vez começando de onde a vez anterior terminou, de modo que a mudança se acumula.
+- `LoopMode.Continue`: continua se movendo na velocidade e na direção que a animação tem no último quadro-chave, ou no primeiro para `LoopIn`. Se a animação desacelera até parar ali, o valor permanece parado.
+
+`keyframes` limita o loop a essa quantidade de tempos de quadros-chave a partir do fim, em `LoopOut`, ou a partir do início, em `LoopIn`; `0` usa todos. Quando os componentes são animados separadamente, ou quando uma linha reúne vários valores, os tempos de quadros-chave de todos eles contam em conjunto. Com menos de dois tempos de quadros-chave, as duas funções retornam `Value`.
+
+Por exemplo:
+
+- `LoopOut()` repete a animação inteira até o elemento terminar.
+- `LoopOut(LoopMode.PingPong)` oscila para a frente e para trás entre o primeiro e o último quadro-chave.
+- `LoopOut(LoopMode.Offset)` em uma rotação com quadros-chave de `0` a `90` continua girando mais 90 graus a cada vez.
+- `LoopOut(LoopMode.Cycle, 2)` reproduz os quadros-chave anteriores uma vez e depois repete apenas os dois últimos.
+- `LoopIn(LoopMode.Continue)` mantém um movimento antes do primeiro quadro-chave, na velocidade inicial dele.
+
+`Offset` e `Continue` somam valores, então funcionam com números e com valores compostos de números, como posições, tamanhos e cores. Em outros tipos de valores, como interruptores, eles interrompem a expressão com um erro, e a propriedade mostra o valor sem a expressão. `Cycle` e `PingPong` funcionam com todos os tipos de valores.
+
+## Editar por baixo de uma expressão [#editing-under-an-expression]
+
+Enquanto uma propriedade tem uma expressão, o campo dela mostra o resultado da expressão, e você ainda pode editar o valor que está por baixo:
+
+- Um valor que você digita ou escolhe substitui o valor por baixo da expressão: o quadro-chave no indicador de reprodução ou, entre quadros-chave, o próximo, ou o valor definido quando não há quadros-chave. Entre quadros-chave, o campo mostra o resultado no quadro-chave que está sendo editado.
+- Digitar em uma caixa de um ponto, tamanho ou retângulo, ou em uma das caixas R, G e B de uma roda de cores, altera apenas esse componente do valor por baixo da expressão. Os outros componentes mantêm os próprios valores.
+- Arrastar uma caixa move o valor por baixo da expressão na quantidade arrastada. Com `Value + 50` sobre `100`, o campo mostra `150`, e arrastá-lo até `160` faz o valor passar a `110`.
+- Quando você clica em uma caixa para digitar, ela mostra o valor por baixo da expressão e volta a mostrar o resultado quando você sai dela.
+
+Isso funciona para números, caixas de pontos, tamanhos e retângulos, cores e as rodas de cores da aba [Gradação de cor](../reference/tool-tabs/color-grading.mdx), interruptores, escolhas, tempos, fontes e suavizações. Os editores que alteram um objeto, como pincéis, canetas, transformações e listas, e os campos de texto permanecem desativados enquanto uma expressão está definida.
+
+## Fonte [#source]
+
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)
+- [`ExpressionGlobals.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals.cs) / [`ExpressionGlobals{T}.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals%7BT%7D.cs) / [`WiggleNoise.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/WiggleNoise.cs)
+- [`ExpressionGlobals{T}.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals%7BT%7D.cs) / [`LoopMode.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/LoopMode.cs) / [`KeyFrameContinuation.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Animation/KeyFrameContinuation.cs) / [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Animation/ComponentAnimations.cs) (`LoopOut`, `LoopIn` e `WiggleValue`)
+- [`VectorValues.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/VectorValues.cs) / [`GradingColorComponentsEditor.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/GradingColorComponentsEditor.cs) (edição de um componente por baixo de uma expressão)
+- [`PropertyEditorMenu.axaml.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml.cs) / [`ExpressionEditorFlyout.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/ExpressionEditorFlyout.cs) / [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
+- [`Strings.resx`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Language/Strings.resx)

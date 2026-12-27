@@ -1,31 +1,42 @@
 ---
 title: "添加元素"
-description: "如何在 Beutl 的场景中添加视频、图像、文本等元素"
+description: "如何将视频、图像、音频、文本和形状添加到时间轴"
 ---
 
-在 Beutl 中向项目或场景添加元素有三种方法。
+排列在时间轴上的视频、图像、音频、文本和形状称为 **元素**。添加元素有三种方法。
+
+- 要使用自己的视频、图像和音频：[拖放文件](#from-files)
+- 要添加文本或形状：[从库中拖放](#from-library)
+- 要在时间轴上直接添加：[使用右键菜单](#from-menu)
+
+## 拖放文件 [#from-files]
+
+将视频、音频或图像文件拖放到时间轴上的目标位置。
+
+<video controls muted playsInline title="将文件拖到时间轴来添加元素" src="../../en/get-started/_images/4.add-element/file-drag-and-drop.mp4" />
+
+- **通过对话框选择文件**：选择 **文件 > 导入媒体…**。文件会放置在播放头所在的位置。
+- **一次添加多个文件**：文件会从放置点开始依次排列。仅含音频的文件会放在单独的图层上。
+- **SVG 文件**：会作为图像添加，在任何缩放比例下都保持清晰。
+- **字幕文件（SRT、WebVTT、ASS/SSA）**：每条字幕会成为一个文本元素。请参阅[字幕文件](../reference/tool-tabs/timeline.mdx#subtitle-files)。
+
+## 从库中拖放 [#from-library]
+
+在 **库** 选项卡中找到想要添加的内容，将其拖放到时间轴上的目标位置。
 
 ![用于添加对象的库分类](../../en/reference/tool-tabs/_images/library.png)
 
-## 方法 1 [#method-1]
+<video controls muted playsInline title="将项目从库拖到时间轴来添加" src="../../en/get-started/_images/4.add-element/timeline-drag-and-drop.mp4" />
 
-- 将所需类型的对象从库拖放到时间轴上的目标位置。
+如果找不到，请使用库的[搜索](../reference/tool-tabs/library.mdx#search)功能。
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/4.add-element/timeline-drag-and-drop.mp4" />
+## 使用右键菜单 [#from-menu]
 
-## 方法 2 [#method-2]
+1. 在时间轴上的目标位置单击鼠标右键。
+2. 从 **添加元素** 中选择类型。
 
-- 在时间轴上的目标位置单击鼠标右键。
-- 选择 **添加元素**，然后选择要添加的对象类型。元素会在该位置创建。
+<video controls muted playsInline title="从时间轴的右键菜单添加元素" src="../../en/get-started/_images/4.add-element/timeline-right-click.mp4" />
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/4.add-element/timeline-right-click.mp4" />
+## 接下来 [#next-steps]
 
-## 方法 3 [#method-3]
-
-- 将视频、音频或图像文件直接拖放到时间轴上的目标位置。
-- SVG 文件会作为矢量图像添加，在任何缩放比例下都保持清晰。
-- 一次拖放多个文件时，文件会从放置点开始依次排列，仅含音频的文件会放在单独的图层上。
-- 字幕文件（SRT、WebVTT 或 ASS/SSA）会按每条字幕导入为一个文本元素。请参阅[字幕文件](../reference/tool-tabs/timeline.mdx#subtitle-files)。
-- 如果想通过对话框选择文件，请在打开场景的状态下选择 **文件 → 导入媒体…**。导入的文件与拖放一样，会放置在播放头所在的位置。
-
-<video controls muted playsInline title="" src="../../en/get-started/_images/4.add-element/file-drag-and-drop.mp4" />
+[编辑元素](./edit-element.mdx)介绍如何更改所添加元素的长度和外观。

@@ -1,15 +1,24 @@
 ---
 title: "Cài đặt"
-description: "Cách cài đặt và cập nhật Beutl"
+description: "Cách cài đặt Beutl và FFmpeg, và cách cập nhật Beutl"
 ---
 
-Trang này giải thích cách cài đặt và cập nhật Beutl.
+Hãy tải một tệp từ [trang tải xuống](https://beutl.beditor.net/en#download) và cài đặt theo các bước dành cho hệ thống của bạn. [Trang phát hành trên GitHub](https://github.com/b-editor/beutl/releases) có mọi phiên bản và tệp.
+
+- [Windows](#for-windows)
+- [macOS](#for-macos)
+- [Debian và Ubuntu](#for-debian-and-ubuntu)
+- [Các bản phân phối Linux khác (Flatpak)](#for-linux-flatpak)
+
+Sau khi cài đặt Beutl, hãy kiểm tra xem [FFmpeg](#ffmpeg) cũng đã sẵn sàng chưa. Beutl dùng nó để đọc và xuất video.
 
 Trong các lệnh bên dưới, hãy thay `{version}` bằng phiên bản Beutl mà bạn đang cài đặt.
 
 ## Yêu cầu hệ thống [#system-requirements]
 
-Beutl hỗ trợ máy tính x64 và ARM64. Trên x64, bộ xử lý của bạn phải hỗ trợ x86-64-v2 (các lệnh CX16, POPCNT, SSE3, SSSE3, SSE4.1 và SSE4.2). Mọi bộ xử lý Intel và AMD vẫn còn được nhà sản xuất hỗ trợ đều có các lệnh này; những bộ xử lý cuối cùng không có chúng đã hết hỗ trợ vào khoảng năm 2013. Vì runtime .NET 11 đi kèm [yêu cầu chúng](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements), Beutl 2.0.0-preview.12 trở lên sẽ không khởi động trên các bộ xử lý x64 thiếu x86-64-v2. Yêu cầu đối với ARM64 không thay đổi.
+Beutl chạy trên máy tính x64 và ARM64. Mọi bộ xử lý mà Intel và AMD vẫn còn hỗ trợ đều dùng được.
+
+Trên các bộ xử lý x64 cũ, vốn đã hết hỗ trợ vào khoảng năm 2013, Beutl không khởi động được kể từ 2.0.0-preview.12. Runtime .NET 11 đi kèm [yêu cầu](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements) các lệnh x86-64-v2 (CX16, POPCNT, SSE3, SSSE3, SSE4.1 và SSE4.2).
 
 ## Dành cho Windows [#for-windows]
 
@@ -30,13 +39,19 @@ Nếu Beutl đã được cài, trình cài đặt giữ nguyên phạm vi cài 
 
 Mọi gói phát hành đều đi kèm runtime .NET. Các trình cài đặt nhẹ và bản lưu trữ phụ thuộc framework không còn được phân phối nữa; nếu bạn đang cập nhật từ một bản cài đặt Windows nhẹ hoặc portable cũ hơn, hãy tải trình cài đặt độc lập.
 
+## Dành cho macOS [#for-macos]
+
+1. Tải xuống `Beutl.osx_arm64.app.zip` (Apple Silicon) hoặc `Beutl.osx_x64.app.zip` (Intel).
+2. Nhấp đúp vào tệp lưu trữ đã tải để giải nén.
+3. Nhấp đúp vào `Beutl.app` để khởi chạy Beutl.
+
 ## Dành cho Debian và Ubuntu [#for-debian-and-ubuntu]
 
 Gói Debian hỗ trợ Ubuntu 22.04, 24.04 và 26.04, cũng như Debian 12 và 13.
 
 ### Cài đặt từ gói Debian [#installing-from-debian-package]
 
-1. Tải xuống `beutl_{version}_amd64.deb` cho x64 hoặc `beutl_{version}_arm64.deb` cho ARM64. Hãy chỉnh tên tệp trong lệnh bên dưới cho khớp với tệp bạn đã tải.
+1. Tải xuống `beutl_{version}_amd64.deb` cho x64 hoặc `beutl_{version}_arm64.deb` cho ARM64 từ [trang phát hành trên GitHub](https://github.com/b-editor/beutl/releases). Hãy chỉnh tên tệp trong lệnh bên dưới cho khớp với tệp bạn đã tải.
 2. Chạy các lệnh sau:
 ```sh
 sudo apt update
@@ -60,7 +75,7 @@ Yêu cầu `flatpak` với remote Flathub đã được cấu hình. Ở lần c
 
 </Callout>
 
-1. Tải xuống `Beutl-{version}.flatpak` cho x64 hoặc `Beutl-arm64-{version}.flatpak` cho ARM64 từ trang phát hành. Hãy chỉnh tên tệp trong lệnh bên dưới cho khớp với tệp bạn đã tải.
+1. Tải xuống `Beutl-{version}.flatpak` cho x64 hoặc `Beutl-arm64-{version}.flatpak` cho ARM64 từ [trang phát hành trên GitHub](https://github.com/b-editor/beutl/releases). Hãy chỉnh tên tệp trong lệnh bên dưới cho khớp với tệp bạn đã tải.
 2. Cài đặt gói cho người dùng hiện tại:
 ```sh
 flatpak install --user Beutl-{version}.flatpak
@@ -78,11 +93,16 @@ Trình cập nhật tích hợp của Beutl tải gói Flatpak mới và cài n�
 
 Các bản cài đặt toàn hệ thống (mặc định của `flatpak install` và GNOME Software) yêu cầu quyền quản trị. Sau khi bạn nhấp **Cài đặt**, môi trường desktop sẽ nhắc nhập mật khẩu một lần. Nếu bạn hủy hoặc xác thực không thành công, hãy nhấp **Thử lại**, hoặc mở **Ghi chú phát hành** để tải và cài bản cập nhật thủ công.
 
-## Dành cho macOS [#for-macos]
+## Cài đặt FFmpeg [#ffmpeg]
 
-1. Tải xuống `Beutl.osx_arm64.app.zip` (Apple Silicon) hoặc `Beutl.osx_x64.app.zip` (Intel).
-2. Nhấp đúp vào tệp lưu trữ đã tải để giải nén.
-3. Nhấp đúp vào `Beutl.app` để khởi chạy Beutl.
+Beutl dùng [FFmpeg](https://ffmpeg.org/) để đọc và xuất video cùng âm thanh. Nếu không tìm thấy FFmpeg, thông báo **Lỗi FFmpeg** sẽ xuất hiện khi Beutl khởi động.
+
+1. Nhấp **Cài đặt** trong thông báo.
+2. Chờ cho đến khi có thông báo **Đã cài đặt FFmpeg thành công.**
+
+Trên Windows và Linux, Beutl tải FFmpeg vào thư mục chính của nó (mặc định là `~/.beutl`). Trên macOS, Beutl cài FFmpeg bằng Homebrew, và cài Homebrew trước nếu bạn chưa có.
+
+Nếu bạn đã đóng thông báo, hãy khởi động lại Beutl để thấy lại nó. Cũng hãy khởi động lại Beutl nếu sau khi cài đặt có báo rằng việc xác minh không thành công.
 
 ## Cập nhật Beutl [#updating-beutl]
 
@@ -110,6 +130,8 @@ Lần đầu tiên bạn khởi chạy một phiên bản mới phát hành, m�
 
 **Từ preview.12, các bản dựng x64 yêu cầu bộ xử lý hỗ trợ x86-64-v2.** Xem [Yêu cầu hệ thống](#system-requirements).
 
+### Cập nhật từ preview.15 trở xuống [#updating-from-preview-15]
+
 Sau khi cập nhật lên preview.16, hãy kiểm tra những phần của dự án có dùng các tính năng sau:
 
 - **Video**: Video có tốc độ dùng khung hình chính có thể hiển thị các khung hình nguồn hơi khác vì các đường cong tốc độ giờ được tích phân chính xác. Xem [Video](../reference/library/drawables/sources/video.mdx).
@@ -123,13 +145,17 @@ Các dự án hiện có cũng có thể trông khác sau khi cập nhật lên 
 - **Chuyển cảnh giữa các nhóm dùng [Portal](../reference/library/portal/portal-object.mdx)** hòa trộn các lớp bên dưới đã được ghi lại theo cùng cách.
 - **SVG trong cọ ảnh và texture 3D** giờ được kết xuất ở mật độ hiển thị và có thể trông sắc nét hơn. Xem [Tệp SVG](../reference/library/drawables/sources/image.mdx#svg-files).
 
-Khung hình chính và biểu thức giờ hoạt động cùng nhau: thêm khung hình chính vào một thuộc tính có biểu thức sẽ giữ nguyên biểu thức, và thêm biểu thức sẽ giữ nguyên các khung hình chính hiện có. Xem [Biểu thức](./keyframe.mdx#expressions).
+Khung hình chính và biểu thức giờ hoạt động cùng nhau: thêm khung hình chính vào một thuộc tính có biểu thức sẽ giữ nguyên biểu thức, và thêm biểu thức sẽ giữ nguyên các khung hình chính hiện có. Xem [Biểu thức](../advanced/expressions.mdx#keyframes-and-expressions).
 
 Trên Windows, **Khởi động lại và cập nhật** giờ cài đặt mà không hiển thị trình hướng dẫn cài đặt và tự động khởi chạy lại Beutl (cập nhật *lên* preview.15 vẫn hiển thị trình hướng dẫn vì phiên bản cũ hơn khởi chạy trình cài đặt). Các bản cài đặt mới mặc định cho người dùng hiện tại, còn các bản cài đặt cho mọi người dùng hiện có vẫn ở phạm vi toàn hệ thống. Xem [Dành cho Windows](#for-windows).
 
 Trên Windows 11, cử chỉ chụm của touchpad chính xác giờ thu phóng timeline, Trình chỉnh sửa đồ thị, đồ thị nút, bản xem trước, trình chỉnh sửa đường dẫn và dạng sóng **Tự động tách theo khoảng lặng**, giống hành vi của trackpad macOS. Ở những nơi khác trong cửa sổ, chụm không còn kích hoạt `Ctrl` + cuộn chuột (tránh việc thay đổi số hoặc cuộn danh sách ngoài ý muốn). Trên Windows 10, chụm vẫn hoạt động như `Ctrl` + cuộn chuột.
 
 Nếu bạn dùng một tác nhân lập trình AI, hãy [cài đặt lại tích hợp Beutl của nó](../advanced/ai-agents.mdx) sau khi cập nhật.
+
+## Bước tiếp theo [#next-steps]
+
+Khi đã cài xong Beutl, hãy tiếp tục với [Tạo video đầu tiên](./first-video.mdx).
 
 ## Nguồn [#source]
 
@@ -151,3 +177,4 @@ Nếu bạn dùng một tác nhân lập trình AI, hãy [cài đặt lại tíc
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Core/Serialization/FileFormat.cs) / [`ElementTransitions.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.ProjectSystem/ProjectSystem/ElementTransitions.cs) / [`NativeScrollInput.Windows.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/Helpers/NativeScrollInput.Windows.cs)
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Core/Serialization/FileFormat.cs)
 - [`net.beditor.Beutl.yml`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/packages/flatpak/net.beditor.Beutl.yml)
+- [`FFmpegInstallNotifier.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallNotifier.cs) / [`FFmpegInstallService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallService.cs) (cài đặt FFmpeg)

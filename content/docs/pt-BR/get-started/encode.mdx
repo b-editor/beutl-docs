@@ -1,32 +1,50 @@
 ---
 title: "Exportar um vídeo"
-description: "Como exportar um projeto do Beutl para um arquivo de vídeo"
+description: "Como exportar um projeto concluído para um arquivo de vídeo, como MP4"
 ---
 
-<Callout type="info">
+Quando terminar de editar, exporte a cena para um arquivo de vídeo. A exportação usa o [FFmpeg](./install.mdx#ffmpeg).
 
-Em andamento
+## Conferir a duração primeiro [#check-length]
 
-</Callout>
+A exportação abrange a cena do início ao fim. Uma cena nova tem cinco minutos de duração; se o seu vídeo for mais curto, corte a parte vazia no fim.
 
-Esta página explica como exportar um projeto criado no Beutl para um arquivo de vídeo.
+1. Abra **Cena > Configurações da cena** na barra de menus.
+2. Digite a duração do vídeo em **Duração**.
+3. Clique em **Aplicar**.
 
-1. Selecione **Exibir > Ferramentas > Exportar** para abrir a aba Exportar.
-2. Escolha o caminho do arquivo de destino.
-3. Selecione um codificador e ajuste as configurações detalhadas, se necessário.
-4. Clique no botão **Exportar** para iniciar a exportação.
+Você também pode arrastar a barra vermelha que marca o fim na régua da linha do tempo.
+
+## Exportar para um arquivo de vídeo [#export]
+
+1. Abra a aba **Exportar**. Se não a encontrar, escolha **Exibir > Ferramentas > Exportar**.
+2. Clique no botão na extremidade direita de **Destino para salvar** e escolha uma pasta e um nome de arquivo. Se estiver em dúvida sobre o formato, use `.mp4`.
+3. Selecione um **Codificador**. A lista mostra apenas os que são compatíveis com a extensão do arquivo de destino.
+4. Clique em **Exportar**.
 
 ![A aba Exportar com o destino, o codificador e o botão Exportar](../../en/reference/tool-tabs/_images/output/export.png)
 
-Durante a exportação, você pode continuar editando. A aba Exportar exibe o progresso, o tempo decorrido e restante, a contagem de quadros e o tamanho da saída, e o botão **Exportar** vira **Cancelar** até o fim da exportação. Consulte [Exportar](../reference/tool-tabs/output.mdx#progress).
+A taxa de quadros, os canais de áudio e configurações semelhantes começam com os valores da cena. Para ajustar tudo de uma vez para uma determinada qualidade ou plataforma, use uma [predefinição integrada](../reference/tool-tabs/output.mdx#built-in-presets).
+
+## Acompanhar a exportação [#progress]
+
+A aba Exportar mostra o progresso, o tempo restante e o tamanho do arquivo. Clique em **Cancelar** para interromper.
 
 ![Uma exportação em andamento, com o botão Cancelar acima dos tempos, dos quadros e dos tamanhos](../../en/reference/tool-tabs/_images/output/progress.png)
 
-Uma exportação em andamento também aparece em **Status** na barra de título, onde você pode interrompê-la, e continua se você fechar a aba ou a cena dela. O Beutl pergunta antes de sair enquanto uma exportação está em andamento. Consulte [Acompanhar exportações na barra de título](../reference/tool-tabs/output.mdx#title-bar).
+Você pode continuar editando durante uma exportação. O vídeo exportado mostra a cena como ela estava quando a exportação começou. A exportação continua se você fechar a aba ou a cena dela, e você pode acompanhá-la e interrompê-la em **Status** na barra de título.
 
-Se uma cena contém conteúdo 3D que não pode ser renderizado, por exemplo porque o Vulkan não está disponível ou porque uma cena 3D exige um buffer maior do que a GPU suporta, a exportação é interrompida com um erro que explica a causa, em vez de gravar quadros sem o conteúdo 3D.
+## Quando uma exportação não funciona [#troubleshooting]
 
-As novas configurações do codificador herdam a taxa de quadros, a taxa de amostragem de áudio e os canais de áudio da cena, então as cenas 5.1 e 7.1 [exportam seus canais surround](./multichannel-audio.mdx#export-it) por padrão. O FFmpeg oferece um seletor de codecs com busca e editores de opções específicos de cada codec, e o Windows também oferece suporte à codificação do Media Foundation. Consulte [Exportar](../reference/tool-tabs/output.mdx) para ver todas as opções e predefinições.
+- **Você não consegue clicar em "Exportar"**: verifique se **Destino para salvar** e **Codificador** estão definidos.
+- **"Erro do FFmpeg" aparece**: instale o FFmpeg como descrito em [Instalando o FFmpeg](./install.mdx#ffmpeg).
+- **O vídeo continua sem nada para ver**: verifique a [duração da cena](#check-length).
+- **Uma cena com 3D é interrompida com um erro**: quando o Vulkan não está disponível ou uma cena 3D ultrapassa os limites da GPU, o Beutl interrompe a exportação em vez de gravar um vídeo sem o conteúdo 3D. O erro explica a causa.
+
+## Saiba mais [#learn-more]
+
+- Codecs, predefinições e exportação com várias configurações: [a aba Exportar](../reference/tool-tabs/output.mdx)
+- Exportar em 5.1 ou 7.1: [Áudio multicanal](./multichannel-audio.mdx#export-it)
 
 ## Fonte [#source]
 

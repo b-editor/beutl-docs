@@ -1,0 +1,89 @@
+---
+title: "İlk videonuzu oluşturma"
+description: "Yeni bir projeden dışa aktarılmış dosyaya kadar ilerleyin ve beş saniyelik bir video tamamlayın"
+---
+
+Bu sayfada, içinde yavaşça beliren bir metin olan beş saniyelik bir video yapar ve onu MP4 dosyası olarak dışa aktarırsınız. Hazır bir çekime ihtiyacınız yoktur. Sayfanın sonunda, Beutl'da video düzenlemenin bütün aşamalarından geçmiş olursunuz.
+
+Beutl henüz kurulu değilse [Kurulum](./install.mdx) sayfasıyla başlayın.
+
+<Callout type="info">
+
+Beutl başlarken bir **FFmpeg hatası** bildirimi görünürse bildirimdeki **Kur**'a tıklayın. Dışa aktarmak için FFmpeg gerekir. Bkz. [FFmpeg'i kurma](./install.mdx#ffmpeg).
+
+</Callout>
+
+## 1. Proje oluşturma [#create]
+
+1. Başlangıç ekranında **Yeni proje oluştur**'a tıklayın.
+2. **Yatay Full HD** şablonunu seçin.
+3. **Ad** ve **Konum** bilgilerini girin, ardından **Yeni oluştur**'a tıklayın.
+
+![Solda şablonların, sağda ad ve konumun bulunduğu Yeni proje oluştur iletişim kutusu](../../en/get-started/_images/2.create-project/name-location.png)
+
+## 2. Ekranı tanıma [#screen]
+
+Proje, dört alanla açılır. Bu resim, bir şekil ve metin eklendikten sonraki hâlini gösterir.
+
+![Sol üstte Kitaplık, ortada Ön izleme, sağ üstte Öğe özelliği ve altta Zaman çizelgesi bulunan düzenleyici](../../en/get-started/_images/editor-overview.png)
+
+| Alan | Yeri | Ne işe yarar |
+|------|------|--------------|
+| Kitaplık | Sol üst | Videoya eklenecek şeyleri seçmek |
+| Ön izleme | Orta | Videonun nasıl göründüğünü denetlemek |
+| Öğe özelliği | Sağ üst | Seçili öğenin ayarlarını değiştirmek |
+| Zaman çizelgesi | Alt | Öğeleri zamana göre dizmek |
+
+Zaman çizelgesine koyduğunuz metin, görüntü, video ve diğer her şeye **öğe** denir. Mavi dikey çizgi **oynatma kafası**dır; önizleme, videonun o andaki hâlini gösterir.
+
+## 3. Metin ekleme [#add-text]
+
+1. **Metin**'i Kitaplık'tan zaman çizelgesinin sol ucuna sürükleyin. Böylece beş saniye süren bir öğe oluşur.
+2. Yeni öğeyi seçmek için ona tıklayın.
+3. Sağdaki **Öğe özelliği** sekmesinde **Metin** alanına `Hello, Beutl!` yazın.
+
+Siz bir şey yazana kadar önizleme boş kalır.
+
+Aşağıdaki videoda bir dikdörtgen eklenir, ancak adımlar aynıdır.
+
+<video controls muted playsInline title="Kitaplık'tan zaman çizelgesine sürükleyerek öğe ekleme" src="../../en/get-started/_images/4.add-element/timeline-drag-and-drop.mp4" />
+
+## 4. Metnin yavaşça belirmesini sağlama [#animate]
+
+**Opaklık** değerini bir saniye içinde `0` değerinden `100` değerine çıkarın. Belirli bir andaki değeri belirleyen işaretlere **anahtar kare** denir.
+
+1. Oynatma kafasını başa taşımak için zaman çizelgesinin üstündeki cetvelin sol ucuna tıklayın.
+2. **Öğe özelliği** sekmesinde **Opaklık** değerinin yanındaki ︙ simgesine tıklayın ve **Animasyonu satır içi görünümde düzenle**'yi seçin. ︙ simgesi elmas simgesine dönüşür ve başta bir anahtar kare görünür.
+3. **Opaklık** için `0` girin.
+4. Oynatma kafasını bir saniyeye taşımak için cetvelde o konuma tıklayın.
+5. Anahtar kare eklemek için elmas simgesine tıklayın ve **Opaklık** için `100` girin.
+
+## 5. Oynatma [#play]
+
+Oynatma kafasını yeniden başa taşıyın ve önizlemenin altındaki oynatma düğmesine basın. Boşluk tuşu (`Space`) da oynatır ve duraklatır. Metin bir saniye içinde yavaşça beliriyorsa her şey yolunda demektir.
+
+## 6. Videonun uzunluğunu ayarlama [#length]
+
+Yeni bir sahne beş dakika uzunluğundadır. Şimdi dışa aktarırsanız metin bittikten sonra video boş olarak sürer. Uzunluğu beş saniyeye indirin.
+
+1. Menü çubuğundan **Sahne > Sahne ayarları**'nı açın.
+2. **Süre** için `00:00:05` girin.
+3. **Uygula**'ya tıklayın.
+
+## 7. Video dosyasına dışa aktarma [#export]
+
+1. Sağ üstteki **Dışa aktar** sekmesini açın. Bulamazsanız **Görünüm > Araçlar > Dışa aktar**'ı seçin.
+2. **Kaydedilecek hedef** alanının sağ ucundaki düğmeye tıklayın, bir klasör seçin ve dosyaya `first-video.mp4` adını verin.
+3. **Kodlayıcı** için **FFmpeg kodlayıcısı**'nı seçin. Diğer ayarları olduğu gibi bırakabilirsiniz.
+4. **Dışa aktar**'a tıklayın.
+
+![Hedefi, kodlayıcısı ve Dışa aktar düğmesiyle Dışa aktar sekmesi](../../en/reference/tool-tabs/_images/output/export.png)
+
+Dışa aktarma bittiğinde video dosyası, seçtiğiniz klasörde bulunur. İlk videonuz hazır.
+
+## Sonraki adımlar [#next-steps]
+
+- Kendi videolarınızı ve görüntülerinizi kullanın: [Öğe ekleme](./add-element.mdx)
+- Kırpın, bölün ve efekt ekleyin: [Öğeleri düzenleme](./edit-element.mdx)
+- Konumu ve boyutu da canlandırın: [Anahtar kareler](./keyframe.mdx)
+- Ekrandaki yönergelerle alıştırma yapın: Beutl'da **Yardım > Eğitimler…**

@@ -1,0 +1,54 @@
+---
+title: "Animare i componenti"
+description: "Come animare separatamente ciascun valore di una proprietà, come X e Y di una posizione, e come funzionano i valori mostrati in una sola riga"
+---
+
+I singoli valori di una proprietà, come X e Y di una posizione o il rosso, il verde e il blu di un colore, si chiamano **componenti**. Questa pagina spiega come animarli separatamente e come i valori che appartengono allo stesso gruppo condividono una sola riga. Per le nozioni di base, vedi [Fotogrammi chiave](../get-started/keyframe.mdx).
+
+## Animare separatamente i componenti [#separate-components]
+
+Le proprietà con più valori, come X e Y di una posizione o i canali di un colore, condividono per impostazione predefinita un unico insieme di tempi ed easing dei fotogrammi chiave. Per dare a ciascun valore una propria animazione:
+
+1. Fai clic su ︙ sulla proprietà. Se è già animata, fai invece clic con il pulsante destro su ◇.
+2. Fai clic su **Separa componenti**.
+
+Ogni componente ha quindi la propria riga e il proprio menu per fotogrammi chiave, easing ed espressioni. I fotogrammi chiave e l'easing esistenti vengono mantenuti. I punti e i rettangoli con valori relativi mantengono un selettore di unità condiviso, **Relativo (1 = 100%)** o **Assoluto (px)**.
+
+**Unisci componenti** mantiene il valore al tempo corrente e rimuove i fotogrammi chiave e le espressioni dei componenti. Annulla li ripristina.
+
+Nell'[Editor grafico](../reference/tool-tabs/graph-editor.mdx#properties-with-multiple-components), l'interruttore a sinistra del pulsante timer di una proprietà fa la stessa cosa.
+
+## Valori mostrati in una sola riga [#joined-rows]
+
+Alcuni valori che appartengono allo stesso gruppo sono memorizzati come proprietà separate, come X e Y di una Traslazione o Larghezza e Altezza di una forma. La scheda Proprietà dell'elemento li mostra in una sola riga con una casella per ciascuno, mentre la vista in linea e l'[Editor grafico](../reference/tool-tabs/graph-editor.mdx) li mostrano come un'unica corsia o riga con un canale per ogni valore. Ogni proprietà conserva comunque il proprio valore, i propri fotogrammi chiave e la propria espressione.
+
+- Un valore digitato va alla sua proprietà e ne segue l'intervallo.
+- Il ripristino e i comandi dei fotogrammi chiave della riga (il pulsante ◇, i pulsanti `<` e `>`, e la modifica o l'eliminazione dell'animazione) agiscono su tutti i valori come un unico passaggio di annullamento.
+- Una riga accetta un'unica espressione che restituisce i valori insieme, come `new Point(Sin(Time) * 100, 0)` per una posizione o `new Size(Sin(Time) * 100, 100)` per una dimensione. I tre valori di una Rotazione 3D accettano un `System.Numerics.Vector3`, come `new System.Numerics.Vector3((float)Sin(Time) * 100, 100, 100)`.
+- Nel menu della riga, **Copia percorso della proprietà** e **Copia codice GetProperty** aprono un sottomenu che elenca ciascuna proprietà.
+
+Quando i valori differiscono per tempi dei fotogrammi chiave, easing o clock, oppure non condividono un'unica espressione, restano separati: la scheda Proprietà dell'elemento li elenca come righe semplici, ad esempio **Larghezza** e **Altezza**, e la vista in linea e l'Editor grafico mostrano una corsia o una riga per ciascuno. Si uniscono di nuovo non appena coincidono. Puoi anche scegliere **Separa componenti** dal menu della riga per mostrarli separati; questo cambia solo la vista e non crea un passaggio di annullamento. Per unirli di nuovo, scegli **Unisci componenti** dal menu di una delle due righe. L'opzione è disponibile quando i valori hanno gli stessi tempi ed easing dei fotogrammi chiave e condividono una sola espressione oppure non ne hanno, e mantiene ogni valore e fotogramma chiave. In un grafo di nodi, ogni proprietà mantiene una riga e una porta proprie.
+
+| Riga | Proprietà | Oggetti |
+|-----|------------|---------|
+| Posizione | X, Y | Traslazione, traslazione della Mappa di spostamento |
+| Scala XY | Scala X, Scala Y | Scala, scala della Mappa di spostamento |
+| Inclinazione | Inclinazione X, Inclinazione Y | Inclinazione |
+| Rotazione | Rotazione X, Rotazione Y, Rotazione Z | Rotazione 3D |
+| Centro | Centro X, Centro Y (e Centro Z) | Rotazione 3D, scala e rotazione della Mappa di spostamento |
+| Dimensione | Larghezza, Altezza | Rettangolo, Ellisse, Rettangolo arrotondato, le loro geometrie, visualizzatori audio, Piano |
+| Dimensione emettitore | Larghezza emettitore, Altezza emettitore | Emettitore di particelle |
+| Dimensione di rendering | Larghezza di rendering, Altezza di rendering | Scena 3D |
+| Dimensione texture | Larghezza texture, Altezza texture | Texture da oggetto grafico |
+| Raggio | Raggio X, Raggio Y | Dilata, Erodi |
+| Intensità | Intensità X, Intensità Y | Scuotimento |
+| Frequenza base | Frequenza base X, Frequenza base Y | Pennello a rumore di Perlin |
+
+Un'espressione unita viene salvata come un nuovo tipo di espressione, motivo per cui i progetti salvati da 2.0.0-preview.11 non si aprono nelle versioni precedenti. Vedi [Compatibilità delle versioni](../get-started/project-structure.mdx#version-compatibility).
+
+## Sorgenti [#source]
+
+- [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Animation/ComponentAnimations.cs)
+- [`PropertyEditorMenu.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml)
+- [`CombinedEditorAttribute.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Core/CombinedEditorAttribute.cs) / [`PropertyPair.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/PropertyEditors/ViewModels/PropertyPair.cs)
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)
