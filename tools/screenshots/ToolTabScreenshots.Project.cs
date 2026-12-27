@@ -198,7 +198,7 @@ internal static partial class ToolTabScreenshots
         await using var project = await SampleProject.Create();
         AddEncoder(project);
         // An empty scene cannot be exported.
-        await project.AddPictureAsync("Lake.png", SamplePicture.Lake, 0, project.Scene.Duration.ToSeconds(), 0);
+        await project.AddPictureAsync("Lake.png", SamplePicture.Lake, 0, project.Scene.Duration.Value.ToSeconds(), 0);
         project.Editor.HistoryManager.Commit();
         object panel = DesktopInternals.Property<object>(project.Editor, "ExportPanel");
         Task Checking() => DesktopInternals.Property<Task>(panel, "Checking");
