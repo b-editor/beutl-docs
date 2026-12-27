@@ -123,7 +123,14 @@ internal static class PropertyScreenshots
             if (palette) HeadlessTestHelpers.Click(Find<BrushEditorFlyoutPresenter>(host.Window).GetVisualDescendants().OfType<ToggleButton>().Single(button => button.Name == "PaletteButton"));
             host.MovePointerAway();
             return Task.CompletedTask;
-        }, (view, host) => Rows(host, Find<BrushEditorFlyoutPresenter>(host.Window), FillEditor(view)));
+        }, (view, host) =>
+        {
+            // The window of the brush opens below its field or above it, as there is room.
+            var window = Find<BrushEditorFlyoutPresenter>(host.Window);
+            var field = FillEditor(view);
+            bool above = CaptureHost.Bounds(window, host.Window).Top < CaptureHost.Bounds(field, host.Window).Top;
+            return above ? Rows(host, window, field) : Rows(host, field, window);
+        });
 
         static BrushEditor FillEditor(Visual view) => Find<BrushEditor>(view,
             editor => editor.DataContext is BrushEditorViewModel { PropertyAdapter.DisplayName: { } name } && name == GraphicsStrings.Fill);
