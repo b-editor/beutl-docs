@@ -76,12 +76,9 @@ internal static class VideoScenarios
         await using var fixture = await EditorFixture.Create(includeElements: false);
         await using var session = new VideoSession(fixture, output);
         session.SetTimelineScale();
-        await session.PrepareLibrarySearchAsync(typeof(RectShape));
+        var item = await session.PrepareLibraryItemAsync(typeof(RectShape));
         var target = session.TimelinePoint(2, 1);
         await session.HoldAsync(0.8);
-        // The search list recycles its containers while it settles; drag the container bound now.
-        var item = session.FindSearchItem(typeof(RectShape))
-            ?? throw new InvalidOperationException("Rectangle disappeared from the library search results.");
         await session.DragControlAsync(item, null, target, 1.8);
         await session.WaitUntilAsync(() => fixture.Scene.Children.Count == 1, "The dropped rectangle was not added to the scene.");
         await session.SeekPreviewAsync(3);
@@ -234,12 +231,9 @@ internal static class VideoScenarios
         var model = (FilterEffectEditorViewModel)editor.DataContext!;
         model.IsExpanded.Value = true;
         Settle();
-        await session.PrepareLibrarySearchAsync(typeof(Blur));
+        var item = await session.PrepareLibraryItemAsync(typeof(Blur));
         var target = CenterOf(editor, session.Window);
         await session.HoldAsync(0.8);
-        // The search list recycles its containers while it settles; drag the container bound now.
-        var item = session.FindSearchItem(typeof(Blur))
-            ?? throw new InvalidOperationException("Blur disappeared from the library search results.");
         await session.DragControlAsync(item, null, target, 1.8);
         await session.WaitUntilAsync(() => BlurChildren(fixture).Count() == 1, "Dropping Blur did not add it to the rectangle.");
         var blurItem = session.Window.GetVisualDescendants().OfType<FilterEffectListItemEditor>()
@@ -436,6 +430,8 @@ internal static class VideoScenarios
             {
                 Setters = { new Setter(Popup.ShouldUseOverlayLayerProperty, true) }
             });
+            // Tooltips open after a real-time delay, so a run-dependent one could cover the result.
+            ToolTip.SetServiceEnabled(Window, false);
             Window.SetRenderScaling(1);
             Window.Show();
             Settle();
@@ -536,51 +532,53 @@ internal static class VideoScenarios
             throw new InvalidOperationException("No easing item is realized in the library.");
         }
 
-        // Opens the library Search page, types the item's localized name, and waits for its result.
+        // Opens the library's Library page, expands the groups above the item, and returns its row.
+        // The demos do not use the Search page: the tree shows viewers where the item is.
         // This is preparation done before recording starts; the recorded operation is the drag.
-        public async Task<ListBoxItem> PrepareLibrarySearchAsync(Type implementationType)
+        public async Task<TreeViewItem> PrepareLibraryItemAsync(Type implementationType)
         {
             var library = Fixture.Editor.FindToolTab<LibraryTabViewModel>()
                 ?? throw new InvalidOperationException("The editor's Library tab is missing.");
-            var (_, displayName) = FindLibraryItem(library.LibraryItems, implementationType);
+            var path = FindLibraryPath(library.LibraryItems, implementationType)
+                ?? throw new InvalidOperationException($"The library does not list {implementationType.Name}.");
             var view = Window.GetVisualDescendants().OfType<LibraryTabView>().Single(v => v.IsEffectivelyVisible);
-            view.FindControl<Carousel>("carousel")!.PageTransition = null;
-            view.FindControl<TabStrip>("tabStrip")!.SelectedIndex = 0;
+            var carousel = view.FindControl<Carousel>("carousel")!;
+            carousel.PageTransition = null;
+            var page = carousel.Items.OfType<LibraryView>().Single();
+            carousel.SelectedItem = page;
             Settle();
-            await WaitUntilAsync(() =>
-                Window.GetVisualDescendants().OfType<SearchView>().Any(v => v.IsEffectivelyVisible),
-                "The library search page did not open.");
-            var search = Window.GetVisualDescendants().OfType<SearchView>().Single(v => v.IsEffectivelyVisible);
-            var box = search.FindControl<TextBox>("SearchBox")!;
-            HeadlessTestHelpers.Click(box);
-            foreach (char c in displayName) Window.KeyTextInput(c.ToString());
-            await WaitUntilAsync(() => FindSearchItem(implementationType) != null,
-                $"Searching the library for {implementationType.Name} found no result.");
-            var item = FindSearchItem(implementationType)!;
-            item.BringIntoView();
+            await WaitUntilAsync(() => page.IsEffectivelyVisible, "The library page did not open.");
+            ItemsControl parent = page.FindControl<TreeView>("LibraryTree")!;
+            foreach (var item in path)
+            {
+                await WaitUntilAsync(() => parent.ContainerFromItem(item) is TreeViewItem,
+                    $"The library tree did not show {item.DisplayName}.");
+                var row = (TreeViewItem)parent.ContainerFromItem(item)!;
+                row.IsExpanded = item != path[^1];
+                Settle();
+                parent = row;
+            }
+            // In the middle of the page, the row shows with its group above and its neighbors below.
+            var scroll = parent.GetVisualAncestors().OfType<ScrollViewer>().First();
+            double contentY = (parent.TranslatePoint(new Point(0, parent.Bounds.Height / 2), scroll)
+                ?? throw new InvalidOperationException("The library row is not attached.")).Y + scroll.Offset.Y;
+            scroll.Offset = new Avalonia.Vector(0, Math.Round(Math.Clamp(contentY - scroll.Viewport.Height / 2,
+                0, Math.Max(0, scroll.Extent.Height - scroll.Viewport.Height))));
             Settle();
-            return item;
+            PumpAnimations();
+            return (TreeViewItem)parent;
         }
 
-        public ListBoxItem? FindSearchItem(Type implementationType)
-        {
-            return Window.GetVisualDescendants().OfType<ListBoxItem>()
-                .SingleOrDefault(item => item.IsEffectivelyVisible
-                    && item.DataContext is LibraryItemViewModel vm
-                    && vm.TryDragDrop().Any(type => type.Item2 == implementationType));
-        }
-
-        private static (LibraryItemViewModel Item, string DisplayName) FindLibraryItem(
+        // The groups that lead to the item, then the item itself.
+        private static LibraryItemViewModel[]? FindLibraryPath(
             IEnumerable<LibraryItemViewModel> items, Type implementationType)
         {
             foreach (var item in items)
             {
-                if (item.TryDragDrop().Any(type => type.Item2 == implementationType))
-                    return (item, item.DisplayName);
-                var found = FindLibraryItem(item.Children, implementationType);
-                if (found.Item != null) return found;
+                if (item.TryDragDrop().Any(type => type.Item2 == implementationType)) return [item];
+                if (FindLibraryPath(item.Children, implementationType) is { } path) return [item, .. path];
             }
-            return (null!, "");
+            return null;
         }
 
         public TimelineTabView TimelineView() => Window.GetVisualDescendants().OfType<TimelineTabView>()
