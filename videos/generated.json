@@ -1,14 +1,14 @@
 {
   "desktop": {
     "repository": "https://github.com/b-editor/beutl",
-    "commit": "9495ee2e7c15ba966557add96951619d06239223",
+    "commit": "46b8b56e4cba5dc4163ddf9436d0f51bd68514aa",
     "dirty": false
   },
   "profile": {
-    "platform": "darwin",
-    "architecture": "arm64",
-    "dotnetSdk": "11.0.100",
-    "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+    "platform": "linux",
+    "architecture": "x64",
+    "dotnetSdk": "11.0.101",
+    "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
     "theme": "beutl.dark.border",
     "scale": 1,
     "frameRate": 30
@@ -41,21 +41,21 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/4.add-element/timeline-drag-and-drop.mp4",
-      "sha256": "23f0183535351b22ce8025b311708fdb404e06fc2c2d882a75a5818c1f1a5d75",
+      "sha256": "bf4696fef1070795085600712958d8ed1cd4e095a3d7616ce81ddcf2961f316e",
       "width": 1500,
       "height": 900,
       "frames": 163,
       "duration": 5.433333,
       "profile": {
-        "platform": "darwin",
-        "architecture": "arm64",
-        "dotnetSdk": "11.0.100",
-        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
         "theme": "beutl.dark.border",
         "scale": 1,
         "frameRate": 30
       },
-      "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
+      "desktopCommit": "46b8b56e4cba5dc4163ddf9436d0f51bd68514aa",
       "desktopDirty": false
     },
     {
@@ -107,21 +107,21 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/5.edit-element/add-effect-via-library.mp4",
-      "sha256": "b65d44de0c5b1576037e100c33adb7559481ab8b13f5055dd51da6e151e74d70",
+      "sha256": "c3d45cb57460a7537fa4ee12a5de74976b4598b00cca6f5214890b53a2aa8974",
       "width": 1500,
       "height": 900,
       "frames": 205,
       "duration": 6.833333,
       "profile": {
-        "platform": "darwin",
-        "architecture": "arm64",
-        "dotnetSdk": "11.0.100",
-        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
         "theme": "beutl.dark.border",
         "scale": 1,
         "frameRate": 30
       },
-      "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
+      "desktopCommit": "46b8b56e4cba5dc4163ddf9436d0f51bd68514aa",
       "desktopDirty": false
     },
     {
@@ -261,21 +261,21 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/get-started/_images/4.add-element/timeline-drag-and-drop.mp4",
-      "sha256": "212fc56361f0e88409c767e3133b6e3c0797fbc3d03aa408caf1aee4915ce9d5",
+      "sha256": "f51a6a22f635d2f9ab95038999016396919e74e6523a97f0adeef1954d1174a6",
       "width": 1500,
       "height": 900,
       "frames": 163,
       "duration": 5.433333,
       "profile": {
-        "platform": "darwin",
-        "architecture": "arm64",
-        "dotnetSdk": "11.0.100",
-        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
         "theme": "beutl.dark.border",
         "scale": 1,
         "frameRate": 30
       },
-      "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
+      "desktopCommit": "46b8b56e4cba5dc4163ddf9436d0f51bd68514aa",
       "desktopDirty": false
     },
     {
@@ -327,21 +327,21 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/get-started/_images/5.edit-element/add-effect-via-library.mp4",
-      "sha256": "3d453d33cd38bf9b94cf7314c1bc1dd58e0f7ecc5b825c72d20a35d172ea511d",
+      "sha256": "e1f18c539c69f5b73bf82d5119f9178b3d1bec12812db83443fabdb2cb9d4d71",
       "width": 1500,
       "height": 900,
       "frames": 205,
       "duration": 6.833333,
       "profile": {
-        "platform": "darwin",
-        "architecture": "arm64",
-        "dotnetSdk": "11.0.100",
-        "ffmpeg": "ffmpeg version 9.0.2 Copyright (c) 2000-2026 the FFmpeg developers",
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
         "theme": "beutl.dark.border",
         "scale": 1,
         "frameRate": 30
       },
-      "desktopCommit": "f12360cc3366713a880b306355a283fe3f27a4f3",
+      "desktopCommit": "46b8b56e4cba5dc4163ddf9436d0f51bd68514aa",
       "desktopDirty": false
     },
     {
