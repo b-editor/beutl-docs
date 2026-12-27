@@ -1,31 +1,42 @@
 ---
 title: "Adding Elements"
-description: "How to add videos, images, text, and other elements to a scene in Beutl"
+description: "How to add videos, images, audio, text, and shapes to the timeline"
 ---
 
-There are three ways to add elements to a project or scene in Beutl.
+The videos, images, audio, text, and shapes you arrange on the timeline are called **elements**. There are three ways to add them.
+
+- To use your own videos, images, and audio: [Dragging files](#from-files)
+- To add text or shapes: [Dragging from the Library](#from-library)
+- To add something without leaving the timeline: [Using the right-click menu](#from-menu)
+
+## Dragging files [#from-files]
+
+Drag video, audio, or image files to the position you want on the timeline.
+
+<video controls muted playsInline title="Dragging files to the timeline to add them" src="_images/4.add-element/file-drag-and-drop.mp4" />
+
+- **Choosing files in a dialog**: Select **File > Import Media…**. The files are placed at the playhead.
+- **Adding several files at once**: They line up from the drop point. Files with only audio go on a layer of their own.
+- **SVG files**: They are added as images that stay sharp at any scale.
+- **Subtitle files (SRT, WebVTT, ASS/SSA)**: Each cue becomes one text element. See [Subtitle files](../reference/tool-tabs/timeline.mdx#subtitle-files).
+
+## Dragging from the Library [#from-library]
+
+Find what you want to add in the **Library** tab and drag it to the position you want on the timeline.
 
 ![Library categories used to add objects](../reference/tool-tabs/_images/library.png)
 
-## Method 1
+<video controls muted playsInline title="Dragging an item from the Library to the timeline to add it" src="_images/4.add-element/timeline-drag-and-drop.mp4" />
 
-- Drag and drop the desired object type from the Library onto the target position on the timeline.
+If you cannot find it, use the Library's [search](../reference/tool-tabs/library.mdx#search).
 
-<video controls muted playsInline title="" src="_images/4.add-element/timeline-drag-and-drop.mp4" />
+## Using the right-click menu [#from-menu]
 
-## Method 2
+1. Right-click the position you want on the timeline.
+2. Choose a type from **Add Element**.
 
-- Right-click the desired position on the timeline.
-- Select **Add Element** and choose the object type to add. The element is created at that position.
+<video controls muted playsInline title="Adding an element from the timeline's right-click menu" src="_images/4.add-element/timeline-right-click.mp4" />
 
-<video controls muted playsInline title="" src="_images/4.add-element/timeline-right-click.mp4" />
+## Where to go next [#next-steps]
 
-## Method 3
-
-- Drag and drop a video, audio, or image file directly onto the desired position on the timeline.
-- SVG files are added as vector-backed images that stay sharp at any scale.
-- Dropping multiple files at once places them sequentially from the drop point, with audio-only files placed on their own layer.
-- Subtitle files (SRT, WebVTT, or ASS/SSA) are imported as one text element per cue. See [Subtitle files](../reference/tool-tabs/timeline.mdx#subtitle-files).
-- To select files through a dialog instead, choose **File → Import Media…** while a scene is open. The imported files are placed at the playhead just like a drag-and-drop.
-
-<video controls muted playsInline title="" src="_images/4.add-element/file-drag-and-drop.mp4" />
+[Editing Elements](./edit-element.mdx) explains how to change the length and look of the elements you added.

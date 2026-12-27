@@ -1,0 +1,108 @@
+---
+title: "Expressions"
+description: "How to compute a property's value with a short line of C#, to shake, loop, or link properties"
+---
+
+An expression computes a property's value with a line of C#, such as `Sin(Time) * 100`. Use one to shake a value without keyframes, to loop a few keyframes, or to make a property follow another.
+
+## Setting an expression [#set-an-expression]
+
+1. Click the ︙ on the property. If it is animated, right-click the ◇ instead.
+2. Click **Edit Expression…**, type the expression, and confirm it with ✓ or `Ctrl + Enter` (`Cmd + Enter` on macOS).
+
+![The expression editor of the width, opened from the fx icon](../get-started/_images/6.keyframe/expression.png)
+
+On a property without keyframes, the ︙ then turns into an fx icon; click it to edit the expression again. Confirming an empty expression removes it, as **Delete Expression** in the menu does.
+
+## What an expression can use [#available-names]
+
+The editor's **Help** tab lists what an expression can use. Among them:
+
+| Name | Meaning |
+|------|---------|
+| `Value` | The property's value without the expression: its keyframes at the current time, or its set value when it has none |
+| `ValueAtTime(time)` | The same at another time |
+| `Time`, `Start`, `Duration` | The time from the element's start, the element's start, and its length, in seconds |
+| `Progress` | How far the current time is into the element, from `0` to `1` |
+| `GetProperty<T>(path)`, `GetProperty<T>(path, time)` | Another property's value, now or at another time. **Copy GetProperty Code** in a property's menu copies the call for it. |
+| `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | A smooth random offset |
+| `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | `Value` with a smooth random offset on each of its components |
+| `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | The keyframes repeated after the last one, or before the first. See [Looping keyframes](#looping-keyframes). |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | The position of a spring released from 0 toward 1, `t` seconds after its release (0 before it). The parameters are optional and default to those of the Spring easing, so the same numbers give the same motion in a keyframe and in an expression. Unlike the easing, nothing pulls it to exactly 1 at a set time. |
+| `Ease(name, x)` | What an easing gives at `x` (clamped to 0 to 1), by the name keyframes use, such as `CubicEaseOut`. Case does not matter. |
+| `Marker(name)` | The time of the scene marker with that name, on the same clock as `Time`. `Time - Marker("hit")` counts the seconds since the marker. With several markers of the name, the earliest counts. |
+| `Beat(n)` | The time of beat `n` of the scene's beat grid (fractions allowed), on the same clock as `Time`. Beat 0 is at the grid's offset, and a beat lasts 60 / BPM seconds. |
+
+Times are in seconds from the element's start, like `Time`. `Value + 10` raises an animation by 10, and `ValueAtTime(Time - 0.5)` follows the property's own animation half a second behind.
+
+## Linking to another property [#link-properties]
+
+To link a property to another without typing the call, choose **Link to another property** in its menu, then click the property to link to, also on another element. Only properties with the same type of value can be picked, and `Esc` cancels. Beutl sets the expression to the matching `GetProperty` call; **Delete Expression** removes the link. The item appears while one element is being edited.
+
+While a property only links to another, its row shows the editor of the followed property. Typing, dragging, picking a file, resetting, and the keyframe button change that property, in one undo step, so everything else that follows it changes too. The ︙ button shows a link icon, with a badge when the followed property has keyframes, and its tooltip names the property and its element. The row is read-only while the followed element is locked, and while the link leads to a missing property, to another scene, or in a circle. While several elements are selected, rows do not follow links.
+
+To drive several properties with one value, link them to a [scene input](../reference/tool-tabs/scene-settings.mdx#scene-inputs): choose **Link to Scene Input** in the menu of a property, then pick an input of the same type or **New Input**.
+
+## Shaking a value [#wiggle]
+
+`Wiggle` changes about `frequency` times per second and stays within `amplitude` either way, so `Value + Wiggle(2, 10)` shakes a value by up to 10 around its animation. More `octaves`, up to 16, add finer detail. Each property wiggles in its own way, and it wiggles the same way in the preview and in the export. To make several properties wiggle together, give them the same `seed`.
+
+`Wiggle` gives a single number, and calls with the same arguments give the same one, so adding it to both X and Y moves a position only along a diagonal. `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` returns `Value` with a separate offset on each of its components, so `WiggleValue(2, 40)` on a position moves X and Y independently, each by up to 40. It works on numbers and on values made of numbers, such as positions, sizes, rectangles, and colors, and stops the expression with an error on other kinds of values. A color wiggles its red, green, and blue by up to `amplitude` on their 0 to 255 scale and keeps its opacity. On a single number, `WiggleValue(2, 10)` gives the same result as `Value + Wiggle(2, 10)`.
+
+In a row that joins several values, `Value` holds them together, such as a `Point` for a position, so `Value + new Point(10, 0)` moves an animated position 10 pixels to the right.
+
+## Following markers and tempo [#markers-and-beats]
+
+`Marker` and `Beat` move the motion when the marker or the tempo changes: with `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)` an animation starts at the marker named `hit` and takes half a second, wherever the marker is. They work only on a property in a scene, and stop the expression with an error when no marker has the name. To move an element itself with a marker, see [Following markers and beats](../reference/tool-tabs/timeline.mdx#following-markers-and-beats).
+
+## Keyframes and an expression together [#keyframes-and-expressions]
+
+A property can have keyframes and an expression at once. Adding keyframes to a property with an expression keeps the expression, and the first keyframe takes the value under it, so nothing changes on screen. Setting an expression keeps the keyframes. The expression decides the value; write `Value` in it to build on the keyframes.
+
+The property's button then shows the ◇ with a small fx badge, and its tooltip says that both are set. A click on it still adds or removes the keyframe at the playhead, and a right-click opens the menu. In the [Graph Editor](../reference/tool-tabs/graph-editor.mdx), the properties tree marks a property that has an expression with fx too.
+
+## Looping keyframes [#looping-keyframes]
+
+`LoopOut` repeats a property's keyframes after the last keyframe, and `LoopIn` before the first, so a few keyframes can keep a motion going for the whole element. Set one of them as the expression of a property with keyframes:
+
+- `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`
+- `LoopIn(mode = LoopMode.Cycle, keyframes = 0)`
+
+`LoopOut` returns `Value` up to the last keyframe, and `LoopIn` from the first keyframe on, so the keyframes play as they are. `mode` chooses how the animation goes on beyond them:
+
+- `LoopMode.Cycle`: plays the keyframes again and again.
+- `LoopMode.PingPong`: plays them backward and forward in turn.
+- `LoopMode.Offset`: plays them again, each time starting from where the last time ended, so the change adds up.
+- `LoopMode.Continue`: keeps moving at the speed and in the direction the animation has at the last keyframe, or at the first for `LoopIn`. If the animation eases to a stop there, the value stays put.
+
+`keyframes` limits the loop to that many keyframe times from the end for `LoopOut`, or from the start for `LoopIn`; `0` uses them all. When components are animated separately, or a row joins several values, the keyframe times of all of them count together. With fewer than two keyframe times, both functions return `Value`.
+
+For example:
+
+- `LoopOut()` repeats the whole animation until the element ends.
+- `LoopOut(LoopMode.PingPong)` swings back and forth between the first and the last keyframe.
+- `LoopOut(LoopMode.Offset)` on a rotation keyframed from `0` to `90` keeps turning 90 degrees further each time.
+- `LoopOut(LoopMode.Cycle, 2)` plays the earlier keyframes once and then repeats only the last two.
+- `LoopIn(LoopMode.Continue)` keeps a motion going before the first keyframe at its starting speed.
+
+`Offset` and `Continue` add values up, so they work on numbers and on values made of numbers, such as positions, sizes, and colors. On other kinds of values, such as switches, they stop the expression with an error, and the property shows its value without the expression. `Cycle` and `PingPong` work on every kind of value.
+
+## Editing under an expression [#editing-under-an-expression]
+
+While a property has an expression, its field shows the expression's result, and you can still edit the value under it:
+
+- A value you type or pick replaces the value under the expression: the keyframe at the playhead, or between keyframes the next one, or the set value when there are no keyframes. Between keyframes, the field shows the result at the keyframe it edits.
+- Typing into one box of a point, size, or rectangle, or into one of the R, G, and B boxes of a color wheel, changes only that component of the value under the expression. The other components keep their own values.
+- Dragging a box moves the value under the expression by the amount you drag. With `Value + 50` over `100`, the field shows `150`, and dragging it to `160` makes the value `110`.
+- When you click into a box to type, it shows the value under the expression, and it shows the result again when you leave it.
+
+This works for numbers, the boxes of points, sizes, and rectangles, colors and the color wheels of the [Color Grading](../reference/tool-tabs/color-grading.mdx) tab, switches, choices, times, fonts, and easings. Editors that change an object, such as brushes, pens, transforms, and lists, and text fields stay disabled while an expression is set.
+
+## Source
+
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)
+- [`ExpressionGlobals.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals.cs) / [`ExpressionGlobals{T}.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals%7BT%7D.cs) / [`WiggleNoise.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/WiggleNoise.cs)
+- [`ExpressionGlobals{T}.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals%7BT%7D.cs) / [`LoopMode.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/LoopMode.cs) / [`KeyFrameContinuation.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Animation/KeyFrameContinuation.cs) / [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Animation/ComponentAnimations.cs) (`LoopOut`, `LoopIn`, and `WiggleValue`)
+- [`VectorValues.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/VectorValues.cs) / [`GradingColorComponentsEditor.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/GradingColorComponentsEditor.cs) (editing one component under an expression)
+- [`PropertyEditorMenu.axaml.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml.cs) / [`ExpressionEditorFlyout.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/ExpressionEditorFlyout.cs) / [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
+- [`Strings.resx`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Language/Strings.resx)

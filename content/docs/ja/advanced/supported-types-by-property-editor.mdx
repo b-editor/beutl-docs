@@ -67,7 +67,7 @@ description: "プロパティエディタが対応している型を列挙しま
 - `Beutl.NodeGraph.GraphModel`
 - `Beutl.CoreObject`
 
-`IFileSource` のエディターは、公開の引数なしコンストラクターを持つ、未指定の型パラメーターを含まない非抽象クラスを対象とします。リストのエディターは項目の型を取得するために、`IList` とともに `IList<T>` の実装を必要とします。`CoreObject` 型に対して `Property.CreateReference<T>()` で宣言した参照プロパティには、参照先を選ぶエディターが使われます。[要素の編集](../get-started/edit-element.mdx#reference-targets)を参照してください。
+`IFileSource` のエディターは、公開の引数なしコンストラクターを持つ、未指定の型パラメーターを含まない非抽象クラスを対象とします。リストのエディターは項目の型を取得するために、`IList` とともに `IList<T>` の実装を必要とします。`CoreObject` 型に対して `Property.CreateReference<T>()` で宣言した参照プロパティには、参照先を選ぶエディターが使われます。[要素の編集](../reference/tool-tabs/element-property.mdx#reference-targets)を参照してください。
 
 タイムラインの時刻には `MediaTime` を使用してください。エディターには読みやすい時間文字列として表示されます。以前の `TimeSpan` エディターと汎用の `IParsable<T>` フォールバックは削除されています。別の型に対応するエディターを追加するには、`PropertyEditorExtension.RegisterEditors(PropertyEditorRegistry)` を実装します。[エディターとの連携](../extensions/editor-integration.mdx)を参照してください。
 

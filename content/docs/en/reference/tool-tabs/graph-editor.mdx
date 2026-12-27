@@ -32,7 +32,7 @@ You can also open the same animation in the Graph Editor tab from the **Open** i
 
 - Expand a drawable to navigate effects, transforms, nested properties, and value channels.
 - Use the timer button to enable animation and the diamond button to insert or remove a keyframe at the playhead.
-- A property that has an expression shows a small fx badge on that button, and its tooltip says so. Enabling animation or adding keyframes keeps the expression. See [Keyframes and an expression together](../../get-started/keyframe.mdx#keyframes-and-expressions).
+- A property that has an expression shows a small fx badge on that button, and its tooltip says so. Enabling animation or adding keyframes keeps the expression. See [Keyframes and an expression together](../../advanced/expressions.mdx#keyframes-and-expressions).
 - On properties with several values, the button immediately left of the timer button separates or unseparates components. See [Properties with multiple components](#properties-with-multiple-components).
 - Remove an animation from its context menu. The tab remains when animations are removed; it closes when the target element is deleted.
 
@@ -138,9 +138,9 @@ For properties that contain multiple inner values, such as coordinates, sizes, a
 - Use **View** in the right-click menu to switch the component being edited. Only the keyframes and handles of the selected component become interactive; the other components are drawn faintly as guides.
 - Color graphs draw each channel in red, green, and blue.
 
-Those components share keyframe times and easing. To give each one its own track, press the separation button in the properties tree. Separating expands the property and selects a component track, with its own keyframes and easing. Unseparating keeps the value at the current time and removes the component keyframes and expressions, and Undo restores them. See [Animating components separately](../../get-started/keyframe.mdx#separate-components).
+Those components share keyframe times and easing. To give each one its own track, press the separation button in the properties tree. Separating expands the property and selects a component track, with its own keyframes and easing. Unseparating keeps the value at the current time and removes the component keyframes and expressions, and Undo restores them. See [Animating components separately](../../advanced/component-animation.mdx#separate-components).
 
-Values stored as separate properties but shown in one row, such as a Translate's X and Y or a shape's Width and Height, appear the same way: one row with a channel for each value. The properties tree groups them under the row's name, where the separation button shows them apart or joins them again. When they stand apart because their keyframes differ, the selection moves to the first animated property, and back to the joined row when they match again. See [Values shown in one row](../../get-started/keyframe.mdx#joined-rows).
+Values stored as separate properties but shown in one row, such as a Translate's X and Y or a shape's Width and Height, appear the same way: one row with a channel for each value. The properties tree groups them under the row's name, where the separation button shows them apart or joins them again. When they stand apart because their keyframes differ, the selection moves to the first animated property, and back to the joined row when they match again. See [Values shown in one row](../../advanced/component-animation.mdx#joined-rows).
 
 ## Selection and keyboard shortcuts
 

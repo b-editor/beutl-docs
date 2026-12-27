@@ -67,7 +67,7 @@ The built-in property editors support the following value types. Object editors 
 - `Beutl.NodeGraph.GraphModel`
 - `Beutl.CoreObject`
 
-The `IFileSource` editor requires a concrete class with no unbound type parameters and a public parameterless constructor. The list editor requires an implementation of `IList<T>` as well as `IList` so it can determine the item type. Reference properties created with `Property.CreateReference<T>()` for a `CoreObject` type use the reference target picker. See [Editing an Element](../get-started/edit-element.mdx#reference-targets).
+The `IFileSource` editor requires a concrete class with no unbound type parameters and a public parameterless constructor. The list editor requires an implementation of `IList<T>` as well as `IList` so it can determine the item type. Reference properties created with `Property.CreateReference<T>()` for a `CoreObject` type use the reference target picker. See [Editing an Element](../reference/tool-tabs/element-property.mdx#reference-targets).
 
 Use `MediaTime` for timeline time values; the editor displays them as readable time text. The former `TimeSpan` editor and the generic `IParsable<T>` fallback are no longer available. To add an editor for another type, implement `PropertyEditorExtension.RegisterEditors(PropertyEditorRegistry)`. See [Editor integration](../extensions/editor-integration.mdx).
 

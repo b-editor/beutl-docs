@@ -1,85 +1,83 @@
 ---
 title: "要素の編集"
-description: "要素へのエフェクト追加、トランスフォーム、時間調整、分割、復旧方法などを説明します"
+description: "要素の長さの調整、分割、エフェクト、位置や大きさの変更など、基本の編集操作を説明します"
 ---
 
-このページでは、要素へのエフェクトやトランスフォームの追加、開始時間・長さの調整、分割、名前変更、欠損・破損時の復旧方法を説明します。
+タイムラインに置いた要素は、次の操作で編集します。
 
-## 前提知識
+- タイムラインで行う: [位置と長さを変える](#time)、[分割する](#split)、[名前と色を変える](#rename)
+- 要素プロパティやプレビューで行う: [エフェクトを追加する](#effects)、[位置・大きさ・向きを変える](#transform)
+- 困ったとき: [ファイルが見つからないとき](#missing-media)、[破損した要素の復旧](#破損した要素の復旧)
 
-このページでは **描画オブジェクト** という用語を使用します。詳しくは[レンダリング処理](../advanced/rendering-process.mdx)を参照してください。
+![タイムラインで長方形を選択し、右側にプロパティを表示した編集画面](./_images/editor-overview.png)
 
-![長方形を選択したシーンエディタ](./_images/editor-overview.png)
+## 位置と長さを変える [#time]
 
-## エフェクトを追加
+- **表示する時刻を変える**: 要素の本体を左右にドラッグします。
+- **長さを変える**: 要素の左端か右端をドラッグします。
+- **複製する**: `Alt` を押しながら、要素の本体をドラッグします。
 
-まず、タイムライン上で対象の要素を選択します。選択した要素のプロパティが右側のプロパティエディターに表示されます。
+<video controls muted playsInline title="タイムラインで要素を移動し長さを変える操作" src="_images/5.edit-element/move-element.mp4" />
 
-描画オブジェクトに直接エフェクトを追加するには、**フィルタエフェクト** の `+` ボタンをクリックし、追加したいエフェクトを選択します。
+ドラッグ中の要素は、ほかの要素の端、再生ヘッド、マーカー、シーンの開始と終了に吸い付きます。この動作を **スナップ** と呼び、レイヤーヘッダー上部の **スナップ** ボタンでオン／オフを切り替えられます。ドラッグ中に `Alt` を押すと、一時的に無効になります。詳しくは[配置・移動・リサイズ](../reference/tool-tabs/timeline.mdx#配置移動リサイズ)を参照してください。
 
-<video controls muted playsInline title="" src="_images/5.edit-element/add-effect-in-property-editor.mp4" />
+## 分割する [#split]
 
-ライブラリから **フィルタエフェクト** へ直接ドラッグ＆ドロップして追加することもできます。
+1. 要素をクリックして選択します。
+2. 分割したい時刻に再生ヘッドを移動します。
+3. `Ctrl + K`（macOS では `Cmd + K`）を押します。
 
-<video controls muted playsInline title="" src="_images/5.edit-element/add-effect-via-library.mp4" />
-
-## トランスフォーム
-
-トランスフォームを使うと、オブジェクトの移動・回転・拡大縮小・歪みなどを設定できます。
-
-描画オブジェクトにトランスフォームを追加するには、**トランスフォーム** の `+` ボタンをクリックし、種類を選択します。
-
-新しく作成したオブジェクトには最初から **移動**・**回転**・**スケール** が備わっているため、位置・回転・スケールをすぐに調整できます。`+` ボタンは既存のトランスフォームを置き換えず、常に追加します。詳しくは[トランスフォームとエフェクト](../reference/tool-tabs/element-property.mdx#トランスフォームとエフェクト)を参照してください。
-
-### プレビュー上でトランスフォームを編集
-
-プレビューの **移動** ツールが有効で再生が停止している間、選択中のオブジェクトの周囲にトランスフォームハンドルが表示され、画面上で直接操作できます。
-
-- **中央** をドラッグして位置を変更します（`移動` トランスフォームを追加・更新）。
-- **コーナーまたは辺** のハンドルをドラッグしてサイズを変更します（`スケール` トランスフォームを追加・更新）。
-- コーナーの少し外側にある **回転** ハンドルをドラッグして回転します（`回転` トランスフォームを追加・更新）。
-
-対応するトランスフォームがまだない場合は、ハンドルをドラッグすると自動で追加されます。フィルターエフェクト内に追加したトランスフォームはプレビューから編集できません。ハンドルは[HDRプレビュー](../settings/preview.mdx#hdrプレビュー)上にも表示されます。macOS のトラックパッドでは、`Shift` を押しながら回転スナップすると[触覚フィードバック](../reference/tool-tabs/timeline.mdx#トラックパッドの触覚フィードバック)が返ります。
-
-<video controls muted playsInline title="" src="_images/5.edit-element/add-transform.mp4" />
-
-## 参照先を選ぶ [#reference-targets]
-
-既存のシーン・描画オブジェクト・エフェクト・トランスフォーム・ブラシを参照するプロパティには、参照先の選択欄が表示されます。欄をクリックして一覧から対応する対象を選びます（もう一度クリックすると変更せずに閉じます）。シーン参照では編集中のシーンも含めてプロジェクト内のすべてのシーンが候補に表示されます。自分自身を表示するシーンは[自分のコピーを 1 つだけ描画します](../reference/library/references/scene-reference-video.mdx#参照するシーン-referencedscene)。オブジェクト参照では現在のシーン内の対象が候補に表示され、循環参照になる対象は自動で除外されます。
-
-欄には参照先の名前が表示されます。参照を外すには三点メニューから **参照を解除** を選びます。参照先を選んでもコピーは作られず、既存のオブジェクトへリンクされます。
-
-## プロパティの単位と時間の入力
-
-単位を持つプロパティでは、ラベルに割合の **(%)**、角度の **(°)**、倍率の **(×)** が表示されます。ノードのポートエディターにも同じ単位が表示されます（例: 2D スケールはパーセント、3D スケールは倍率）。
-
-時間プロパティは引き続き `00:00:01.500` のような時刻形式で表示・入力します。preview.9 以降は内部的に flick 数の整数で保存されますが、入力欄に flick 数を直接入力する必要はありません。
-
-## 要素の時間を編集
-
-タイムライン上で要素やその端をドラッグすると、開始時間や持続時間を調整できます。
-
-ドラッグ中は編集しやすいように、他要素の端・プレイヘッド・マーカー・シーンの開始と終了にスナップし、近くにそれらがなければ BPM グリッド線へスナップします。スナップのオン／オフは、レイヤーヘッダー上部の **スナップ** ボタン、またはタイムライン余白の右クリックメニューにある **スナップ** から切り替えられます。ドラッグ中に `Alt` を押すと一時的にスナップを無効にでき、要素本体を `Alt` を押しながらドラッグすると複製も同時に行えます。詳しくは[配置・移動・リサイズ](../reference/tool-tabs/timeline.mdx#配置移動リサイズ)を参照してください。
-
-<video controls muted playsInline title="" src="_images/5.edit-element/move-element.mp4" />
-
-## 要素を分割
-
-タイムライン上で分割したい要素を右クリックし、メニューから分割を選びます。`Ctrl + K`（macOS では `Cmd + K`）を押すと、選択中の要素を現在のフレーム位置で分割できます。
+要素を右クリックし、メニューから分割することもできます。
 
 ![要素を分割](_images/5.edit-element/split-element.webp)
 
-音声要素を無音箇所で自動分割するには、右クリックメニューから **無音区間で自動分割…** を選びます。詳しくは[無音区間で自動分割](../reference/tool-tabs/silence-split.mdx)を参照してください。
+音声の無音部分で自動的に分割するには、右クリックメニューの **無音区間で自動分割…** を選びます。[無音区間で自動分割](../reference/tool-tabs/silence-split.mdx)を参照してください。
 
-## 要素の名前を変更
+## エフェクトを追加する [#effects]
 
-要素の名前や色は、右クリックメニューから変更できます。
+ぼかし、影、色の調整などは **フィルターエフェクト** で加えます。
 
-名前は `F2`（macOS では `Enter`）を押すか、要素本体をダブルクリックしても変更できます。なお、トランジションや隣接要素の境界をダブルクリックした場合は、[トランジションの操作](../reference/tool-tabs/transition.mdx)になります。
+1. タイムラインで要素を選択します。右側の **要素プロパティ** に設定が表示されます。
+2. **フィルターエフェクト** の `+` ボタンをクリックします。
+3. 追加したいエフェクトを選択します。
 
-## 欠損メディアを再リンクする
+<video controls muted playsInline title="要素プロパティの + ボタンからエフェクトを追加する操作" src="_images/5.edit-element/add-effect-in-property-editor.mp4" />
 
-元のファイルが移動したり見つからなくなったりした場合は、欠損メディアの通知から **修復ツールを開く** を選択します。[欠損メディアを再リンク](../reference/tool-tabs/missing-media.mdx)タブで差し替えファイルを指定し、ほかの欠損ファイルの候補を確認したうえで一括修復できます。
+ライブラリから **フィルターエフェクト** へドラッグ＆ドロップして追加することもできます。
+
+<video controls muted playsInline title="ライブラリからエフェクトをドラッグして追加する操作" src="_images/5.edit-element/add-effect-via-library.mp4" />
+
+使えるエフェクトは[フィルターエフェクトの一覧](../reference/library/filter-effects/index.mdx)で確認できます。
+
+## 位置・大きさ・向きを変える [#transform]
+
+### プレビューで直接動かす [#transform-on-preview]
+
+再生を止めて要素を選択すると、プレビュー上でオブジェクトの周りにハンドルが表示されます。プレビューの **移動** ツールが有効なときに使えます。
+
+- **移動する**: 中央をドラッグします。
+- **大きさを変える**: 角か辺のハンドルをドラッグします。
+- **回転する**: 角の少し外側にあるハンドルをドラッグします。
+
+<video controls muted playsInline title="プレビュー上のハンドルでオブジェクトを変形する操作" src="_images/5.edit-element/add-transform.mp4" />
+
+macOS のトラックパッドでは、`Shift` を押しながら回転させて角度が吸い付くと、[触覚フィードバック](../reference/tool-tabs/timeline.mdx#トラックパッドの触覚フィードバック)が返ります。フィルターエフェクトの中に追加したトランスフォームは、プレビューでは編集できません。
+
+### 数値で指定する [#transform-by-value]
+
+**要素プロパティ** の **トランスフォーム** には、最初から **移動**・**回転**・**スケール** が入っています。それぞれの値を入力すると、正確な位置・角度・大きさに設定できます。
+
+歪みや 3D の回転を加えるには、**トランスフォーム** の `+` ボタンをクリックして種類を選びます。`+` ボタンは、既存のトランスフォームを残したまま新しいものを追加します。詳しくは[トランスフォームとエフェクト](../reference/tool-tabs/element-property.mdx#トランスフォームとエフェクト)を参照してください。
+
+## 名前と色を変える [#rename]
+
+要素を右クリックし、メニューから名前や色を変更します。名前は、`F2`（macOS では `Enter`）を押すか、要素の本体をダブルクリックしても変更できます。
+
+要素どうしの境界やトランジションをダブルクリックした場合は、[トランジションの操作](../reference/tool-tabs/transition.mdx)になります。
+
+## ファイルが見つからないとき [#missing-media]
+
+動画や画像の元のファイルを移動したり削除したりすると、欠損メディアの通知が表示されます。通知の **修復ツールを開く** を選択し、[欠損メディアを再リンク](../reference/tool-tabs/missing-media.mdx)タブで差し替えるファイルを指定してください。ほかの欠損ファイルの候補も表示され、まとめて修復できます。
 
 ![見つからないファイル 3 件。1 件は差し替え先が決まり、2 件には候補がある](../reference/tool-tabs/_images/missing-media.png)
 
@@ -92,12 +90,7 @@ description: "要素へのエフェクト追加、トランスフォーム、時
 ## ソース
 
 - [`SceneRecovery.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneRecovery.cs)
-- [`ReferencePropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/ViewModels/ReferencePropertyEditorViewModel.cs)
-- [`ReferencePropertyEditor.axaml`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/Views/ReferencePropertyEditor.axaml)
-- [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
-- [`MediaTimeEditor.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Controls/PropertyEditors/MediaTimeEditor.cs)
 - [`TimelineTabExtension.Commands.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/TimelineTab/TimelineTabExtension.Commands.cs)
 - [`SceneRecovery.ElementRestore.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneRecovery.ElementRestore.cs)
 - [`Element.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/Element.cs)
-- [`MediaTimeJsonConverter.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Core/JsonConverters/MediaTimeJsonConverter.cs)
 - [`SnapHelper.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/Helpers/SnapHelper.cs)（スナップ先）
