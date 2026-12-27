@@ -75,18 +75,22 @@ internal static class SettingsScreenshots
     {
         // A source build has no server beside it.
         using var command = SampleProject.Set(Configuration.AiAgentConfig.StdioCommand, "/opt/beutl/Beutl.AgentToolkit.McpServer");
-        using var model = DesktopInternals.Create<AiAgentSettingsPageViewModel>(Configuration.AiAgentConfig, (Action)(() => { }), false);
+        using var model = DesktopInternals.Create<AiAgentSettingsPageViewModel>(Configuration.AiAgentConfig, (Action)(() => { }), false, null, null);
         var page = new AiAgentSettingsPage { DataContext = model };
         using var host = new CaptureHost(page, 960, 2400);
         await host.WaitUntilStableAsync();
+        var installTo = page.FindControl<Controls.OptionsDisplayItem>("ExternalInstallTo")
+            ?? throw new InvalidOperationException("The agent settings have no install row.");
+        installTo.IsExpanded = true;
+        Settle();
+        await host.WaitUntilStableAsync();
+        var agents = page.FindControl<Control>("ExternalAgentList")
+            ?? throw new InvalidOperationException("The agent settings have no list of agents.");
         await host.SaveAsync(output, () =>
         {
-            Rect agent = Row(SettingsStrings.AiAgents_Agent), last = Row(SettingsStrings.AiAgents_Advanced);
-            return new Rect(0, agent.Top - 44, 960, last.Bottom + 12 - (agent.Top - 44));
+            double top = CaptureHost.Bounds(agents, host.Window).Top - 56;
+            return new Rect(0, top, 960, CaptureHost.Bounds(installTo, host.Window).Bottom + 12 - top);
         });
-
-        Rect Row(string header) => CaptureHost.Bounds(page.GetVisualDescendants().OfType<Controls.OptionsDisplayItem>()
-            .First(item => item.IsEffectivelyVisible && Equals(item.Header, header)), host.Window);
     }
 
     // The sections of the Account page need an account and a server, so the sample values are set where the running

@@ -119,9 +119,9 @@ internal static class EditorScreenshots
                 using var model = new SceneSettingsTabViewModel(editor);
                 var view = new SceneSettingsTabView { DataContext = model };
                 // Since b-editor/beutl#4668 the tab also holds the frame rate, sample rate and audio channels. The
-                // window has room for every row, and the capture ends below the Apply and Discard buttons.
+                // window has room for every row, and the capture ends below the Discard changes button.
                 using var host = new CaptureHost(view, 520, 720);
-                var buttons = view.FindControl<Control>("ActionButtons")
+                var buttons = view.FindControl<Control>("RevertButton")
                     ?? throw new InvalidOperationException("The scene settings tab has no action buttons.");
                 await host.SaveAsync(output, () => new Rect(0, 0, 520, CaptureHost.Bounds(buttons, host.Window).Bottom + 20));
                 break;

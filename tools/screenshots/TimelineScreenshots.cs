@@ -76,7 +76,8 @@ internal static class TimelineScreenshots
         await using var project = await SampleProject.Create(10);
         var story = await project.AddStoryAsync();
         project.Seek(3.2);
-        await Capture(project, 900, 860, 0.6f, output, async (_, view, host) =>
+        // The window is tall enough for every item of the menu.
+        await Capture(project, 900, 1100, 0.6f, output, async (_, view, host) =>
         {
             await host.WaitUntilStableAsync();
             OpenMenu(Find(view, story.Opening).FindControl<Border>("border")!, new Point(90, 12));

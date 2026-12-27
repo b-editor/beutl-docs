@@ -106,7 +106,7 @@ internal static class Scenarios
                 using var model = DesktopInternals.Create<CreateNewProjectViewModel>(
                     DesktopInternals.Property<ProjectService>(main, "ProjectService"), versionControl,
                     ScreenshotApp.Instance.Configuration, "/home/user/Projects", templates,
-                    DockLayoutPresetService.Instance.Items);
+                    DockLayoutPresetService.Instance.Items, null, 0d);
                 await DesktopInternals.Property<Task>(model, "TemplatesLoading");
                 model.Name.Value = "MyProject";
                 model.IsGitAvailable.Value = true;
@@ -123,9 +123,11 @@ internal static class Scenarios
                         // The format and the dock layout: the settings column from the size row down.
                         var sizeRow = (Control)(dialog.FindControl<Control>("SizeEditor")
                             ?? throw new InvalidOperationException("The new project dialog has no size editor.")).Parent!;
-                        var settings = (Grid)sizeRow.Parent!;
+                        var sizeSection = (Control)sizeRow.Parent!;
+                        var settings = (Panel)sizeSection.Parent!;
                         await host.SaveAsync(output, () => settings.Children
-                            .Where(row => row.IsVisible && Grid.GetRow(row) >= Grid.GetRow(sizeRow))
+                            .SkipWhile(row => row != sizeSection)
+                            .Where(row => row.IsVisible)
                             .Select(row => CaptureHost.Bounds(row, host.Window))
                             .Aggregate((union, row) => union.Union(row))
                             .Inflate(12));

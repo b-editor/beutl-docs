@@ -59,6 +59,8 @@ public sealed class ScreenshotApp : Application
             .Add(Fonts)
             .Add(Decoders)
             .Add<INotificationService>(Notifications)
+            // Nothing is registered, so no component is found and nothing is downloaded.
+            .Add(new Beutl.RuntimeComponents.RuntimeComponentManager())
             .Add(updates.GetType(), updates)
             .Add(Library)
             .Add(Templates)
@@ -92,7 +94,7 @@ public sealed class ScreenshotApp : Application
         return AppBuilder.Configure<ScreenshotApp>()
             .UseReactiveUI(builder => builder.WithMainThreadScheduler(DesktopInternals.UiScheduler))
             .UseSkia()
-            .With(UiFonts.CreateFontManagerOptions(CultureInfo.CurrentUICulture))
+            .UseUiFonts(CultureInfo.CurrentUICulture)
             .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
     }
 

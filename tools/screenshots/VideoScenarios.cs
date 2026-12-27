@@ -156,14 +156,10 @@ internal static class VideoScenarios
     {
         await using var fixture = await EditorFixture.Create();
         await using var session = new VideoSession(fixture, output);
-        var editor = session.FilterEffectGroupEditor();
-        var toggle = editor.FindControl<ToggleButton>("expandToggle")!;
+        var section = session.EffectSection();
+        var add = section.FindControl<Button>("addButton")
+            ?? throw new InvalidOperationException("The effects section has no add button.");
         await session.HoldAsync(0.8);
-        if (toggle.IsChecked != true)
-            await session.ClickControlAsync(toggle, seconds: 0.6);
-        var add = toggle.GetVisualDescendants().OfType<Button>()
-            .Single(button => button is not ToggleButton && button.IsEffectivelyVisible);
-        if (add.ContextFlyout is FAMenuFlyout addFlyout) addFlyout.Popup.ShouldUseOverlayLayer = true;
         await session.ClickControlAsync(add, seconds: 0.6, holdAfter: 0);
         await session.WaitUntilAsync(() =>
             session.Window.GetVisualDescendants().OfType<LibraryItemPickerFlyoutPresenter>().Any(p => p.IsEffectivelyVisible),
@@ -217,9 +213,7 @@ internal static class VideoScenarios
             HeadlessTestHelpers.Click(accept);
             await session.WaitUntilAsync(() => BlurChildren(fixture).Count() == 1, "Blur was not added to the rectangle.");
         }
-        var blurItem = session.Window.GetVisualDescendants().OfType<FilterEffectListItemEditor>()
-            .Single(view => view.DataContext is FilterEffectEditorViewModel model && model.Value.Value is Blur);
-        await session.ScrollIntoViewAsync(blurItem);
+        await session.ScrollIntoViewAsync(session.EffectRow());
         await session.HoldAsync(1.6);
     }
 
@@ -227,44 +221,56 @@ internal static class VideoScenarios
     {
         await using var fixture = await EditorFixture.Create();
         await using var session = new VideoSession(fixture, output);
-        var editor = session.FilterEffectGroupEditor();
-        var model = (FilterEffectEditorViewModel)editor.DataContext!;
-        model.IsExpanded.Value = true;
-        Settle();
+        var section = session.EffectSection();
         var item = await session.PrepareLibraryItemAsync(typeof(Blur));
-        var target = CenterOf(editor, session.Window);
+        var target = CenterOf(section, session.Window);
         await session.HoldAsync(0.8);
         await session.DragControlAsync(item, null, target, 1.8);
         await session.WaitUntilAsync(() => BlurChildren(fixture).Count() == 1, "Dropping Blur did not add it to the rectangle.");
-        var blurItem = session.Window.GetVisualDescendants().OfType<FilterEffectListItemEditor>()
-            .Single(view => view.DataContext is FilterEffectEditorViewModel model && model.Value.Value is Blur);
-        await session.ScrollIntoViewAsync(blurItem);
+        await session.ScrollIntoViewAsync(session.EffectRow());
         await session.HoldAsync(1.6);
     }
 
+    // The page shows this video beside the handles of the preview: a drag of the body moves the object, a corner
+    // resizes it, and a drag just outside a corner rotates it.
     private static async Task AddTransform(string output)
     {
         await using var fixture = await EditorFixture.Create();
         await using var session = new VideoSession(fixture, output);
-        var editor = session.TransformGroupEditor();
-        var toggle = editor.FindControl<ToggleButton>("expandToggle")!;
-        var add = toggle.GetVisualDescendants().OfType<Button>()
-            .Single(button => button is not ToggleButton && button.IsEffectivelyVisible);
+        await session.SeekPreviewAsync(2);
         await session.HoldAsync(0.8);
-        await session.ClickControlAsync(add, seconds: 0.6);
-        await session.WaitUntilAsync(() =>
-            session.Window.GetVisualDescendants().OfType<FAMenuFlyoutItem>()
-                .Any(item => item.IsEffectivelyVisible && item.Tag?.ToString() == nameof(KnownTransformType.Skew)),
-            "The transform menu did not open.");
-        var skew = session.Window.GetVisualDescendants().OfType<FAMenuFlyoutItem>()
-            .Single(item => item.IsEffectivelyVisible && item.Tag?.ToString() == nameof(KnownTransformType.Skew));
-        await session.ClickControlAsync(skew, seconds: 0.6);
-        await session.WaitUntilAsync(() => Transforms(fixture).OfType<SkewTransform>().Count() == 1,
-            "Skew was not appended to the rectangle's transforms.");
-        var skewItem = session.Window.GetVisualDescendants().OfType<TransformListItemEditor>()
-            .Single(view => view.DataContext is TransformEditorViewModel model && model.Value.Value is SkewTransform);
-        await session.ScrollIntoViewAsync(skewItem);
+
+        // Left of the title, which lies over the middle of the rectangle.
+        var corners = session.HandleCorners();
+        var body = Between(Between(corners[0], corners[3], 0.8), Between(corners[1], corners[2], 0.8), 0.12);
+        await session.DragPointAsync(body, body + new Avalonia.Vector(-70, -30));
+        await session.HoldAsync(0.6);
+
+        corners = session.HandleCorners();
+        await session.DragPointAsync(corners[2], corners[2] + (corners[2] - corners[0]) * 0.3);
+        await session.HoldAsync(0.6);
+
+        corners = session.HandleCorners();
+        var center = Between(corners[0], corners[2], 0.5);
+        var outward = corners[1] - center;
+        var from = corners[1] + outward * (12 / Math.Sqrt(outward.X * outward.X + outward.Y * outward.Y));
+        var turned = from - center;
+        double angle = Math.PI / 9;
+        await session.DragPointAsync(from, center + new Avalonia.Vector(
+            turned.X * Math.Cos(angle) - turned.Y * Math.Sin(angle),
+            turned.X * Math.Sin(angle) + turned.Y * Math.Cos(angle)));
         await session.HoldAsync(1.6);
+
+        var transforms = Transforms(fixture).ToArray();
+        var translate = transforms.OfType<TranslateTransform>().SingleOrDefault();
+        var scale = transforms.OfType<ScaleTransform>().SingleOrDefault();
+        var rotation = transforms.OfType<RotationTransform>().SingleOrDefault();
+        if (translate is null || translate.X.Value >= 0 || scale is null || scale.ScaleX.Value <= 100
+            || rotation is null || rotation.Rotation.Value <= 5)
+            throw new InvalidOperationException("The handles did not move, resize and rotate the rectangle: "
+                + $"{translate?.X.Value}, {scale?.ScaleX.Value}, {rotation?.Rotation.Value}.");
+
+        static Point Between(Point a, Point b, double at) => a + (b - a) * at;
     }
 
     private static async Task MoveElement(string output)
@@ -293,16 +299,9 @@ internal static class VideoScenarios
         var shape = fixture.RectShape!;
         var menu = session.PropertyMenu(shape.Id.Value, "Height");
         var button = menu.GetVisualDescendants().OfType<Button>().Single();
-        if (button.ContextFlyout is FAMenuFlyout flyout) flyout.Popup.ShouldUseOverlayLayer = true;
         await session.HoldAsync(0.8);
-        await session.ClickControlAsync(button, seconds: 0.6);
-        await session.WaitUntilAsync(() =>
-            session.Window.GetVisualDescendants().OfType<FAMenuFlyoutItem>()
-                .Any(item => item.IsEffectivelyVisible && item.Text == Strings.EditAnimation),
-            "The property menu did not open.");
-        var edit = session.Window.GetVisualDescendants().OfType<FAMenuFlyoutItem>()
-            .Single(item => item.IsEffectivelyVisible && item.Text == Strings.EditAnimation);
-        await session.ClickControlAsync(edit, seconds: 0.6);
+        // The diamond beside a number turns animation on, with a keyframe at the playhead.
+        await session.ClickControlAsync(button, seconds: 0.7);
         await session.WaitUntilAsync(() => ((PropertyEditorViewModel)session.PropertyMenu(shape.Id.Value, "Height").DataContext!).HasAnimation.Value, "Animation was not enabled on Height.");
         await session.HoldAsync(1.6);
     }
@@ -499,15 +498,29 @@ internal static class VideoScenarios
             .Single(view => view.IsEffectivelyVisible
                 && view.DataContext is ElementViewModel model && model.Model == element);
 
-        public FilterEffectEditor FilterEffectGroupEditor() => Window.GetVisualDescendants().OfType<FilterEffectEditor>()
-            .Single(view => view.IsEffectivelyVisible
-                && view.DataContext is FilterEffectEditorViewModel model
-                && model.Value.Value is FilterEffectGroup);
+        // The "Effects" section of the element panel, and the row of the effect that was added to it.
+        public ObjectListSection EffectSection() => Window.GetVisualDescendants().OfType<ObjectListSection>()
+            .Single(view => view.IsEffectivelyVisible);
 
-        public TransformEditor TransformGroupEditor() => Window.GetVisualDescendants().OfType<TransformEditor>()
-            .Where(view => view.IsEffectivelyVisible)
-            .Single(view => view.DataContext is TransformEditorViewModel model
-                && model.Value.Value is TransformGroup);
+        public Control EffectRow() => EffectSection().GetVisualDescendants().OfType<UserControl>()
+            .Single(view => view.IsEffectivelyVisible && view.GetType().Name == "ObjectRow");
+
+        // The corners of the handles around the selected object in the preview, clockwise from the top left.
+        public Point[] HandleCorners()
+        {
+            var overlay = Window.GetVisualDescendants().OfType<Control>()
+                .Single(view => view.IsEffectivelyVisible && view.GetType().Name == "TransformHandlesOverlay");
+            return DesktopInternals.Field<Point[]>(overlay, "_imageCorners")
+                .Select(point => overlay.TranslatePoint(point, Window)
+                    ?? throw new InvalidOperationException("The preview handles are not attached."))
+                .ToArray();
+        }
+
+        public async Task DragPointAsync(Point from, Point destination, double seconds = 1.2)
+        {
+            await MoveToAsync(from, 0.6);
+            await DragFromPointerAsync(destination, seconds);
+        }
 
         public PropertyEditorMenu PropertyMenu(Guid owner, string name) => Window.GetVisualDescendants()
             .OfType<PropertyEditorMenu>().Single(view => view.IsEffectivelyVisible
@@ -726,6 +739,12 @@ internal static class VideoScenarios
                 ? source.TranslatePoint(position, Window) ?? throw new InvalidOperationException("The drag source is not attached.")
                 : CenterOf(source, Window);
             await MoveToAsync(from, 0.6);
+            await DragFromPointerAsync(destination, seconds);
+        }
+
+        private async Task DragFromPointerAsync(Point destination, double seconds)
+        {
+            Point from = Pointer;
             Window.MouseDown(Pointer, MouseButton.Left);
             await Recorder.FrameAsync();
             int frames = Math.Max(1, (int)Math.Round(seconds * Recorder.FrameRate));
