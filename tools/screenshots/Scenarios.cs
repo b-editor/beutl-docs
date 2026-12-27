@@ -123,9 +123,10 @@ internal static class Scenarios
                         // The format and the dock layout: the settings column from the size row down.
                         var sizeRow = (Control)(dialog.FindControl<Control>("SizeEditor")
                             ?? throw new InvalidOperationException("The new project dialog has no size editor.")).Parent!;
-                        var settings = (Panel)sizeRow.Parent!;
+                        var sizeSection = (Control)sizeRow.Parent!;
+                        var settings = (Panel)sizeSection.Parent!;
                         await host.SaveAsync(output, () => settings.Children
-                            .SkipWhile(row => row != sizeRow)
+                            .SkipWhile(row => row != sizeSection)
                             .Where(row => row.IsVisible)
                             .Select(row => CaptureHost.Bounds(row, host.Window))
                             .Aggregate((union, row) => union.Union(row))
