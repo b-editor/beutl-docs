@@ -1,0 +1,37 @@
+---
+title: "Additional Components"
+description: "The software that Beutl installs while it runs: FFmpeg, Chromium (CEF), and Node.js."
+---
+
+Some software that Beutl uses is not part of its packages. Beutl installs it when it is needed, and **Settings → Additional Components** shows what is there.
+
+| Software | What it is for | When it is installed |
+| --- | --- | --- |
+| FFmpeg | Reads and writes video and audio | When Beutl starts without it |
+| Chromium (CEF) | Draws [HTML clips](../reference/library/drawables/scripted/html-page.mdx) | When a page first needs it |
+| Node.js | Runs [AI agents](../advanced/ai-agents.mdx) | When you first use an agent |
+
+## The page
+
+Each row shows what the software is for, its version, its size on the disk, and a button for what can be done now: **Install**, **Update**, or **Try Again**. The menu of a row has **Reinstall**, **Open Folder**, and **Uninstall**. When more than one can be installed or updated, **Install all** or **Update all** does them together.
+
+- You do not have to install anything ahead of time, but you can, for example before working offline.
+- A running installation shows its progress in its row, with a button that stops it. A failure stays in the row with its reason.
+- Software that the system or Homebrew installed is shown, and Beutl does not remove it.
+- Software that an extension registers has a section of its own.
+
+The [Status](../reference/index.mdx#application-status) popup of the title bar also shows installations, and leads to this page.
+
+Beutl deletes a version of CEF or Node.js that no Beutl has used for 14 days.
+
+## FFmpeg
+
+On Windows and Linux, Beutl downloads FFmpeg into its home folder. On macOS, Homebrew installs it. When Homebrew is missing, a notification asks before installing it, as that needs an administrator's password.
+
+Projects that are open show their media once FFmpeg is there, and a file you drop during the installation is added when it is done. If you uninstall FFmpeg on this page, Beutl does not install it again by itself.
+
+## Source
+
+- [`ComponentsSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl/Pages/SettingsPages/ComponentsSettingsPage.axaml)
+- [`ComponentStrings.resx`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl.Language/ComponentStrings.resx)
+- [`FFmpegComponent.cs`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl.Extensions.FFmpeg/FFmpegComponent.cs)

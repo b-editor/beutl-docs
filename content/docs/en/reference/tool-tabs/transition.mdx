@@ -20,10 +20,11 @@ You can also double-click an existing transition ramp on the timeline to edit it
 
 ## Editing a transition
 
+- The bar of the tab names the edge, start or end. The transition's settings use the same fields as the [property panel](./element-property.mdx#layout).
 - Use the type picker at the top to change the transition. Changing the type preserves its timing and easing.
 - Edit **Duration**, **Easing**, and the selected type's other properties below it. When adding a transition between two adjacent elements, Beutl splits its initial duration equally across the boundary; each element's side has its own duration.
 - Drag the transition ramp's handle on the timeline to change that side's duration.
-- Use **Delete** beside the type picker to remove the transition from both sides of a shared boundary.
+- Use **Delete** in the bar of the tab to remove the transition from both sides of a shared boundary.
 - Use **Pin Tab** in the tab header's right-click menu to keep this edge open while editing another transition.
 
 The type picker shows the transitions as tiles. A box above them narrows the list to one of the [transition groups](../library/transitions/index.mdx#library-location), such as **Wipes**, and **All categories** shows them all again. Each tile's moving thumbnail plays the transition between the elements on either side of this edge, or brings the one element in or out when the edge has no neighbor. See [Picking from tiles](./element-property.mdx#picking-from-tiles).

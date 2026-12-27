@@ -34,7 +34,7 @@ If the selected font does not contain a character, Beutl tries its bundled fallb
 - **Default:** `Media.FontFamily.Default`
 - **Animatable:** No
 
-### Font Style (FontStyle)
+### Style (FontStyle)
 
 Font style (normal / italic / oblique).
 
@@ -42,7 +42,7 @@ Font style (normal / italic / oblique).
 - **Default:** `Media.FontStyle.Normal`
 - **Animatable:** No
 
-### Font Weight (FontWeight)
+### Weight (FontWeight)
 
 Font weight (Thin … Black).
 
@@ -52,7 +52,7 @@ For a variable font with a `wght` axis, Beutl renders the requested weight, clam
 - **Default:** `Media.FontWeight.Regular`
 - **Animatable:** No
 
-### Character Spacing (Spacing)
+### Spacing (Spacing)
 
 Extra horizontal space inserted between characters in pixels.
 
@@ -60,7 +60,7 @@ Extra horizontal space inserted between characters in pixels.
 - **Default:** `0`
 - **Animatable:** Yes
 
-### Text Alignment (TextAlignment)
+### Alignment (TextAlignment)
 
 Aligns each line within the width of the longest line: **Align left** (`Start`), **Align center** (`Center`), or **Align right** (`End`). This controls the lines inside the text object; the common `Alignment X` property positions the whole drawable.
 
@@ -68,7 +68,7 @@ Aligns each line within the width of the longest line: **Align left** (`Start`),
 - **Default:** `Media.TextAlignment.Start`
 - **Animatable:** Yes
 
-### Writing mode (WritingMode)
+### Direction (WritingMode)
 
 **Horizontal** (`HorizontalTb`) or **Vertical** (`VerticalRl`), for Japanese vertical text. In vertical text, glyphs flow from top to bottom and each manual line break starts a new column to the left. Japanese punctuation, brackets, and prolonged sound marks use vertical glyph forms, and Latin runs are rotated clockwise. `Text Alignment` aligns each column within the height of the tallest column. Automatic wrapping, ruby, and tate-chu-yoko are not supported.
 

@@ -17,40 +17,37 @@ description: "作成したプロジェクトを、MP4 などの動画ファイ�
 
 ## 動画ファイルに書き出す [#export]
 
-1. **書き出し** タブを開きます。見つからない場合は、**表示 > ツール > 書き出し** をクリックします。
-2. **保存先** の右端のボタンをクリックし、保存する場所とファイル名を指定します。迷ったら `.mp4` にします。
-3. **エンコーダー** を選びます。一覧には、保存先の拡張子に対応したものだけが表示されます。
+1. タイトルバーの **書き出し** をクリックします。**ファイル > 書き出し…** や `Ctrl + E`（macOS では `Cmd + E`）でも開けます。
+2. 動画の用途を選びます。迷ったら **MP4** のままにします。
+3. **ファイル名** を入力し、**保存先** のフォルダーを確認します。
 4. **書き出す** をクリックします。
 
-![保存先・エンコーダー・書き出すボタンが並ぶ書き出しタブ](../reference/tool-tabs/_images/output/export.png)
+![書き出しパネル。用途、シーンのプレビュー、ファイル名、画質が並ぶ](../reference/tool-tabs/_images/output/export.png)
 
-フレームレートや音声チャンネルなどには、シーンの設定が最初から入っています。画質や投稿先に合わせた設定をまとめて選ぶには、[組み込みプリセット](../reference/tool-tabs/output.mdx#組み込みプリセット)を使います。
+フレームサイズとフレームレートには、シーンの値が最初から入っています。YouTube、X、縦動画、Discord などの用途を選ぶと、それに合った設定になります。[用途を選ぶ](../reference/tool-tabs/output.mdx#purposes)を参照してください。
 
 ## 書き出しの状況を確認する [#progress]
 
-書き出しタブに、進み具合、残り時間、ファイルサイズが表示されます。止めるには **キャンセル** をクリックします。
+パネルが閉じ、タイトルバーのボタンに進み具合と残り時間が表示されます。クリックするとキューが開き、書き出しを停止できます。終わったらボタンをクリックすると、動画の再生やフォルダーを開く操作ができます。
 
-![書き出し中の画面。キャンセルボタンの下に、時間・フレーム数・サイズが表示されている](../reference/tool-tabs/_images/output/progress.png)
+![キュー。1 件が書き出し中で、2 件が待機している](../reference/tool-tabs/_images/output/progress.png)
 
-書き出し中も編集を続けられます。書き出される内容は、開始した時点のものです。タブやシーンを閉じても書き出しは続き、タイトルバーの **ステータス** から確認や停止ができます。
+書き出し中も編集を続けられます。書き出される内容は開始した時点のもので、シーンを閉じても書き出しは続きます。
 
 ## うまく書き出せないとき [#troubleshooting]
 
-- **「書き出す」を押せない**: **保存先** と **エンコーダー** の両方が指定されているか確認してください。
-- **「FFmpegエラー」と表示される**: [FFmpeg をインストールする](./install.mdx#ffmpeg)の手順でインストールしてください。
-- **動画の後ろに何も映らない時間が続く**: [シーンの長さ](#check-length)を確認してください。
+- **「書き出す」を押せない**: パネルの警告を読んでください。欠損メディア、要素のないシーン、FFmpeg がないことなど、原因が表示されます。
+- **「この書き出しにはFFmpegが必要です。」と表示される**: 横の **インストール** をクリックするか、[FFmpeg をインストールする](./install.mdx#ffmpeg)を参照してください。
+- **動画の後ろに何も映らない時間が続く**: [シーンの長さ](#check-length)を確認するか、警告の **範囲から除外** を選びます。
 - **3D を含むシーンでエラーになる**: Vulkan が利用できない場合や、3D シーンが GPU の上限を超える場合は、3D の欠けた映像を出力せずに書き出しを停止します。表示されたエラーで原因を確認してください。
 
 ## さらに詳しく [#learn-more]
 
-- コーデック、プリセット、複数の設定での書き出し: [書き出しタブ](../reference/tool-tabs/output.mdx)
+- 用途、詳細設定、プリセット、キュー: [書き出しパネル](../reference/tool-tabs/output.mdx)
 - 5.1ch・7.1ch での書き出し: [マルチチャンネル音声](./multichannel-audio.mdx#書き出す)
 
 ## ソース
 
-- [`OutputViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/ViewModels/Tools/OutputViewModel.cs)
-- [`Scene3DRenderNode.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Engine/Graphics3D/Scene3DRenderNode.cs)（描画できない 3D の内容）
-- [`MFEncodingExtension.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Extensions.MediaFoundation/Encoding/MFEncodingExtension.cs)
-- [`EncoderOptionsEditor.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Extensions.FFmpeg/PropertyEditors/EncoderOptionsEditor.cs)
-- [`CodecPickerViewModel.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Extensions.FFmpeg/PropertyEditors/CodecPickerViewModel.cs)
-- [`AudioEncoderSettings.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Media/Encoding/AudioEncoderSettings.cs)
+- [`ExportPanelViewModel.Settings.cs`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl/ViewModels/Export/ExportPanelViewModel.Settings.cs) / [`ExportPanelViewModel.Checks.cs`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl/ViewModels/Export/ExportPanelViewModel.Checks.cs)
+- [`SceneEditorExtension.Commands.cs`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl/Services/PrimitiveImpls/SceneEditorExtension.Commands.cs)
+- [`Scene3DRenderNode.cs`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl.Engine/Graphics3D/Scene3DRenderNode.cs)

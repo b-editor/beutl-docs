@@ -1,0 +1,37 @@
+---
+title: "追加コンポーネント"
+description: "Beutl が実行中にインストールするソフトウェア（FFmpeg、Chromium（CEF）、Node.js）を説明します。"
+---
+
+Beutl が使うソフトウェアの一部は、パッケージに含まれていません。必要になると Beutl がインストールします。状況は **設定 → 追加コンポーネント** で確認できます。
+
+| ソフトウェア | 用途 | インストールされるとき |
+| --- | --- | --- |
+| FFmpeg | 動画と音声の読み込みと書き出し | Beutl の起動時にないとき |
+| Chromium（CEF） | [HTML クリップ](../reference/library/drawables/scripted/html-page.mdx)の描画 | ページが初めて必要としたとき |
+| Node.js | [AI エージェント](../advanced/ai-agents.mdx)の実行 | エージェントを初めて使うとき |
+
+## ページの見方
+
+各行には、用途、バージョン、ディスク上のサイズと、いまできる操作のボタン（**インストール**、**更新**、**再試行**）が表示されます。行のメニューには **再インストール**、**フォルダーを開く**、**アンインストール** があります。インストールや更新ができるものが複数あるときは、**すべてインストール** や **すべて更新** でまとめて実行できます。
+
+- 事前にインストールする必要はありませんが、オフラインで作業する前などにインストールしておけます。
+- インストール中の行には進み具合と停止ボタンが表示されます。失敗した場合は、原因が行に残ります。
+- システムや Homebrew がインストールしたものは表示されますが、Beutl は削除しません。
+- 拡張機能が登録するソフトウェアは、別のセクションに表示されます。
+
+インストールの状況は、タイトルバーの[ステータス](../reference/index.mdx#application-status)のポップアップにも表示され、そこからこのページを開けます。
+
+14 日間どの Beutl も使っていないバージョンの CEF と Node.js は、削除されます。
+
+## FFmpeg
+
+Windows と Linux では、Beutl が自分のホームフォルダーに FFmpeg をダウンロードします。macOS では Homebrew がインストールします。Homebrew がない場合は、管理者のパスワードが必要になるため、インストールする前に通知で確認します。
+
+開いているプロジェクトのメディアは、FFmpeg が入ると表示されます。インストール中にドロップしたファイルは、完了後に追加されます。このページで FFmpeg をアンインストールした場合、Beutl が自動で入れ直すことはありません。
+
+## ソース
+
+- [`ComponentsSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl/Pages/SettingsPages/ComponentsSettingsPage.axaml)
+- [`ComponentStrings.ja.resx`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl.Language/ComponentStrings.ja.resx)
+- [`FFmpegComponent.cs`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl.Extensions.FFmpeg/FFmpegComponent.cs)

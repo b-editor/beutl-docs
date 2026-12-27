@@ -13,7 +13,7 @@ Drag the tabs to rearrange, stack, or tile them as needed.
 
 - Reopen a closed tab from the menu bar via **View → Tools**.
 - Hover a dock's tab header and press the `+` button to open an empty tab in **that** dock. Search for a tool and select it to replace the empty tab. Single-instance tools that are already open appear disabled under **Already open**. Use **Pin** to keep a frequently used tool at the top of this picker.
-- Drag a tab's header to move it to a different dock area.
+- Drag a tab's header to move it. Where the pointer is decides what happens, and a highlight shows the result: near a side of a pane the tab splits it, in the middle or on the header it joins the tabs, and at an edge of the window it goes beside everything. Outside the window, or in the middle of its own pane, it floats. Hold `Ctrl` to float it where it would dock.
 - Choose **View → Reset dock layout** to restore the tab arrangement to its initial state.
 - Save the current arrangement under a name and re-apply it to any scene from the [Dock layout](./dock-layout.mdx) tab.
 
@@ -24,7 +24,7 @@ A tab opened this way, such as the Graph Editor from **Edit Animation**, goes ne
 - Hover the selected tab to show its close button. The extension icon appears to the left of the tab title.
 - Press `Ctrl + W` (`Cmd + W` on macOS) to close the focused tool tab, also in a floating window. A tab that cannot close, such as the preview, stays open.
 
-A tab dragged out of the main window floats in a window of its own. A floating window takes the editor's keyboard shortcuts, such as `Ctrl + S`, `Ctrl + Z` (`Cmd` on macOS), `Space`, and `M`. On macOS it also shows the menu bar, and its **Edit** commands act on the floating window. Dialogs opened from there, such as **Create new scene**, appear over the main window. A floating window belongs to its scene: switching to another scene hides it, and switching back shows it again where it was.
+A tab dragged out of the main window floats in a window of its own. The row of its tabs is its title bar: drag its free part to move the window, or double-click it to maximize. To put a tab back where it was, double-click the tab, choose **Dock** in its menu, or use the button at the top right. Closing the window closes all its tabs. A floating window takes the editor's keyboard shortcuts, such as `Ctrl + S`, `Ctrl + Z` (`Cmd` on macOS), `Space`, and `M`. On macOS it also shows the menu bar, and its **Edit** commands act on the floating window. Dialogs opened from there, such as **Create new scene**, appear over the main window. A floating window belongs to its scene: switching to another scene hides it, and switching back shows it again where it was.
 
 ## Switching tabs with the keyboard
 
@@ -51,7 +51,7 @@ Pinning a tool in the empty-tab picker only adds it to that picker's favorites; 
 | [Library](./library.mdx) | Drag drawables and effects into the scene |
 | [Files](./file-browser.mdx) | Browse files in the project folder or any folder |
 | [Element Property](./element-property.mdx) | Edit the drawables, sounds, and other objects inside an element |
-| [Export](./output.mdx) | Manage encoding settings and output profiles, and export the scene |
+| [Export Panel](./output.mdx) | Export the scene by purpose from the title bar, and follow the queue |
 | [Scene settings](./scene-settings.mdx) | Configure the scene's size, start time, length, layer count, frame rate, sample rate, audio channels, and master volume |
 | [Graph Editor](./graph-editor.mdx) | Edit time curves of animations |
 | [Node Graph](./node-graph.mdx) | Place and connect nodes to edit a processing graph |

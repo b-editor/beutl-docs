@@ -7,29 +7,27 @@ A **keyframe** is a mark that says "at this time, use this value". Put keyframes
 
 ## Turning animation on [#enable]
 
-1. Click the ︙ (vertical ellipsis) next to the property you want to animate.
-2. Choose **Edit Animation in Inline View** or **Edit Animation**.
-3. The ︙ turns into a ◇ (diamond) icon. A keyframe with the current value is created at the start of the element.
+1. Move the playhead to the time where the movement starts.
+2. In the **Element Property** tab, click the ◇ (diamond) next to the value. It turns into ◆, and a keyframe with the current value is made there.
 
-The two commands differ in where you edit: **Edit Animation in Inline View** works inside the timeline, and **Edit Animation** in the [Graph Editor](../reference/tool-tabs/graph-editor.mdx).
+Numbers show the ◇ all the time. For another kind of value, right-click its field and choose **Add animation**. To edit the animation on the timeline or in the [Graph Editor](../reference/tool-tabs/graph-editor.mdx), right-click the field and choose **Edit Animation in Inline View** or **Edit Animation**.
 
-<video controls muted playsInline title="Turning animation on from the menu of a property" src="_images/6.keyframe/enable-animation.mp4" />
+<video controls muted playsInline title="Turning animation on with the diamond beside a value" src="_images/6.keyframe/enable-animation.mp4" />
 
 ## Adding and removing keyframes [#add-and-remove]
 
 1. Move the playhead to the time where you want a keyframe.
-2. Click the ◇. It turns into ◆, and a keyframe is added.
-3. Change the value.
+2. Change the value. A keyframe is added there. For a text, a font or a choice, click the ◇ first: between two keyframes, changing such a value changes the next keyframe instead.
 
-Click the ◆ again to remove the keyframe.
+You can also click the ◇ to add a keyframe with the value as it is. On a keyframe, changing the value changes that keyframe, and clicking the ◆ removes it.
 
 <video controls muted playsInline title="Adding and removing a keyframe with the diamond icon" src="_images/6.keyframe/edit-keyframe.mp4" />
 
 ## Moving between keyframes [#navigate]
 
-Click `<` and `>` beside the ◇ to go to the previous or next keyframe.
+The line below the element's name in **Element Property** shows its keyframes. Click one to go to its time. While the pointer is over a field, it shows only the keyframes of that field.
 
-![A property with animation on, with the previous and next buttons and the ◇ beside its value](_images/6.keyframe/property.png)
+To change how a value moves between two keyframes, click the small curve behind its name. See [Changing how a value moves](../reference/tool-tabs/element-property.mdx#movement).
 
 ## Changing the pace of a motion (easing) [#easing]
 
