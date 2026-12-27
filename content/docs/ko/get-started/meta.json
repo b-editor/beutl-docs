@@ -2,15 +2,17 @@
   "title": "시작하기",
   "pages": [
     "install",
+    "first-video",
     "create-project",
-    "project-structure",
     "add-element",
     "edit-element",
     "keyframe",
     "encode",
-    "ai-editing",
-    "notes",
+    "---더 알아보기---",
     "packages",
-    "multichannel-audio"
+    "ai-editing",
+    "multichannel-audio",
+    "project-structure",
+    "notes"
   ]
 }

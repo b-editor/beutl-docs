@@ -1,85 +1,83 @@
 ---
 title: "Editar elementos"
-description: "Cómo agregar efectos y transformaciones a los elementos, ajustar los tiempos, dividirlos y recuperar elementos dañados"
+description: "La edición básica: cambiar la duración de un elemento, dividirlo, agregar efectos y cambiar su posición y su tamaño"
 ---
 
-Esta página explica cómo editar los elementos de la línea de tiempo, incluidos agregar efectos y transformaciones, ajustar los tiempos, dividirlos, renombrarlos y recuperar datos faltantes o dañados.
+Edita los elementos de la línea de tiempo con estas operaciones.
 
-## Conocimientos previos [#prerequisite-knowledge]
+- En la línea de tiempo: [Cambiar la posición y la duración](#time), [Dividir](#split), [Cambiar el nombre y el color](#rename)
+- En Propiedad del elemento y en la vista previa: [Agregar efectos](#effects), [Cambiar la posición, el tamaño y la rotación](#transform)
+- Cuando algo va mal: [Cuando no se encuentra un archivo](#missing-media), [Recuperar elementos dañados](#recovering-damaged-elements)
 
-Esta página usa el término **objeto de dibujo**. Consulta [Proceso de renderizado](../advanced/rendering-process.mdx) para obtener más detalles.
+![El editor con un rectángulo seleccionado en la línea de tiempo y sus propiedades a la derecha](../../en/get-started/_images/editor-overview.png)
 
-![Editor de escenas con un rectángulo seleccionado](../../en/get-started/_images/editor-overview.png)
+## Cambiar la posición y la duración [#time]
 
-## Agregar efectos [#adding-effects]
+- **Cambiar cuándo aparece**: arrastra el cuerpo del elemento hacia la izquierda o la derecha.
+- **Cambiar su duración**: arrastra el borde izquierdo o derecho del elemento.
+- **Duplicarlo**: mantén pulsado `Alt` y arrastra el cuerpo del elemento.
 
-Primero, selecciona el elemento de destino en la línea de tiempo para mostrar sus propiedades en el editor de propiedades de la derecha.
+<video controls muted playsInline title="Mover un elemento en la línea de tiempo y cambiar su duración" src="../../en/get-started/_images/5.edit-element/move-element.mp4" />
 
-Para agregar un efecto directamente a un objeto de dibujo, haz clic en el botón `+` de **Efecto de filtro** y elige el efecto que quieras agregar.
+Mientras arrastras, el elemento se pega a los bordes de otros elementos, al cabezal de reproducción, a los marcadores y al inicio y al final de la escena. Esto se llama **ajuste**, y el botón **Ajuste** situado sobre los encabezados de capa lo activa y lo desactiva. Mantén pulsado `Alt` mientras arrastras para desactivarlo por un momento. Consulta [Colocar, mover y cambiar el tamaño](../reference/tool-tabs/timeline.mdx#placing-moving-and-resizing).
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-effect-in-property-editor.mp4" />
+## Dividir [#split]
 
-También puedes arrastrar y soltar un efecto desde la Biblioteca sobre **Efecto de filtro**.
+1. Haz clic en el elemento para seleccionarlo.
+2. Mueve el cabezal de reproducción al punto donde quieras dividirlo.
+3. Pulsa `Ctrl + K` (`Cmd + K` en macOS).
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-effect-via-library.mp4" />
-
-## Transformación [#transform]
-
-Las transformaciones te permiten mover, rotar, escalar o distorsionar un objeto.
-
-Para agregar una transformación directamente a un objeto de dibujo, haz clic en el botón `+` de **Transformación** y elige el tipo de transformación.
-
-Todos los objetos nuevos ya incluyen las transformaciones **Traslación**, **Rotación** y **Escala**, para que puedas ajustar de inmediato su posición, su rotación y su escala. Al hacer clic en `+` siempre se agrega otra transformación en lugar de reemplazar las existentes. Consulta [Transformaciones y efectos](../reference/tool-tabs/element-property.mdx#transforms-and-effects).
-
-### Editar transformaciones en la vista previa [#editing-transforms-on-the-preview]
-
-Cuando la herramienta **Mover** de la vista previa está activa y la reproducción está detenida, Beutl muestra manejadores de transformación alrededor del objeto seleccionado para que puedas ajustarlo directamente en pantalla:
-
-- Arrastra el **centro** para moverlo (agrega o actualiza una transformación `Translate`).
-- Arrastra un manejador de **esquina o de borde** para cambiar su tamaño (agrega o actualiza una transformación `Scale`).
-- Arrastra el manejador de **rotación**, justo fuera de una esquina, para rotarlo (agrega o actualiza una transformación `Rotation`).
-
-Al arrastrar un manejador, se agrega automáticamente la transformación correspondiente si el objeto todavía no la tiene. Las transformaciones colocadas dentro de un efecto de filtro no se pueden editar desde la vista previa. Los manejadores también aparecen sobre la [vista previa HDR](../settings/preview.mdx#hdr-preview). En un trackpad de macOS, el ajuste de la rotación con `Shift` ofrece [respuesta háptica](../reference/tool-tabs/timeline.mdx#trackpad-haptic-feedback).
-
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-transform.mp4" />
-
-## Elegir destinos de referencia [#reference-targets]
-
-Las propiedades que hacen referencia a una escena, un dibujable, un efecto, una transformación o un pincel existentes muestran un selector de destino. Haz clic en el campo de destino y elige en la lista un objeto compatible, o vuelve a hacer clic en el campo para cerrar la lista sin hacer cambios. Las referencias de escena muestran todas las escenas del proyecto, incluida la que estás editando; una escena que se muestra a sí misma dibuja [una copia de sí misma](../reference/library/references/scene-reference-video.mdx#referenced-scene-referencedscene). Las referencias de objetos muestran los destinos compatibles dentro de la escena actual, y los destinos que provocarían una referencia circular se excluyen automáticamente.
-
-El campo muestra el nombre del destino referenciado. Para borrarlo, abre el menú de tres puntos y elige **Quitar referencia**. Al seleccionar un destino, se enlaza con el objeto existente en lugar de copiarlo.
-
-## Unidades de las propiedades y campos de tiempo [#property-units-and-time-fields]
-
-Cuando una propiedad define una unidad, su etiqueta muestra **(%)** para porcentajes, **(°)** para grados o **(×)** para proporciones. Estas unidades también aparecen en los editores de puertos de nodos (por ejemplo, la escala 2D usa porcentajes, mientras que la escala 3D usa proporciones).
-
-Las propiedades de tiempo siguen mostrando y aceptando cadenas de tiempo con formato, como `00:00:01.500`. Aunque preview.9 almacena internamente el tiempo de los medios como números enteros de flicks, no necesitas introducir flicks en estos campos.
-
-## Editar el tiempo de un elemento [#editing-element-time]
-
-Arrastra un elemento o sus bordes en la línea de tiempo para cambiar su hora de inicio y su duración.
-
-Mientras arrastras, los elementos se ajustan automáticamente a los bordes de otros elementos, al cabezal de reproducción, a los marcadores, al inicio y al final de la escena y a las líneas de la cuadrícula de BPM cuando no hay cerca otro destino de ajuste más próximo. Activa o desactiva el ajuste con el botón **Ajuste** situado sobre los encabezados de capa o con **Ajuste** en el menú contextual del área vacía de la línea de tiempo. Mantén pulsado `Alt` mientras arrastras para desactivar temporalmente el ajuste; mantener pulsado `Alt` mientras arrastras el cuerpo de un elemento también lo duplica. Consulta [Colocar, mover y cambiar el tamaño](../reference/tool-tabs/timeline.mdx#placing-moving-and-resizing).
-
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/move-element.mp4" />
-
-## Dividir elementos [#splitting-elements]
-
-Para dividir un elemento, haz clic con el botón derecho sobre él en la línea de tiempo y selecciona Dividir en el menú contextual, o pulsa `Ctrl + K` (`Cmd + K` en macOS) para dividir el elemento seleccionado en el fotograma actual.
+También puedes hacer clic con el botón derecho en el elemento y dividirlo desde el menú.
 
 ![Resultado de dividir un elemento](../../en/get-started/_images/5.edit-element/split-element.webp)
 
-Para dividir automáticamente un elemento de audio en los intervalos de silencio, haz clic con el botón derecho sobre él y selecciona **Dividir automáticamente por silencio…**. Consulta [Dividir automáticamente por silencio](../reference/tool-tabs/silence-split.mdx).
+Para dividir automáticamente un audio en sus partes silenciosas, elige **Dividir automáticamente por silencio…** en el menú contextual. Consulta [Dividir automáticamente por silencio](../reference/tool-tabs/silence-split.mdx).
 
-## Renombrar elementos [#renaming-elements]
+## Agregar efectos [#effects]
 
-Puedes cambiar el nombre y el color de un elemento desde su menú contextual.
+El desenfoque, las sombras, los ajustes de color y más se agregan como **efectos de filtro**.
 
-Para renombrar un elemento rápidamente, pulsa `F2` (`Enter` en macOS) o haz doble clic en su cuerpo. Ten en cuenta que, al hacer doble clic en una transición o en un límite compartido entre elementos adyacentes, se realiza en su lugar una [operación de transición](../reference/tool-tabs/transition.mdx).
+1. Selecciona el elemento en la línea de tiempo. Su configuración aparece en **Propiedad del elemento**, a la derecha.
+2. Haz clic en el botón `+` de **Efecto de filtro**.
+3. Elige el efecto que quieras agregar.
 
-## Volver a vincular medios faltantes [#relinking-missing-media]
+<video controls muted playsInline title="Agregar un efecto con el botón + de Propiedad del elemento" src="../../en/get-started/_images/5.edit-element/add-effect-in-property-editor.mp4" />
 
-Si se ha movido un archivo de origen o no se encuentra, haz clic en **Abrir herramienta de reparación** en la notificación de medios faltantes. La pestaña [Volver a vincular medios faltantes](../reference/tool-tabs/missing-media.mdx) te permite elegir archivos de reemplazo, revisar las coincidencias sugeridas para otros archivos faltantes y aplicar las correcciones.
+También puedes arrastrar un efecto desde la Biblioteca sobre **Efecto de filtro**.
+
+<video controls muted playsInline title="Arrastrar un efecto desde la Biblioteca para agregarlo" src="../../en/get-started/_images/5.edit-element/add-effect-via-library.mp4" />
+
+Consulta la [lista de efectos de filtro](../reference/library/filter-effects/index.mdx) para ver cuáles hay disponibles.
+
+## Cambiar la posición, el tamaño y la rotación [#transform]
+
+### Directamente en la vista previa [#transform-on-preview]
+
+Detén la reproducción y selecciona un elemento, y aparecerán manejadores alrededor del objeto en la vista previa. Están disponibles mientras la herramienta **Mover** de la vista previa está activa.
+
+- **Mover**: arrastra el centro.
+- **Cambiar el tamaño**: arrastra un manejador de una esquina o de un borde.
+- **Rotar**: arrastra el manejador que hay justo fuera de una esquina.
+
+<video controls muted playsInline title="Transformar un objeto con los manejadores de la vista previa" src="../../en/get-started/_images/5.edit-element/add-transform.mp4" />
+
+En un trackpad de macOS, notas una [respuesta háptica](../reference/tool-tabs/timeline.mdx#trackpad-haptic-feedback) cuando el ángulo se ajusta mientras rotas con `Shift` pulsado. Las transformaciones que están dentro de un efecto de filtro no se pueden editar en la vista previa.
+
+### Con números [#transform-by-value]
+
+**Transformación**, en **Propiedad del elemento**, tiene **Traslación**, **Rotación** y **Escala** desde el principio. Escribe sus valores para fijar una posición, un ángulo y un tamaño exactos.
+
+Para sesgar un objeto o rotarlo en 3D, haz clic en el botón `+` de **Transformación** y elige un tipo. El botón `+` agrega una transformación nueva y conserva las existentes. Consulta [Transformaciones y efectos](../reference/tool-tabs/element-property.mdx#transforms-and-effects).
+
+## Cambiar el nombre y el color [#rename]
+
+Haz clic con el botón derecho en el elemento y cambia su nombre o su color desde el menú. Para renombrarlo, también puedes pulsar `F2` (`Enter` en macOS) o hacer doble clic en el cuerpo del elemento.
+
+Al hacer doble clic en una transición o en el límite entre dos elementos, se realiza en su lugar una [operación de transición](../reference/tool-tabs/transition.mdx).
+
+## Cuando no se encuentra un archivo [#missing-media]
+
+Si mueves o eliminas el archivo original de un video o de una imagen, aparece una notificación de medios faltantes. Elige **Abrir herramienta de reparación** en ella y selecciona un reemplazo en la pestaña [Volver a vincular medios faltantes](../reference/tool-tabs/missing-media.mdx). La pestaña también sugiere coincidencias para otros archivos faltantes, así que puedes repararlos todos juntos.
 
 ![Tres archivos que faltan, uno con reemplazo y dos con candidatos](../../en/reference/tool-tabs/_images/missing-media.png)
 
@@ -92,12 +90,7 @@ Si al guardar se corriera el riesgo de perder datos cargados, Beutl protege el a
 ## Código fuente [#source]
 
 - [`SceneRecovery.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneRecovery.cs)
-- [`ReferencePropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/ViewModels/ReferencePropertyEditorViewModel.cs)
-- [`ReferencePropertyEditor.axaml`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/Views/ReferencePropertyEditor.axaml)
-- [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
-- [`MediaTimeEditor.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Controls/PropertyEditors/MediaTimeEditor.cs)
 - [`TimelineTabExtension.Commands.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/TimelineTab/TimelineTabExtension.Commands.cs)
 - [`SceneRecovery.ElementRestore.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneRecovery.ElementRestore.cs)
 - [`Element.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/Element.cs)
-- [`MediaTimeJsonConverter.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Core/JsonConverters/MediaTimeJsonConverter.cs)
 - [`SnapHelper.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/Helpers/SnapHelper.cs) (destinos de ajuste)

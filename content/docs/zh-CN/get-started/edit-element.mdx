@@ -1,85 +1,83 @@
 ---
 title: "编辑元素"
-description: "如何为元素添加效果和变换、调整时间、分割以及恢复损坏的元素"
+description: "基本编辑操作：更改元素的长度、分割元素、添加效果，以及更改位置和大小"
 ---
 
-本页介绍如何在时间轴上编辑元素，包括添加效果和变换、调整时间、分割、重命名，以及恢复缺失或损坏的数据。
+使用以下操作编辑时间轴上的元素。
 
-## 预备知识 [#prerequisite-knowledge]
+- 在时间轴上：[更改位置和长度](#time)、[分割](#split)、[更改名称和颜色](#rename)
+- 在“元素属性”和预览中：[添加效果](#effects)、[更改位置、大小和旋转](#transform)
+- 出现问题时：[找不到文件时](#missing-media)、[恢复损坏的元素](#recovering-damaged-elements)
 
-本页使用了 **绘制对象** 这一术语。详情请参阅[渲染流程](../advanced/rendering-process.mdx)。
+![编辑器界面，时间轴上选中了一个矩形，右侧显示其属性](../../en/get-started/_images/editor-overview.png)
 
-![选中矩形的场景编辑器](../../en/get-started/_images/editor-overview.png)
+## 更改位置和长度 [#time]
 
-## 添加效果 [#adding-effects]
+- **更改出现的时间**：向左或向右拖动元素主体。
+- **更改长度**：拖动元素的左边缘或右边缘。
+- **复制元素**：按住 `Alt` 并拖动元素主体。
 
-首先在时间轴上选择目标元素，右侧的属性编辑器会显示其属性。
+<video controls muted playsInline title="在时间轴上移动元素并更改其长度" src="../../en/get-started/_images/5.edit-element/move-element.mp4" />
 
-要直接为绘制对象添加效果，请单击 **滤镜效果** 中的 `+` 按钮，然后选择想要添加的效果。
+拖动时，元素会自动贴合到其他元素的边缘、播放头、标记以及场景的起点和终点。这称为 **吸附**，可以用图层标题上方的 **吸附** 按钮开启或关闭。拖动时按住 `Alt` 可暂时关闭吸附。请参阅[放置、移动和调整大小](../reference/tool-tabs/timeline.mdx#placing-moving-and-resizing)。
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-effect-in-property-editor.mp4" />
+## 分割 [#split]
 
-也可以将效果从库拖放到 **滤镜效果** 上。
+1. 单击元素将其选中。
+2. 将播放头移到想要分割的位置。
+3. 按 `Ctrl + K`（macOS 上为 `Cmd + K`）。
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-effect-via-library.mp4" />
-
-## 变换 [#transform]
-
-变换可以让您移动、旋转、缩放或扭曲对象。
-
-要直接为绘制对象添加变换，请单击 **变换** 中的 `+` 按钮，然后选择变换类型。
-
-每个新对象都已包含 **平移**、**旋转** 和 **缩放** 变换，因此可以立即调整其位置、旋转和缩放。单击 `+` 始终是追加一个新的变换，而不会替换现有的变换。请参阅[变换和效果](../reference/tool-tabs/element-property.mdx#transforms-and-effects)。
-
-### 在预览中编辑变换 [#editing-transforms-on-the-preview]
-
-当预览的 **移动** 工具处于启用状态且播放已停止时，Beutl 会在所选对象周围显示变换手柄，让您直接在屏幕上进行调整：
-
-- 拖动 **中心** 可移动对象（添加或更新 `Translate` 变换）。
-- 拖动 **角或边** 的手柄可调整大小（添加或更新 `Scale` 变换）。
-- 拖动角外侧的 **旋转** 手柄可旋转对象（添加或更新 `Rotation` 变换）。
-
-如果对象还没有对应的变换，拖动手柄时会自动添加。放置在滤镜效果内部的变换无法在预览中编辑。手柄同样会显示在 [HDR 预览](../settings/preview.mdx#hdr-preview)上。在 macOS 的触控板上，按住 `Shift` 进行吸附旋转时会有[触感反馈](../reference/tool-tabs/timeline.mdx#trackpad-haptic-feedback)。
-
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-transform.mp4" />
-
-## 选择引用目标 [#reference-targets]
-
-引用现有场景、可绘制对象、效果、变换或画笔的属性会显示目标选择器。单击目标字段，从列表中选择兼容的对象；再次单击该字段则会关闭列表而不做任何更改。场景引用会列出项目中的所有场景，包括您正在编辑的场景；显示自身的场景会绘制[自身的一个副本](../reference/library/references/scene-reference-video.mdx#referenced-scene-referencedscene)。对象引用会列出当前场景中兼容的目标，会造成循环引用的目标将被自动排除。
-
-该字段显示所引用目标的名称。要清除引用，请打开三点菜单并选择 **清除引用**。选择目标是链接到现有对象，而不是复制它。
-
-## 属性单位和时间字段 [#property-units-and-time-fields]
-
-当属性定义了单位时，其标签会显示 **(%)** 表示百分比、**(°)** 表示角度、**(×)** 表示倍率。这些单位也会出现在节点端口编辑器中（例如，2D 缩放使用百分比，而 3D 缩放使用倍率）。
-
-时间属性仍然显示并接受 `00:00:01.500` 这样的格式化时间字符串。尽管 preview.9 在内部以整数 flick 计数存储媒体时间，但您无需在这些字段中输入 flick 计数。
-
-## 编辑元素时间 [#editing-element-time]
-
-在时间轴上拖动元素或其边缘，即可更改其开始时间和时长。
-
-拖动时，如果附近没有更近的吸附目标，元素会自动吸附到其他元素的边缘、播放头、标记、场景的起点和终点以及 BPM 网格线。可以使用图层标题上方的 **吸附** 按钮，或时间轴空白区域右键菜单中的 **吸附** 来切换吸附功能。拖动时按住 `Alt` 可暂时禁用吸附；拖动元素主体时按住 `Alt` 还会复制该元素。请参阅[放置、移动和调整大小](../reference/tool-tabs/timeline.mdx#placing-moving-and-resizing)。
-
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/move-element.mp4" />
-
-## 分割元素 [#splitting-elements]
-
-要分割元素，请在时间轴上右键单击该元素并从上下文菜单中选择“分割”，或按 `Ctrl + K`（macOS 上为 `Cmd + K`），在当前帧处分割所选元素。
+也可以右键单击元素，从菜单中进行分割。
 
 ![分割元素](../../en/get-started/_images/5.edit-element/split-element.webp)
 
-要在静音区间自动分割音频元素，请右键单击该元素并选择 **按静音自动分割…**。请参阅[按静音自动分割](../reference/tool-tabs/silence-split.mdx)。
+要在静音部分自动分割音频，请从右键菜单中选择 **按静音自动分割…**。请参阅[按静音自动分割](../reference/tool-tabs/silence-split.mdx)。
 
-## 重命名元素 [#renaming-elements]
+## 添加效果 [#effects]
 
-您可以通过右键菜单更改元素的名称和颜色。
+模糊、阴影、色彩调整等都以 **滤镜效果** 的形式添加。
 
-要快速重命名元素，请按 `F2`（macOS 上为 `Enter`）或双击其主体。请注意，双击转场或相邻元素之间的共享边界时，执行的是[转场操作](../reference/tool-tabs/transition.mdx)。
+1. 在时间轴上选择元素。其设置会显示在右侧的 **元素属性** 中。
+2. 单击 **滤镜效果** 的 `+` 按钮。
+3. 选择想要添加的效果。
 
-## 重新链接缺失的媒体 [#relinking-missing-media]
+<video controls muted playsInline title="用“元素属性”中的 + 按钮添加效果" src="../../en/get-started/_images/5.edit-element/add-effect-in-property-editor.mp4" />
 
-如果源文件已被移动或找不到，请在缺失媒体通知中单击 **打开修复工具**。在[重新链接缺失媒体](../reference/tool-tabs/missing-media.mdx)选项卡中，您可以选择替换文件、查看针对其他缺失文件的建议匹配，并应用修复。
+也可以将效果从库拖放到 **滤镜效果** 上。
+
+<video controls muted playsInline title="从库中拖动效果来添加" src="../../en/get-started/_images/5.edit-element/add-effect-via-library.mp4" />
+
+可用的效果请参阅[滤镜效果列表](../reference/library/filter-effects/index.mdx)。
+
+## 更改位置、大小和旋转 [#transform]
+
+### 直接在预览中更改 [#transform-on-preview]
+
+停止播放并选择一个元素后，预览中的对象周围会显示手柄。手柄在预览的 **移动** 工具处于启用状态时可用。
+
+- **移动**：拖动中心。
+- **调整大小**：拖动角或边上的手柄。
+- **旋转**：拖动角外侧的手柄。
+
+<video controls muted playsInline title="用预览中的手柄变换对象" src="../../en/get-started/_images/5.edit-element/add-transform.mp4" />
+
+在 macOS 的触控板上，按住 `Shift` 旋转时，角度吸附的瞬间会有[触感反馈](../reference/tool-tabs/timeline.mdx#trackpad-haptic-feedback)。滤镜效果内部的变换无法在预览中编辑。
+
+### 用数值更改 [#transform-by-value]
+
+**元素属性** 的 **变换** 中一开始就有 **平移**、**旋转** 和 **缩放**。输入它们的数值，即可设置精确的位置、角度和大小。
+
+要倾斜对象或进行 3D 旋转，请单击 **变换** 的 `+` 按钮并选择类型。`+` 按钮会添加新的变换，并保留现有的变换。请参阅[变换和效果](../reference/tool-tabs/element-property.mdx#transforms-and-effects)。
+
+## 更改名称和颜色 [#rename]
+
+右键单击元素，从菜单中更改其名称或颜色。重命名时，也可以按 `F2`（macOS 上为 `Enter`）或双击元素主体。
+
+双击转场或两个元素之间的边界时，执行的则是[转场操作](../reference/tool-tabs/transition.mdx)。
+
+## 找不到文件时 [#missing-media]
+
+如果您移动或删除了视频或图像的原始文件，会出现缺失媒体通知。请在通知中选择 **打开修复工具**，然后在[重新链接缺失媒体](../reference/tool-tabs/missing-media.mdx)选项卡中选择替换文件。该选项卡还会为其他缺失的文件建议匹配项，因此可以一起修复。
 
 ![三个缺失的文件，一个已选好替换文件，两个有候选文件](../../en/reference/tool-tabs/_images/missing-media.png)
 
@@ -92,12 +90,7 @@ description: "如何为元素添加效果和变换、调整时间、分割以及
 ## 源代码 [#source]
 
 - [`SceneRecovery.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneRecovery.cs)
-- [`ReferencePropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/ViewModels/ReferencePropertyEditorViewModel.cs)
-- [`ReferencePropertyEditor.axaml`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/Views/ReferencePropertyEditor.axaml)
-- [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
-- [`MediaTimeEditor.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Controls/PropertyEditors/MediaTimeEditor.cs)
 - [`TimelineTabExtension.Commands.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/TimelineTab/TimelineTabExtension.Commands.cs)
 - [`SceneRecovery.ElementRestore.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneRecovery.ElementRestore.cs)
 - [`Element.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/Element.cs)
-- [`MediaTimeJsonConverter.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Core/JsonConverters/MediaTimeJsonConverter.cs)
 - [`SnapHelper.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/Helpers/SnapHelper.cs)（吸附目标）

@@ -1,32 +1,50 @@
 ---
 title: "Video dışa aktarma"
-description: "Bir Beutl projesinin video dosyasına nasıl dışa aktarılacağı"
+description: "Tamamlanmış bir projenin MP4 gibi bir video dosyasına nasıl dışa aktarılacağı"
 ---
 
-<Callout type="info">
+Düzenlemeyi bitirdiğinizde sahneyi bir video dosyasına dışa aktarın. Dışa aktarma [FFmpeg](./install.mdx#ffmpeg) kullanır.
 
-Üzerinde çalışılıyor
+## Önce uzunluğu denetleyin [#check-length]
 
-</Callout>
+Dışa aktarma, sahneyi başlangıcından sonuna kadar kapsar. Yeni bir sahne beş dakika uzunluğundadır; videonuz daha kısaysa sondaki boş bölümü çıkarın.
 
-Bu sayfada, Beutl'da oluşturduğunuz bir projenin video dosyasına nasıl dışa aktarılacağı anlatılır.
+1. Menü çubuğundan **Sahne > Sahne ayarları**'nı açın.
+2. **Süre** için videonun uzunluğunu girin.
+3. **Uygula**'ya tıklayın.
 
-1. **Görünüm > Araçlar > Dışa aktar**'ı seçerek Dışa aktar sekmesini açın.
-2. Hedef dosya yolunu seçin.
-3. Bir kodlayıcı seçin ve gerekirse ayrıntılı ayarları düzenleyin.
-4. Dışa aktarmayı başlatmak için **Dışa aktar** düğmesine tıklayın.
+Zaman çizelgesinin cetvelindeki kırmızı bitiş çubuğunu da sürükleyebilirsiniz.
 
-![Hedef dosyası, kodlayıcısı ve Dışa aktar düğmesiyle Dışa aktar sekmesi](../../en/reference/tool-tabs/_images/output/export.png)
+## Video dosyasına dışa aktarma [#export]
 
-Dışa aktarma sürerken düzenlemeye devam edebilirsiniz. Dışa aktar sekmesi ilerlemeyi, geçen ve kalan süreyi, kare sayısını ve çıktı boyutunu gösterir; dışa aktarma bitene kadar **Dışa aktar** düğmesi **İptal** olarak değişir. Bkz. [Dışa aktar](../reference/tool-tabs/output.mdx#progress).
+1. **Dışa aktar** sekmesini açın. Bulamazsanız **Görünüm > Araçlar > Dışa aktar**'ı seçin.
+2. **Kaydedilecek hedef** alanının sağ ucundaki düğmeye tıklayın, bir klasör ve dosya adı seçin. Hangi biçimi seçeceğinizden emin değilseniz `.mp4` kullanın.
+3. Bir **Kodlayıcı** seçin. Listede yalnızca hedef dosyanın uzantısını destekleyenler görünür.
+4. **Dışa aktar**'a tıklayın.
+
+![Hedefi, kodlayıcısı ve Dışa aktar düğmesiyle Dışa aktar sekmesi](../../en/reference/tool-tabs/_images/output/export.png)
+
+Kare hızı, ses kanalları ve benzeri ayarlar sahnenin değerleriyle başlar. Her şeyi belirli bir kaliteye veya platforma göre tek seferde ayarlamak için bir [yerleşik ön ayar](../reference/tool-tabs/output.mdx#built-in-presets) kullanın.
+
+## Dışa aktarmayı izleme [#progress]
+
+Dışa aktar sekmesi ilerlemeyi, kalan süreyi ve dosya boyutunu gösterir. Durdurmak için **İptal**'e tıklayın.
 
 ![Süren bir dışa aktarma; İptal düğmesinin altında süreler, kareler ve boyutlar](../../en/reference/tool-tabs/_images/output/progress.png)
 
-Çalışan bir dışa aktarma, başlık çubuğundaki **Durum** açılır penceresinde de görünür ve buradan durdurulabilir; sekmesini veya sahnesini kapatsanız bile sürer. Dışa aktarma çalışırken Beutl'dan çıkmak istediğinizde Beutl önce sizden onay ister. Bkz. [Dışa aktarmaları başlık çubuğundan izleme](../reference/tool-tabs/output.mdx#title-bar).
+Dışa aktarma sürerken düzenlemeye devam edebilirsiniz. Dışa aktarılan video, sahnenin dışa aktarma başladığı andaki hâlini gösterir. Dışa aktarma, sekmesini veya sahnesini kapatsanız bile sürer; onu başlık çubuğundaki **Durum**'dan izleyebilir ve durdurabilirsiniz.
 
-Bir sahne, işlenemeyen 3B içerik barındırıyorsa (örneğin Vulkan kullanılamıyorsa veya bir 3B sahne GPU'nun desteklediğinden daha büyük bir arabellek gerektiriyorsa) dışa aktarma, kareleri 3B içerik olmadan yazmak yerine nedenini açıklayan bir hatayla durur.
+## Dışa aktarma çalışmadığında [#troubleshooting]
 
-Yeni kodlayıcı ayarları sahnenin kare hızını, ses örnekleme hızını ve ses kanallarını devralır; bu nedenle 5.1 ve 7.1 sahneler [çevresel ses kanallarını](./multichannel-audio.mdx#export-it) varsayılan olarak dışa aktarır. FFmpeg, aranabilir bir kodek seçici ve kodeke özgü seçenek düzenleyicileri sunar; Windows'ta ayrıca Media Foundation ile kodlama da desteklenir. Tüm seçenekler ve hazır ayarlar için bkz. [Dışa aktar](../reference/tool-tabs/output.mdx).
+- **"Dışa aktar" düğmesine basılamıyor**: Hem **Kaydedilecek hedef** hem de **Kodlayıcı** ayarının yapıldığını denetleyin.
+- **"FFmpeg hatası" görünüyor**: FFmpeg'i [FFmpeg'i kurma](./install.mdx#ffmpeg) bölümünde anlatıldığı gibi kurun.
+- **Video, sonunda boş olarak sürüyor**: [Sahnenin uzunluğunu](#check-length) denetleyin.
+- **3B içeren bir sahne hatayla duruyor**: Vulkan kullanılamadığında veya bir 3B sahne GPU'nun sınırlarını aştığında Beutl, 3B içeriği eksik bir video yazmak yerine dışa aktarmayı durdurur. Hata iletisi nedenini açıklar.
+
+## Daha fazla bilgi [#learn-more]
+
+- Kodekler, ön ayarlar ve birden fazla ayarla dışa aktarma: [Dışa aktar sekmesi](../reference/tool-tabs/output.mdx)
+- 5.1 veya 7.1 olarak dışa aktarma: [Çok kanallı ses](./multichannel-audio.mdx#export-it)
 
 ## Kaynak [#source]
 

@@ -1,15 +1,24 @@
 ---
 title: "Kurulum"
-description: "Beutl nasıl kurulur ve güncellenir"
+description: "Beutl ve FFmpeg'in nasıl kurulacağı ve Beutl'un nasıl güncelleneceği"
 ---
 
-Bu sayfada Beutl'un nasıl kurulacağı ve güncelleneceği anlatılır.
+[İndirme sayfasından](https://beutl.beditor.net/en#download) bir dosya indirin ve sisteminize uygun adımlarla kurun. Tüm sürümler ve dosyalar [GitHub'daki sürümler sayfasında](https://github.com/b-editor/beutl/releases) bulunur.
+
+- [Windows](#for-windows)
+- [macOS](#for-macos)
+- [Debian ve Ubuntu](#for-debian-and-ubuntu)
+- [Diğer Linux dağıtımları (Flatpak)](#for-linux-flatpak)
+
+Beutl'u kurduktan sonra [FFmpeg](#ffmpeg)'in de hazır olduğunu denetleyin. Beutl, videoları okumak ve dışa aktarmak için FFmpeg kullanır.
 
 Aşağıdaki komutlarda `{version}` yerine kurduğunuz Beutl sürümünü yazın.
 
 ## Sistem gereksinimleri [#system-requirements]
 
-Beutl, x64 ve ARM64 bilgisayarları destekler. x64'te işlemcinizin x86-64-v2'yi (CX16, POPCNT, SSE3, SSSE3, SSE4.1 ve SSE4.2 komutları) desteklemesi gerekir. Üreticileri tarafından hâlâ desteklenen tüm Intel ve AMD işlemcilerde bu komutlar bulunur; bunlardan yoksun son işlemcilerin desteği yaklaşık 2013'te sona ermiştir. Birlikte gelen .NET 11 çalışma zamanı bunları [gerektirdiğinden](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements), Beutl 2.0.0-preview.12 ve sonrası x86-64-v2 desteği olmayan x64 işlemcilerde başlamaz. ARM64 gereksinimleri değişmemiştir.
+Beutl, x64 ve ARM64 bilgisayarlarda çalışır. Intel ve AMD'nin hâlâ desteklediği tüm işlemciler uygundur.
+
+Desteği 2013 dolaylarında sona eren eski x64 işlemcilerde Beutl, 2.0.0-preview.12 sürümünden beri başlamaz. Birlikte gelen .NET 11 çalışma zamanı, x86-64-v2 komutlarını (CX16, POPCNT, SSE3, SSSE3, SSE4.1 ve SSE4.2) [gerektirir](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements).
 
 ## Windows için [#for-windows]
 
@@ -30,13 +39,19 @@ Beutl zaten kuruluysa yükleyici mevcut kurulum kapsamını yeniden sormadan kor
 
 Tüm sürüm paketleri .NET çalışma zamanını içerir. Hafif yükleyiciler ve çerçeveye bağımlı arşivler artık dağıtılmamaktadır; eski bir hafif veya taşınabilir Windows kurulumundan güncelliyorsanız bunun yerine bağımsız yükleyiciyi indirin.
 
+## macOS için [#for-macos]
+
+1. `Beutl.osx_arm64.app.zip` (Apple Silicon) veya `Beutl.osx_x64.app.zip` (Intel) dosyasını indirin.
+2. İndirilen arşivi çıkarmak için çift tıklayın.
+3. Beutl'u başlatmak için `Beutl.app` dosyasına çift tıklayın.
+
 ## Debian ve Ubuntu için [#for-debian-and-ubuntu]
 
 Debian paketi Ubuntu 22.04, 24.04 ve 26.04 ile Debian 12 ve 13'ü destekler.
 
 ### Debian paketinden kurulum [#installing-from-debian-package]
 
-1. x64 için `beutl_{version}_amd64.deb`, ARM64 için `beutl_{version}_arm64.deb` dosyasını indirin. Aşağıdaki komuttaki dosya adını indirdiğiniz dosyaya göre düzenleyin.
+1. [GitHub'daki sürümler sayfasından](https://github.com/b-editor/beutl/releases) x64 için `beutl_{version}_amd64.deb`, ARM64 için `beutl_{version}_arm64.deb` dosyasını indirin. Aşağıdaki komuttaki dosya adını indirdiğiniz dosyaya göre düzenleyin.
 2. Aşağıdaki komutları çalıştırın:
 ```sh
 sudo apt update
@@ -60,7 +75,7 @@ Flathub uzak deposunun yapılandırıldığı `flatpak` gerekir. İlk kurulumda 
 
 </Callout>
 
-1. Sürüm sayfasından x64 için `Beutl-{version}.flatpak`, ARM64 için `Beutl-arm64-{version}.flatpak` dosyasını indirin. Aşağıdaki komuttaki dosya adını indirdiğiniz dosyaya göre düzenleyin.
+1. [GitHub'daki sürümler sayfasından](https://github.com/b-editor/beutl/releases) x64 için `Beutl-{version}.flatpak`, ARM64 için `Beutl-arm64-{version}.flatpak` dosyasını indirin. Aşağıdaki komuttaki dosya adını indirdiğiniz dosyaya göre düzenleyin.
 2. Paketi geçerli kullanıcı için kurun:
 ```sh
 flatpak install --user Beutl-{version}.flatpak
@@ -78,11 +93,16 @@ Beutl'un yerleşik güncelleyicisi yeni Flatpak paketini indirir ve geçerli mim
 
 Sistem genelindeki kurulumlar (`flatpak install` ve GNOME Yazılım için varsayılan) yönetici ayrıcalığı gerektirir. **Kur**'a tıkladıktan sonra masaüstü ortamınız parolanızı bir kez ister. İptal ederseniz veya kimlik doğrulama başarısız olursa **Yeniden dene**'ye tıklayın ya da güncellemeyi elle indirip kurmak için **Sürüm notları**'nı açın.
 
-## macOS için [#for-macos]
+## FFmpeg'i kurma [#ffmpeg]
 
-1. `Beutl.osx_arm64.app.zip` (Apple Silicon) veya `Beutl.osx_x64.app.zip` (Intel) dosyasını indirin.
-2. İndirilen arşivi çıkarmak için çift tıklayın.
-3. Beutl'u başlatmak için `Beutl.app` dosyasına çift tıklayın.
+Beutl, video ve sesleri okumak ve dışa aktarmak için [FFmpeg](https://ffmpeg.org/) kullanır. FFmpeg'i bulamazsa başlarken bir **FFmpeg hatası** bildirimi görünür.
+
+1. Bildirimdeki **Kur**'a tıklayın.
+2. **FFmpeg başarıyla kuruldu.** iletisi görünene kadar bekleyin.
+
+Windows ve Linux'ta Beutl, FFmpeg'i kendi ana klasörüne (varsayılan olarak `~/.beutl`) indirir. macOS'ta FFmpeg'i Homebrew ile kurar; Homebrew yoksa önce onu kurar.
+
+Bildirimi kapattıysanız yeniden görmek için Beutl'u yeniden başlatın. Kurulumdan sonra doğrulamanın başarısız olduğunu bildirirse de Beutl'u yeniden başlatın.
 
 ## Beutl'u güncelleme [#updating-beutl]
 
@@ -110,6 +130,8 @@ Yeni yayımlanmış bir sürümü ilk kez başlattığınızda bir bildirim, o s
 
 **preview.12 sürümünden itibaren x64 sürümleri, x86-64-v2 destekli bir işlemci gerektirir.** Bkz. [Sistem gereksinimleri](#system-requirements).
 
+### preview.15 veya daha eski bir sürümden güncelleme [#updating-from-preview-15]
+
 preview.16 sürümüne güncelledikten sonra projenizde şu özellikleri kullanan bölümleri kontrol edin:
 
 - **Video**: Anahtar kareli hıza sahip videolar, hız eğrileri artık tam olarak integre edildiğinden kaynak karelerini biraz farklı gösterebilir. Bkz. [Video](../reference/library/drawables/sources/video.mdx).
@@ -123,13 +145,17 @@ Mevcut projeler preview.15 sürümüne güncellendikten sonra da farklı görün
 - **[Portal](../reference/library/portal/portal-object.mdx) kullanan gruplar arasındaki geçişler**, yakalanan alt katmanları aynı şekilde harmanlar.
 - **Görüntü fırçalarındaki ve 3B dokulardaki SVG'ler** artık ekran yoğunluğunda işlenir ve daha keskin görünebilir. Bkz. [SVG dosyaları](../reference/library/drawables/sources/image.mdx#svg-files).
 
-Anahtar kareler ve ifadeler artık birlikte çalışır: ifadesi olan bir özelliğe anahtar kare eklemek ifadeyi korur, ifade eklemek ise mevcut anahtar kareleri korur. Bkz. [İfadeler](./keyframe.mdx#expressions).
+Anahtar kareler ve ifadeler artık birlikte çalışır: ifadesi olan bir özelliğe anahtar kare eklemek ifadeyi korur, ifade eklemek ise mevcut anahtar kareleri korur. Bkz. [İfadeler](../advanced/expressions.mdx#keyframes-and-expressions).
 
 Windows'ta **Yeniden başlat ve güncelle** artık kurulum sihirbazını göstermeden kurar ve Beutl'u otomatik olarak yeniden başlatır (preview.15 sürümüne güncelleme yine de sihirbazı gösterir, çünkü yükleyiciyi eski sürüm başlatır). Yeni kurulumlar varsayılan olarak geçerli kullanıcı içindir; mevcut tüm kullanıcılar kurulumları ise sistem genelinde kalır. Bkz. [Windows için](#for-windows).
 
 Windows 11'de hassas dokunmatik yüzey ile iki parmakla yakınlaştırma hareketleri artık zaman çizelgesini, Grafik düzenleyiciyi, düğüm grafiğini, önizlemeyi, yol düzenleyiciyi ve **Sessizliğe göre otomatik böl** dalga biçimini yakınlaştırır; bu, macOS izleme dörtgeni davranışıyla aynıdır. Pencerenin diğer yerlerinde iki parmakla yakınlaştırma artık `Ctrl` + tekerlek davranışını tetiklemez (istenmeyen sayı değişikliklerini veya liste kaydırmalarını önler). Windows 10'da iki parmakla yakınlaştırma hâlâ `Ctrl` + tekerlek gibi davranır.
 
 Bir yapay zekâ kodlama ajanı kullanıyorsanız güncellemeden sonra [Beutl entegrasyonunu yeniden kurun](../advanced/ai-agents.mdx).
+
+## Sonraki adımlar [#next-steps]
+
+Beutl kurulduktan sonra [İlk videonuzu oluşturma](./first-video.mdx) sayfasına geçin.
 
 ## Kaynak [#source]
 
@@ -151,3 +177,4 @@ Bir yapay zekâ kodlama ajanı kullanıyorsanız güncellemeden sonra [Beutl ent
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Core/Serialization/FileFormat.cs) / [`ElementTransitions.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.ProjectSystem/ProjectSystem/ElementTransitions.cs) / [`NativeScrollInput.Windows.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/Helpers/NativeScrollInput.Windows.cs)
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Core/Serialization/FileFormat.cs)
 - [`net.beditor.Beutl.yml`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/packages/flatpak/net.beditor.Beutl.yml)
+- [`FFmpegInstallNotifier.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallNotifier.cs) / [`FFmpegInstallService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallService.cs) (FFmpeg'i kurma)

@@ -1,0 +1,54 @@
+---
+title: "Bileşenleri canlandırma"
+description: "Bir konumun X ve Y'si gibi bir özelliğin her değerinin nasıl ayrı canlandırılacağı ve tek satırda gösterilen değerlerin nasıl çalıştığı"
+---
+
+Bir konumun X ve Y'si veya bir rengin kırmızı, yeşil ve mavisi gibi, tek bir özelliğin ayrı değerlerine o özelliğin **bileşenleri** denir. Bu sayfada, bunların nasıl ayrı ayrı canlandırılacağı ve birbirine ait değerlerin tek bir satırı nasıl paylaştığı anlatılır. Anahtar karelerin temelleri için bkz. [Anahtar kareler](../get-started/keyframe.mdx).
+
+## Bileşenleri ayrı ayrı canlandırma [#separate-components]
+
+Bir konumun X ve Y değerleri veya bir rengin kanalları gibi birden fazla değeri olan özellikler varsayılan olarak tek bir anahtar kare zamanı ve yumuşatma kümesini paylaşır. Her değere kendi animasyonunu vermek için:
+
+1. Özelliğin ︙ simgesine tıklayın. Özellik zaten canlandırılmışsa bunun yerine ◇ simgesine sağ tıklayın.
+2. **Bileşenleri ayır**'a tıklayın.
+
+Bunun ardından her bileşenin kendi satırı ve anahtar kareler, yumuşatma ve ifadeler için kendi menüsü olur. Mevcut anahtar kareler ve yumuşatma korunur. Göreli değerli noktalar ve dikdörtgenler ortak bir birim seçiciyi, **Göreli (1 = %100)** veya **Mutlak (px)**, korur.
+
+**Bileşenlerin ayrımını kaldır**, geçerli zamandaki değeri korur ve bileşenlerin anahtar karelerini ve ifadelerini kaldırır. Geri al bunları geri getirir.
+
+[Grafik düzenleyicide](../reference/tool-tabs/graph-editor.mdx#properties-with-multiple-components), bir özelliğin zamanlayıcı düğmesinin solundaki anahtar aynı işi yapar.
+
+## Tek satırda gösterilen değerler [#joined-rows]
+
+Bir ötelemenin X ve Y değerleri veya bir şeklin Genişlik ve Yükseklik değerleri gibi birbirine ait bazı değerler ayrı özellikler olarak saklanır. Öğe özelliği sekmesi bunları her biri için bir kutu bulunan tek bir satırda gösterir; satır içi görünüm ile [Grafik düzenleyici](../reference/tool-tabs/graph-editor.mdx) ise bunları her değer için bir kanal bulunan tek bir şerit veya satır olarak gösterir. Her özellik yine kendi değerini, anahtar karelerini ve ifadesini korur.
+
+- Yazılan bir değer kendi özelliğine gider ve o özelliğin aralığını izler.
+- Sıfırlama ve satırın anahtar kare komutları (◇ düğmesi, `<` ve `>` düğmeleri ile animasyonu düzenleme veya silme) tüm değerler üzerinde tek bir geri alma adımı olarak çalışır.
+- Bir satır, değerleri birlikte döndüren tek bir ifade alır; örneğin bir konum için `new Point(Sin(Time) * 100, 0)` veya bir boyut için `new Size(Sin(Time) * 100, 100)`. 3B döndürmenin üç değeri, `new System.Numerics.Vector3((float)Sin(Time) * 100, 100, 100)` gibi bir `System.Numerics.Vector3` alır.
+- Satırın menüsünde **Özellik yolunu kopyala** ve **GetProperty kodunu kopyala**, her özelliği listeleyen bir alt menü açar.
+
+Değerler anahtar kare zamanlarında, yumuşatmalarda veya saatte farklılaştığında ya da tek bir ifadeyi paylaşmadığında ayrı durur: Öğe özelliği sekmesi bunları **Genişlik** ve **Yükseklik** gibi düz satırlar olarak listeler; satır içi görünüm ve Grafik düzenleyici ise her biri için bir şerit veya satır gösterir. Yeniden eşleştiklerinde tekrar birleşirler. Ayrı göstermek için satırın menüsünden **Bileşenleri ayır**'ı da seçebilirsiniz; bu yalnızca görünümü değiştirir ve geri alma adımı oluşturmaz. Bunları yeniden birleştirmek için iki satırdan herhangi birinin menüsünden **Bileşenlerin ayrımını kaldır**'ı seçin. Değerler aynı anahtar kare zamanlarına ve yumuşatmalara sahipken ve tek bir ifadeyi paylaşırken ya da hiç ifadeleri yokken kullanılabilir; her değeri ve anahtar kareyi korur. Düğüm grafiğinde her özellik kendi satırını ve bağlantı noktasını korur.
+
+| Satır | Özellikler | Nesneler |
+|-------|------------|----------|
+| Konum | X, Y | Öteleme, Yer değiştirme haritasının ötelemesi |
+| Ölçek XY | Ölçek X, Ölçek Y | Ölçek, Yer değiştirme haritasının ölçeği |
+| Eğim | Eğim X, Eğim Y | Eğim |
+| Döndürme | Döndürme X, Döndürme Y, Döndürme Z | 3B döndürme |
+| Merkez | Merkez X, Merkez Y (ve Merkez Z) | 3B döndürme, Yer değiştirme haritasının ölçeği ve döndürmesi |
+| Boyut | Genişlik, Yükseklik | Dikdörtgen, Elips, Yuvarlatılmış dikdörtgen, bunların geometrileri, ses görselleştiriciler, Düzlem |
+| Yayıcı boyutu | Yayıcı genişliği, Yayıcı yüksekliği | Parçacık yayıcı |
+| İşleme boyutu | İşleme genişliği, İşleme yüksekliği | 3B sahne |
+| Doku boyutu | Doku genişliği, Doku yüksekliği | Çizilebilir doku |
+| Yarıçap | Yarıçap X, Yarıçap Y | Genişlet, Aşındır |
+| Güç | Güç X, Güç Y | Sarsıntı |
+| Temel frekans | Temel frekans X, Temel frekans Y | Perlin gürültüsü fırçası |
+
+Birleşik bir ifade yeni bir ifade türü olarak kaydedilir; bu nedenle 2.0.0-preview.11 ile kaydedilen projeler önceki sürümlerde açılmaz. Bkz. [Sürüm uyumluluğu](../get-started/project-structure.mdx#version-compatibility).
+
+## Kaynak [#source]
+
+- [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Animation/ComponentAnimations.cs)
+- [`PropertyEditorMenu.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml)
+- [`CombinedEditorAttribute.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Core/CombinedEditorAttribute.cs) / [`PropertyPair.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/PropertyEditors/ViewModels/PropertyPair.cs)
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)

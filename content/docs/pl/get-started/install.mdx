@@ -1,15 +1,24 @@
 ---
 title: "Instalacja"
-description: "Jak zainstalować i zaktualizować Beutl"
+description: "Jak zainstalować Beutl i FFmpeg oraz jak zaktualizować Beutl"
 ---
 
-Ta strona wyjaśnia, jak zainstalować i zaktualizować Beutl.
+Pobierz plik ze [strony pobierania](https://beutl.beditor.net/en#download) i zainstaluj go zgodnie z instrukcją dla swojego systemu. Wszystkie wersje i pliki znajdziesz na [stronie wydań w serwisie GitHub](https://github.com/b-editor/beutl/releases).
+
+- [Windows](#for-windows)
+- [macOS](#for-macos)
+- [Debian i Ubuntu](#for-debian-and-ubuntu)
+- [Inne dystrybucje Linuksa (Flatpak)](#for-linux-flatpak)
+
+Po zainstalowaniu Beutl sprawdź, czy gotowy jest też [FFmpeg](#ffmpeg). Beutl używa go do odczytywania i eksportowania wideo.
 
 W poniższych poleceniach zastąp `{version}` wersją Beutl, którą instalujesz.
 
 ## Wymagania systemowe [#system-requirements]
 
-Beutl obsługuje komputery x64 i ARM64. Na x64 procesor musi obsługiwać x86-64-v2 (instrukcje CX16, POPCNT, SSE3, SSSE3, SSE4.1 i SSE4.2). Wszystkie procesory Intel i AMD, które są nadal wspierane przez producentów, zawierają te instrukcje; ostatnie procesory bez nich przestały być wspierane około 2013 roku. Ponieważ dołączone środowisko uruchomieniowe .NET 11 [wymaga ich](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements), Beutl 2.0.0-preview.12 i nowsze nie uruchomią się na procesorach x64 bez x86-64-v2. Wymagania dla ARM64 nie uległy zmianie.
+Beutl działa na komputerach x64 i ARM64. Odpowiedni jest każdy procesor, który Intel i AMD nadal wspierają.
+
+Na starszych procesorach x64, których wsparcie zakończyło się około 2013 roku, Beutl nie uruchamia się od wersji 2.0.0-preview.12. Dołączone środowisko uruchomieniowe .NET 11 [wymaga](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements) instrukcji x86-64-v2 (CX16, POPCNT, SSE3, SSSE3, SSE4.1 i SSE4.2).
 
 ## Windows [#for-windows]
 
@@ -30,13 +39,19 @@ Jeśli Beutl jest już zainstalowany, instalator zachowuje dotychczasowy zakres 
 
 Wszystkie pakiety wydań zawierają środowisko uruchomieniowe .NET. Lekkie instalatory i archiwa zależne od frameworka nie są już dystrybuowane; jeśli aktualizujesz starszą lekką lub przenośną instalację w systemie Windows, pobierz zamiast tego instalator samodzielny.
 
+## macOS [#for-macos]
+
+1. Pobierz `Beutl.osx_arm64.app.zip` (Apple Silicon) lub `Beutl.osx_x64.app.zip` (Intel).
+2. Kliknij dwukrotnie pobrane archiwum, aby je rozpakować.
+3. Kliknij dwukrotnie `Beutl.app`, aby uruchomić Beutl.
+
 ## Debian i Ubuntu [#for-debian-and-ubuntu]
 
 Pakiet Debian obsługuje Ubuntu 22.04, 24.04 i 26.04 oraz Debiana 12 i 13.
 
 ### Instalacja z pakietu Debian [#installing-from-debian-package]
 
-1. Pobierz `beutl_{version}_amd64.deb` dla x64 lub `beutl_{version}_arm64.deb` dla ARM64. Dostosuj nazwę pliku w poniższym poleceniu do pobranego pliku.
+1. Pobierz `beutl_{version}_amd64.deb` dla x64 lub `beutl_{version}_arm64.deb` dla ARM64 ze [strony wydań w serwisie GitHub](https://github.com/b-editor/beutl/releases). Dostosuj nazwę pliku w poniższym poleceniu do pobranego pliku.
 2. Uruchom następujące polecenia:
 ```sh
 sudo apt update
@@ -60,7 +75,7 @@ Wymaga `flatpak` ze skonfigurowanym repozytorium Flathub. Przy pierwszej instala
 
 </Callout>
 
-1. Pobierz ze strony wydania `Beutl-{version}.flatpak` dla x64 lub `Beutl-arm64-{version}.flatpak` dla ARM64. Dostosuj nazwę pliku w poniższym poleceniu do pobranego pliku.
+1. Pobierz `Beutl-{version}.flatpak` dla x64 lub `Beutl-arm64-{version}.flatpak` dla ARM64 ze [strony wydań w serwisie GitHub](https://github.com/b-editor/beutl/releases). Dostosuj nazwę pliku w poniższym poleceniu do pobranego pliku.
 2. Zainstaluj pakiet dla bieżącego użytkownika:
 ```sh
 flatpak install --user Beutl-{version}.flatpak
@@ -78,11 +93,16 @@ Wbudowany w Beutl aktualizator pobiera nowy pakiet Flatpak i instaluje go w istn
 
 Instalacje ogólnosystemowe (domyślne dla `flatpak install` i GNOME Software) wymagają uprawnień administratora. Po kliknięciu **Zainstaluj** Twoje środowisko graficzne jednorazowo poprosi o hasło. Jeśli anulujesz lub uwierzytelnienie się nie powiedzie, kliknij **Ponów** albo otwórz **Informacje o wydaniu**, aby pobrać i zainstalować aktualizację ręcznie.
 
-## macOS [#for-macos]
+## Instalowanie FFmpeg [#ffmpeg]
 
-1. Pobierz `Beutl.osx_arm64.app.zip` (Apple Silicon) lub `Beutl.osx_x64.app.zip` (Intel).
-2. Kliknij dwukrotnie pobrane archiwum, aby je rozpakować.
-3. Kliknij dwukrotnie `Beutl.app`, aby uruchomić Beutl.
+Beutl używa [FFmpeg](https://ffmpeg.org/) do odczytywania i eksportowania wideo i dźwięku. Jeśli nie może znaleźć FFmpeg, przy uruchomieniu pojawia się powiadomienie **Błąd FFmpeg**.
+
+1. Kliknij **Zainstaluj** w powiadomieniu.
+2. Poczekaj, aż pojawi się komunikat **FFmpeg został zainstalowany.**
+
+W systemach Windows i Linux Beutl pobiera FFmpeg do swojego folderu domowego (domyślnie `~/.beutl`). W macOS instaluje FFmpeg za pomocą Homebrew, a jeśli nie masz Homebrew, najpierw instaluje także jego.
+
+Jeśli powiadomienie zostało zamknięte, uruchom Beutl ponownie, aby znów je zobaczyć. Uruchom Beutl ponownie także wtedy, gdy po instalacji pojawi się informacja, że weryfikacja się nie powiodła.
 
 ## Aktualizowanie Beutl [#updating-beutl]
 
@@ -110,6 +130,8 @@ Przy pierwszym uruchomieniu nowo opublikowanej wersji powiadomienie oferuje przy
 
 **Od preview.12 kompilacje x64 wymagają procesora z obsługą x86-64-v2.** Zobacz [Wymagania systemowe](#system-requirements).
 
+### Aktualizacja z preview.15 lub wcześniejszej [#updating-from-preview-15]
+
 Po aktualizacji do preview.16 sprawdź fragmenty projektu, które korzystają z tych funkcji:
 
 - **Wideo**: Filmy z animowaną w klatkach kluczowych prędkością mogą wyświetlać nieco inne klatki źródłowe, ponieważ krzywe prędkości są teraz całkowane dokładnie. Zobacz [Wideo](../reference/library/drawables/sources/video.mdx).
@@ -123,13 +145,17 @@ Istniejące projekty mogą też wyglądać inaczej po aktualizacji do preview.15
 - **Przejścia między grupami używającymi [Portal](../reference/library/portal/portal-object.mdx)** w ten sam sposób mieszają przechwycone warstwy spod spodu.
 - **SVG w pędzlach obrazu i teksturach 3D** są teraz renderowane w gęstości wyświetlania i mogą wyglądać ostrzej. Zobacz [Pliki SVG](../reference/library/drawables/sources/image.mdx#svg-files).
 
-Klatki kluczowe i wyrażenia działają teraz razem: dodanie klatek kluczowych do właściwości z wyrażeniem zachowuje wyrażenie, a dodanie wyrażenia zachowuje istniejące klatki kluczowe. Zobacz [Wyrażenia](./keyframe.mdx#expressions).
+Klatki kluczowe i wyrażenia działają teraz razem: dodanie klatek kluczowych do właściwości z wyrażeniem zachowuje wyrażenie, a dodanie wyrażenia zachowuje istniejące klatki kluczowe. Zobacz [Wyrażenia](../advanced/expressions.mdx#keyframes-and-expressions).
 
 W systemie Windows **Uruchom ponownie i zaktualizuj** instaluje teraz bez wyświetlania kreatora instalacji i automatycznie uruchamia Beutl ponownie (aktualizacja *do* preview.15 nadal pokazuje kreatora, ponieważ instalator uruchamia starsza wersja). Nowe instalacje domyślnie są przeznaczone dla bieżącego użytkownika, a istniejące instalacje dla wszystkich użytkowników pozostają ogólnosystemowe. Zobacz [Windows](#for-windows).
 
 W systemie Windows 11 gesty szczypania na precyzyjnym touchpadzie przybliżają teraz oś czasu, Edytor wykresów, graf węzłów, podgląd, edytor ścieżek i przebieg fali **Automatycznego podziału według ciszy**, tak samo jak na trackpadzie macOS. W pozostałych miejscach okna szczypanie nie wywołuje już `Ctrl` + kółko (co zapobiega niezamierzonej zmianie liczb lub przewijaniu list). W systemie Windows 10 szczypanie nadal działa jak `Ctrl` + kółko.
 
 Jeśli używasz agenta AI do kodowania, po aktualizacji [zainstaluj ponownie jego integrację z Beutl](../advanced/ai-agents.mdx).
+
+## Co dalej [#next-steps]
+
+Po zainstalowaniu Beutl przejdź do strony [Tworzenie pierwszego filmu](./first-video.mdx).
 
 ## Źródło [#source]
 
@@ -151,3 +177,4 @@ Jeśli używasz agenta AI do kodowania, po aktualizacji [zainstaluj ponownie jeg
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Core/Serialization/FileFormat.cs) / [`ElementTransitions.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.ProjectSystem/ProjectSystem/ElementTransitions.cs) / [`NativeScrollInput.Windows.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/Helpers/NativeScrollInput.Windows.cs)
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Core/Serialization/FileFormat.cs)
 - [`net.beditor.Beutl.yml`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/packages/flatpak/net.beditor.Beutl.yml)
+- [`FFmpegInstallNotifier.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallNotifier.cs) / [`FFmpegInstallService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallService.cs) (instalowanie FFmpeg)

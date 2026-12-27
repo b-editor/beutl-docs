@@ -1,0 +1,108 @@
+---
+title: "表达式"
+description: "如何用一行简短的 C# 计算属性的值，以制作抖动、循环或将属性相互链接"
+---
+
+表达式用一行 C# 来计算属性的值，例如 `Sin(Time) * 100`。使用表达式，可以在没有关键帧的情况下让值抖动，可以循环少量的关键帧，也可以让一个属性跟随另一个属性。
+
+## 设置表达式 [#set-an-expression]
+
+1. 单击该属性上的 ︙。如果它有动画，请改为右键单击 ◇。
+2. 单击 **编辑表达式…**，输入表达式，然后按 ✓ 或 `Ctrl + Enter`（macOS 上为 `Cmd + Enter`）确认。
+
+![从 fx 图标打开的宽度表达式编辑器](../../en/get-started/_images/6.keyframe/expression.png)
+
+在没有关键帧的属性上，︙ 随后会变成 fx 图标；单击它可再次编辑表达式。确认一个空表达式会将其移除，效果与菜单中的 **删除表达式** 相同。
+
+## 表达式中可以使用的内容 [#available-names]
+
+编辑器的 **帮助** 选项卡列出了表达式可以使用的内容。其中包括：
+
+| 名称 | 含义 |
+|------|---------|
+| `Value` | 不含表达式的属性值：即其关键帧在当前时间的值，没有关键帧时为其设定值 |
+| `ValueAtTime(time)` | 同上，但取自另一时间 |
+| `Time`、`Start`、`Duration` | 自元素起点起的时间、元素的起点以及元素的长度，单位均为秒 |
+| `Progress` | 当前时间在元素中进行到的程度，范围为 `0` 到 `1` |
+| `GetProperty<T>(path)`、`GetProperty<T>(path, time)` | 另一个属性在当前或另一时间的值。属性菜单中的 **复制 GetProperty 代码** 会复制对应的调用。 |
+| `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | 平滑的随机偏移 |
+| `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | 在 `Value` 的每个分量上都加上平滑随机偏移 |
+| `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`、`LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | 在最后一个关键帧之后或第一个关键帧之前重复关键帧。请参阅[循环关键帧](#looping-keyframes)。 |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | 从 0 向 1 释放的弹簧在释放后 `t` 秒时的位置（释放前为 0）。参数可以省略，默认值与弹簧缓动相同，因此相同的数值在关键帧和表达式中会产生相同的运动。与缓动不同，它不会在某个固定时刻被拉到恰好为 1。 |
+| `Ease(name, x)` | 缓动在 `x`（限制在 0 到 1 之间）处的值。名称使用关键帧所用的名称，例如 `CubicEaseOut`，不区分大小写。 |
+| `Marker(name)` | 具有该名称的场景标记的时间，与 `Time` 使用相同的时间基准。`Time - Marker("hit")` 表示自该标记起经过的秒数。如果有多个同名标记，则以最早的一个为准。 |
+| `Beat(n)` | 场景的 BPM 网格中第 `n` 拍的时间（`n` 可以是小数），与 `Time` 使用相同的时间基准。第 0 拍位于网格的偏移处，一拍的长度为 60 / BPM 秒。 |
+
+时间与 `Time` 一样，以自元素起点起的秒数表示。`Value + 10` 会让动画整体增加 10，`ValueAtTime(Time - 0.5)` 则让属性自身的动画延后半秒。
+
+## 链接到另一个属性 [#link-properties]
+
+要在不手写调用的情况下将一个属性链接到另一个属性，请在其菜单中选择 **链接到其他属性**，然后单击要链接的属性（也可以在其他元素上）。只能选择值类型相同的属性，按 `Esc` 可取消。Beutl 会将表达式设置为相应的 `GetProperty` 调用；**删除表达式** 会移除该链接。该项仅在编辑单个元素时出现。
+
+当一个属性仅链接到另一个属性时，它所在的行会显示被链接属性的编辑器。输入、拖动、选择文件、重置以及关键帧按钮都会更改被链接的属性，并且只算作一个撤销步骤，因此跟随该属性的其他内容也会随之改变。︙ 按钮会显示链接图标，被链接的属性带有关键帧时还会显示徽标，其工具提示会给出该属性及其元素的名称。当被链接的元素已锁定，或者链接指向不存在的属性、指向其他场景或形成循环时，此行会变为只读。选中多个元素时，各行不会跟随链接。
+
+要用一个值驱动多个属性，请将它们链接到[场景输入](../reference/tool-tabs/scene-settings.mdx#scene-inputs)：在属性的菜单中选择 **链接到场景输入**，然后选择相同类型的输入或 **新输入**。
+
+## 让值抖动 [#wiggle]
+
+`Wiggle` 每秒大约变化 `frequency` 次，并且在正负 `amplitude` 范围内波动，因此 `Value + Wiggle(2, 10)` 会让值在其动画周围最多抖动 10。`octaves` 越多（最多 16），细节越细腻。每个属性的抖动方式各不相同，并且在预览和导出中的抖动方式一致。若要让多个属性一起抖动，请给它们相同的 `seed`。
+
+`Wiggle` 只给出一个数值，且参数相同的调用得到的结果相同，因此将它同时加到 X 和 Y 上只会让位置沿对角线移动。`WiggleValue(frequency, amplitude, octaves = 1, seed = null)` 会返回在 `Value` 的每个分量上各加一个独立偏移的结果，因此在位置上使用 `WiggleValue(2, 40)` 时，X 和 Y 会各自独立移动，幅度最大为 40。它适用于数值以及由数值构成的值，例如位置、大小、矩形和颜色；对其他类型的值，表达式会因错误而停止。颜色会让其红、绿、蓝在 0 到 255 的范围内最多波动 `amplitude`，并保持其不透明度。对单个数值，`WiggleValue(2, 10)` 的结果与 `Value + Wiggle(2, 10)` 相同。
+
+在合并了多个值的行中，`Value` 会把它们作为一个整体，例如位置对应一个 `Point`，因此 `Value + new Point(10, 0)` 会让带动画的位置向右移动 10 像素。
+
+## 跟随标记和速度 [#markers-and-beats]
+
+使用 `Marker` 和 `Beat` 时，标记或速度（BPM）改变后，运动也会随之移动：例如使用 `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)` 时，无论名为 `hit` 的标记位于何处，动画都会从该标记开始，持续半秒。它们只能用于场景中的属性；如果没有该名称的标记，表达式会因错误而停止。若要让元素本身随标记移动，请参阅[跟随标记和节拍](../reference/tool-tabs/timeline.mdx#following-markers-and-beats)。
+
+## 关键帧与表达式并用 [#keyframes-and-expressions]
+
+一个属性可以同时拥有关键帧和表达式。为已有表达式的属性添加关键帧时，表达式会保留，第一个关键帧会采用表达式之下的值，因此屏幕上不会有任何变化。设置表达式时，关键帧也会保留。由表达式决定最终的值；在表达式中写入 `Value` 即可基于关键帧进行构建。
+
+此时属性的按钮会显示带有小 fx 徽标的 ◇，其工具提示会说明两者均已设置。单击它仍然会在播放头处添加或删除关键帧，右键单击则会打开菜单。在[图形编辑器](../reference/tool-tabs/graph-editor.mdx)中，属性树也会用 fx 标记带有表达式的属性。
+
+## 循环关键帧 [#looping-keyframes]
+
+`LoopOut` 会在最后一个关键帧之后重复属性的关键帧，`LoopIn` 则在第一个关键帧之前重复，因此只需少量关键帧就能让动作贯穿整个元素。请将其中之一设置为带有关键帧的属性的表达式：
+
+- `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`
+- `LoopIn(mode = LoopMode.Cycle, keyframes = 0)`
+
+`LoopOut` 在最后一个关键帧之前返回 `Value`，`LoopIn` 从第一个关键帧开始返回 `Value`，因此关键帧会按原样播放。`mode` 决定动画在此之外如何继续：
+
+- `LoopMode.Cycle`：反复播放关键帧。
+- `LoopMode.PingPong`：交替地倒放和正放。
+- `LoopMode.Offset`：再次播放，每次都从上一次结束的位置开始，因此变化会累加。
+- `LoopMode.Continue`：以动画在最后一个关键帧（`LoopIn` 则是第一个关键帧）处的速度和方向继续运动。如果动画在那里缓动至停止，值就保持不变。
+
+`keyframes` 将循环限制在这么多个关键帧时间之内，`LoopOut` 从末尾算起，`LoopIn` 从开头算起；`0` 表示全部使用。当各分量分别设置动画，或某一行合并了多个值时，它们所有的关键帧时间会一起计算。如果关键帧时间少于两个，这两个函数都会返回 `Value`。
+
+例如：
+
+- `LoopOut()` 会重复整个动画，直到元素结束。
+- `LoopOut(LoopMode.PingPong)` 会在第一个和最后一个关键帧之间来回摆动。
+- 对从 `0` 到 `90` 设置关键帧的旋转使用 `LoopOut(LoopMode.Offset)`，每次都会再多转 90 度，持续转动。
+- `LoopOut(LoopMode.Cycle, 2)` 会先播放一遍前面的关键帧，然后只重复最后两个。
+- `LoopIn(LoopMode.Continue)` 会让动作在第一个关键帧之前以其起始速度继续。
+
+`Offset` 和 `Continue` 会把值累加起来，因此适用于数值以及由数值构成的值，例如位置、大小和颜色。对开关等其他类型的值，表达式会因错误而停止，属性会显示不含表达式的值。`Cycle` 和 `PingPong` 适用于所有类型的值。
+
+## 在表达式之下进行编辑 [#editing-under-an-expression]
+
+当属性带有表达式时，其字段会显示表达式的结果，您仍然可以编辑表达式之下的值：
+
+- 您输入或选取的值会替换表达式之下的值：即播放头处的关键帧；在关键帧之间则是下一个关键帧；没有关键帧时则是设定值。在关键帧之间时，字段会显示被编辑的那个关键帧处的结果。
+- 在点、大小或矩形的某个输入框，或颜色轮的 R、G、B 输入框之一中输入时，只会更改表达式之下的值的那个分量。其他分量保持各自的值。
+- 拖动输入框会让表达式之下的值按拖动的量移动。例如在 `100` 之上使用 `Value + 50`，字段显示 `150`，将其拖到 `160` 会使值变为 `110`。
+- 单击进入输入框开始输入时，它显示的是表达式之下的值，离开后又会显示结果。
+
+这适用于数字、点、大小和矩形的输入框、[颜色分级](../reference/tool-tabs/color-grading.mdx)选项卡的颜色和颜色轮、开关、选项、时间、字体和缓动。会更改对象的编辑器（如画笔、笔、变换和列表）以及文本字段，在设置了表达式时保持禁用。
+
+## 源代码 [#source]
+
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)
+- [`ExpressionGlobals.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals.cs) / [`ExpressionGlobals{T}.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals%7BT%7D.cs) / [`WiggleNoise.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/WiggleNoise.cs)
+- [`ExpressionGlobals{T}.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals%7BT%7D.cs) / [`LoopMode.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/LoopMode.cs) / [`KeyFrameContinuation.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Animation/KeyFrameContinuation.cs) / [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Animation/ComponentAnimations.cs) （`LoopOut`、`LoopIn` 和 `WiggleValue`）
+- [`VectorValues.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/VectorValues.cs) / [`GradingColorComponentsEditor.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/GradingColorComponentsEditor.cs) （在表达式之下编辑单个分量）
+- [`PropertyEditorMenu.axaml.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml.cs) / [`ExpressionEditorFlyout.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/ExpressionEditorFlyout.cs) / [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
+- [`Strings.resx`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Language/Strings.resx)

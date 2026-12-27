@@ -1,0 +1,108 @@
+---
+title: "식"
+description: "짧은 C# 한 줄로 속성의 값을 계산하여 흔들거나, 반복하거나, 속성을 서로 연결하는 방법"
+---
+
+식은 `Sin(Time) * 100`처럼 C# 한 줄로 속성의 값을 계산합니다. 키프레임 없이 값을 흔들거나, 키프레임 몇 개를 반복하거나, 한 속성이 다른 속성을 따라가게 할 때 사용합니다.
+
+## 식 지정하기 [#set-an-expression]
+
+1. 속성의 ︙를 클릭합니다. 애니메이션이 적용되어 있다면 ◇를 마우스 오른쪽 버튼으로 클릭합니다.
+2. <strong>식 편집…</strong>을 클릭하고 식을 입력한 뒤 ✓ 또는 `Ctrl + Enter`(macOS에서는 `Cmd + Enter`)로 확정합니다.
+
+![fx 아이콘에서 연 너비의 식 편집기](../../en/get-started/_images/6.keyframe/expression.png)
+
+키프레임이 없는 속성에서는 ︙가 fx 아이콘으로 바뀌며, 이를 클릭하면 식을 다시 편집할 수 있습니다. 빈 식을 확정하면 식이 제거되며, 메뉴의 **식 삭제**도 같은 동작을 합니다.
+
+## 식에서 사용할 수 있는 항목 [#available-names]
+
+편집기의 **도움말** 탭에는 식에서 사용할 수 있는 항목이 나열됩니다. 그중 일부는 다음과 같습니다.
+
+| 이름 | 의미 |
+|------|---------|
+| `Value` | 식을 적용하지 않은 속성의 값: 현재 시간의 키프레임 값, 키프레임이 없으면 설정된 값 |
+| `ValueAtTime(time)` | 같은 값을 다른 시간에서 구한 값 |
+| `Time`, `Start`, `Duration` | 요소 시작부터의 시간, 요소의 시작 시간, 요소의 길이(초 단위) |
+| `Progress` | 현재 시간이 요소의 어디까지 진행되었는지를 `0`에서 `1`로 나타낸 값 |
+| `GetProperty<T>(path)`, `GetProperty<T>(path, time)` | 다른 속성의 현재 값 또는 다른 시간의 값. 속성 메뉴의 **GetProperty 코드 복사**로 해당 속성을 호출하는 코드를 복사할 수 있습니다. |
+| `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | 부드러운 무작위 오프셋 |
+| `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | 각 구성 요소에 부드러운 무작위 오프셋을 더한 `Value` |
+| `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | 마지막 키프레임 뒤 또는 첫 키프레임 앞에서 반복되는 키프레임. [키프레임 반복](#looping-keyframes)을 참조하세요. |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | 0에서 1을 향해 놓은 스프링의, 놓은 지 `t`초 후의 위치(놓기 전에는 0). 매개변수는 생략할 수 있고 기본값은 스프링 이징과 같으므로, 같은 숫자를 쓰면 키프레임과 식에서 같은 움직임이 나옵니다. 이징과 달리 정해진 시점에 정확히 1로 맞춰지지는 않습니다. |
+| `Ease(name, x)` | `x`(0~1로 제한)에서의 이징 값. 이름은 `CubicEaseOut`처럼 키프레임에서 쓰는 이름이며 대소문자를 구분하지 않습니다. |
+| `Marker(name)` | 그 이름을 가진 장면 마커의 시간으로, `Time`과 같은 기준을 사용합니다. `Time - Marker("hit")`는 마커 이후 지난 시간(초)입니다. 같은 이름의 마커가 여러 개이면 가장 이른 마커를 사용합니다. |
+| `Beat(n)` | 장면의 BPM 그리드에서 `n`번째 박(소수도 가능)의 시간으로, `Time`과 같은 기준을 사용합니다. 0번째 박은 그리드의 오프셋 위치에 있고, 한 박의 길이는 60 / BPM초입니다. |
+
+시간은 `Time`과 마찬가지로 요소 시작부터의 초 단위입니다. `Value + 10`은 애니메이션을 10만큼 높이고, `ValueAtTime(Time - 0.5)`는 속성 자체의 애니메이션을 0.5초 늦게 따라갑니다.
+
+## 다른 속성에 연결하기 [#link-properties]
+
+호출을 직접 입력하지 않고 속성을 다른 속성에 연결하려면 속성 메뉴에서 **다른 속성에 연결**을 선택한 뒤 연결할 속성을 클릭합니다. 다른 요소의 속성도 선택할 수 있습니다. 값의 종류가 같은 속성만 선택할 수 있으며 `Esc`로 취소합니다. Beutl이 식을 알맞은 `GetProperty` 호출로 설정하며, **식 삭제**로 연결을 제거할 수 있습니다. 이 항목은 요소 하나를 편집하는 동안에만 나타납니다.
+
+속성이 다른 속성에 연결되기만 한 동안에는 그 행에 연결 대상 속성의 편집기가 표시됩니다. 입력, 드래그, 파일 선택, 재설정, 키프레임 버튼은 연결 대상 속성을 실행 취소 한 단계로 변경하므로, 그 속성을 따르는 다른 모든 것도 함께 바뀝니다. ︙ 버튼에는 연결 아이콘이 표시되고, 연결 대상 속성에 키프레임이 있으면 배지가 붙으며, 도구 설명에 그 속성과 요소의 이름이 표시됩니다. 연결 대상 요소가 잠겨 있는 동안, 그리고 연결이 존재하지 않는 속성이나 다른 장면을 가리키거나 순환하는 동안에는 행이 읽기 전용입니다. 요소를 여러 개 선택한 동안에는 행이 연결을 따르지 않습니다.
+
+값 하나로 여러 속성을 움직이려면 그 속성들을 [장면 입력](../reference/tool-tabs/scene-settings.mdx#scene-inputs)에 연결합니다. 속성 메뉴에서 **장면 입력에 연결**을 선택한 뒤 같은 종류의 입력이나 **새 입력**을 고릅니다.
+
+## 값 흔들기 [#wiggle]
+
+`Wiggle`은 초당 약 `frequency`번 바뀌며 양방향으로 `amplitude` 안에 머무릅니다. 따라서 `Value + Wiggle(2, 10)`은 애니메이션을 중심으로 값을 최대 10까지 흔듭니다. `octaves`를 늘리면(최대 16) 더 섬세한 디테일이 더해집니다. 속성마다 고유한 방식으로 흔들리며, 미리 보기와 내보내기에서 똑같이 흔들립니다. 여러 속성을 함께 흔들려면 같은 `seed`를 지정하세요.
+
+`Wiggle`은 숫자 하나를 반환하고 같은 인수로 호출하면 같은 값이 나오므로, X와 Y에 모두 더하면 위치가 대각선 방향으로만 움직입니다. `WiggleValue(frequency, amplitude, octaves = 1, seed = null)`는 각 구성 요소에 별도의 오프셋을 더한 `Value`를 반환하므로, 위치에 `WiggleValue(2, 40)`을 쓰면 X와 Y가 각각 최대 40까지 독립적으로 움직입니다. 숫자와 위치, 크기, 사각형, 색처럼 숫자로 이루어진 값에서 동작하며, 다른 종류의 값에서는 오류와 함께 식이 중지됩니다. 색은 빨강, 초록, 파랑을 0~255 범위에서 최대 `amplitude`만큼 흔들고 불투명도는 유지합니다. 숫자 하나에서는 `WiggleValue(2, 10)`이 `Value + Wiggle(2, 10)`과 같은 결과를 냅니다.
+
+여러 값을 결합한 행에서는 `Value`가 위치의 `Point`처럼 그 값들을 함께 담고 있으므로, `Value + new Point(10, 0)`은 애니메이션된 위치를 오른쪽으로 10픽셀 이동합니다.
+
+## 마커와 템포 따라가기 [#markers-and-beats]
+
+`Marker`와 `Beat`를 쓰면 마커나 템포가 바뀔 때 움직임도 함께 이동합니다. 예를 들어 `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)`를 쓰면 `hit`이라는 마커가 어디에 있든 애니메이션이 그 마커에서 시작해 0.5초 동안 진행됩니다. 이 함수들은 장면 안의 속성에서만 동작하며, 그 이름의 마커가 없으면 오류와 함께 식이 중지됩니다. 요소 자체를 마커와 함께 움직이려면 [마커와 박자 따라가기](../reference/tool-tabs/timeline.mdx#following-markers-and-beats)를 참조하세요.
+
+## 키프레임과 식을 함께 사용하기 [#keyframes-and-expressions]
+
+속성에는 키프레임과 식을 동시에 지정할 수 있습니다. 식이 있는 속성에 키프레임을 추가해도 식은 유지되고, 첫 키프레임은 식 아래의 값을 가져오므로 화면에는 아무 변화도 없습니다. 식을 지정해도 키프레임은 유지됩니다. 값은 식이 결정하며, 키프레임을 바탕으로 하려면 식에 `Value`를 쓰세요.
+
+이때 속성의 버튼에는 ◇와 함께 작은 fx 배지가 표시되고, 툴팁에 둘 다 설정되어 있다고 안내됩니다. 클릭하면 이전처럼 재생 위치의 키프레임을 추가하거나 제거하고, 마우스 오른쪽 버튼으로 클릭하면 메뉴가 열립니다. [그래프 편집기](../reference/tool-tabs/graph-editor.mdx)의 속성 트리에서도 식이 있는 속성에는 fx 표시가 붙습니다.
+
+## 키프레임 반복 [#looping-keyframes]
+
+`LoopOut`은 마지막 키프레임 뒤에서, `LoopIn`은 첫 키프레임 앞에서 속성의 키프레임을 반복하므로, 키프레임 몇 개만으로 요소 전체에서 동작을 이어 갈 수 있습니다. 키프레임이 있는 속성의 식으로 둘 중 하나를 지정하세요.
+
+- `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`
+- `LoopIn(mode = LoopMode.Cycle, keyframes = 0)`
+
+`LoopOut`은 마지막 키프레임까지, `LoopIn`은 첫 키프레임부터 `Value`를 반환하므로 키프레임은 그대로 재생됩니다. `mode`는 그 범위를 벗어난 뒤 애니메이션이 어떻게 이어질지 정합니다.
+
+- `LoopMode.Cycle`: 키프레임을 계속 반복해서 재생합니다.
+- `LoopMode.PingPong`: 키프레임을 거꾸로, 그리고 앞으로 번갈아 재생합니다.
+- `LoopMode.Offset`: 매번 직전 반복이 끝난 값에서 시작해 다시 재생하므로 변화가 누적됩니다.
+- `LoopMode.Continue`: 마지막 키프레임(`LoopIn`은 첫 키프레임)에서 애니메이션이 가진 속도와 방향 그대로 계속 움직입니다. 그 지점에서 애니메이션이 이징으로 멈추는 경우에는 값이 그대로 유지됩니다.
+
+`keyframes`는 `LoopOut`에서는 끝에서부터, `LoopIn`에서는 처음에서부터 그 개수만큼의 키프레임 시간으로 반복을 제한하며, `0`이면 모두 사용합니다. 구성 요소를 따로 애니메이션하거나 행에 여러 값이 결합되어 있으면 모든 값의 키프레임 시간을 합쳐서 셉니다. 키프레임 시간이 두 개 미만이면 두 함수 모두 `Value`를 반환합니다.
+
+예를 들면 다음과 같습니다.
+
+- `LoopOut()`은 요소가 끝날 때까지 애니메이션 전체를 반복합니다.
+- `LoopOut(LoopMode.PingPong)`은 첫 키프레임과 마지막 키프레임 사이를 왔다 갔다 합니다.
+- `0`에서 `90`까지 키프레임을 지정한 회전에 `LoopOut(LoopMode.Offset)`을 쓰면 반복할 때마다 90도씩 더 계속 회전합니다.
+- `LoopOut(LoopMode.Cycle, 2)`는 앞쪽 키프레임을 한 번 재생한 뒤 마지막 두 개만 반복합니다.
+- `LoopIn(LoopMode.Continue)`는 첫 키프레임 앞에서 시작 속도 그대로 동작을 이어 갑니다.
+
+`Offset`과 `Continue`는 값을 더해 가므로 숫자와 위치, 크기, 색처럼 숫자로 이루어진 값에서 동작합니다. 스위치 같은 다른 종류의 값에서는 오류와 함께 식이 중지되고, 속성에는 식이 없는 값이 표시됩니다. `Cycle`과 `PingPong`은 모든 종류의 값에서 동작합니다.
+
+## 식 아래의 값 편집 [#editing-under-an-expression]
+
+속성에 식이 있는 동안 필드에는 식의 결과가 표시되며, 그 아래에 있는 값도 계속 편집할 수 있습니다.
+
+- 입력하거나 선택한 값은 식 아래의 값을 대체합니다. 대체되는 값은 재생 위치의 키프레임, 키프레임 사이라면 다음 키프레임, 키프레임이 없다면 설정된 값입니다. 키프레임 사이에서는 필드에 편집 중인 키프레임에서의 결과가 표시됩니다.
+- 점, 크기, 사각형의 입력 상자 하나, 또는 색상환의 R, G, B 상자 하나에 입력하면 식 아래의 값에서 그 구성 요소만 바뀝니다. 다른 구성 요소는 각자의 값을 유지합니다.
+- 입력 상자를 끌면 끈 만큼 식 아래의 값이 움직입니다. `100` 위에 `Value + 50`이 적용되어 필드에 `150`이 표시될 때 `160`으로 끌면 값은 `110`이 됩니다.
+- 입력하려고 상자를 클릭하면 식 아래의 값이 표시되고, 상자를 벗어나면 다시 결과가 표시됩니다.
+
+이 방식은 숫자, 점, 크기, 사각형의 입력 상자, 색과 [색상 그레이딩](../reference/tool-tabs/color-grading.mdx) 탭의 색상환, 스위치, 선택 항목, 시간, 글꼴, 이징에서 동작합니다. 브러시, 펜, 변형, 목록처럼 오브젝트를 바꾸는 편집기와 텍스트 필드는 식이 설정되어 있는 동안 비활성 상태로 유지됩니다.
+
+## 출처 [#source]
+
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)
+- [`ExpressionGlobals.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals.cs) / [`ExpressionGlobals{T}.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals%7BT%7D.cs) / [`WiggleNoise.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/WiggleNoise.cs)
+- [`ExpressionGlobals{T}.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals%7BT%7D.cs) / [`LoopMode.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/LoopMode.cs) / [`KeyFrameContinuation.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Animation/KeyFrameContinuation.cs) / [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Animation/ComponentAnimations.cs) (`LoopOut`, `LoopIn`, `WiggleValue`)
+- [`VectorValues.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/VectorValues.cs) / [`GradingColorComponentsEditor.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/GradingColorComponentsEditor.cs) (식 아래의 구성 요소 하나 편집)
+- [`PropertyEditorMenu.axaml.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml.cs) / [`ExpressionEditorFlyout.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/ExpressionEditorFlyout.cs) / [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
+- [`Strings.resx`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Language/Strings.resx)

@@ -1,32 +1,50 @@
 ---
 title: "Eksport wideo"
-description: "Jak wyeksportować projekt Beutl do pliku wideo"
+description: "Jak wyeksportować gotowy projekt do pliku wideo, na przykład MP4"
 ---
 
-<Callout type="info">
+Po zakończeniu edycji wyeksportuj scenę do pliku wideo. Eksport korzysta z [FFmpeg](./install.mdx#ffmpeg).
 
-Praca w toku
+## Najpierw sprawdź długość [#check-length]
 
-</Callout>
+Eksport obejmuje scenę od jej początku do końca. Nowa scena trwa pięć minut, więc jeśli Twój film jest krótszy, usuń pustą część na końcu.
 
-Ta strona wyjaśnia, jak wyeksportować projekt utworzony w Beutl do pliku wideo.
+1. Otwórz z paska menu **Scena > Ustawienia sceny**.
+2. Wpisz długość filmu w polu **Czas trwania**.
+3. Kliknij **Zastosuj**.
 
-1. Wybierz **Widok > Narzędzia > Eksport**, aby otworzyć kartę Eksport.
-2. Wybierz ścieżkę pliku docelowego.
-3. Wybierz koder i w razie potrzeby dostosuj szczegółowe ustawienia.
-4. Kliknij przycisk **Eksport**, aby rozpocząć eksportowanie.
+Możesz też przeciągnąć czerwony znacznik końca na skali osi czasu.
 
-![Karta Eksport z plikiem docelowym, koderem i przyciskiem Eksport](../../en/reference/tool-tabs/_images/output/export.png)
+## Wyeksportuj do pliku wideo [#export]
 
-Podczas eksportu możesz dalej edytować. Karta Eksport wyświetla postęp, czas, który upłynął i który pozostał, liczbę klatek oraz rozmiar wyjściowy, a przycisk **Eksport** zmienia się w **Anuluj**, dopóki eksport się nie zakończy. Zobacz [Eksport](../reference/tool-tabs/output.mdx#progress).
+1. Otwórz kartę **Eksport**. Jeśli jej nie widzisz, wybierz **Widok > Narzędzia > Eksport**.
+2. Kliknij przycisk na prawym końcu pola **Miejsce docelowe zapisu** i wybierz folder oraz nazwę pliku. Jeśli nie wiesz, jaki format wybrać, użyj `.mp4`.
+3. Wybierz **Koder**. Lista pokazuje tylko te kodery, które obsługują rozszerzenie pliku docelowego.
+4. Kliknij **Eksport**.
+
+![Karta Eksport z miejscem docelowym, koderem i przyciskiem Eksport](../../en/reference/tool-tabs/_images/output/export.png)
+
+Liczba klatek na sekundę, kanały dźwięku i podobne ustawienia początkowo mają wartości sceny. Aby ustawić wszystko naraz pod kątem określonej jakości lub platformy, użyj [wbudowanego ustawienia wstępnego](../reference/tool-tabs/output.mdx#built-in-presets).
+
+## Śledź eksport [#progress]
+
+Karta Eksport pokazuje postęp, pozostały czas i rozmiar pliku. Kliknij **Anuluj**, aby zatrzymać eksport.
 
 ![Trwający eksport z przyciskiem Anuluj nad czasami, liczbą klatek i rozmiarami](../../en/reference/tool-tabs/_images/output/progress.png)
 
-Trwający eksport pojawia się też w pozycji **Stan** na pasku tytułu, gdzie możesz go zatrzymać, i trwa dalej po zamknięciu jego karty lub sceny. Beutl pyta o potwierdzenie przed zakończeniem pracy, gdy trwa eksport. Zobacz [Śledzenie eksportów na pasku tytułu](../reference/tool-tabs/output.mdx#title-bar).
+Podczas eksportu możesz dalej edytować. Wyeksportowany film przedstawia scenę w takim stanie, w jakim była na początku eksportu. Eksport trwa dalej po zamknięciu jego karty lub sceny, a śledzić go i zatrzymać możesz w pozycji **Stan** na pasku tytułu.
 
-Jeśli scena zawiera zawartość 3D, której nie da się wyrenderować — na przykład dlatego, że Vulkan jest niedostępny lub scena 3D wymaga większego bufora, niż obsługuje GPU — eksport zatrzymuje się z błędem wyjaśniającym przyczynę, zamiast zapisywać klatki bez zawartości 3D.
+## Gdy eksport nie działa [#troubleshooting]
 
-Nowe ustawienia kodera dziedziczą liczbę klatek na sekundę, częstotliwość próbkowania dźwięku i kanały dźwięku sceny, więc sceny 5.1 i 7.1 domyślnie [eksportują kanały przestrzenne](./multichannel-audio.mdx#export-it). FFmpeg udostępnia wyszukiwalny wybór kodeka i edytory opcji specyficznych dla kodeka, a w systemie Windows obsługiwane jest też kodowanie Media Foundation. Pełne opcje i ustawienia wstępne znajdziesz w [Eksport](../reference/tool-tabs/output.mdx).
+- **Nie można kliknąć „Eksport”**: Sprawdź, czy ustawione są zarówno **Miejsce docelowe zapisu**, jak i **Koder**.
+- **Pojawia się „Błąd FFmpeg”**: Zainstaluj FFmpeg zgodnie z opisem w sekcji [Instalowanie FFmpeg](./install.mdx#ffmpeg).
+- **Film trwa dalej, choć nic nie widać**: Sprawdź [długość sceny](#check-length).
+- **Scena z 3D zatrzymuje się z błędem**: Gdy Vulkan jest niedostępny lub scena 3D przekracza możliwości GPU, Beutl zatrzymuje eksport, zamiast zapisywać film bez zawartości 3D. Komunikat o błędzie wyjaśnia przyczynę.
+
+## Dowiedz się więcej [#learn-more]
+
+- Kodeki, ustawienia wstępne i eksport z kilkoma zestawami ustawień: [karta Eksport](../reference/tool-tabs/output.mdx)
+- Eksport w 5.1 lub 7.1: [Dźwięk wielokanałowy](./multichannel-audio.mdx#export-it)
 
 ## Źródło [#source]
 

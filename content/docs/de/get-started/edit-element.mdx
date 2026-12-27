@@ -1,85 +1,83 @@
 ---
 title: "Elemente bearbeiten"
-description: "So fügen Sie Elementen Effekte und Transformationen hinzu, passen das Timing an, teilen Elemente und stellen beschädigte Elemente wieder her"
+description: "Die grundlegenden Bearbeitungen: die Länge eines Elements ändern, es teilen, Effekte hinzufügen und Position und Größe ändern"
 ---
 
-Diese Seite erklärt, wie Sie Elemente auf der Zeitleiste bearbeiten: Effekte und Transformationen hinzufügen, das Timing anpassen, Elemente teilen und umbenennen sowie fehlende oder beschädigte Daten wiederherstellen.
+Mit diesen Schritten bearbeiten Sie die Elemente auf der Zeitleiste.
 
-## Vorkenntnisse [#prerequisite-knowledge]
+- Auf der Zeitleiste: [Position und Länge ändern](#time), [Teilen](#split), [Name und Farbe ändern](#rename)
+- Unter „Elementeigenschaft“ und in der Vorschau: [Effekte hinzufügen](#effects), [Position, Größe und Drehung ändern](#transform)
+- Wenn etwas nicht stimmt: [Wenn eine Datei nicht gefunden wird](#missing-media), [Beschädigte Elemente wiederherstellen](#recovering-damaged-elements)
 
-Auf dieser Seite wird der Begriff **Drawable** (Zeichenobjekt) verwendet. Details finden Sie unter [Rendering-Prozess](../advanced/rendering-process.mdx).
+![Der Editor mit einem ausgewählten Rechteck auf der Zeitleiste und dessen Eigenschaften rechts](../../en/get-started/_images/editor-overview.png)
 
-![Szeneneditor mit einem ausgewählten Rechteck](../../en/get-started/_images/editor-overview.png)
+## Position und Länge ändern [#time]
 
-## Effekte hinzufügen [#adding-effects]
+- **Den Zeitpunkt ändern**: Ziehen Sie den Körper des Elements nach links oder rechts.
+- **Die Länge ändern**: Ziehen Sie den linken oder rechten Rand des Elements.
+- **Das Element duplizieren**: Halten Sie `Alt` gedrückt und ziehen Sie den Körper des Elements.
 
-Wählen Sie zuerst das gewünschte Element auf der Zeitleiste aus, damit seine Eigenschaften rechts im Eigenschafteneditor angezeigt werden.
+<video controls muted playsInline title="Ein Element auf der Zeitleiste verschieben und seine Länge ändern" src="../../en/get-started/_images/5.edit-element/move-element.mp4" />
 
-Um einem Drawable direkt einen Effekt hinzuzufügen, klicken Sie bei **Filtereffekte** auf die Schaltfläche `+` und wählen den gewünschten Effekt aus.
+Beim Ziehen haftet das Element an den Kanten anderer Elemente, an der Abspielposition, an Markern sowie am Anfang und Ende der Szene. Das nennt man **Einrasten**, und Sie schalten es mit der Schaltfläche **Einrasten** oberhalb der Ebenenköpfe ein und aus. Halten Sie beim Ziehen `Alt` gedrückt, um es vorübergehend auszuschalten. Siehe [Platzieren, Verschieben und Größe ändern](../reference/tool-tabs/timeline.mdx#placing-moving-and-resizing).
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-effect-in-property-editor.mp4" />
+## Teilen [#split]
 
-Sie können einen Effekt auch aus der Bibliothek per Drag-and-drop auf **Filtereffekte** ziehen.
+1. Klicken Sie auf das Element, um es auszuwählen.
+2. Setzen Sie die Abspielposition an die Stelle, an der Sie es teilen möchten.
+3. Drücken Sie `Ctrl + K` (`Cmd + K` unter macOS).
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-effect-via-library.mp4" />
+Sie können das Element auch mit der rechten Maustaste anklicken und es über das Menü teilen.
 
-## Transformation [#transform]
+![Teilen eines Elements](../../en/get-started/_images/5.edit-element/split-element.webp)
 
-Mit Transformationen verschieben, drehen, skalieren oder verzerren Sie ein Objekt.
+Um Audio automatisch an stillen Stellen zu teilen, wählen Sie im Rechtsklickmenü **Automatisch bei Stille teilen…**. Siehe [Automatisch bei Stille teilen](../reference/tool-tabs/silence-split.mdx).
 
-Um einem Drawable direkt eine Transformation hinzuzufügen, klicken Sie bei **Transformation** auf die Schaltfläche `+` und wählen den Transformationstyp aus.
+## Effekte hinzufügen [#effects]
 
-Jedes neue Objekt enthält bereits die Transformationen **Verschiebung**, **Rotation** und **Skalierung**, sodass Sie Position, Drehung und Größe sofort anpassen können. Ein Klick auf `+` hängt immer eine weitere Transformation an, statt vorhandene zu ersetzen. Siehe [Transformationen und Effekte](../reference/tool-tabs/element-property.mdx#transforms-and-effects).
+Unschärfe, Schatten, Farbanpassungen und mehr fügen Sie als **Filtereffekte** hinzu.
 
-### Transformationen in der Vorschau bearbeiten [#editing-transforms-on-the-preview]
+1. Wählen Sie das Element auf der Zeitleiste aus. Seine Einstellungen erscheinen rechts unter **Elementeigenschaft**.
+2. Klicken Sie bei **Filtereffekt** auf die Schaltfläche `+`.
+3. Wählen Sie den gewünschten Effekt aus.
 
-Ist das Werkzeug **Verschieben** der Vorschau aktiv und die Wiedergabe angehalten, zeigt Beutl Transformationsgriffe um das ausgewählte Objekt an, mit denen Sie es direkt auf dem Bildschirm anpassen können:
+<video controls muted playsInline title="Einen Effekt mit der Schaltfläche + unter „Elementeigenschaft“ hinzufügen" src="../../en/get-started/_images/5.edit-element/add-effect-in-property-editor.mp4" />
 
-- Ziehen Sie die **Mitte**, um es zu verschieben (fügt eine Transformation `Translate` hinzu oder aktualisiert sie).
-- Ziehen Sie einen **Eck- oder Kantengriff**, um die Größe zu ändern (fügt eine Transformation `Scale` hinzu oder aktualisiert sie).
-- Ziehen Sie den **Drehgriff** knapp außerhalb einer Ecke, um es zu drehen (fügt eine Transformation `Rotation` hinzu oder aktualisiert sie).
+Sie können einen Effekt auch aus der Bibliothek auf **Filtereffekt** ziehen.
 
-Beim Ziehen eines Griffs wird die passende Transformation automatisch hinzugefügt, falls das Objekt sie noch nicht hat. Transformationen innerhalb eines Filtereffekts lassen sich nicht in der Vorschau bearbeiten. Die Griffe erscheinen auch in der [HDR-Vorschau](../settings/preview.mdx#hdr-preview). Auf einem macOS-Trackpad gibt das Einrasten der Drehung mit `Shift` ein [haptisches Feedback](../reference/tool-tabs/timeline.mdx#trackpad-haptic-feedback).
+<video controls muted playsInline title="Einen Effekt aus der Bibliothek ziehen, um ihn hinzuzufügen" src="../../en/get-started/_images/5.edit-element/add-effect-via-library.mp4" />
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-transform.mp4" />
+Welche Effekte es gibt, zeigt die [Liste der Filtereffekte](../reference/library/filter-effects/index.mdx).
 
-## Referenzziele auswählen [#reference-targets]
+## Position, Größe und Drehung ändern [#transform]
 
-Eigenschaften, die auf eine vorhandene Szene, ein Drawable, einen Effekt, eine Transformation oder einen Pinsel verweisen, zeigen eine Zielauswahl an. Klicken Sie auf das Zielfeld und wählen Sie ein kompatibles Objekt aus der Liste, oder klicken Sie erneut auf das Feld, um die Liste ohne Änderung zu schließen. Szenenreferenzen listen jede Szene des Projekts auf, auch die gerade bearbeitete; eine Szene, die sich selbst zeigt, zeichnet [eine Kopie von sich selbst](../reference/library/references/scene-reference-video.mdx#referenced-scene-referencedscene). Objektreferenzen listen kompatible Ziele innerhalb der aktuellen Szene auf, wobei Ziele, die einen Zirkelbezug verursachen würden, automatisch ausgeschlossen werden.
+### Direkt in der Vorschau [#transform-on-preview]
 
-Das Feld zeigt den Namen des referenzierten Ziels an. Um die Referenz zu entfernen, öffnen Sie das Menü mit den drei Punkten und wählen **Referenz löschen**. Wenn Sie ein Ziel auswählen, wird eine Verknüpfung zum vorhandenen Objekt hergestellt, statt es zu kopieren.
+Halten Sie die Wiedergabe an und wählen Sie ein Element aus. In der Vorschau erscheinen dann Griffe um das Objekt. Sie stehen zur Verfügung, solange das Werkzeug **Verschieben** der Vorschau aktiv ist.
 
-## Einheiten von Eigenschaften und Zeitfelder [#property-units-and-time-fields]
+- **Verschieben**: Ziehen Sie die Mitte.
+- **Größe ändern**: Ziehen Sie einen Griff an einer Ecke oder Kante.
+- **Drehen**: Ziehen Sie den Griff knapp außerhalb einer Ecke.
 
-Definiert eine Eigenschaft eine Einheit, zeigt ihre Beschriftung **(%)** für Prozentwerte, **(°)** für Grad oder **(×)** für Verhältnisse an. Diese Einheiten erscheinen auch in den Port-Editoren von Knoten (die 2D-Skalierung verwendet zum Beispiel Prozent, die 3D-Skalierung Verhältnisse).
+<video controls muted playsInline title="Ein Objekt mit den Griffen in der Vorschau transformieren" src="../../en/get-started/_images/5.edit-element/add-transform.mp4" />
 
-Zeiteigenschaften zeigen weiterhin formatierte Zeitangaben wie `00:00:01.500` an und akzeptieren sie. Auch wenn preview.9 die Medienzeit intern als ganzzahlige Flick-Werte speichert, müssen Sie in diesen Feldern keine Flick-Werte eingeben.
+Auf einem macOS-Trackpad spüren Sie ein [haptisches Feedback](../reference/tool-tabs/timeline.mdx#trackpad-haptic-feedback), wenn der Winkel beim Drehen mit gedrückter `Shift`-Taste einrastet. Transformationen innerhalb eines Filtereffekts lassen sich nicht in der Vorschau bearbeiten.
 
-## Elementzeit bearbeiten [#editing-element-time]
+### Mit Zahlen [#transform-by-value]
 
-Ziehen Sie ein Element oder seine Kanten auf der Zeitleiste, um Startzeit und Dauer zu ändern.
+Die **Transformation** unter **Elementeigenschaft** enthält von Anfang an **Verschiebung**, **Rotation** und **Skalierung**. Geben Sie dort Werte ein, um Position, Winkel und Größe genau festzulegen.
 
-Beim Ziehen rasten Elemente automatisch an den Kanten anderer Elemente, an der Abspielposition, an Markern, an Anfang und Ende der Szene sowie an den Rasterlinien des BPM-Rasters ein, sofern kein näheres Einrastziel in der Nähe ist. Das Einrasten schalten Sie mit der Schaltfläche **Einrasten** oberhalb der Ebenenköpfe oder über **Einrasten** im Rechtsklickmenü des leeren Bereichs der Zeitleiste um. Halten Sie beim Ziehen `Alt` gedrückt, um das Einrasten vorübergehend zu deaktivieren; wenn Sie `Alt` gedrückt halten, während Sie den Körper eines Elements ziehen, wird dieses außerdem dupliziert. Siehe [Platzieren, Verschieben und Größe ändern](../reference/tool-tabs/timeline.mdx#placing-moving-and-resizing).
+Um ein Objekt zu neigen oder in 3D zu drehen, klicken Sie bei **Transformation** auf die Schaltfläche `+` und wählen einen Typ aus. Die Schaltfläche `+` fügt eine neue Transformation hinzu und behält die vorhandenen bei. Siehe [Transformationen und Effekte](../reference/tool-tabs/element-property.mdx#transforms-and-effects).
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/move-element.mp4" />
+## Name und Farbe ändern [#rename]
 
-## Elemente teilen [#splitting-elements]
+Klicken Sie das Element mit der rechten Maustaste an und ändern Sie im Menü seinen Namen oder seine Farbe. Zum Umbenennen können Sie auch `F2` (`Enter` unter macOS) drücken oder auf den Körper des Elements doppelklicken.
 
-Um ein Element zu teilen, klicken Sie es auf der Zeitleiste mit der rechten Maustaste an und wählen im Kontextmenü „Teilen“. Alternativ drücken Sie `Ctrl + K` (`Cmd + K` unter macOS), um das ausgewählte Element am aktuellen Frame zu teilen.
+Ein Doppelklick auf einen Übergang oder auf die Grenze zwischen zwei Elementen führt stattdessen eine [Übergangsoperation](../reference/tool-tabs/transition.mdx) aus.
 
-![Teilen von Elementen](../../en/get-started/_images/5.edit-element/split-element.webp)
+## Wenn eine Datei nicht gefunden wird [#missing-media]
 
-Um ein Audioelement automatisch an stillen Stellen zu teilen, klicken Sie es mit der rechten Maustaste an und wählen **Automatisch bei Stille teilen…**. Siehe [Automatisch bei Stille teilen](../reference/tool-tabs/silence-split.mdx).
-
-## Elemente umbenennen [#renaming-elements]
-
-Name und Farbe eines Elements können Sie über sein Rechtsklickmenü ändern.
-
-Um ein Element schnell umzubenennen, drücken Sie `F2` (unter macOS `Enter`) oder doppelklicken auf seinen Körper. Beachten Sie, dass ein Doppelklick auf einen Übergang oder auf eine gemeinsame Grenze benachbarter Elemente stattdessen eine [Übergangsoperation](../reference/tool-tabs/transition.mdx) ausführt.
-
-## Fehlende Medien neu verknüpfen [#relinking-missing-media]
-
-Wurde eine Quelldatei verschoben oder kann nicht gefunden werden, klicken Sie in der Benachrichtigung über fehlende Medien auf **Reparaturwerkzeug öffnen**. Im Tab [Fehlende Medien neu verknüpfen](../reference/tool-tabs/missing-media.mdx) können Sie Ersatzdateien auswählen, vorgeschlagene Zuordnungen für weitere fehlende Dateien prüfen und die Korrekturen anwenden.
+Wenn Sie die Originaldatei eines Videos oder Bildes verschieben oder löschen, erscheint eine Benachrichtigung über fehlende Medien. Klicken Sie darin auf **Reparaturwerkzeug öffnen** und wählen Sie im Tab [Fehlende Medien neu verknüpfen](../reference/tool-tabs/missing-media.mdx) einen Ersatz aus. Der Tab schlägt auch Zuordnungen für weitere fehlende Dateien vor, sodass Sie alle zusammen reparieren können.
 
 ![Drei fehlende Dateien, eine mit Ersatz und zwei mit Vorschlägen](../../en/reference/tool-tabs/_images/missing-media.png)
 
@@ -92,12 +90,7 @@ Würde das Speichern den Verlust geladener Daten riskieren, schützt Beutl die O
 ## Quelle [#source]
 
 - [`SceneRecovery.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneRecovery.cs)
-- [`ReferencePropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/ViewModels/ReferencePropertyEditorViewModel.cs)
-- [`ReferencePropertyEditor.axaml`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/Views/ReferencePropertyEditor.axaml)
-- [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
-- [`MediaTimeEditor.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Controls/PropertyEditors/MediaTimeEditor.cs)
 - [`TimelineTabExtension.Commands.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/TimelineTab/TimelineTabExtension.Commands.cs)
 - [`SceneRecovery.ElementRestore.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneRecovery.ElementRestore.cs)
 - [`Element.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/Element.cs)
-- [`MediaTimeJsonConverter.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Core/JsonConverters/MediaTimeJsonConverter.cs)
-- [`SnapHelper.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/Helpers/SnapHelper.cs) (snap targets)
+- [`SnapHelper.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/Helpers/SnapHelper.cs) (Einrastziele)

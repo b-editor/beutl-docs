@@ -1,37 +1,55 @@
 ---
 title: "Esportare un video"
-description: "Come esportare un progetto Beutl in un file video"
+description: "Come esportare un progetto finito in un file video, ad esempio MP4"
 ---
 
-<Callout type="info">
+Quando hai finito il montaggio, esporta la scena in un file video. Per l'esportazione si usa [FFmpeg](./install.mdx#ffmpeg).
 
-Lavori in corso
+## Controllare prima la durata [#check-length]
 
-</Callout>
+L'esportazione comprende la scena dall'inizio alla fine. Una nuova scena dura cinque minuti, quindi, se il tuo video è più breve, taglia la parte vuota alla fine.
 
-Questa pagina spiega come esportare in un file video un progetto creato con Beutl.
+1. Apri **Scena > Impostazioni della scena** dalla barra dei menu.
+2. Inserisci la durata del video in **Durata**.
+3. Fai clic su **Applica**.
 
-1. Seleziona **Visualizza > Strumenti > Esporta** per aprire la scheda Esporta.
-2. Scegli il percorso del file di destinazione.
-3. Seleziona un codificatore e, se necessario, regola le impostazioni dettagliate.
-4. Fai clic sul pulsante **Esporta** per avviare l'esportazione.
+Puoi anche trascinare la barra rossa che segna la fine sul righello della timeline.
+
+## Esportare in un file video [#export]
+
+1. Apri la scheda **Esporta**. Se non la trovi, scegli **Visualizza > Strumenti > Esporta**.
+2. Fai clic sul pulsante all'estremità destra di **Destinazione di salvataggio** e scegli una cartella e un nome per il file. Se hai dubbi sul formato, usa `.mp4`.
+3. Seleziona un **Codificatore**. L'elenco mostra solo quelli che supportano l'estensione del file di destinazione.
+4. Fai clic su **Esporta**.
 
 ![La scheda Esporta con la destinazione, il codificatore e il pulsante Esporta](../../en/reference/tool-tabs/_images/output/export.png)
 
-Durante l'esportazione puoi continuare a lavorare al montaggio. La scheda Esporta mostra l'avanzamento, il tempo trascorso e quello rimanente, il numero di fotogrammi e la dimensione dell'output, e il pulsante **Esporta** diventa **Annulla** finché l'esportazione non termina. Vedi [Esporta](../reference/tool-tabs/output.mdx#progress).
+La frequenza fotogrammi, i canali audio e le impostazioni simili partono dai valori della scena. Per impostare tutto in una volta per una certa qualità o piattaforma, usa un [preset integrato](../reference/tool-tabs/output.mdx#built-in-presets).
+
+## Seguire l'esportazione [#progress]
+
+La scheda Esporta mostra l'avanzamento, il tempo rimanente e la dimensione del file. Fai clic su **Annulla** per interromperla.
 
 ![Un'esportazione in corso, con il pulsante Annulla sopra i tempi, i fotogrammi e le dimensioni](../../en/reference/tool-tabs/_images/output/progress.png)
 
-Un'esportazione in corso compare anche in **Stato**, nella barra del titolo, dove puoi interromperla, e prosegue anche se chiudi la sua scheda o la scena. Beutl chiede conferma prima di chiudersi mentre è in corso un'esportazione. Vedi [Seguire le esportazioni nella barra del titolo](../reference/tool-tabs/output.mdx#title-bar).
+Durante un'esportazione puoi continuare a lavorare al montaggio. Il video esportato mostra la scena com'era quando l'esportazione è iniziata. L'esportazione prosegue anche se chiudi la sua scheda o la scena, e puoi seguirla e interromperla da **Stato** nella barra del titolo.
 
-Se una scena contiene contenuti 3D che non possono essere renderizzati (ad esempio perché Vulkan non è disponibile o perché una scena 3D richiede un buffer più grande di quello supportato dalla GPU), l'esportazione si interrompe con un errore che ne spiega la causa, invece di scrivere fotogrammi privi del contenuto 3D.
+## Quando un'esportazione non funziona [#troubleshooting]
 
-Le nuove impostazioni del codificatore ereditano la frequenza fotogrammi, la frequenza di campionamento audio e i canali audio della scena, quindi le scene 5.1 e 7.1 [esportano per impostazione predefinita i loro canali surround](./multichannel-audio.mdx#export-it). FFmpeg offre un selettore di codec con ricerca e editor di opzioni specifici per ogni codec, e su Windows è supportata anche la codifica con Media Foundation. Per tutte le opzioni e i preset, vedi [Esporta](../reference/tool-tabs/output.mdx).
+- **Non riesci a premere "Esporta"**: controlla che siano impostati sia **Destinazione di salvataggio** sia **Codificatore**.
+- **Compare "Errore di FFmpeg"**: installa FFmpeg come descritto in [Installare FFmpeg](./install.mdx#ffmpeg).
+- **Il video va avanti senza nulla da vedere**: controlla la [durata della scena](#check-length).
+- **Una scena con contenuti 3D si interrompe con un errore**: quando Vulkan non è disponibile o una scena 3D supera i limiti della GPU, Beutl interrompe l'esportazione invece di scrivere un video privo del contenuto 3D. L'errore ne spiega la causa.
+
+## Per saperne di più [#learn-more]
+
+- Codec, preset ed esportazione con più impostazioni: [la scheda Esporta](../reference/tool-tabs/output.mdx)
+- Esportare in 5.1 o 7.1: [Audio multicanale](./multichannel-audio.mdx#export-it)
 
 ## Sorgenti [#source]
 
 - [`OutputViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/ViewModels/Tools/OutputViewModel.cs)
-- [`Scene3DRenderNode.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Engine/Graphics3D/Scene3DRenderNode.cs) (3D content that cannot be rendered)
+- [`Scene3DRenderNode.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Engine/Graphics3D/Scene3DRenderNode.cs) (contenuti 3D che non possono essere renderizzati)
 - [`MFEncodingExtension.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Extensions.MediaFoundation/Encoding/MFEncodingExtension.cs)
 - [`EncoderOptionsEditor.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Extensions.FFmpeg/PropertyEditors/EncoderOptionsEditor.cs)
 - [`CodecPickerViewModel.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Extensions.FFmpeg/PropertyEditors/CodecPickerViewModel.cs)

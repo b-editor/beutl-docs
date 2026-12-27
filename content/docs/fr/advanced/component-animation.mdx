@@ -1,0 +1,54 @@
+---
+title: "Animer les composantes"
+description: "Comment animer séparément chaque valeur d'une propriété, comme le X et le Y d'une position, et comment fonctionnent les valeurs affichées sur une seule ligne"
+---
+
+Les différentes valeurs d'une même propriété, comme le X et le Y d'une position ou le rouge, le vert et le bleu d'une couleur, s'appellent ses **composantes**. Cette page explique comment les animer chacune de leur côté, et comment des valeurs qui vont ensemble partagent une même ligne. Pour les bases des images clés, voir [Images clés](../get-started/keyframe.mdx).
+
+## Animer les composantes séparément [#separate-components]
+
+Les propriétés qui comportent plusieurs valeurs, comme le X et le Y d'une position ou les canaux d'une couleur, partagent par défaut un même ensemble d'instants d'images clés et d'accélérations. Pour donner à chaque valeur sa propre animation :
+
+1. Cliquez sur ︙ sur la propriété. Si elle est déjà animée, faites plutôt un clic droit sur ◇.
+2. Cliquez sur **Séparer les composantes**.
+
+Chaque composante a alors sa propre ligne et son propre menu pour les images clés, l'accélération et les expressions. Les images clés et l'accélération existantes sont conservées. Les points et les rectangles à valeurs relatives conservent un sélecteur d'unité commun, **Relatif (1 = 100 %)** ou **Absolu (px)**.
+
+**Regrouper les composantes** conserve la valeur à l'instant actuel et supprime les images clés et les expressions des composantes. Annuler les restaure.
+
+Dans l'[éditeur de graphes](../reference/tool-tabs/graph-editor.mdx#properties-with-multiple-components), la bascule située à gauche du bouton de minuterie d'une propriété fait la même chose.
+
+## Valeurs affichées sur une seule ligne [#joined-rows]
+
+Certaines valeurs qui vont ensemble sont stockées comme des propriétés distinctes, comme le X et le Y d'une translation ou la largeur et la hauteur d'une forme. L'onglet Propriété de l'élément les affiche sur une seule ligne, avec une case pour chacune, et la vue en ligne et l'[éditeur de graphes](../reference/tool-tabs/graph-editor.mdx) les affichent comme une seule piste ou ligne avec un canal pour chaque valeur. Chaque propriété conserve néanmoins sa propre valeur, ses images clés et son expression.
+
+- Une valeur saisie va dans sa propre propriété et respecte la plage de cette propriété.
+- La réinitialisation et les commandes d'images clés de la ligne (le bouton ◇, les boutons `<` et `>`, ainsi que la modification ou la suppression de l'animation) agissent sur toutes les valeurs en une seule étape d'annulation.
+- Une ligne accepte une seule expression qui renvoie les valeurs ensemble, comme `new Point(Sin(Time) * 100, 0)` pour une position ou `new Size(Sin(Time) * 100, 100)` pour une taille. Les trois valeurs d'une Rotation 3D acceptent un `System.Numerics.Vector3`, comme `new System.Numerics.Vector3((float)Sin(Time) * 100, 100, 100)`.
+- Dans le menu de la ligne, **Copier le chemin de la propriété** et **Copier le code GetProperty** ouvrent un sous-menu qui liste chaque propriété.
+
+Lorsque les valeurs diffèrent par leurs instants d'images clés, leurs accélérations ou leur horloge, ou qu'elles ne partagent pas une même expression, elles sont séparées : l'onglet Propriété de l'élément les liste sous forme de lignes simples, comme **Largeur** et **Hauteur**, et la vue en ligne et l'éditeur de graphes affichent une piste ou une ligne pour chacune. Elles se regroupent de nouveau dès qu'elles concordent. Vous pouvez aussi choisir **Séparer les composantes** dans le menu de la ligne pour les afficher séparément ; cela ne change que l'affichage et ne crée aucune étape d'annulation. Pour les regrouper de nouveau, choisissez **Regrouper les composantes** dans le menu de l'une ou l'autre ligne. Cette commande est disponible tant que les valeurs ont les mêmes instants d'images clés et les mêmes accélérations et qu'elles partagent une même expression ou n'en ont aucune ; elle conserve toutes les valeurs et toutes les images clés. Dans un graphe de nœuds, chaque propriété conserve sa propre ligne et son propre port.
+
+| Ligne | Propriétés | Objets |
+|-------|------------|--------|
+| Position | X, Y | Translation, translation de la Carte de déplacement |
+| Échelle XY | Échelle X, Échelle Y | Échelle, échelle de la Carte de déplacement |
+| Inclinaison | Inclinaison X, Inclinaison Y | Inclinaison |
+| Rotation | Rotation X, Rotation Y, Rotation Z | Rotation 3D |
+| Centre | Centre X, Centre Y (et Centre Z) | Rotation 3D, échelle et rotation de la Carte de déplacement |
+| Taille | Largeur, Hauteur | Rectangle, Ellipse, Rectangle arrondi, leurs géométries, visualiseurs audio, Plan |
+| Taille de l'émetteur | Largeur de l'émetteur, Hauteur de l'émetteur | Émetteur de particules |
+| Taille de rendu | Largeur de rendu, Hauteur de rendu | Scène 3D |
+| Taille de la texture | Largeur de la texture, Hauteur de la texture | Texture de drawable |
+| Rayon | Rayon X, Rayon Y | Dilater, Éroder |
+| Intensité | Intensité X, Intensité Y | Tremblement |
+| Fréquence de base | Fréquence de base X, Fréquence de base Y | Pinceau de bruit de Perlin |
+
+Une expression jointe est enregistrée comme un nouveau type d'expression, ce qui explique que les projets enregistrés par 2.0.0-preview.11 ne s'ouvrent pas dans les versions antérieures. Voir [Compatibilité entre versions](../get-started/project-structure.mdx#version-compatibility).
+
+## Sources [#source]
+
+- [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Animation/ComponentAnimations.cs)
+- [`PropertyEditorMenu.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml)
+- [`CombinedEditorAttribute.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Core/CombinedEditorAttribute.cs) / [`PropertyPair.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/PropertyEditors/ViewModels/PropertyPair.cs)
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)

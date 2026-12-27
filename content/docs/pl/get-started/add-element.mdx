@@ -1,31 +1,42 @@
 ---
 title: "Dodawanie elementów"
-description: "Jak dodawać do sceny w Beutl wideo, obrazy, tekst i inne elementy"
+description: "Jak dodawać na oś czasu wideo, obrazy, dźwięk, tekst i kształty"
 ---
 
-Do projektu lub sceny w Beutl można dodawać elementy na trzy sposoby.
+Wideo, obrazy, dźwięk, tekst i kształty, które rozmieszczasz na osi czasu, to **elementy**. Można je dodawać na trzy sposoby.
+
+- Aby użyć własnych plików wideo, obrazów i dźwięku: [Przeciąganie plików](#from-files)
+- Aby dodać tekst lub kształty: [Przeciąganie z Biblioteki](#from-library)
+- Aby dodać coś bez opuszczania osi czasu: [Korzystanie z menu prawego przycisku myszy](#from-menu)
+
+## Przeciąganie plików [#from-files]
+
+Przeciągnij pliki wideo, dźwiękowe lub obrazy na wybrane miejsce na osi czasu.
+
+<video controls muted playsInline title="Przeciąganie plików na oś czasu, aby je dodać" src="../../en/get-started/_images/4.add-element/file-drag-and-drop.mp4" />
+
+- **Wybieranie plików w oknie dialogowym**: Wybierz **Plik > Importuj multimedia…**. Pliki zostaną umieszczone w miejscu głowicy odtwarzania.
+- **Dodawanie wielu plików naraz**: Pliki układają się kolejno od miejsca upuszczenia. Pliki zawierające tylko dźwięk trafiają na osobną warstwę.
+- **Pliki SVG**: Są dodawane jako obrazy, które pozostają ostre w każdej skali.
+- **Pliki napisów (SRT, WebVTT, ASS/SSA)**: Każdy napis staje się jednym elementem tekstowym. Zobacz [Pliki napisów](../reference/tool-tabs/timeline.mdx#subtitle-files).
+
+## Przeciąganie z Biblioteki [#from-library]
+
+Znajdź na karcie **Biblioteka** to, co chcesz dodać, i przeciągnij na wybrane miejsce na osi czasu.
 
 ![Kategorie Biblioteki używane do dodawania obiektów](../../en/reference/tool-tabs/_images/library.png)
 
-## Sposób 1 [#method-1]
+<video controls muted playsInline title="Przeciąganie pozycji z Biblioteki na oś czasu, aby ją dodać" src="../../en/get-started/_images/4.add-element/timeline-drag-and-drop.mp4" />
 
-- Przeciągnij żądany typ obiektu z Biblioteki i upuść go w docelowym miejscu na osi czasu.
+Jeśli nie możesz czegoś znaleźć, użyj [wyszukiwania](../reference/tool-tabs/library.mdx#search) w Bibliotece.
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/4.add-element/timeline-drag-and-drop.mp4" />
+## Korzystanie z menu prawego przycisku myszy [#from-menu]
 
-## Sposób 2 [#method-2]
+1. Kliknij prawym przyciskiem myszy wybrane miejsce na osi czasu.
+2. Wybierz typ z menu **Dodaj element**.
 
-- Kliknij prawym przyciskiem myszy wybrane miejsce na osi czasu.
-- Wybierz **Dodaj element**, a następnie typ obiektu do dodania. Element zostanie utworzony w tym miejscu.
+<video controls muted playsInline title="Dodawanie elementu z menu prawego przycisku myszy na osi czasu" src="../../en/get-started/_images/4.add-element/timeline-right-click.mp4" />
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/4.add-element/timeline-right-click.mp4" />
+## Co dalej [#next-steps]
 
-## Sposób 3 [#method-3]
-
-- Przeciągnij plik wideo, dźwiękowy lub obrazu bezpośrednio na wybrane miejsce na osi czasu i upuść go.
-- Pliki SVG są dodawane jako obrazy wektorowe, które pozostają ostre w każdej skali.
-- Upuszczenie wielu plików naraz układa je kolejno od miejsca upuszczenia, a pliki zawierające tylko dźwięk trafiają na osobną warstwę.
-- Pliki napisów (SRT, WebVTT lub ASS/SSA) są importowane jako jeden element tekstowy na każdy napis. Zobacz [Pliki napisów](../reference/tool-tabs/timeline.mdx#subtitle-files).
-- Aby wybrać pliki w oknie dialogowym, wybierz **Plik → Importuj multimedia…**, gdy scena jest otwarta. Zaimportowane pliki są umieszczane w miejscu głowicy odtwarzania, tak samo jak po przeciągnięciu.
-
-<video controls muted playsInline title="" src="../../en/get-started/_images/4.add-element/file-drag-and-drop.mp4" />
+Na stronie [Edycja elementów](./edit-element.mdx) dowiesz się, jak zmienić długość i wygląd dodanych elementów.

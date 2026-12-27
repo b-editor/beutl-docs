@@ -1,85 +1,83 @@
 ---
 title: "Öğeleri düzenleme"
-description: "Öğelere efekt ve dönüşüm ekleme, zamanlamayı ayarlama, bölme ve hasarlı öğeleri kurtarma"
+description: "Temel düzenlemeler: öğenin uzunluğunu değiştirme, öğeyi bölme, efekt ekleme, konumunu ve boyutunu değiştirme"
 ---
 
-Bu sayfada, zaman çizelgesindeki öğelerin nasıl düzenleneceği anlatılır: efekt ve dönüşüm ekleme, zamanlamayı ayarlama, bölme, yeniden adlandırma ve eksik veya hasarlı verileri kurtarma.
+Zaman çizelgesindeki öğeleri şu işlemlerle düzenleyin.
 
-## Ön bilgi [#prerequisite-knowledge]
+- Zaman çizelgesinde: [Konumu ve uzunluğu değiştirme](#time), [Bölme](#split), [Adı ve rengi değiştirme](#rename)
+- Öğe özelliği sekmesinde ve önizlemede: [Efekt ekleme](#effects), [Konumu, boyutu ve dönüşü değiştirme](#transform)
+- Bir sorun olduğunda: [Bir dosya bulunamadığında](#missing-media), [Hasarlı öğeleri kurtarma](#recovering-damaged-elements)
 
-Bu sayfada **çizim nesnesi** terimi kullanılır. Ayrıntılar için bkz. [İşleme süreci](../advanced/rendering-process.mdx).
+![Zaman çizelgesinde bir dikdörtgenin seçili olduğu, özelliklerinin sağda göründüğü düzenleyici](../../en/get-started/_images/editor-overview.png)
 
-![Dikdörtgen seçili bir sahne düzenleyicisi](../../en/get-started/_images/editor-overview.png)
+## Konumu ve uzunluğu değiştirme [#time]
 
-## Efekt ekleme [#adding-effects]
+- **Göründüğü zamanı değiştirme**: Öğenin gövdesini sola veya sağa sürükleyin.
+- **Uzunluğunu değiştirme**: Öğenin sol veya sağ kenarını sürükleyin.
+- **Çoğaltma**: `Alt` tuşunu basılı tutarak öğenin gövdesini sürükleyin.
 
-Önce zaman çizelgesinde hedef öğeyi seçin; özellikleri sağdaki özellik düzenleyicisinde görüntülenir.
+<video controls muted playsInline title="Bir öğeyi zaman çizelgesinde taşıma ve uzunluğunu değiştirme" src="../../en/get-started/_images/5.edit-element/move-element.mp4" />
 
-Bir çizim nesnesine doğrudan efekt eklemek için **Filtre efektleri** bölümündeki `+` düğmesine tıklayın ve eklemek istediğiniz efekti seçin.
+Sürüklerken öğe, diğer öğelerin kenarlarına, oynatma kafasına, işaretçilere ve sahnenin başlangıcı ile sonuna yapışır. Buna **yakalama** denir ve katman başlıklarının üstündeki **Yakalama** düğmesiyle açılıp kapatılır. Kısa süreliğine kapatmak için sürüklerken `Alt` tuşunu basılı tutun. Bkz. [Yerleştirme, taşıma ve yeniden boyutlandırma](../reference/tool-tabs/timeline.mdx#placing-moving-and-resizing).
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-effect-in-property-editor.mp4" />
+## Bölme [#split]
 
-Bir efekti Kitaplık'tan **Filtre efektleri** bölümüne sürükleyip bırakabilirsiniz.
+1. Seçmek için öğeye tıklayın.
+2. Oynatma kafasını, öğeyi bölmek istediğiniz yere taşıyın.
+3. `Ctrl + K` (macOS'ta `Cmd + K`) tuşlarına basın.
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-effect-via-library.mp4" />
+Öğeye sağ tıklayıp menüden de bölebilirsiniz.
 
-## Dönüşüm [#transform]
+![Bir öğeyi bölme](../../en/get-started/_images/5.edit-element/split-element.webp)
 
-Dönüşümler bir nesneyi taşımanıza, döndürmenize, ölçeklemenize veya bozmanıza olanak tanır.
+Sesi sessiz bölümlerinden otomatik olarak bölmek için sağ tık menüsünden **Sessizliğe göre otomatik böl…** seçeneğini seçin. Bkz. [Sessizliğe göre otomatik böl](../reference/tool-tabs/silence-split.mdx).
 
-Bir çizim nesnesine doğrudan dönüşüm eklemek için **Dönüşüm** bölümündeki `+` düğmesine tıklayın ve dönüşüm türünü seçin.
+## Efekt ekleme [#effects]
 
-Her yeni nesnede konumunu, dönüşünü ve ölçeğini hemen ayarlayabilmeniz için **Öteleme**, **Döndürme** ve **Ölçek** dönüşümleri zaten bulunur. `+` düğmesine tıklamak, mevcut dönüşümlerin yerine geçmek yerine her zaman bir dönüşüm daha ekler. Bkz. [Dönüşümler ve efektler](../reference/tool-tabs/element-property.mdx#transforms-and-effects).
+Bulanıklık, gölge, renk ayarı ve benzerleri **filtre efekti** olarak eklenir.
 
-### Dönüşümleri önizlemede düzenleme [#editing-transforms-on-the-preview]
+1. Zaman çizelgesinde öğeyi seçin. Ayarları sağdaki **Öğe özelliği** sekmesinde görünür.
+2. **Filtre efekti** bölümünün `+` düğmesine tıklayın.
+3. Eklemek istediğiniz efekti seçin.
 
-Önizlemenin **Taşı** aracı etkinken ve oynatma durmuşken Beutl, seçili nesnenin çevresinde dönüşüm tutamaçları gösterir; böylece nesneyi doğrudan ekranda ayarlayabilirsiniz:
+<video controls muted playsInline title="Öğe özelliği sekmesindeki + düğmesiyle efekt ekleme" src="../../en/get-started/_images/5.edit-element/add-effect-in-property-editor.mp4" />
 
-- Taşımak için **merkezi** sürükleyin (bir `Translate` dönüşümü ekler veya günceller).
-- Yeniden boyutlandırmak için bir **köşe veya kenar** tutamacını sürükleyin (bir `Scale` dönüşümü ekler veya günceller).
-- Döndürmek için bir köşenin hemen dışındaki **döndürme** tutamacını sürükleyin (bir `Rotation` dönüşümü ekler veya günceller).
+Bir efekti Kitaplık'tan **Filtre efekti** bölümüne de sürükleyebilirsiniz.
 
-Bir tutamacı sürüklemek, nesnede karşılık gelen dönüşüm yoksa onu otomatik olarak ekler. Bir filtre efektinin içine yerleştirilen dönüşümler önizlemeden düzenlenemez. Tutamaçlar [HDR önizlemesinin](../settings/preview.mdx#hdr-preview) üzerinde de görünür. macOS izleme dörtgeninde `Shift` ile dönüşü yakalamak [dokunsal geri bildirim](../reference/tool-tabs/timeline.mdx#trackpad-haptic-feedback) sağlar.
+<video controls muted playsInline title="Kitaplık'tan sürükleyerek efekt ekleme" src="../../en/get-started/_images/5.edit-element/add-effect-via-library.mp4" />
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-transform.mp4" />
+Kullanabileceğiniz efektler için [filtre efektleri listesine](../reference/library/filter-effects/index.mdx) bakın.
 
-## Başvuru hedeflerini seçme [#reference-targets]
+## Konumu, boyutu ve dönüşü değiştirme [#transform]
 
-Mevcut bir sahneye, çizim nesnesine, efekte, dönüşüme veya fırçaya başvuran özellikler bir hedef seçici gösterir. Hedef alanına tıklayıp listeden uyumlu bir nesne seçin ya da değişiklik yapmadan listeyi kapatmak için alana yeniden tıklayın. Sahne başvuruları, düzenlemekte olduğunuz sahne dâhil projedeki tüm sahneleri listeler; kendini gösteren bir sahne [kendisinin bir kopyasını](../reference/library/references/scene-reference-video.mdx#referenced-scene-referencedscene) çizer. Nesne başvuruları geçerli sahnedeki uyumlu hedefleri listeler ve döngüsel başvuruya yol açacak hedefler otomatik olarak hariç tutulur.
+### Doğrudan önizlemede [#transform-on-preview]
 
-Alan, başvurulan hedefin adını gösterir. Temizlemek için üç noktalı menüyü açıp **Başvuruyu temizle**'yi seçin. Bir hedef seçmek, nesneyi kopyalamak yerine mevcut nesneye bağlanır.
+Oynatmayı durdurup bir öğe seçtiğinizde, önizlemede nesnenin çevresinde tutamaçlar görünür. Tutamaçlar, önizlemenin **Taşı** aracı etkinken kullanılabilir.
 
-## Özellik birimleri ve zaman alanları [#property-units-and-time-fields]
+- **Taşıma**: Merkezi sürükleyin.
+- **Yeniden boyutlandırma**: Bir köşedeki veya kenardaki tutamacı sürükleyin.
+- **Döndürme**: Bir köşenin hemen dışındaki tutamacı sürükleyin.
 
-Bir özellik birim tanımlıyorsa etiketi yüzdeler için **(%)**, dereceler için **(°)** veya oranlar için **(×)** gösterir. Bu birimler düğüm bağlantı noktası düzenleyicilerinde de görünür (örneğin 2B ölçek yüzde, 3B ölçek ise oran kullanır).
+<video controls muted playsInline title="Önizlemedeki tutamaçlarla bir nesneyi dönüştürme" src="../../en/get-started/_images/5.edit-element/add-transform.mp4" />
 
-Zaman özellikleri, `00:00:01.500` gibi biçimlendirilmiş zaman dizelerini göstermeye ve kabul etmeye devam eder. preview.9 sürümü medya zamanını dahili olarak tam sayı flick değerleri olarak saklasa da bu alanlara flick sayısı girmeniz gerekmez.
+macOS izleme dörtgeninde, `Shift` tuşunu basılı tutarak döndürürken açı yakalandığında [dokunsal geri bildirim](../reference/tool-tabs/timeline.mdx#trackpad-haptic-feedback) hissedersiniz. Bir filtre efektinin içindeki dönüşümler önizlemede düzenlenemez.
 
-## Öğe zamanını düzenleme [#editing-element-time]
+### Sayılarla [#transform-by-value]
 
-Başlangıç zamanını ve süresini değiştirmek için bir öğeyi veya kenarlarını zaman çizelgesinde sürükleyin.
+**Öğe özelliği** sekmesindeki **Dönüşüm** bölümünde en baştan **Öteleme**, **Döndürme** ve **Ölçek** bulunur. Konumu, açıyı ve boyutu tam olarak ayarlamak için bunların değerlerini girin.
 
-Sürüklerken, daha yakın bir yakalama hedefi yoksa öğeler diğer öğelerin kenarlarına, oynatma kafasına, işaretçilere, sahnenin başlangıcına ve sonuna ve BPM kılavuz çizgilerine otomatik olarak yakalanır. Yakalamayı katman başlıklarının üstündeki **Yakalama** düğmesiyle veya zaman çizelgesinin boş alanındaki sağ tık menüsünde **Yakalama** ile açıp kapatın. Yakalamayı geçici olarak devre dışı bırakmak için sürüklerken `Alt` tuşunu basılı tutun; bir öğenin gövdesini sürüklerken `Alt` tuşunu basılı tutmak öğeyi çoğaltır da. Bkz. [Yerleştirme, taşıma ve yeniden boyutlandırma](../reference/tool-tabs/timeline.mdx#placing-moving-and-resizing).
+Bir nesneyi eğmek veya 3B olarak döndürmek için **Dönüşüm** bölümünün `+` düğmesine tıklayın ve bir tür seçin. `+` düğmesi yeni bir dönüşüm ekler ve mevcut olanları korur. Bkz. [Dönüşümler ve efektler](../reference/tool-tabs/element-property.mdx#transforms-and-effects).
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/move-element.mp4" />
+## Adı ve rengi değiştirme [#rename]
 
-## Öğeleri bölme [#splitting-elements]
+Öğeye sağ tıklayın ve adını veya rengini menüden değiştirin. Yeniden adlandırmak için `F2` tuşuna (macOS'ta `Enter`) basabilir veya öğenin gövdesine çift tıklayabilirsiniz.
 
-Bir öğeyi bölmek için zaman çizelgesinde sağ tıklayıp bağlam menüsünden Böl'ü seçin veya seçili öğeyi geçerli karede bölmek için `Ctrl + K` (macOS'ta `Cmd + K`) tuşlarına basın.
+Bir geçişe veya iki öğe arasındaki sınıra çift tıklamak ise bunun yerine bir [geçiş işlemi](../reference/tool-tabs/transition.mdx) gerçekleştirir.
 
-![Öğeleri bölme](../../en/get-started/_images/5.edit-element/split-element.webp)
+## Bir dosya bulunamadığında [#missing-media]
 
-Bir ses öğesini sessiz aralıklarından otomatik olarak bölmek için öğeye sağ tıklayın ve **Sessizliğe göre otomatik böl…** seçeneğini seçin. Bkz. [Sessizliğe göre otomatik böl](../reference/tool-tabs/silence-split.mdx).
-
-## Öğeleri yeniden adlandırma [#renaming-elements]
-
-Bir öğenin adını ve rengini sağ tık menüsünden değiştirebilirsiniz.
-
-Bir öğeyi hızlıca yeniden adlandırmak için `F2` tuşuna (macOS'ta `Enter`) basın veya gövdesine çift tıklayın. Bir geçişe ya da bitişik öğeler arasındaki ortak bir sınıra çift tıklamanın bunun yerine [geçiş işlemi](../reference/tool-tabs/transition.mdx) gerçekleştirdiğini unutmayın.
-
-## Eksik medyayı yeniden bağlama [#relinking-missing-media]
-
-Bir kaynak dosya taşınmışsa veya bulunamıyorsa eksik medya bildirimindeki **Onarım aracını aç**'a tıklayın. [Eksik medyayı yeniden bağla](../reference/tool-tabs/missing-media.mdx) sekmesi, yedek dosyalar seçmenize, diğer eksik dosyalar için önerilen eşleşmeleri gözden geçirmenize ve düzeltmeleri uygulamanıza olanak tanır.
+Bir videonun veya görüntünün özgün dosyasını taşır ya da silerseniz eksik medya bildirimi görünür. Bildirimde **Onarım aracını aç**'ı seçin ve [Eksik medyayı yeniden bağla](../reference/tool-tabs/missing-media.mdx) sekmesinde yerine geçecek dosyayı belirleyin. Sekme, diğer eksik dosyalar için de eşleşmeler önerir; böylece hepsini birlikte onarabilirsiniz.
 
 ![Üç eksik dosya; birinin yerine geçecek dosya seçilmiş, ikisi için adaylar var](../../en/reference/tool-tabs/_images/missing-media.png)
 
@@ -92,12 +90,7 @@ Kaydetmek yüklenen verinin kaybolması riskini doğuruyorsa Beutl, öğeyi salt
 ## Kaynak [#source]
 
 - [`SceneRecovery.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneRecovery.cs)
-- [`ReferencePropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/ViewModels/ReferencePropertyEditorViewModel.cs)
-- [`ReferencePropertyEditor.axaml`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/Views/ReferencePropertyEditor.axaml)
-- [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
-- [`MediaTimeEditor.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Controls/PropertyEditors/MediaTimeEditor.cs)
 - [`TimelineTabExtension.Commands.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/TimelineTab/TimelineTabExtension.Commands.cs)
 - [`SceneRecovery.ElementRestore.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneRecovery.ElementRestore.cs)
 - [`Element.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/Element.cs)
-- [`MediaTimeJsonConverter.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Core/JsonConverters/MediaTimeJsonConverter.cs)
 - [`SnapHelper.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/Helpers/SnapHelper.cs) (yakalama hedefleri)

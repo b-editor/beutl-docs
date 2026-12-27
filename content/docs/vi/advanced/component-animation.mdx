@@ -1,0 +1,54 @@
+---
+title: "Tạo hoạt ảnh cho từng thành phần"
+description: "Cách tạo hoạt ảnh riêng cho từng giá trị của một thuộc tính, chẳng hạn X và Y của một vị trí, và cách hoạt động của các giá trị hiển thị trong một hàng"
+---
+
+Các giá trị riêng lẻ của một thuộc tính, chẳng hạn X và Y của một vị trí hoặc đỏ, xanh lục và xanh lam của một màu, được gọi là các **thành phần** của thuộc tính đó. Trang này giải thích cách tạo hoạt ảnh riêng cho chúng, và cách các giá trị đi liền với nhau dùng chung một hàng. Để biết những điều cơ bản về khung hình chính, xem [Khung hình chính](../get-started/keyframe.mdx).
+
+## Tạo hoạt ảnh riêng cho từng thành phần [#separate-components]
+
+Các thuộc tính có nhiều giá trị, chẳng hạn X và Y của một vị trí hoặc các kênh của một màu, mặc định dùng chung một bộ thời điểm khung hình chính và easing. Để cho mỗi giá trị một hoạt ảnh riêng:
+
+1. Nhấp vào ︙ trên thuộc tính. Nếu nó đã có hoạt ảnh, hãy nhấp chuột phải vào ◇ thay vào đó.
+2. Nhấp **Tách thành phần**.
+
+Khi đó mỗi thành phần có hàng riêng và menu riêng cho khung hình chính, easing và biểu thức. Các khung hình chính và easing có sẵn được giữ nguyên. Điểm và hình chữ nhật có giá trị tương đối giữ một bộ chọn đơn vị chung, **Tương đối (1 = 100%)** hoặc **Tuyệt đối (px)**.
+
+**Gộp thành phần** giữ giá trị tại thời điểm hiện tại và xóa các khung hình chính cùng biểu thức của từng thành phần. Hoàn tác sẽ khôi phục chúng.
+
+Trong [Trình chỉnh sửa đồ thị](../reference/tool-tabs/graph-editor.mdx#properties-with-multiple-components), công tắc ở bên trái nút hẹn giờ của một thuộc tính cũng làm điều tương tự.
+
+## Các giá trị hiển thị trong một hàng [#joined-rows]
+
+Một số giá trị đi liền với nhau được lưu thành các thuộc tính riêng, chẳng hạn X và Y của một Dịch chuyển hoặc Chiều rộng và Chiều cao của một hình. Tab Thuộc tính phần tử hiển thị chúng trong một hàng với một ô cho mỗi giá trị, còn khung nội tuyến và [Trình chỉnh sửa đồ thị](../reference/tool-tabs/graph-editor.mdx) hiển thị chúng thành một làn hoặc một hàng với một kênh cho mỗi giá trị. Mỗi thuộc tính vẫn giữ giá trị, khung hình chính và biểu thức của riêng nó.
+
+- Giá trị bạn nhập sẽ đi vào thuộc tính tương ứng và tuân theo phạm vi của thuộc tính đó.
+- Đặt lại và các lệnh khung hình chính của hàng (nút ◇, các nút `<` và `>`, cũng như sửa hoặc xóa hoạt ảnh) tác động lên tất cả các giá trị như một bước hoàn tác.
+- Một hàng nhận một biểu thức duy nhất trả về các giá trị cùng lúc, chẳng hạn `new Point(Sin(Time) * 100, 0)` cho một vị trí hoặc `new Size(Sin(Time) * 100, 100)` cho một kích thước. Ba giá trị của Xoay 3D nhận một `System.Numerics.Vector3`, chẳng hạn `new System.Numerics.Vector3((float)Sin(Time) * 100, 100, 100)`.
+- Trong menu của hàng, **Sao chép đường dẫn thuộc tính** và **Sao chép mã GetProperty** mở một menu con liệt kê từng thuộc tính.
+
+Khi các giá trị khác nhau về thời điểm khung hình chính, easing hoặc đồng hồ, hoặc không dùng chung một biểu thức, chúng sẽ tách rời: tab Thuộc tính phần tử liệt kê chúng thành các hàng riêng, chẳng hạn **Chiều rộng** và **Chiều cao**, còn khung nội tuyến và Trình chỉnh sửa đồ thị hiển thị một làn hoặc một hàng cho mỗi giá trị. Chúng sẽ gộp lại khi khớp nhau trở lại. Bạn cũng có thể chọn **Tách thành phần** từ menu của hàng để hiển thị chúng tách rời; việc này chỉ đổi cách hiển thị và không tạo bước hoàn tác. Để gộp lại, hãy chọn **Gộp thành phần** từ menu của một trong hai hàng. Mục này khả dụng khi các giá trị có cùng thời điểm khung hình chính và easing và dùng chung một biểu thức hoặc đều không có, và nó giữ nguyên mọi giá trị và khung hình chính. Trong đồ thị nút, mỗi thuộc tính giữ một hàng và một cổng riêng.
+
+| Hàng | Thuộc tính | Đối tượng |
+|------|------------|-----------|
+| Vị trí | X, Y | Dịch chuyển, phần dịch chuyển của Bản đồ dịch chuyển |
+| Tỷ lệ XY | Tỷ lệ X, Tỷ lệ Y | Tỷ lệ, phần tỷ lệ của Bản đồ dịch chuyển |
+| Nghiêng | Nghiêng X, Nghiêng Y | Nghiêng |
+| Xoay | Xoay X, Xoay Y, Xoay Z | Xoay 3D |
+| Tâm | Tâm X, Tâm Y (và Tâm Z) | Xoay 3D, phần tỷ lệ và xoay của Bản đồ dịch chuyển |
+| Kích thước | Chiều rộng, Chiều cao | Hình chữ nhật, Hình elip, Hình chữ nhật bo góc, các hình học của chúng, trực quan hóa âm thanh, Mặt phẳng |
+| Kích thước bộ phát | Chiều rộng bộ phát, Chiều cao bộ phát | Bộ phát hạt |
+| Kích thước kết xuất | Chiều rộng kết xuất, Chiều cao kết xuất | Cảnh 3D |
+| Kích thước texture | Chiều rộng texture, Chiều cao texture | Texture từ drawable |
+| Bán kính | Bán kính X, Bán kính Y | Giãn nở, Co lại |
+| Cường độ | Cường độ X, Cường độ Y | Rung |
+| Tần số cơ sở | Tần số cơ sở X, Tần số cơ sở Y | Cọ nhiễu Perlin |
+
+Biểu thức gộp được lưu thành một loại biểu thức mới, đó là lý do các dự án được lưu bởi 2.0.0-preview.11 không mở được trong các phiên bản trước. Xem [Tương thích phiên bản](../get-started/project-structure.mdx#version-compatibility).
+
+## Nguồn [#source]
+
+- [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Animation/ComponentAnimations.cs)
+- [`PropertyEditorMenu.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml)
+- [`CombinedEditorAttribute.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Core/CombinedEditorAttribute.cs) / [`PropertyPair.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/PropertyEditors/ViewModels/PropertyPair.cs)
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)

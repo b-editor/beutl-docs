@@ -1,0 +1,89 @@
+---
+title: "Tworzenie pierwszego filmu"
+description: "Od nowego projektu do wyeksportowanego pliku: utwórz gotowy pięciosekundowy film"
+---
+
+Na tej stronie utworzysz pięciosekundowy film, w którym tekst stopniowo się pojawia, i wyeksportujesz go do pliku MP4. Nie potrzebujesz żadnych nagrań. W ten sposób przejdziesz przez wszystkie etapy tworzenia filmu w Beutl.
+
+Jeśli nie masz jeszcze Beutl, zacznij od strony [Instalacja](./install.mdx).
+
+<Callout type="info">
+
+Jeśli po uruchomieniu Beutl pojawi się powiadomienie **Błąd FFmpeg**, kliknij w nim **Zainstaluj**. FFmpeg jest potrzebny do eksportu. Zobacz [Instalowanie FFmpeg](./install.mdx#ffmpeg).
+
+</Callout>
+
+## 1. Utwórz projekt [#create]
+
+1. Kliknij **Utwórz nowy projekt** na ekranie startowym.
+2. Wybierz szablon **Poziomy Full HD**.
+3. Wypełnij pola **Nazwa** i **Lokalizacja**, a następnie kliknij **Utwórz nowy**.
+
+![Okno dialogowe Utwórz nowy projekt z szablonami po lewej stronie oraz nazwą i lokalizacją po prawej](../../en/get-started/_images/2.create-project/name-location.png)
+
+## 2. Poznaj ekran [#screen]
+
+Po otwarciu projektu widać cztery obszary. Ten obraz przedstawia je po dodaniu kształtu i tekstu.
+
+![Edytor z Biblioteką w lewym górnym rogu, Podglądem pośrodku, Właściwościami elementu w prawym górnym rogu i Osią czasu na dole](../../en/get-started/_images/editor-overview.png)
+
+| Obszar | Położenie | Do czego służy |
+|------|-------|----------------|
+| Biblioteka | W lewym górnym rogu | Wybieranie tego, co chcesz dodać do filmu |
+| Podgląd | Pośrodku | Sprawdzanie, jak wygląda film |
+| Właściwości elementu | W prawym górnym rogu | Zmienianie ustawień zaznaczonego elementu |
+| Oś czasu | Na dole | Rozmieszczanie elementów w czasie |
+
+Tekst, obrazy, wideo i wszystko inne, co umieszczasz na osi czasu, to **elementy**. Niebieska pionowa linia to **głowica odtwarzania**, a podgląd pokazuje film w miejscu, w którym się ona znajduje.
+
+## 3. Dodaj tekst [#add-text]
+
+1. Przeciągnij **Tekst** z Biblioteki na lewy koniec osi czasu. Powstanie element, który trwa pięć sekund.
+2. Kliknij nowy element, aby go zaznaczyć.
+3. Na karcie **Właściwości elementu** po prawej stronie wpisz `Hello, Beutl!` w polu **Tekst**.
+
+Podgląd pozostaje pusty, dopóki czegoś nie wpiszesz.
+
+Na poniższym nagraniu dodawany jest prostokąt, ale kroki są takie same.
+
+<video controls muted playsInline title="Przeciąganie pozycji z Biblioteki na oś czasu, aby dodać element" src="../../en/get-started/_images/4.add-element/timeline-drag-and-drop.mp4" />
+
+## 4. Spraw, by tekst stopniowo się pojawiał [#animate]
+
+Zmień **Krycie** z `0` na `100` w ciągu jednej sekundy. Znaczniki, które ustalają wartość w określonym momencie, to **klatki kluczowe**.
+
+1. Kliknij lewy koniec skali nad osią czasu, aby przenieść głowicę odtwarzania na początek.
+2. Kliknij ︙ obok pozycji **Krycie** na karcie **Właściwości elementu** i wybierz **Edytuj animację w widoku wbudowanym**. Symbol ︙ zmienia się w ikonę rombu, a na początku pojawia się klatka kluczowa.
+3. Wpisz `0` w polu **Krycie**.
+4. Kliknij na skali miejsce oznaczające jedną sekundę, aby przenieść tam głowicę odtwarzania.
+5. Kliknij ikonę rombu, aby dodać klatkę kluczową, i wpisz `100` w polu **Krycie**.
+
+## 5. Odtwórz film [#play]
+
+Przenieś głowicę odtwarzania z powrotem na początek i naciśnij przycisk odtwarzania pod podglądem. Klawisz `Space` też uruchamia i wstrzymuje odtwarzanie. Jeśli tekst pojawia się stopniowo przez jedną sekundę, wszystko się udało.
+
+## 6. Ustaw długość filmu [#length]
+
+Nowa scena trwa pięć minut. Gdyby wyeksportować ją teraz, film trwałby dalej po zniknięciu tekstu, choć nic nie byłoby już widać. Zmień długość na pięć sekund.
+
+1. Otwórz z paska menu **Scena > Ustawienia sceny**.
+2. Wpisz `00:00:05` w polu **Czas trwania**.
+3. Kliknij **Zastosuj**.
+
+## 7. Wyeksportuj film do pliku [#export]
+
+1. Otwórz kartę **Eksport** w prawym górnym rogu. Jeśli jej nie widzisz, wybierz **Widok > Narzędzia > Eksport**.
+2. Kliknij przycisk na prawym końcu pola **Miejsce docelowe zapisu**, wybierz folder i nadaj plikowi nazwę `first-video.mp4`.
+3. Wybierz **Koder FFmpeg** w polu **Koder**. Pozostałe ustawienia możesz zostawić bez zmian.
+4. Kliknij **Eksport**.
+
+![Karta Eksport z miejscem docelowym, koderem i przyciskiem Eksport](../../en/reference/tool-tabs/_images/output/export.png)
+
+Po zakończeniu eksportu plik wideo znajduje się w wybranym folderze. Twój pierwszy film jest gotowy.
+
+## Co dalej [#next-steps]
+
+- Użyj własnych nagrań i obrazów: [Dodawanie elementów](./add-element.mdx)
+- Przycinaj, dziel i dodawaj efekty: [Edycja elementów](./edit-element.mdx)
+- Animuj także położenie i rozmiar: [Klatki kluczowe](./keyframe.mdx)
+- Ćwicz ze wskazówkami na ekranie: **Pomoc > Samouczki…** w Beutl

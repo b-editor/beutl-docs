@@ -1,0 +1,108 @@
+---
+title: "Biểu thức"
+description: "Cách tính giá trị của một thuộc tính bằng một dòng C# ngắn để tạo rung, lặp hoặc liên kết các thuộc tính"
+---
+
+Biểu thức tính giá trị của một thuộc tính bằng một dòng C#, chẳng hạn `Sin(Time) * 100`. Hãy dùng biểu thức để làm rung một giá trị mà không cần khung hình chính, để lặp lại vài khung hình chính, hoặc để một thuộc tính bám theo thuộc tính khác.
+
+## Đặt biểu thức [#set-an-expression]
+
+1. Nhấp vào ︙ trên thuộc tính. Nếu nó có hoạt ảnh, hãy nhấp chuột phải vào ◇ thay vào đó.
+2. Nhấp **Sửa biểu thức…**, nhập biểu thức và xác nhận bằng ✓ hoặc `Ctrl + Enter` (`Cmd + Enter` trên macOS).
+
+![Trình sửa biểu thức của chiều rộng, mở từ biểu tượng fx](../../en/get-started/_images/6.keyframe/expression.png)
+
+Với một thuộc tính không có khung hình chính, ︙ khi đó chuyển thành biểu tượng fx; hãy nhấp vào đó để sửa lại biểu thức. Xác nhận một biểu thức trống sẽ xóa biểu thức, giống như **Xóa biểu thức** trong menu.
+
+## Những gì biểu thức có thể dùng [#available-names]
+
+Tab **Trợ giúp** của trình chỉnh sửa liệt kê những gì biểu thức có thể dùng. Trong đó có:
+
+| Tên | Ý nghĩa |
+|-----|---------|
+| `Value` | Giá trị của thuộc tính khi không có biểu thức: các khung hình chính của nó tại thời điểm hiện tại, hoặc giá trị đã đặt nếu không có khung hình chính |
+| `ValueAtTime(time)` | Giá trị tương tự tại một thời điểm khác |
+| `Time`, `Start`, `Duration` | Thời gian tính từ lúc phần tử bắt đầu, thời điểm bắt đầu của phần tử và độ dài của nó, tính bằng giây |
+| `Progress` | Thời điểm hiện tại đã đi được bao xa trong phần tử, từ `0` đến `1` |
+| `GetProperty<T>(path)`, `GetProperty<T>(path, time)` | Giá trị của một thuộc tính khác, ở hiện tại hoặc ở một thời điểm khác. **Sao chép mã GetProperty** trong menu của thuộc tính sẽ sao chép lời gọi cho nó. |
+| `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | Độ lệch ngẫu nhiên mượt |
+| `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | `Value` với một độ lệch ngẫu nhiên mượt trên từng thành phần của nó |
+| `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`, `LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | Các khung hình chính được lặp lại sau khung hình cuối, hoặc trước khung hình đầu. Xem [Lặp khung hình chính](#looping-keyframes). |
+| `Spring(t, mass, stiffness, damping, initialVelocity)` | Vị trí của một lò xo được thả từ 0 về phía 1, sau khi thả `t` giây (trước đó là 0). Các tham số là tùy chọn và có cùng giá trị mặc định với easing Lò xo, nên cùng những con số sẽ cho cùng một chuyển động trong khung hình chính lẫn trong biểu thức. Khác với easing, không có gì kéo nó về đúng 1 vào một thời điểm định sẵn. |
+| `Ease(name, x)` | Giá trị của một easing tại `x` (giới hạn từ 0 đến 1), theo tên mà các khung hình chính sử dụng, chẳng hạn `CubicEaseOut`. Không phân biệt chữ hoa chữ thường. |
+| `Marker(name)` | Thời điểm của điểm đánh dấu có tên đó trong cảnh, theo cùng mốc thời gian với `Time`. `Time - Marker("hit")` đếm số giây kể từ điểm đánh dấu. Nếu có nhiều điểm đánh dấu cùng tên, điểm sớm nhất được dùng. |
+| `Beat(n)` | Thời điểm của phách `n` trên lưới BPM của cảnh (cho phép số thập phân), theo cùng mốc thời gian với `Time`. Phách 0 nằm tại độ lệch của lưới, và mỗi phách dài 60 / BPM giây. |
+
+Thời gian tính bằng giây từ lúc phần tử bắt đầu, giống như `Time`. `Value + 10` nâng một hoạt ảnh lên 10, và `ValueAtTime(Time - 0.5)` bám theo hoạt ảnh của chính thuộc tính đó chậm nửa giây.
+
+## Liên kết với thuộc tính khác [#link-properties]
+
+Để liên kết một thuộc tính với thuộc tính khác mà không phải gõ lời gọi, hãy chọn **Liên kết với thuộc tính khác** trong menu của nó, rồi nhấp vào thuộc tính cần liên kết, kể cả trên phần tử khác. Chỉ chọn được những thuộc tính có cùng kiểu giá trị, và `Esc` sẽ hủy. Beutl đặt biểu thức thành lời gọi `GetProperty` tương ứng; **Xóa biểu thức** sẽ gỡ liên kết. Mục này xuất hiện khi đang chỉnh sửa một phần tử.
+
+Khi một thuộc tính chỉ liên kết đến thuộc tính khác, hàng của nó hiển thị trình chỉnh sửa của thuộc tính được liên kết. Việc nhập, kéo, chọn tệp, đặt lại và nút khung hình chính sẽ thay đổi thuộc tính đó trong một bước hoàn tác, nên mọi thứ khác bám theo nó cũng thay đổi. Nút ︙ hiển thị biểu tượng liên kết, kèm một huy hiệu khi thuộc tính được liên kết có khung hình chính, và chú giải công cụ của nút cho biết tên thuộc tính và phần tử của nó. Hàng ở chế độ chỉ đọc khi phần tử được liên kết bị khóa, và khi liên kết dẫn đến một thuộc tính không tồn tại, đến cảnh khác hoặc tạo thành vòng lặp. Khi đang chọn nhiều phần tử, các hàng không bám theo liên kết.
+
+Để điều khiển nhiều thuộc tính bằng một giá trị, hãy liên kết chúng với một [đầu vào của cảnh](../reference/tool-tabs/scene-settings.mdx#scene-inputs): chọn **Liên kết với đầu vào của cảnh** trong menu của một thuộc tính, rồi chọn một đầu vào cùng kiểu hoặc **Đầu vào mới**.
+
+## Làm rung một giá trị [#wiggle]
+
+`Wiggle` thay đổi khoảng `frequency` lần mỗi giây và nằm trong khoảng `amplitude` về cả hai phía, nên `Value + Wiggle(2, 10)` làm rung một giá trị tối đa 10 quanh hoạt ảnh của nó. Thêm `octaves`, tối đa 16, sẽ bổ sung chi tiết mịn hơn. Mỗi thuộc tính rung theo cách riêng của nó, và nó rung giống nhau trong bản xem trước lẫn khi xuất. Để nhiều thuộc tính rung cùng nhau, hãy cho chúng cùng một `seed`.
+
+`Wiggle` cho ra một số duy nhất, và các lời gọi có cùng đối số cho cùng một kết quả, nên cộng nó vào cả X lẫn Y chỉ làm vị trí di chuyển dọc theo đường chéo. `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` trả về `Value` với một độ lệch riêng trên từng thành phần, nên `WiggleValue(2, 40)` trên một vị trí di chuyển X và Y độc lập, mỗi bên tối đa 40. Nó hoạt động với các số và các giá trị tạo từ số, chẳng hạn vị trí, kích thước, hình chữ nhật và màu, và dừng biểu thức kèm lỗi với các loại giá trị khác. Một màu sẽ rung đỏ, xanh lục và xanh lam tối đa `amplitude` trên thang 0 đến 255 của chúng và giữ nguyên độ mờ đục. Với một số đơn lẻ, `WiggleValue(2, 10)` cho cùng kết quả như `Value + Wiggle(2, 10)`.
+
+Trong một hàng gộp nhiều giá trị, `Value` giữ chúng cùng nhau, chẳng hạn một `Point` cho vị trí, nên `Value + new Point(10, 0)` dịch một vị trí có hoạt ảnh sang phải 10 pixel.
+
+## Bám theo điểm đánh dấu và nhịp độ [#markers-and-beats]
+
+`Marker` và `Beat` làm chuyển động dịch theo khi điểm đánh dấu hoặc nhịp độ thay đổi: với `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)`, hoạt ảnh bắt đầu tại điểm đánh dấu có tên `hit` và kéo dài nửa giây, dù điểm đánh dấu nằm ở đâu. Chúng chỉ hoạt động trên thuộc tính trong một cảnh, và dừng biểu thức kèm lỗi khi không có điểm đánh dấu nào mang tên đó. Để di chuyển chính phần tử theo một điểm đánh dấu, hãy xem [Bám theo điểm đánh dấu và phách](../reference/tool-tabs/timeline.mdx#following-markers-and-beats).
+
+## Khung hình chính và biểu thức cùng lúc [#keyframes-and-expressions]
+
+Một thuộc tính có thể có cả khung hình chính lẫn biểu thức cùng lúc. Thêm khung hình chính vào một thuộc tính có biểu thức sẽ giữ nguyên biểu thức, và khung hình chính đầu tiên nhận giá trị bên dưới nó nên không có gì thay đổi trên màn hình. Đặt biểu thức sẽ giữ nguyên các khung hình chính. Biểu thức quyết định giá trị; hãy viết `Value` trong đó để xây dựng dựa trên các khung hình chính.
+
+Khi đó nút của thuộc tính hiển thị ◇ kèm một huy hiệu fx nhỏ, và chú giải của nó cho biết cả hai đều đã được đặt. Nhấp vào nó vẫn thêm hoặc xóa khung hình chính tại đầu phát, và nhấp chuột phải mở menu. Trong [Trình chỉnh sửa đồ thị](../reference/tool-tabs/graph-editor.mdx), cây thuộc tính cũng đánh dấu fx cho thuộc tính có biểu thức.
+
+## Lặp khung hình chính [#looping-keyframes]
+
+`LoopOut` lặp lại các khung hình chính của một thuộc tính sau khung hình chính cuối cùng, còn `LoopIn` lặp trước khung hình chính đầu tiên, nên chỉ vài khung hình chính cũng đủ để duy trì chuyển động trong suốt phần tử. Hãy đặt một trong hai làm biểu thức của một thuộc tính có khung hình chính:
+
+- `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`
+- `LoopIn(mode = LoopMode.Cycle, keyframes = 0)`
+
+`LoopOut` trả về `Value` cho đến khung hình chính cuối, còn `LoopIn` từ khung hình chính đầu trở đi, nên các khung hình chính được phát nguyên vẹn. `mode` chọn cách hoạt ảnh tiếp tục ra ngoài chúng:
+
+- `LoopMode.Cycle`: phát đi phát lại các khung hình chính.
+- `LoopMode.PingPong`: phát chúng ngược rồi xuôi luân phiên.
+- `LoopMode.Offset`: phát lại chúng, mỗi lần bắt đầu từ nơi lần trước kết thúc, nên thay đổi được cộng dồn.
+- `LoopMode.Continue`: tiếp tục di chuyển với tốc độ và hướng mà hoạt ảnh có tại khung hình chính cuối, hoặc tại khung hình chính đầu với `LoopIn`. Nếu hoạt ảnh giảm dần đến khi dừng tại đó thì giá trị đứng yên.
+
+`keyframes` giới hạn vòng lặp trong bấy nhiêu thời điểm khung hình chính tính từ cuối với `LoopOut`, hoặc từ đầu với `LoopIn`; `0` dùng tất cả. Khi các thành phần được tạo hoạt ảnh riêng, hoặc một hàng gộp nhiều giá trị, thời điểm khung hình chính của tất cả chúng được tính chung. Với ít hơn hai thời điểm khung hình chính, cả hai hàm đều trả về `Value`.
+
+Ví dụ:
+
+- `LoopOut()` lặp lại toàn bộ hoạt ảnh cho đến khi phần tử kết thúc.
+- `LoopOut(LoopMode.PingPong)` đung đưa qua lại giữa khung hình chính đầu và cuối.
+- `LoopOut(LoopMode.Offset)` trên một góc xoay có khung hình chính từ `0` đến `90` tiếp tục xoay thêm 90 độ mỗi lần.
+- `LoopOut(LoopMode.Cycle, 2)` phát các khung hình chính phía trước một lần rồi chỉ lặp lại hai khung hình chính cuối.
+- `LoopIn(LoopMode.Continue)` giữ một chuyển động tiếp diễn trước khung hình chính đầu tiên với tốc độ khởi đầu của nó.
+
+`Offset` và `Continue` cộng dồn các giá trị, nên chúng hoạt động với các số và các giá trị tạo từ số, chẳng hạn vị trí, kích thước và màu. Với các loại giá trị khác, như công tắc, chúng dừng biểu thức kèm lỗi, và thuộc tính hiển thị giá trị của nó mà không có biểu thức. `Cycle` và `PingPong` hoạt động với mọi loại giá trị.
+
+## Chỉnh sửa bên dưới một biểu thức [#editing-under-an-expression]
+
+Khi một thuộc tính có biểu thức, trường của nó hiển thị kết quả của biểu thức, và bạn vẫn có thể chỉnh sửa giá trị bên dưới:
+
+- Một giá trị bạn nhập hoặc chọn sẽ thay thế giá trị bên dưới biểu thức: khung hình chính tại đầu phát, hoặc nếu đang ở giữa các khung hình chính thì là khung hình chính kế tiếp, hoặc giá trị đã đặt khi không có khung hình chính. Giữa các khung hình chính, trường hiển thị kết quả tại khung hình chính mà nó chỉnh sửa.
+- Nhập vào một ô của điểm, kích thước hoặc hình chữ nhật, hoặc vào một trong các ô R, G và B của bánh xe màu, chỉ thay đổi thành phần đó của giá trị bên dưới biểu thức. Các thành phần khác giữ nguyên giá trị của chúng.
+- Kéo một ô sẽ dịch giá trị bên dưới biểu thức đúng bằng lượng bạn kéo. Với `Value + 50` phía trên `100`, trường hiển thị `150`, và kéo nó đến `160` làm giá trị thành `110`.
+- Khi bạn nhấp vào một ô để nhập, nó hiển thị giá trị bên dưới biểu thức, và hiển thị lại kết quả khi bạn rời khỏi ô.
+
+Điều này áp dụng cho số, các ô của điểm, kích thước và hình chữ nhật, màu và các bánh xe màu của tab [Chỉnh màu](../reference/tool-tabs/color-grading.mdx), công tắc, lựa chọn, thời gian, phông chữ và easing. Các trình chỉnh sửa thay đổi một đối tượng, như cọ, bút, biến đổi và danh sách, cùng các trường văn bản, vẫn bị vô hiệu hóa khi đã đặt biểu thức.
+
+## Nguồn [#source]
+
+- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)
+- [`ExpressionGlobals.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals.cs) / [`ExpressionGlobals{T}.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals%7BT%7D.cs) / [`WiggleNoise.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/WiggleNoise.cs)
+- [`ExpressionGlobals{T}.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals%7BT%7D.cs) / [`LoopMode.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/LoopMode.cs) / [`KeyFrameContinuation.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Animation/KeyFrameContinuation.cs) / [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Animation/ComponentAnimations.cs) (`LoopOut`, `LoopIn` và `WiggleValue`)
+- [`VectorValues.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/VectorValues.cs) / [`GradingColorComponentsEditor.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/GradingColorComponentsEditor.cs) (chỉnh sửa một thành phần bên dưới biểu thức)
+- [`PropertyEditorMenu.axaml.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml.cs) / [`ExpressionEditorFlyout.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/ExpressionEditorFlyout.cs) / [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
+- [`Strings.resx`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Language/Strings.resx)

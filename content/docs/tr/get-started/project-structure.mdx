@@ -3,6 +3,8 @@ title: "Proje yapısı"
 description: "Bir Beutl projesinde oluşturulan dosyaların açıklaması"
 ---
 
+Bu sayfa, bir projeyi yedeklemek, başka bir bilgisayara taşımak veya Git ile yönetmek isteyenler içindir. Video düzenlemek için bu sayfaya ihtiyacınız yoktur.
+
 `MyProject` adında bir proje oluşturduğunuzda Beutl şu dizin yapısını oluşturur:
 
 ```text
@@ -64,8 +66,8 @@ Sahne listesi dâhil proje dosyası (`.bep`) otomatik olarak yeniden okunmaz. **
 - **preview.20 (asgari: 2.0.0-preview.17)**: Asgari sürüm değişmedi; bu nedenle preview.20'de kaydedilen projeler preview.17'de hâlâ açılır. preview.20 öncesi sürümler [Ekstrüzyon](../reference/library/3d-objects/extrusion.mdx)'un **Kontur kaynağı** ayarını yok sayar ve yalnızca şekilleri ve metni ekstrüde eder.
 - **preview.18 (taban: 2.0.0-preview.17)**: Asgari sürüm değişmedi; bu nedenle preview.17, preview.18'de kaydedilen projeleri açar. Bir [Ekstrüzyon](../reference/library/3d-objects/extrusion.mdx)'un yeni pah ve 2B çizim ayarlarını yok sayar ve [kendini gösteren](../reference/library/references/scene-reference-video.mdx#referenced-scene-referencedscene) bir sahneyi çizemez.
 - **preview.17 (asgari: 2.0.0-preview.17)**: Kare hızı, örnekleme hızı ve hoparlör düzeni proje düzeyinden tek tek sahnelere taşındı. Asgari sürüm yükseltildi; çünkü preview.16 ve öncesi bunları proje dosyasından okur ve aksi hâlde tüm sahneleri 30 fps, 44,1 kHz ve stereo olarak oynatırdı. preview.17 eski bir projeyi açtığında, kendi ayarı olmayan sahneler projenin değerlerini devralır ve ilk kaydetme proje dosyasının sürüm alanlarını günceller.
-- **preview.16 (asgari: 2.0.0-preview.15)**: Ayrılmış bileşenlerdeki ifadeler artık `Value` ve `ValueAtTime`'a başvurabilir; preview.14 ve öncesi bunları kaydederken atardı. Bkz. [Bileşenleri ayırma](./keyframe.mdx#separate-components).
-- **preview.11 – preview.15 (asgari: 2.0.0-preview.11)**: Birleşik özellik satırları (Translate X ve Y gibi) ifadelerini, eski sürümlerin kaydederken kaybedeceği yeni bir biçimde kaydeder. Proje, sahne ve öğe dosyaları gereken asgari sürümü kaydeder; böylece eski derlemeler, birleşik ifade kullanılmasa bile bunları açmayı reddeder. Bkz. [Tek satırda gösterilen değerler](./keyframe.mdx#joined-rows).
+- **preview.16 (asgari: 2.0.0-preview.15)**: Ayrılmış bileşenlerdeki ifadeler artık `Value` ve `ValueAtTime`'a başvurabilir; preview.14 ve öncesi bunları kaydederken atardı. Bkz. [Bileşenleri ayırma](../advanced/component-animation.mdx#separate-components).
+- **preview.11 – preview.15 (asgari: 2.0.0-preview.11)**: Birleşik özellik satırları (Translate X ve Y gibi) ifadelerini, eski sürümlerin kaydederken kaybedeceği yeni bir biçimde kaydeder. Proje, sahne ve öğe dosyaları gereken asgari sürümü kaydeder; böylece eski derlemeler, birleşik ifade kullanılmasa bile bunları açmayı reddeder. Bkz. [Tek satırda gösterilen değerler](../advanced/component-animation.mdx#joined-rows).
 - **preview.10**: [Dış çizgi](../reference/library/filter-effects/stroke.mdx) efektinin çizim sırası `Style` ayarından kalemin **Kontur sırası** ayarına taşındı. Kaydedilmiş `Style` değerleri yüklenirken dönüştürülür; ancak eski sürümler yeni ayarı yok sayar ve konturları içeriğin üzerine çizer. **Kontur sırası** canlandırılamadığından, canlandırılmış `Style` özellikleri taban değerleriyle yüklenir.
 - **preview.9**: Zaman çizelgesi ve medya zamanları dahili olarak tam sayı flick değerleri olarak saklanır (eski zaman dizeleri yüklenirken dönüştürülür; düzenleyici okunabilir zamanları göstermeye devam eder). preview.9'dan preview.16'ya kadar kare hızı ve örnekleme hızı, kesirli kare hızlarını rasyonel sayılar olarak koruyarak proje ayarları olarak saklanıyordu.
 

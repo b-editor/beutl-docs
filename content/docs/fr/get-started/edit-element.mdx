@@ -1,85 +1,83 @@
 ---
 title: "Modifier des éléments"
-description: "Comment ajouter des effets et des transformations à des éléments, ajuster leur minutage, les diviser et récupérer des éléments endommagés"
+description: "Les opérations de base : changer la durée d'un élément, le diviser, ajouter des effets et modifier sa position et sa taille"
 ---
 
-Cette page explique comment modifier des éléments sur la timeline : ajouter des effets et des transformations, ajuster le minutage, diviser, renommer, et récupérer des données manquantes ou endommagées.
+Voici les opérations qui permettent de modifier les éléments de la timeline.
 
-## Connaissances préalables [#prerequisite-knowledge]
+- Sur la timeline : [Changer la position et la durée](#time), [Diviser](#split), [Changer le nom et la couleur](#rename)
+- Dans Propriété de l'élément et dans l'aperçu : [Ajouter des effets](#effects), [Changer la position, la taille et la rotation](#transform)
+- En cas de problème : [Lorsqu'un fichier est introuvable](#missing-media), [Récupérer des éléments endommagés](#recovering-damaged-elements)
 
-Cette page emploie le terme **objet de dessin**. Voir [Processus de rendu](../advanced/rendering-process.mdx) pour plus de détails.
+![L'éditeur avec un rectangle sélectionné sur la timeline et ses propriétés à droite](../../en/get-started/_images/editor-overview.png)
 
-![Éditeur de scène avec un rectangle sélectionné](../../en/get-started/_images/editor-overview.png)
+## Changer la position et la durée [#time]
 
-## Ajouter des effets [#adding-effects]
+- **Changer le moment où il apparaît** : faites glisser le corps de l'élément vers la gauche ou vers la droite.
+- **Changer sa durée** : faites glisser le bord gauche ou droit de l'élément.
+- **Le dupliquer** : maintenez `Alt` et faites glisser le corps de l'élément.
 
-Sélectionnez d'abord l'élément voulu sur la timeline pour afficher ses propriétés dans l'éditeur de propriétés, à droite.
+<video controls muted playsInline title="Déplacer un élément sur la timeline et changer sa durée" src="../../en/get-started/_images/5.edit-element/move-element.mp4" />
 
-Pour ajouter un effet directement à un objet de dessin, cliquez sur le bouton `+` de **Effet de filtre** et choisissez l'effet à ajouter.
+Pendant le glissement, l'élément se colle aux bords des autres éléments, à la tête de lecture, aux marqueurs, ainsi qu'au début et à la fin de la scène. C'est ce qu'on appelle le **magnétisme**, et le bouton **Magnétisme** situé au-dessus des en-têtes de calques l'active ou le désactive. Maintenez `Alt` pendant le glissement pour le désactiver temporairement. Voir [Placer, déplacer et redimensionner](../reference/tool-tabs/timeline.mdx#placing-moving-and-resizing).
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-effect-in-property-editor.mp4" />
+## Diviser [#split]
+
+1. Cliquez sur l'élément pour le sélectionner.
+2. Placez la tête de lecture à l'endroit où vous voulez le diviser.
+3. Appuyez sur `Ctrl + K` (`Cmd + K` sous macOS).
+
+Vous pouvez aussi faire un clic droit sur l'élément et le diviser depuis le menu.
+
+![Division d'un élément](../../en/get-started/_images/5.edit-element/split-element.webp)
+
+Pour diviser automatiquement un son aux passages silencieux, choisissez **Division automatique par silence…** dans le menu contextuel. Voir [Division automatique par silence](../reference/tool-tabs/silence-split.mdx).
+
+## Ajouter des effets [#effects]
+
+Le flou, les ombres, les réglages de couleur et bien d'autres s'ajoutent sous forme d'**effets de filtre**.
+
+1. Sélectionnez l'élément sur la timeline. Ses réglages apparaissent dans **Propriété de l'élément**, à droite.
+2. Cliquez sur le bouton `+` de **Effet de filtre**.
+3. Choisissez l'effet à ajouter.
+
+<video controls muted playsInline title="Ajouter un effet avec le bouton + de Propriété de l'élément" src="../../en/get-started/_images/5.edit-element/add-effect-in-property-editor.mp4" />
 
 Vous pouvez aussi faire glisser un effet depuis la bibliothèque et le déposer sur **Effet de filtre**.
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-effect-via-library.mp4" />
+<video controls muted playsInline title="Faire glisser un effet depuis la bibliothèque pour l'ajouter" src="../../en/get-started/_images/5.edit-element/add-effect-via-library.mp4" />
 
-## Transformation [#transform]
+Consultez la [liste des effets de filtre](../reference/library/filter-effects/index.mdx) pour voir ce qui est disponible.
 
-Les transformations permettent de déplacer, de faire pivoter, de redimensionner ou de déformer un objet.
+## Changer la position, la taille et la rotation [#transform]
 
-Pour ajouter une transformation directement à un objet de dessin, cliquez sur le bouton `+` de **Transformation** et choisissez le type de transformation.
+### Directement dans l'aperçu [#transform-on-preview]
 
-Chaque nouvel objet inclut déjà les transformations **Translation**, **Rotation** et **Échelle**, ce qui vous permet d'ajuster immédiatement sa position, sa rotation et son échelle. Cliquer sur `+` ajoute toujours une transformation supplémentaire au lieu de remplacer celles qui existent. Voir [Transformations et effets](../reference/tool-tabs/element-property.mdx#transforms-and-effects).
+Arrêtez la lecture et sélectionnez un élément : des poignées apparaissent autour de l'objet dans l'aperçu. Elles sont disponibles tant que l'outil **Déplacer** de l'aperçu est actif.
 
-### Modifier les transformations dans l'aperçu [#editing-transforms-on-the-preview]
+- **Déplacer** : faites glisser le centre.
+- **Redimensionner** : faites glisser une poignée de coin ou de bord.
+- **Faire pivoter** : faites glisser la poignée située juste à l'extérieur d'un coin.
 
-Lorsque l'outil **Déplacer** de l'aperçu est actif et que la lecture est à l'arrêt, Beutl affiche des poignées de transformation autour de l'objet sélectionné afin que vous puissiez l'ajuster directement à l'écran :
+<video controls muted playsInline title="Transformer un objet avec les poignées dans l'aperçu" src="../../en/get-started/_images/5.edit-element/add-transform.mp4" />
 
-- Faites glisser le **centre** pour le déplacer (ajoute ou met à jour une transformation `Translate`).
-- Faites glisser une poignée de **coin ou de bord** pour le redimensionner (ajoute ou met à jour une transformation `Scale`).
-- Faites glisser la poignée de **rotation**, juste à l'extérieur d'un coin, pour le faire pivoter (ajoute ou met à jour une transformation `Rotation`).
+Sur un trackpad macOS, vous sentez un [retour haptique](../reference/tool-tabs/timeline.mdx#trackpad-haptic-feedback) lorsque l'angle s'aimante pendant une rotation avec `Shift` enfoncé. Les transformations placées à l'intérieur d'un effet de filtre ne peuvent pas être modifiées depuis l'aperçu.
 
-Faire glisser une poignée ajoute automatiquement la transformation correspondante si l'objet n'en possède pas encore. Les transformations placées à l'intérieur d'un effet de filtre ne peuvent pas être modifiées depuis l'aperçu. Les poignées apparaissent aussi sur l'[aperçu HDR](../settings/preview.mdx#hdr-preview). Sur un trackpad macOS, l'aimantation de la rotation avec `Shift` produit un [retour haptique](../reference/tool-tabs/timeline.mdx#trackpad-haptic-feedback).
+### Avec des nombres [#transform-by-value]
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/add-transform.mp4" />
+Dans **Propriété de l'élément**, **Transformation** contient dès le départ **Translation**, **Rotation** et **Échelle**. Saisissez leurs valeurs pour définir une position, un angle et une taille exacts.
 
-## Choisir les cibles de référence [#reference-targets]
+Pour incliner un objet ou le faire pivoter en 3D, cliquez sur le bouton `+` de **Transformation** et choisissez un type. Le bouton `+` ajoute une nouvelle transformation et conserve celles qui existent. Voir [Transformations et effets](../reference/tool-tabs/element-property.mdx#transforms-and-effects).
 
-Les propriétés qui référencent une scène, un drawable, un effet, une transformation ou un pinceau existants affichent un sélecteur de cible. Cliquez sur le champ de la cible et choisissez dans la liste un objet compatible, ou cliquez de nouveau sur le champ pour fermer la liste sans rien modifier. Les références de scène listent toutes les scènes du projet, y compris celle que vous modifiez ; une scène qui s'affiche elle-même dessine [une copie d'elle-même](../reference/library/references/scene-reference-video.mdx#referenced-scene-referencedscene). Les références d'objet listent les cibles compatibles de la scène actuelle, et les cibles qui provoqueraient une référence circulaire sont automatiquement exclues.
+## Changer le nom et la couleur [#rename]
 
-Le champ affiche le nom de la cible référencée. Pour l'effacer, ouvrez le menu à trois points et choisissez **Effacer la référence**. Sélectionner une cible crée un lien vers l'objet existant au lieu de le copier.
+Faites un clic droit sur l'élément et changez son nom ou sa couleur depuis le menu. Pour le renommer, vous pouvez aussi appuyer sur `F2` (`Entrée` sous macOS) ou double-cliquer sur le corps de l'élément.
 
-## Unités des propriétés et champs de durée [#property-units-and-time-fields]
+Double-cliquer sur une transition ou sur la limite entre deux éléments effectue plutôt une [opération de transition](../reference/tool-tabs/transition.mdx).
 
-Lorsqu'une propriété définit une unité, son libellé affiche **(%)** pour les pourcentages, **(°)** pour les degrés ou **(×)** pour les rapports. Ces unités apparaissent aussi dans les éditeurs de ports de nœuds (par exemple, l'échelle 2D utilise des pourcentages tandis que l'échelle 3D utilise des rapports).
+## Lorsqu'un fichier est introuvable [#missing-media]
 
-Les propriétés de durée continuent d'afficher et d'accepter des chaînes de temps formatées comme `00:00:01.500`. Même si preview.9 stocke en interne les durées des médias sous forme de nombres entiers de flicks, vous n'avez pas besoin de saisir des nombres de flicks dans ces champs.
-
-## Modifier la durée d'un élément [#editing-element-time]
-
-Faites glisser un élément ou ses bords sur la timeline pour changer son instant de début et sa durée.
-
-Pendant le glissement, les éléments s'alignent automatiquement sur les bords des autres éléments, la tête de lecture, les marqueurs, le début et la fin de la scène et les lignes de la grille BPM lorsqu'aucune autre cible d'aimantation n'est plus proche. Activez ou désactivez le magnétisme avec le bouton **Magnétisme** situé au-dessus des en-têtes de calques ou avec **Magnétisme** dans le menu contextuel de la zone vide de la timeline. Maintenez `Alt` pendant le glissement pour désactiver temporairement le magnétisme ; maintenir `Alt` en faisant glisser le corps d'un élément le duplique aussi. Voir [Placer, déplacer et redimensionner](../reference/tool-tabs/timeline.mdx#placing-moving-and-resizing).
-
-<video controls muted playsInline title="" src="../../en/get-started/_images/5.edit-element/move-element.mp4" />
-
-## Diviser des éléments [#splitting-elements]
-
-Pour diviser un élément, faites un clic droit dessus sur la timeline et sélectionnez Diviser dans le menu contextuel, ou appuyez sur `Ctrl + K` (`Cmd + K` sous macOS) pour diviser l'élément sélectionné à l'image actuelle.
-
-![Éléments après la division](../../en/get-started/_images/5.edit-element/split-element.webp)
-
-Pour diviser automatiquement un élément audio aux intervalles de silence, faites un clic droit dessus et sélectionnez **Division automatique par silence…**. Voir [Division automatique par silence](../reference/tool-tabs/silence-split.mdx).
-
-## Renommer des éléments [#renaming-elements]
-
-Vous pouvez changer le nom et la couleur d'un élément depuis son menu contextuel.
-
-Pour renommer rapidement un élément, appuyez sur `F2` (`Entrée` sous macOS) ou double-cliquez sur son corps. Notez que double-cliquer sur une transition ou sur une limite partagée entre des éléments adjacents effectue plutôt une [opération de transition](../reference/tool-tabs/transition.mdx).
-
-## Relier des médias manquants [#relinking-missing-media]
-
-Si un fichier source a été déplacé ou est introuvable, cliquez sur **Ouvrir l'outil de réparation** dans la notification de média manquant. L'onglet [Relier les médias manquants](../reference/tool-tabs/missing-media.mdx) vous permet de choisir des fichiers de remplacement, d'examiner les correspondances suggérées pour d'autres fichiers manquants et d'appliquer les corrections.
+Si vous déplacez ou supprimez le fichier d'origine d'une vidéo ou d'une image, une notification de média manquant apparaît. Choisissez-y **Ouvrir l'outil de réparation**, puis sélectionnez un fichier de remplacement dans l'onglet [Relier les médias manquants](../reference/tool-tabs/missing-media.mdx). L'onglet suggère aussi des correspondances pour les autres fichiers manquants, ce qui vous permet de tout réparer en une fois.
 
 ![Trois fichiers manquants, un avec un remplacement et deux avec des candidats](../../en/reference/tool-tabs/_images/missing-media.png)
 
@@ -92,12 +90,7 @@ Si l'enregistrement risquait de faire perdre des données chargées, Beutl prot�
 ## Sources [#source]
 
 - [`SceneRecovery.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneRecovery.cs)
-- [`ReferencePropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/ViewModels/ReferencePropertyEditorViewModel.cs)
-- [`ReferencePropertyEditor.axaml`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/Views/ReferencePropertyEditor.axaml)
-- [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
-- [`MediaTimeEditor.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Controls/PropertyEditors/MediaTimeEditor.cs)
 - [`TimelineTabExtension.Commands.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/TimelineTab/TimelineTabExtension.Commands.cs)
 - [`SceneRecovery.ElementRestore.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneRecovery.ElementRestore.cs)
 - [`Element.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/Element.cs)
-- [`MediaTimeJsonConverter.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Core/JsonConverters/MediaTimeJsonConverter.cs)
-- [`SnapHelper.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/Helpers/SnapHelper.cs) (snap targets)
+- [`SnapHelper.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/Helpers/SnapHelper.cs) (cibles d'aimantation)

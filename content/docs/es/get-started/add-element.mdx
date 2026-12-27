@@ -1,31 +1,42 @@
 ---
 title: "Agregar elementos"
-description: "Cómo agregar videos, imágenes, texto y otros elementos a una escena en Beutl"
+description: "Cómo agregar videos, imágenes, audio, texto y formas a la línea de tiempo"
 ---
 
-Hay tres formas de agregar elementos a un proyecto o a una escena en Beutl.
+Los videos, las imágenes, los audios, los textos y las formas que colocas en la línea de tiempo se llaman **elementos**. Hay tres formas de agregarlos.
 
-![Categorías de la biblioteca para agregar objetos](../../en/reference/tool-tabs/_images/library.png)
+- Para usar tus propios videos, imágenes y audios: [Arrastrar archivos](#from-files)
+- Para agregar texto o formas: [Arrastrar desde la Biblioteca](#from-library)
+- Para agregar algo sin salir de la línea de tiempo: [Usar el menú contextual](#from-menu)
 
-## Método 1 [#method-1]
+## Arrastrar archivos [#from-files]
 
-- Arrastra y suelta el tipo de objeto que quieras desde la Biblioteca hasta la posición deseada en la línea de tiempo.
+Arrastra archivos de video, audio o imagen hasta la posición deseada de la línea de tiempo.
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/4.add-element/timeline-drag-and-drop.mp4" />
+<video controls muted playsInline title="Arrastrar archivos a la línea de tiempo para agregarlos" src="../../en/get-started/_images/4.add-element/file-drag-and-drop.mp4" />
 
-## Método 2 [#method-2]
+- **Elegir los archivos en un cuadro de diálogo**: selecciona **Archivo > Importar medios…**. Los archivos se colocan en el cabezal de reproducción.
+- **Agregar varios archivos a la vez**: se colocan uno tras otro a partir del punto donde los sueltas. Los archivos que solo tienen audio van en su propia capa.
+- **Archivos SVG**: se agregan como imágenes que se mantienen nítidas a cualquier escala.
+- **Archivos de subtítulos (SRT, WebVTT, ASS/SSA)**: cada subtítulo se convierte en un elemento de texto. Consulta [Archivos de subtítulos](../reference/tool-tabs/timeline.mdx#subtitle-files).
 
-- Haz clic con el botón derecho en la posición deseada de la línea de tiempo.
-- Selecciona **Agregar elemento** y elige el tipo de objeto que quieres agregar. El elemento se crea en esa posición.
+## Arrastrar desde la Biblioteca [#from-library]
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/4.add-element/timeline-right-click.mp4" />
+Busca lo que quieras agregar en la pestaña **Biblioteca** y arrástralo hasta la posición deseada de la línea de tiempo.
 
-## Método 3 [#method-3]
+![Categorías de la Biblioteca para agregar objetos](../../en/reference/tool-tabs/_images/library.png)
 
-- Arrastra y suelta un archivo de video, audio o imagen directamente en la posición deseada de la línea de tiempo.
-- Los archivos SVG se agregan como imágenes vectoriales que se mantienen nítidas a cualquier escala.
-- Si sueltas varios archivos a la vez, se colocan de forma consecutiva a partir del punto donde los sueltas, y los archivos que solo tienen audio van en su propia capa.
-- Los archivos de subtítulos (SRT, WebVTT o ASS/SSA) se importan como un elemento de texto por cada subtítulo. Consulta [Archivos de subtítulos](../reference/tool-tabs/timeline.mdx#subtitle-files).
-- Para seleccionar los archivos mediante un cuadro de diálogo, elige **Archivo → Importar medios…** con una escena abierta. Los archivos importados se colocan en el cabezal de reproducción, igual que al arrastrar y soltar.
+<video controls muted playsInline title="Arrastrar un objeto de la Biblioteca a la línea de tiempo para agregarlo" src="../../en/get-started/_images/4.add-element/timeline-drag-and-drop.mp4" />
 
-<video controls muted playsInline title="" src="../../en/get-started/_images/4.add-element/file-drag-and-drop.mp4" />
+Si no lo encuentras, usa la [búsqueda](../reference/tool-tabs/library.mdx#search) de la Biblioteca.
+
+## Usar el menú contextual [#from-menu]
+
+1. Haz clic con el botón derecho en la posición deseada de la línea de tiempo.
+2. Elige un tipo en **Agregar elemento**.
+
+<video controls muted playsInline title="Agregar un elemento desde el menú contextual de la línea de tiempo" src="../../en/get-started/_images/4.add-element/timeline-right-click.mp4" />
+
+## Próximos pasos [#next-steps]
+
+[Editar elementos](./edit-element.mdx) explica cómo cambiar la duración y el aspecto de los elementos que has agregado.

@@ -2,15 +2,17 @@
   "title": "开始使用",
   "pages": [
     "install",
+    "first-video",
     "create-project",
-    "project-structure",
     "add-element",
     "edit-element",
     "keyframe",
     "encode",
-    "ai-editing",
-    "notes",
+    "---进阶内容---",
     "packages",
-    "multichannel-audio"
+    "ai-editing",
+    "multichannel-audio",
+    "project-structure",
+    "notes"
   ]
 }

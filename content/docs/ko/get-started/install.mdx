@@ -1,15 +1,24 @@
 ---
 title: "설치"
-description: "Beutl을 설치하고 업데이트하는 방법"
+description: "Beutl과 FFmpeg를 설치하고 Beutl을 업데이트하는 방법"
 ---
 
-이 페이지에서는 Beutl을 설치하고 업데이트하는 방법을 설명합니다.
+[다운로드 페이지](https://beutl.beditor.net/en#download)에서 파일을 내려받아 사용 중인 시스템에 맞는 단계에 따라 설치하세요. [GitHub 릴리스 페이지](https://github.com/b-editor/beutl/releases)에는 모든 버전과 파일이 있습니다.
+
+- [Windows](#for-windows)
+- [macOS](#for-macos)
+- [Debian 및 Ubuntu](#for-debian-and-ubuntu)
+- [기타 Linux 배포판(Flatpak)](#for-linux-flatpak)
+
+Beutl을 설치한 뒤에는 [FFmpeg](#ffmpeg)도 준비되어 있는지 확인하세요. Beutl은 동영상을 읽고 내보내는 데 FFmpeg를 사용합니다.
 
 아래 명령에서 `{version}`은 설치하려는 Beutl의 버전으로 바꾸세요.
 
 ## 시스템 요구 사항 [#system-requirements]
 
-Beutl은 x64와 ARM64 컴퓨터를 지원합니다. x64에서는 프로세서가 x86-64-v2(CX16, POPCNT, SSE3, SSSE3, SSE4.1, SSE4.2 명령어)를 지원해야 합니다. 제조사의 지원이 끝나지 않은 Intel 및 AMD 프로세서는 모두 이 명령어를 포함하며, 이 명령어가 없는 마지막 프로세서는 2013년경에 지원이 종료되었습니다. 함께 제공되는 .NET 11 런타임이 이 명령어를 [요구하므로](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements), Beutl 2.0.0-preview.12 이상은 x86-64-v2가 없는 x64 프로세서에서 시작되지 않습니다. ARM64 요구 사항은 바뀌지 않았습니다.
+Beutl은 x64와 ARM64 컴퓨터에서 실행됩니다. Intel과 AMD가 아직 지원하는 프로세서라면 모두 사용할 수 있습니다.
+
+2013년경에 지원이 끝난 오래된 x64 프로세서에서는 2.0.0-preview.12부터 Beutl이 시작되지 않습니다. 함께 제공되는 .NET 11 런타임에 x86-64-v2 명령어(CX16, POPCNT, SSE3, SSSE3, SSE4.1, SSE4.2)가 [필요하기](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements) 때문입니다.
 
 ## Windows [#for-windows]
 
@@ -30,13 +39,19 @@ Beutl이 이미 설치되어 있으면 설치 프로그램은 다시 묻지 않�
 
 모든 릴리스 패키지에는 .NET 런타임이 포함되어 있습니다. 경량 설치 프로그램과 프레임워크 종속 아카이브는 더 이상 배포되지 않습니다. 이전의 경량 또는 포터블 Windows 설치 환경에서 업데이트하는 경우에는 독립 실행형 설치 프로그램을 다운로드하세요.
 
+## macOS [#for-macos]
+
+1. `Beutl.osx_arm64.app.zip`(Apple Silicon) 또는 `Beutl.osx_x64.app.zip`(Intel)을 다운로드합니다.
+2. 다운로드한 아카이브를 두 번 클릭하여 압축을 풉니다.
+3. `Beutl.app`을 두 번 클릭하여 Beutl을 실행합니다.
+
 ## Debian 및 Ubuntu [#for-debian-and-ubuntu]
 
 Debian 패키지는 Ubuntu 22.04, 24.04, 26.04와 Debian 12, 13을 지원합니다.
 
 ### Debian 패키지로 설치 [#installing-from-debian-package]
 
-1. x64에서는 `beutl_{version}_amd64.deb`를, ARM64에서는 `beutl_{version}_arm64.deb`를 다운로드합니다. 아래 명령의 파일 이름은 내려받은 파일에 맞게 바꾸세요.
+1. [GitHub 릴리스 페이지](https://github.com/b-editor/beutl/releases)에서 x64용 `beutl_{version}_amd64.deb` 또는 ARM64용 `beutl_{version}_arm64.deb`를 다운로드합니다. 아래 명령의 파일 이름은 내려받은 파일에 맞게 바꾸세요.
 2. 다음 명령을 실행합니다.
 ```sh
 sudo apt update
@@ -60,7 +75,7 @@ Flathub 원격 저장소가 구성된 `flatpak`이 필요합니다. 처음 설�
 
 </Callout>
 
-1. 릴리스 페이지에서 x64용 `Beutl-{version}.flatpak` 또는 ARM64용 `Beutl-arm64-{version}.flatpak`을 다운로드합니다. 아래 명령의 파일 이름은 내려받은 파일에 맞게 바꾸세요.
+1. [GitHub 릴리스 페이지](https://github.com/b-editor/beutl/releases)에서 x64용 `Beutl-{version}.flatpak` 또는 ARM64용 `Beutl-arm64-{version}.flatpak`을 다운로드합니다. 아래 명령의 파일 이름은 내려받은 파일에 맞게 바꾸세요.
 2. 현재 사용자용으로 번들을 설치합니다.
 ```sh
 flatpak install --user Beutl-{version}.flatpak
@@ -78,11 +93,16 @@ Beutl의 기본 제공 업데이터는 새 Flatpak 번들을 다운로드하여 
 
 시스템 전체 설치(`flatpak install`과 GNOME 소프트웨어의 기본값)에는 관리자 권한이 필요합니다. **설치**를 클릭하면 데스크톱 환경이 비밀번호를 한 번 묻습니다. 취소하거나 인증에 실패하면 **다시 시도**를 클릭하거나, **릴리스 노트**를 열어 업데이트를 직접 다운로드하여 설치하세요.
 
-## macOS [#for-macos]
+## FFmpeg 설치 [#ffmpeg]
 
-1. `Beutl.osx_arm64.app.zip`(Apple Silicon) 또는 `Beutl.osx_x64.app.zip`(Intel)을 다운로드합니다.
-2. 다운로드한 아카이브를 두 번 클릭하여 압축을 풉니다.
-3. `Beutl.app`을 두 번 클릭하여 Beutl을 실행합니다.
+Beutl은 동영상과 오디오를 읽고 내보내는 데 [FFmpeg](https://ffmpeg.org/)를 사용합니다. FFmpeg를 찾을 수 없으면 시작할 때 **FFmpeg 오류** 알림이 나타납니다.
+
+1. 알림에서 **설치**를 클릭합니다.
+2. <strong>FFmpeg가 성공적으로 설치되었습니다.</strong>라고 표시될 때까지 기다립니다.
+
+Windows와 Linux에서는 Beutl이 FFmpeg를 Beutl 홈 폴더(기본값은 `~/.beutl`)에 다운로드합니다. macOS에서는 Homebrew로 FFmpeg를 설치하며, Homebrew가 없으면 Homebrew부터 설치합니다.
+
+알림을 닫았다면 Beutl을 다시 시작하세요. 알림이 다시 표시됩니다. 설치 후 확인에 실패했다고 표시될 때도 Beutl을 다시 시작하세요.
 
 ## Beutl 업데이트 [#updating-beutl]
 
@@ -110,6 +130,8 @@ Flatpak 설치에서는 대신 **설치**와 **릴리스 노트**가 표시됩�
 
 **preview.12부터 x64 빌드에는 x86-64-v2를 지원하는 프로세서가 필요합니다.** [시스템 요구 사항](#system-requirements)을 참조하세요.
 
+### preview.15 이하에서 업데이트 [#updating-from-preview-15]
+
 preview.16으로 업데이트한 후에는 프로젝트에서 다음 기능을 사용하는 부분을 확인하세요.
 
 - **비디오**: 속도에 키프레임이 있는 동영상은 속도 곡선을 정확하게 적분하게 되어 소스 프레임이 약간 다르게 표시될 수 있습니다. [비디오](../reference/library/drawables/sources/video.mdx)를 참조하세요.
@@ -123,13 +145,17 @@ preview.15로 업데이트한 후에는 기존 프로젝트의 모양이 달라�
 - **[포털](../reference/library/portal/portal-object.mdx)을 사용하는 그룹 사이의 트랜지션**도 캡처한 아래 레이어를 같은 방식으로 블렌드합니다.
 - **이미지 브러시와 3D 텍스처의 SVG**는 이제 표시 밀도로 렌더링되어 더 선명하게 보일 수 있습니다. [SVG 파일](../reference/library/drawables/sources/image.mdx#svg-files)을 참조하세요.
 
-키프레임과 식도 이제 함께 동작합니다. 식이 있는 속성에 키프레임을 추가해도 식이 유지되고, 식을 추가해도 기존 키프레임이 유지됩니다. [식](./keyframe.mdx#expressions)을 참조하세요.
+키프레임과 식도 이제 함께 동작합니다. 식이 있는 속성에 키프레임을 추가해도 식이 유지되고, 식을 추가해도 기존 키프레임이 유지됩니다. [식](../advanced/expressions.mdx#keyframes-and-expressions)을 참조하세요.
 
 Windows에서 **다시 시작하고 업데이트**는 이제 설치 마법사를 표시하지 않고 설치하며 Beutl을 자동으로 다시 실행합니다(preview.15*로* 업데이트할 때는 이전 버전이 설치 프로그램을 실행하므로 여전히 마법사가 표시됩니다). 새로 설치하면 현재 사용자용이 기본값이며, 기존의 모든 사용자용 설치는 시스템 전체 설치로 유지됩니다. [Windows](#for-windows)를 참조하세요.
 
 Windows 11에서는 정밀 터치패드의 핀치 제스처로 타임라인, 그래프 편집기, 노드 그래프, 미리 보기, 패스 편집기, **무음 기준 자동 분할** 파형을 확대/축소할 수 있어 macOS 트랙패드와 동작이 같아졌습니다. 창의 다른 곳에서는 핀치해도 더 이상 `Ctrl` + 휠이 동작하지 않습니다(의도치 않게 숫자가 바뀌거나 목록이 스크롤되는 일을 막기 위해서입니다). Windows 10에서는 핀치가 여전히 `Ctrl` + 휠로 동작합니다.
 
 AI 코딩 에이전트를 사용한다면 업데이트한 후 [Beutl 연동을 다시 설치](../advanced/ai-agents.mdx)하세요.
+
+## 다음 단계 [#next-steps]
+
+Beutl을 설치했으면 [첫 동영상 만들기](./first-video.mdx)로 넘어가세요.
 
 ## 출처 [#source]
 
@@ -151,3 +177,4 @@ AI 코딩 에이전트를 사용한다면 업데이트한 후 [Beutl 연동을 �
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Core/Serialization/FileFormat.cs) / [`ElementTransitions.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.ProjectSystem/ProjectSystem/ElementTransitions.cs) / [`NativeScrollInput.Windows.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/Helpers/NativeScrollInput.Windows.cs)
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Core/Serialization/FileFormat.cs)
 - [`net.beditor.Beutl.yml`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/packages/flatpak/net.beditor.Beutl.yml)
+- [`FFmpegInstallNotifier.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallNotifier.cs) / [`FFmpegInstallService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallService.cs) (FFmpeg 설치)

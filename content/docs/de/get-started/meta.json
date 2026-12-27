@@ -2,15 +2,17 @@
   "title": "Erste Schritte",
   "pages": [
     "install",
+    "first-video",
     "create-project",
-    "project-structure",
     "add-element",
     "edit-element",
     "keyframe",
     "encode",
-    "ai-editing",
-    "notes",
+    "---Weiterführende Themen---",
     "packages",
-    "multichannel-audio"
+    "ai-editing",
+    "multichannel-audio",
+    "project-structure",
+    "notes"
   ]
 }
