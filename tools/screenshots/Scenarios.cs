@@ -106,7 +106,7 @@ internal static class Scenarios
                 using var model = DesktopInternals.Create<CreateNewProjectViewModel>(
                     DesktopInternals.Property<ProjectService>(main, "ProjectService"), versionControl,
                     ScreenshotApp.Instance.Configuration, "/home/user/Projects", templates,
-                    DockLayoutPresetService.Instance.Items);
+                    DockLayoutPresetService.Instance.Items, null, 0d);
                 await DesktopInternals.Property<Task>(model, "TemplatesLoading");
                 model.Name.Value = "MyProject";
                 model.IsGitAvailable.Value = true;

@@ -87,9 +87,7 @@ internal static class PropertyScreenshots
         await project.RenderPreviewAsync(2);
         await Capture(project, element, 560, 760, output, async (view, host) =>
         {
-            var editor = Find<FilterEffectEditor>(view);
-            var toggle = editor.FindControl<ToggleButton>("expandToggle")!;
-            HeadlessTestHelpers.Click(toggle.GetVisualDescendants().OfType<Button>().Single(button => button is not ToggleButton && button.IsEffectivelyVisible));
+            HeadlessTestHelpers.Click(Find<ObjectListSection>(view).FindControl<Button>("addButton")!);
             LibraryItemPickerFlyoutPresenter? picker = null;
             await HeadlessTestHelpers.WaitUntilAsync(() =>
             {
@@ -99,18 +97,18 @@ internal static class PropertyScreenshots
             // The selected tile plays its effect.
             foreach (var list in picker!.GetVisualDescendants().OfType<ListBox>()) list.SelectedItem = null;
             host.MovePointerAway();
-        }, (view, host) => Rows(host, Find<FilterEffectEditor>(view), Find<LibraryItemPickerFlyoutPresenter>(host.Window)));
+        }, (view, host) => Rows(host, Find<ObjectListSection>(view), Find<LibraryItemPickerFlyoutPresenter>(host.Window)));
     }
 
     private static async Task Transforms(string output)
     {
         await using var project = await SampleProject.Create();
         var element = await project.AddObjectAsync(new RectShape(), Text("Rectangle", "長方形"), 0, 8, 0);
-        await Capture(project, element, 520, 700, output, (view, _) =>
-        {
-            Expand(Find<TransformEditor>(view));
-            return Task.CompletedTask;
-        }, (view, host) => Rows(host, Find<TransformEditor>(view), Find<TransformEditor>(view)));
+        await Capture(project, element, 520, 700, output,
+            crop: (view, host) => Rows(host, Placement(view), Placement(view)));
+
+        // The section of the panel that holds the position, the size and the rotation.
+        static UserControl Placement(Visual view) => Find<UserControl>(view, control => control.GetType().Name == "PlacementSection");
     }
 
     private static async Task ColorPicker(bool palette, string output)
@@ -121,7 +119,7 @@ internal static class PropertyScreenshots
         var element = await project.AddObjectAsync(text, Text("Title", "タイトル"), 0, 8, 0);
         await Capture(project, element, 520, 900, output, (view, host) =>
         {
-            HeadlessTestHelpers.Click(FillEditor(view).GetVisualDescendants().OfType<Button>().Single(button => button.Name == "BrushPreviewButton"));
+            HeadlessTestHelpers.Click(FillEditor(view).GetVisualDescendants().OfType<Button>().Single(button => button.Name == "fieldButton"));
             if (palette) HeadlessTestHelpers.Click(Find<BrushEditorFlyoutPresenter>(host.Window).GetVisualDescendants().OfType<ToggleButton>().Single(button => button.Name == "PaletteTabButton"));
             host.MovePointerAway();
             return Task.CompletedTask;
@@ -178,11 +176,10 @@ internal static class PropertyScreenshots
         ((AudioEffectGroup)element.Objects.OfType<Sound>().Single().Effect.Value!).Children.Add(effect);
         await Capture(project, element, 560, 1000, output, (view, _) =>
         {
-            Expand(Find<AudioEffectEditor>(view));
-            Find<AudioEffectListItemEditor>(view).FindControl<ToggleButton>("reorderHandle")!.IsChecked = true;
+            Find<UserControl>(view, control => control.GetType().Name == "ObjectRow").FindControl<ToggleButton>("reorderHandle")!.IsChecked = true;
             Settle();
             return Task.CompletedTask;
-        }, (view, host) => Rows(host, Find<AudioEffectEditor>(view), Find<AudioEffectEditor>(view)));
+        }, (view, host) => Rows(host, Find<ObjectListSection>(view), Find<ObjectListSection>(view)));
     }
 
     // A surround scene, where the panner moves a sound to the back as well.
