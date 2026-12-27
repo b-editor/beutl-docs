@@ -9,6 +9,7 @@
     "audio-effects",
     "media-providers",
     "editor-integration",
+    "runtime-components",
     "implement-drawing-object",
     "implement-effect",
     "implement-theme",
