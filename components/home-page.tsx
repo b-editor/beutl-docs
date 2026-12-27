@@ -245,7 +245,7 @@ function Section({ title, groups, ordered, t }: { title: ReactNode; groups: NavG
           {group.title ? (
             <h3 className="mt-5 mb-2 text-sm font-medium text-fd-muted-foreground">{group.title}</h3>
           ) : null}
-          <PageList items={group.items} ordered={ordered && index === 0} t={t} />
+          <PageList items={group.items} ordered={ordered && !group.title} t={t} />
         </div>
       ))}
     </section>
