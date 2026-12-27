@@ -28,7 +28,7 @@ description: "フレームとサンプルの順次読み取り、チャンネル
 
 既定では、フレームはリニアな `RgbaF16` のビットマップとしてエンコーダーに届きます。8 ビットの BGRA フレームをそのまま扱うエンコーダーは、preview.19 で追加された `EncodingController.PreferredSdrFrameColorSpace` をオーバーライドして、必要な `BitmapColorSpace` を返すと、Beutl にフレームを先に変換させられます。Beutl は SDR のフレームを、その色空間のプリマルチプライ済み `Bgra8888` のビットマップに、GPU があれば GPU 上でディザリングしながら描画してから、フレームを読み戻します。読み戻すデータは半分の大きさになり、エンコーダーが自分でフレームを変換する必要もなくなります。ただし、エクスポート用の GPU サーフェスを確保できないときは、Beutl はフレーム全体を読み戻して CPU で変換します。この場合は半分の大きさの読み戻しも GPU でのディザリングも行われませんが、エンコーダーには要求した形式のフレームが届きます。既定の戻り値は `null` で、`RgbaF16` のフレームのままです。
 
-Beutl はこのプロパティを、書き出しを始める前に一度だけ読みます。`IsVideoEnabled` と同じように、選択中の設定とコンテナーに従う値を返し、映像のパスがオフのときは `null` を返してください。組み込みの Media Foundation エンコーダーは、コーデックに対して `VideoColorDefaults.Get` が返す色タグから、`BitmapColorSpaceMapping.BuildTargetColorSpace` で色空間を作っています。
+Beutl はこのプロパティを、書き出しを始める前に一度だけ読みます。`IsVideoEnabled` と同じように、選択中の設定とコンテナに従う値を返し、映像のパスがオフのときは `null` を返してください。組み込みの Media Foundation エンコーダーは、コーデックに対して `VideoColorDefaults.Get` が返す色タグから、`BitmapColorSpaceMapping.BuildTargetColorSpace` で色空間を作っています。
 
 ```csharp
 public override BitmapColorSpace? PreferredSdrFrameColorSpace
@@ -191,7 +191,7 @@ preview.16 以降、ユーザーは、動画の要素がソースの伝達曲線
 
 preview.15 以降、デコーダーはプロセスではなく、ホストの `DecoderRegistry` に属します。`DecodingExtension.Load` は、`GetDecoderInfo()` が返すデコーダーをコンテキストのレジストリに登録し、`Unload` はそこから削除します。`EnumerateDecoder()` は登録されたデコーダーを、ユーザーが設定したデコーダーの優先順位の順に列挙し、`GuessDecoder(file)` はそのうち `IsSupported(file)` が `true` のものを返します。`FileExtensions.Classify(file)` は、登録されたデコーダーが宣言する動画と音声の拡張子を使って、動画・音声・静止画のファイルを拡張子で見分けます。
 
-ファイルを自分で読む場合は、`MediaReader.Open(file, decoders)` か `MediaReader.Open(file, options, decoders)` にレジストリを渡してください。デコーダーをその順に試し、ファイルがない場合は `FileNotFoundException` を、どのデコーダーも開けない場合は `UnsupportedMediaException` を投げます。レジストリは、`Load` では `context.Services` から、エディタでは `GetService` から、リソースの `Reconcile` 中は `CompositionContext.Decoders` から取得してください。
+ファイルを自分で読む場合は、`MediaReader.Open(file, decoders)` か `MediaReader.Open(file, options, decoders)` にレジストリを渡してください。デコーダーをその順に試し、ファイルがない場合は `FileNotFoundException` を、どのデコーダーも開けない場合は `UnsupportedMediaException` を投げます。レジストリは、`Load` では `context.Services` から、エディターでは `GetService` から、リソースの `Reconcile` 中は `CompositionContext.Decoders` から取得してください。
 
 ```csharp
 using Beutl.Extensibility;
@@ -210,7 +210,7 @@ public static class AudioFiles
 
 ### シーンを描画する [#rendering-a-scene]
 
-preview.16 以降、`SceneRenderer`、`SceneComposer`、`SceneCompositor`、`ObjectTemplateService` は、シーンの描画に使う `Fonts`、`Decoders`、`EditorConfig`、`ProxyConfig` をまとめた `SceneRenderServices`（名前空間 `Beutl`）を受け取ります。描画するシーンのエディタのサービスからこれを作ると、プレビューと同じように、プロジェクトのフォントとメディアを解決し、ユーザーのプレビューの設定に従って描画できます。
+preview.16 以降、`SceneRenderer`、`SceneComposer`、`SceneCompositor`、`ObjectTemplateService` は、シーンの描画に使う `Fonts`、`Decoders`、`EditorConfig`、`ProxyConfig` をまとめた `SceneRenderServices`（名前空間 `Beutl`）を受け取ります。描画するシーンのエディターのサービスからこれを作ると、プレビューと同じように、プロジェクトのフォントとメディアを解決し、ユーザーのプレビューの設定に従って描画できます。
 
 ```csharp
 using Beutl;
@@ -275,11 +275,11 @@ public static class MediaTiming
 }
 ```
 
-エディタでは、**「シーン設定」** タブと同じように `ISceneSettingsService` で変更してください。エディタからこれを取得し、`settings.Apply(scene, SceneSettings.From(scene) with { FrameRate = new Rational(60) })` のように変える値を渡します。値が異なるときは 1 つの履歴として記録し、異ならないときは記録せずに `false` を返します。
+エディターでは、**「シーン設定」** タブと同じように `ISceneSettingsService` で変更してください。エディターからこれを取得し、`settings.Apply(scene, SceneSettings.From(scene) with { FrameRate = new Rational(60) })` のように変える値を渡します。値が異なるときは 1 つの履歴として記録し、異ならないときは記録せずに `false` を返します。
 
 他の API や表示との境界では `MediaTime.FromTimeSpan` と `ToTimeSpan()` を使用できます。`MediaTime.ToString()` はタイムコードではなく flick 数を表示します。音声処理の時間範囲には、[音声エフェクトの実装](./audio-effects.mdx)に記載したサンプル数の変換ヘルパーを使用してください。
 
-preview.12 以降、エディタは **「設定」→「エディター」→「時刻の表示形式」** でユーザーが選んだ形式で時刻を表示します。既定はタイムコードです。同じ形式で時刻を表示するには、ホストの `GlobalConfiguration` の `EditorConfig.TimeDisplayFormat.Value` を渡して `TimeDisplayFormatter.Format(time, frameRate, format)` を呼びます。preview.14 以降、`GlobalConfiguration` は `Load` の `context.Services` とエディタの `GetService` から取得できます。2.5 秒は、`Time` では `00:00:02.50` になり、30 fps の `Timecode` では `00:00:02:15`、`Frames` では `75` になります。29.97 fps と 59.94 fps のタイムコードはドロップフレームで数え、フレームの前にセミコロンを置きます。`TimeDisplayFormat` を受け取る `GotoTimecodeParser.TryParse` のオーバーロードは、これらの時刻を読み取れます。
+preview.12 以降、エディターは **「設定」→「エディター」→「時刻の表示形式」** でユーザーが選んだ形式で時刻を表示します。既定はタイムコードです。同じ形式で時刻を表示するには、ホストの `GlobalConfiguration` の `EditorConfig.TimeDisplayFormat.Value` を渡して `TimeDisplayFormatter.Format(time, frameRate, format)` を呼びます。preview.14 以降、`GlobalConfiguration` は `Load` の `context.Services` とエディターの `GetService` から取得できます。2.5 秒は、`Time` では `00:00:02.50` になり、30 fps の `Timecode` では `00:00:02:15`、`Frames` では `75` になります。29.97 fps と 59.94 fps のタイムコードはドロップフレームで数え、フレームの前にセミコロンを置きます。`TimeDisplayFormat` を受け取る `GotoTimecodeParser.TryParse` のオーバーロードは、これらの時刻を読み取れます。
 
 ```csharp
 using Beutl;

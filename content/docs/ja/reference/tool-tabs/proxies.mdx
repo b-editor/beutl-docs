@@ -7,7 +7,7 @@ description: "プロキシタブの役割とプロキシメディアワークフ
 
 ## タブの特性
 
-- **デフォルトで開く**: いいえ
+- **既定で開く**: いいえ
 - **複数インスタンスの許可**: いいえ
 
 ## 開き方
@@ -38,7 +38,7 @@ description: "プロキシタブの役割とプロキシメディアワークフ
 - **ストアの使用状況(上部)**: プロジェクト / ストア / 上限の使用量。
 - **動画ソース**: 開いているプロジェクト内(全シーン)で使われている動画ソースファイルと、要素がそのファイルに使うインターレース解除の設定の組み合わせごとに 1 行で表示します。インターレース解除を使う行では、ファイル名の下に `自動 · BWDIF 1×` のように設定が表示されます。各行には以下があります。
   - **状態ピル**: 準備完了 / 生成中 / 期限切れ / 失敗 / 未生成 / 一部生成
-  - **品質プリセット**のドロップダウン(初期値は設定の「既定のプリセット」)
+  - **品質プリセット**のドロップダウン（既定値は設定の「既定のプリセット」）
   - **生成** / **再生成** / **削除** ボタンと、生成中のプログレスバー+キャンセルボタン
 - **ツールバー**: **選択項目を生成** / **すべて生成** / **選択項目を再生成** / **選択項目を削除** / **プロジェクトのプロキシを削除…** / **更新**。
 
@@ -50,10 +50,10 @@ description: "プロキシタブの役割とプロキシメディアワークフ
 
 </Callout>
 
-## エディタ上でのプロキシ
+## エディター上でのプロキシ
 
 - タイムラインでは、プロキシ状態のある要素の右上に小さな**色付きドット**が表示されます(準備完了 / 生成中 / 期限切れ / 失敗)。ホバーすると詳細を確認できます。
-- プレビューでプロキシを使うかどうかは、**「プレビューソース」** オプションで設定します。**設定 → プレビュー → プレビューソース** またはエディタの[プレビュー設定タブ](./preview-settings.mdx)で、**プロキシ優先**(既定)と**オリジナル強制**を切り替えられます。変更はプロジェクトを再読み込みせずに次のフレームから反映されます。
+- プレビューでプロキシを使うかどうかは、**「プレビューソース」** オプションで設定します。**設定 → プレビュー → プレビューソース** またはエディターの[プレビュー設定タブ](./preview-settings.mdx)で、**プロキシ優先**(既定)と**オリジナル強制**を切り替えられます。変更はプロジェクトを再読み込みせずに次のフレームから反映されます。
 - プロキシが未生成・期限切れ・一部生成の場合、プレビューは自動的に元のメディアにフォールバックします。
 - **書き出しはプロキシを使用しません。** 書き出し時に元のファイルが見つからない場合は、プロキシで代替せず、エラーになって書き出しに失敗します。
 
@@ -68,7 +68,7 @@ description: "プロキシタブの役割とプロキシメディアワークフ
 - [`ProxiesTabExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/ProxiesTab/ProxiesTabExtension.cs)
 - [`ProxiesTabViewModel.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/ProxiesTab/ViewModels/ProxiesTabViewModel.cs)
 - [`ProxiesTabView.axaml`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/ProxiesTab/Views/ProxiesTabView.axaml) / [`.axaml.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/ProxiesTab/Views/ProxiesTabView.axaml.cs)
-- [`ProxyPresetDefinitions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Proxy/ProxyPresetDefinitions.cs)（エンコードパラメータ）
+- [`ProxyPresetDefinitions.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Proxy/ProxyPresetDefinitions.cs)（エンコードパラメーター）
 - [`ProxyStore.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Proxy/ProxyStore.cs) / [`ProxyResolver.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Proxy/ProxyResolver.cs) / [`ProxyEvictionService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Media/Proxy/ProxyEvictionService.cs)
 - [`FFmpegProxyGenerator.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Extensions.FFmpeg/Proxy/FFmpegProxyGenerator.cs)
 - [`ProxyStoreConfig.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Configuration/ProxyStoreConfig.cs)

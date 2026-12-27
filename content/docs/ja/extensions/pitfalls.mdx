@@ -7,17 +7,17 @@ API からは読み取りにくく、拡張機能の作者が実際につまず�
 
 ## preview.22 からの移行 [#migrating-from-preview-22]
 
-preview.22 の拡張機能を移行するときは、次の変更を確認してください。ほとんどの拡張機能は、preview.23 の SDK で再ビルドし、テストプロジェクトの Avalonia を 12.2.2 にするだけで済みます。値の編集を自分でプレビューする拡張機能と、エディタのサービスのインターフェースを実装する拡張機能は、コードの変更が必要です。削除された API に互換用の代替はありません。
+preview.22 の拡張機能を移行するときは、次の変更を確認してください。ほとんどの拡張機能は、preview.23 の SDK で再ビルドし、テストプロジェクトの Avalonia を 12.2.2 にするだけで済みます。値の編集を自分でプレビューする拡張機能と、エディターのサービスのインターフェースを実装する拡張機能は、コードの変更が必要です。削除された API に互換用の代替はありません。
 
 - **テストプロジェクト**: ターゲットフレームワークは `net11.0`、ファイル形式の下限は preview.22 のままなので、preview.23 で保存したプロジェクトは preview.22 でも開けます。`Avalonia.Headless` など、Avalonia のパッケージを Beutl のバージョンに固定しているテストプロジェクトは 12.2.2 にしてください。[バージョン互換表](./version-mapping.mdx)を参照してください。
-- **値のエディタ**: `IValueEditorContext<TEdit>` と `PropertyEditorViewModel<TValue, TEdit>` の `PreviewEdit` の各オーバーロードと `PreviewFocusedEdit` は、`PreviewEdit(value, ValueEditRequest)` の 1 つになりました。`TryGetFocusedEditValue` と `GetIncrementValue` の既定の実装はなくなりました。`PreviewEdit(value)` は `Relative = true` の要求に、`PreviewFocusedEdit(value)` は `Focused = true` の要求に置き換えます。[式の下の値を編集する](./editor-integration.mdx#editing-under-an-expression)を参照してください。
+- **値のエディター**: `IValueEditorContext<TEdit>` と `PropertyEditorViewModel<TValue, TEdit>` の `PreviewEdit` の各オーバーロードと `PreviewFocusedEdit` は、`PreviewEdit(value, ValueEditRequest)` の 1 つになりました。`TryGetFocusedEditValue` と `GetIncrementValue` の既定の実装はなくなりました。`PreviewEdit(value)` は `Relative = true` の要求に、`PreviewFocusedEdit(value)` は `Focused = true` の要求に置き換えます。[式の下の値を編集する](./editor-integration.mdx#editing-under-an-expression)を参照してください。
 - **未コミットの編集がある状態の「元に戻す」**: `HistoryManager.Undo()` と `Redo()` は、まだコミットしていない編集があるときはそれを取り消すだけで `true` を返します。履歴を移動するには、もう一度呼びます。値を書いてコミットせずに Undo するテストは、2 回呼ぶ必要がある場合があります。
-- **履歴トランザクション**: `ExecuteInTransaction` を自身の処理の中で呼んでも、例外にならず外側のトランザクションに加わります。エディタのいくつかのサービスも加わります。`IElementStructureService` の `Delete`、`Group`、`Ungroup` は、未コミットの編集を自分の履歴エントリに取り込まなくなりました。[複数の変更を 1 回の「元に戻す」にまとめる](#one-undo-step-for-several-changes)を参照してください。
+- **履歴トランザクション**: `ExecuteInTransaction` を自身の処理の中で呼んでも、例外にならず外側のトランザクションに加わります。エディターのいくつかのサービスも加わります。`IElementStructureService` の `Delete`、`Group`、`Ungroup` は、未コミットの編集を自分の履歴エントリに取り込まなくなりました。[複数の変更を 1 回の「元に戻す」にまとめる](#one-undo-step-for-several-changes)を参照してください。
 - **テンプレート**: `ObjectTemplateItem.CreateInstance` は、テンプレートに保存された ID ではなく、新しい ID を持つオブジェクトを返します。テンプレートの ID でインスタンスを探さないでください。
-- **エディタのサービスのインターフェース**: `IElementAttributeService` を実装するクラスは `ApplyTransition(element, edge, transitionType, libraryItemId)` を追加します。`IElementDuplicateService.DuplicateAtClickedPosition` は `sourceGroups`（シーンのグループを使う場合は `null`）を受け取る形だけになり、`IElementResizeService.ResizeToOriginalDuration` の既定の実装と、同インターフェースの protected の `Decoders` はなくなりました。`INodeGraphMutationService.TryDisconnect` は削除されたため、`DisconnectConnection` か `DisconnectAll` を呼んでください。
-- **コンテキストコマンドとパッケージ**: `ContextCommandManager.Register` と `Unregister` は `Extension` を受け取ります。同クラスのコンストラクタと `ContextCommandSettingsStore` は公開されなくなり、`PackageManager.CheckUpdate(name, ...)` は削除されました。`new Package(...)` と `new PackageUninstallContext(...)` も公開されていません。
+- **エディターのサービスのインターフェース**: `IElementAttributeService` を実装するクラスは `ApplyTransition(element, edge, transitionType, libraryItemId)` を追加します。`IElementDuplicateService.DuplicateAtClickedPosition` は `sourceGroups`（シーンのグループを使う場合は `null`）を受け取る形だけになり、`IElementResizeService.ResizeToOriginalDuration` の既定の実装と、同インターフェースの protected の `Decoders` はなくなりました。`INodeGraphMutationService.TryDisconnect` は削除されたため、`DisconnectConnection` か `DisconnectAll` を呼んでください。
+- **コンテキストコマンドとパッケージ**: `ContextCommandManager.Register` と `Unregister` は `Extension` を受け取ります。同クラスのコンストラクターと `ContextCommandSettingsStore` は公開されなくなり、`PackageManager.CheckUpdate(name, ...)` は削除されました。`new Package(...)` と `new PackageUninstallContext(...)` も公開されていません。
 - **シェーダーノードグラフ**: `ShaderGraphRecordingContext` や `ShaderPassRecording` など、シェーダーノードを記録する型は internal になり、ほかのアセンブリから `ShaderImageProducerNode`、`ShaderDynamicNode`、`ShaderLoopNode` を継承できません。`context.ShaderGraph` で[シェーダーグラフを記録するカスタムエフェクト](./implement-effect.mdx)には影響しません。
-- **そのほかの削除されたメンバー**: `PlayerMarkerEntry` のコンストラクタは、名前、時刻、時刻の文字列、色を受け取る 1 つだけになり、`Time` は nullable ではなくなりました。`EditorConfig` のインデックス用ヘルパーはなくなったため、`ToneMappingMode` や `TimelineLayerSize` を設定してください。`ColorGradingWheel.MaxChroma` と `MasterRange`、`ColorWheelsPanel.Spacing` と `MaxPadSize`、`ColorBalancePad.PuckBrush`、`Player` のフレーム表示専用のメンバーは公開されなくなりました。`RenderTargetAllocationException` のコンストラクタ、`CombinedValueExpression.TryParse`、`MeshWarp.ResetMesh`、`GitRepositoryKinds`、`Beutl.Api` のホスト型 Git クライアントも同様です。
+- **そのほかの削除されたメンバー**: `PlayerMarkerEntry` のコンストラクターは、名前、時刻、時刻の文字列、色を受け取る 1 つだけになり、`Time` は nullable ではなくなりました。`EditorConfig` のインデックス用ヘルパーはなくなったため、`ToneMappingMode` や `TimelineLayerSize` を設定してください。`ColorGradingWheel.MaxChroma` と `MasterRange`、`ColorWheelsPanel.Spacing` と `MaxPadSize`、`ColorBalancePad.PuckBrush`、`Player` のフレーム表示専用のメンバーは公開されなくなりました。`RenderTargetAllocationException` のコンストラクター、`CombinedValueExpression.TryParse`、`MeshWarp.ResetMesh`、`GitRepositoryKinds`、`Beutl.Api` のホスト型 Git クライアントも同様です。
 - **リソース文字列**: `Strings.CutDetection_NoDecoder`、`HostedGit_InvalidTokenName`、`HostedGit_InvalidTokenScope`、`StorageLocations`、`VersionControl_SetRemoteTitle`、および `SettingsStrings.SharedMediaFolder_ChooseRepository`、`SharedMediaFolder_CloneFromHostedGit`、`SharedMediaFolder_Cloning`、`SharedMediaFolder_Loading`、`SharedMediaFolder_NoHostedFolders` はなくなりました。独自の文字列を用意してください。
 - **NAudio と Svg.Skia**: Beutl は NAudio 3.4.0 と、新しいメジャーバージョンの Svg.Skia 6.0.0 を同梱します。WAV ファイルから読んだ `WaveFormat` は、`WaveFormatExtraData` ではなく `WaveFormatExtensible`、`AdpcmWaveFormat`、`Gsm610WaveFormat`、`Mp3WaveFormat` になることがあります。`WdlResamplingSampleProvider` の既定のリサンプリングは `Sinc64` です。以前の出力にするには `WdlResamplerQuality.Linear` を渡してください。
 - **描画結果の比較**: 等倍で描画する画像は鮮明なままになり、フィルターやノードグラフは、一部だけ見えている画像や切り抜いた画像の端を以前と異なる形で描画します。これらを描画するピクセルテストの期待画像を更新してください。
@@ -27,8 +27,8 @@ preview.22 の拡張機能を移行するときは、次の変更を確認して
 
 preview.21 の拡張機能を移行するときは、次の変更を確認してください。ほとんどの拡張機能は、preview.22 の SDK で再ビルドするだけで済みます。拡張機能に影響しうる変更は、エージェントツールの一覧に載る名前と、リソース文字列 2 つの削除です。ターゲットフレームワークは `net11.0`、Avalonia は 12.2.1 のままで、ファイル形式の下限は preview.22 に上がります。
 
-- **エージェントツールの名前**: Beutl は `McpToolExtension` のツールを `<パッケージ ID>.<名前>` として一覧に載せるようになりました。エディタのライブエンドポイントでも同じです。宣言した名前がすでに `<パッケージ ID>.` で始まるときは、そのままです。`count_elements` と宣言したツールは `<パッケージ ID>.count_elements` と載り、ハンドラーが受け取るのは宣言した名前のままです。エージェントにツールを名前で呼ぶよう指示している README、スキル、プロンプト、ツールの説明、エラーメッセージは、すべて更新してください。[一覧に載る名前](./editor-integration.mdx#mcp-tool-names)を参照してください。
-- **エディタなしのエージェントツール**: インストール済みの MCP サーバーが、インストール済みパッケージのツールを実行するようになりました。`instanceId` のない呼び出しは、そのサーバーのスレッドプールのスレッドで実行され、`McpToolCall.EditorContext` は `null`、`McpToolCall.Services` が提供するのは拡張機能プロバイダーだけです。エディタを必要とするツールは、例外を投げず `McpToolResult.Error(...)` を返してください。[呼び出しが実行される場所](./editor-integration.mdx#mcp-tool-hosts)を参照してください。
+- **エージェントツールの名前**: Beutl は `McpToolExtension` のツールを `<パッケージ ID>.<名前>` として一覧に載せるようになりました。エディターのライブエンドポイントでも同じです。宣言した名前がすでに `<パッケージ ID>.` で始まるときは、そのままです。`count_elements` と宣言したツールは `<パッケージ ID>.count_elements` と載り、ハンドラーが受け取るのは宣言した名前のままです。エージェントにツールを名前で呼ぶよう指示している README、スキル、プロンプト、ツールの説明、エラーメッセージは、すべて更新してください。[一覧に載る名前](./editor-integration.mdx#mcp-tool-names)を参照してください。
+- **エディターなしのエージェントツール**: インストール済みの MCP サーバーが、インストール済みパッケージのツールを実行するようになりました。`instanceId` のない呼び出しは、そのサーバーのスレッドプールのスレッドで実行され、`McpToolCall.EditorContext` は `null`、`McpToolCall.Services` が提供するのは拡張機能プロバイダーだけです。エディターを必要とするツールは、例外を投げず `McpToolResult.Error(...)` を返してください。[呼び出しが実行される場所](./editor-integration.mdx#mcp-tool-hosts)を参照してください。
 - **MCP サーバーでのパッケージの読み込み**: インストール済みの MCP サーバーは、エージェントツールを持つパッケージだけでなく、インストール済みのすべての拡張機能パッケージのアセンブリを読み込みます。エージェントがプロジェクトを開いたときに、プロジェクト内のオブジェクトの型を解決するためです。作成するのは、これまでどおり `McpToolExtension` の型だけです。型の読み込み時に実行されるコードは、Avalonia などの UI の型を必要としてはいけません。そこで読み込めないパッケージは、スキップされてログに記録されます。[呼び出しが実行される場所](./editor-integration.mdx#mcp-tool-hosts)を参照してください。
 - **Capabilities の行**: `McpToolExtension.Capabilities` が追加されました。省略可能で、拡張機能で何が作れるかをエージェントに伝える、`get_started` 用の 1 行です。[拡張機能で何が作れるかをエージェントに伝える](./editor-integration.mdx#mcp-capabilities)を参照してください。
 - **共有メディアフォルダー**: 保存されたプロジェクトのメディア参照は、`beutl-media:<フォルダー>/<パス>` になることがあります。メモリ上では、これまでどおりファイル URI です。Beutl 自身のシリアライズが変換するため、新しいスキームに出会うのは、保存された JSON から URI を自分で読むコードだけです。`SharedMediaFolders.IsReference` は文字列がこの参照かどうかを返し、`SharedMediaFolders.Effective.TryResolve` はそれをこのコンピューター上のファイル URI に変換します。`SharedMediaFolders` 型は `Beutl.Serialization` にあり、`Project.SharedMediaFolders` がプロジェクトのフォルダーを保持します。
@@ -47,7 +47,7 @@ preview.20 の拡張機能を移行するときは、次の変更を確認して
 - **接続の拒否**: エディターと `edit_node_graph` ツールは、変換できることがない型どうしの接続を拒否するようになりました。保存済みのグラフはこれまでどおり読み込まれます。`InputPort<T>` は Beutl 自身の変換を基準に判定するため、ノードが `ItemValue<T>.RegisterReceiver` で独自の受け取り処理を登録する場合は、ポートを継承して `CanReceive` をオーバーライドしてください。そうしないと接続が拒否されます。
 - **イージング**: `Changed` が `SplineEasing` から `Easing` に移り、新しい `SpringEasing` も値を変更できます。[パラメーターを持つイージング](./engine-object.mdx#parameterized-easings)を参照してください。
 - **シーンの入力**: シーンに `Scene.Inputs` が追加されました。要素のプロパティが `ReferenceExpression` で参照できる値です。値は要素の外にある各 `SceneInput.Holder` が持つため、シーンからメディアなどの値を集めるコードは、ここも調べてください。
-- **プロパティエディタ**: リンクされたプロパティの行には、リンク先のプロパティのエディタが表示されます。[リンクされたプロパティ](./editor-integration.mdx#linked-properties)を参照してください。
+- **プロパティエディター**: リンクされたプロパティの行には、リンク先のプロパティのエディターが表示されます。[リンクされたプロパティ](./editor-integration.mdx#linked-properties)を参照してください。
 - **3D シーンへのエフェクト**: エフェクトは 3D シーンの深度を読み取れます。多くの操作では深度が失われます。[シーンの深度](./implement-effect.mdx#scene-depth)を参照してください。
 - **独自のスカイボックス**: `Skybox3D.Resource.PrepareDraw` は、1 フレームの中で異なる行列を使って複数回呼ばれることがあります。たとえば、スカイボックスでシーンを照らす場合は、環境を取り込むためにも呼ばれます。`ShadowInfo` を自分で設定するコードは、新しい `Softness` を設定しないと影の縁がぼけません。
 - **アナライザー**: `BESG004` は、`await using` と `await foreach` でコンパイラーが選んだ awaiter を調べるようになりました。そのため、指摘されるメンバーが変わることがあります。
@@ -89,12 +89,12 @@ preview.17 の拡張機能を移行するときは、次の変更を確認して
 
 ## preview.16 からの移行 [#migrating-from-preview-16]
 
-preview.16 の拡張機能を移行するときは、次の変更を確認してください。ほとんどの拡張機能は、少なくともテストに変更が必要です。各シーンがフレームレート、サンプルレート、チャンネル構成を持つようになり、省略可能だった `DecoderRegistry` や `autoAdjustDuration` を必須にした API がいくつかあり、エディタのサービスを実装するクラスは internal になりました。削除した API に互換用の API はありません。
+preview.16 の拡張機能を移行するときは、次の変更を確認してください。ほとんどの拡張機能は、少なくともテストに変更が必要です。各シーンがフレームレート、サンプルレート、チャンネル構成を持つようになり、省略可能だった `DecoderRegistry` や `autoAdjustDuration` を必須にした API がいくつかあり、エディターのサービスを実装するクラスは internal になりました。削除した API に互換用の API はありません。
 
 - **テスト用のプロジェクト**: ターゲットフレームワークは `net11.0`、Avalonia は 12.2.0 のままです。ファイル形式の下限は preview.17 に上がります。preview.17 で保存したプロジェクトは、preview.16 以前では開けません。Beutl は Refit 16.4.0 の代わりに Refit 17.1.0 と、新しい Refit.Reflection 17.1.0 を同梱するようになったため、Refit を使う拡張機能は `BeutlHostPackageReference` でこのバージョンに合わせて再ビルドしてください。[バージョンの対応表](./version-mapping.mdx)を参照してください。
 - **レート**: `Project.FrameRate`、`Project.SampleRate`、`Project.ChannelLayout` と `ProjectRateExtensions` は削除されました。各 `Scene` の `FrameRate`、`SampleRate`、`ChannelLayout` と、`Scene?` を受け取る `GetFrameRate`、`GetSampleRate`、`GetChannelLayout`、`GetSpeakerLayout` を持つ `SceneRateExtensions` を使ってください。[メディア時刻とシーンのレート](./media-providers.mdx#media-time-and-project-rates)を参照してください。
-- **プロジェクト**: Beutl が複数のプロジェクトを読み込んでおけるようになったため、`BeutlApplication.Project` は削除されました。`BeutlApplication.Projects` が読み込んだプロジェクトの一覧で、`ActiveProject` はエディタが表示しているプロジェクトです。`ActiveProject` は `Projects` のいずれかでなければなりません。現在のプロジェクトを保持していた拡張機能は、代わりに `ActiveProject` に追従してください。テストでは `new BeutlApplication { Projects = { project } }` でプロジェクトに親を設定します。
-- **エディタのサービス**: `ElementStructureService`、`ElementDuplicateService`、`ElementObjectService`、`SceneSettingsService`、`NodeGraphMutationService` など、エディタのサービスを実装するクラスは internal になりました。`DuplicateHelper`、`ExportMediaProviders` と、`IProjectVersionControlService` などのバージョン管理の型も internal です。サービスのインターフェースは public のままなので、コマンドやツールタブでは `editor.GetRequiredService<IElementStructureService>()` のようにエディタから取得してください。コンストラクターに代わる public な手段はないため、これらのクラスを生成していたテストは、モデルを直接編集します。`ExportRendererFactory.Create` と `CreateComposer` は、描画の倍率やサンプルレートの前の 3 番目の引数で `DecoderRegistry` を受け取り、省略できません。
+- **プロジェクト**: Beutl が複数のプロジェクトを読み込んでおけるようになったため、`BeutlApplication.Project` は削除されました。`BeutlApplication.Projects` が読み込んだプロジェクトの一覧で、`ActiveProject` はエディターが表示しているプロジェクトです。`ActiveProject` は `Projects` のいずれかでなければなりません。現在のプロジェクトを保持していた拡張機能は、代わりに `ActiveProject` に追従してください。テストでは `new BeutlApplication { Projects = { project } }` でプロジェクトに親を設定します。
+- **エディターのサービス**: `ElementStructureService`、`ElementDuplicateService`、`ElementObjectService`、`SceneSettingsService`、`NodeGraphMutationService` など、エディターのサービスを実装するクラスは internal になりました。`DuplicateHelper`、`ExportMediaProviders` と、`IProjectVersionControlService` などのバージョン管理の型も internal です。サービスのインターフェースは public のままなので、コマンドやツールタブでは `editor.GetRequiredService<IElementStructureService>()` のようにエディターから取得してください。コンストラクターに代わる public な手段はないため、これらのクラスを生成していたテストは、モデルを直接編集します。`ExportRendererFactory.Create` と `CreateComposer` は、描画の倍率やサンプルレートの前の 3 番目の引数で `DecoderRegistry` を受け取り、省略できません。
 - **独自の `ISceneSettingsService` と `INodeGraphMutationService`**: `ISceneSettingsService` のメンバーは `Apply(Scene, SceneSettings)` の 1 つになり、ほかのオーバーロードは削除されました。シーンの設定の一部を変えるには `service.Apply(scene, SceneSettings.From(scene) with { Duration = duration })` と書きます。`INodeGraphMutationService.CanConnect(GraphModel, INodePort, INodePort)` は削除され、`CanConnect(GraphModel, GraphNode, INodePort?, GraphNode, INodePort?)` と新しい `RemoveNode(GraphModel, IReadOnlyList<GraphNode>)` には既定の実装がないため、このインターフェースを実装するクラスには両方の追加が必要です。
 - **`IEditingHandleProvider`**: 各メンバーは 1 つの `EditingHandleQuery` を受け取り、`GetEditingHandles(query)`、`GetEditingGuides(query)`、`BeginEditingHandleDrag(id, query)` の 3 つすべての実装が必要です。`MediaTime` を受け取るオーバーロード（範囲の有無を問わず）と `MoveEditingHandle` は削除されました。`MoveEditingHandle` で行っていた処理は、`BeginEditingHandleDrag` が返すアクションに移します。呼び出す側は `new EditingHandleQuery(time) { FallbackBounds = bounds }` を渡します。`MeshWarp`、`CornerPin`、`Puppet` からも古い形のメンバーはなくなりました。[プレビューで点を編集する](./implement-drawing-object.mdx#editing-handles)を参照してください。
 - **デコーダーのレジストリ**: `IOriginalDurationProvider.TryGetOriginalDuration`、`ITimeMappedSource.GetSourceDuration`、`Sound.GetClipLayout` は、省略可能だった `DecoderRegistry decoders` が必須になったため、呼び出す側はホストのレジストリを渡します。なくなったのは既定値だけなので、これらを実装またはオーバーライドするクラスはそのまま動作します。`IThumbnailsProvider` の `GetThumbnailStripAsync` と `GetWaveformChunksAsync` もこれを必須にし、前者では `FontManager` の次、後者では最初の引数で受け取ります。`IThumbnailsProvider` を実装するクラスは引数をその位置に移す必要があり、preview.16 向けにビルドしたパッケージがこれを実装していると、preview.17 では読み込まれません。`preferProxy` を受け取る `SourceVideo` の `GetThumbnailStripAsync` のオーバーロードは削除されました。
@@ -103,7 +103,7 @@ preview.16 の拡張機能を移行するときは、次の変更を確認して
 - **描画と時刻**: `SceneRenderServices.WithoutConfiguration()` は削除されました。`services with { EditorConfig = null, ProxyConfig = null }` でレコードをコピーしてください。`TimeDisplayFormat` を受け取らない `GotoTimecodeParser.TryParse` のオーバーロードは削除されました。これまでと同じように時刻を読むには `TimeDisplayFormat.Time` を渡します。
 - **そのほかのエンジンのメンバー**: `MediaOptions` はサンプルレートを受け取らなくなり、コンストラクターは読み込むストリームだけを受け取ります。`IThumbnailCacheService` は `TryGet` と `Save` の代わりに `AcquireVideo` と `SaveVideo` を持ち、実装するクラスにはこの 2 つの追加が必要です。次のメンバーも削除されました。`DelayAnimationEffect.Resource.PreferProxy` と `PreferredProxyPreset`（エフェクトを `Reconcile` する `CompositionContext` から得られます）、`BitmapColorSpaceMapping.GetHdrLuminanceScale`、protected の `Composer.CleanupSoundHandlers` と `ComposeSound`、`HitTester3D.RayIntersectsMesh` と `RayIntersectsTriangle` です。
 - **トランジションと設定**: `DipToWhiteTransition` は削除されました。`DipToColorTransition` を使い、`Color` に白を設定してください。保存済みの「ホワイトへのディップ」は、白に設定した「カラーへのディップ」として開きます。`ViewConfig.ShowExactBoundaries` は、その設定とともに削除されました。
-- **ライブラリのグループ**: グループが言語に依存しない ID を持つようになり、Beutl 自身のグループと項目の名前が変わり、エフェクトは種類ごと、トランジションはカテゴリーごとにまとめられました。Beutl のグループに登録するには、その ID を使ってください。[ライブラリへの登録](./engine-object.mdx#registering-with-the-library)を参照してください。
+- **ライブラリのグループ**: グループが言語に依存しない ID を持つようになり、Beutl 自身のグループと項目の名前が変わり、エフェクトは種類ごと、トランジションはカテゴリごとにまとめられました。Beutl のグループに登録するには、その ID を使ってください。[ライブラリへの登録](./engine-object.mdx#registering-with-the-library)を参照してください。
 - **リソース文字列**: `Strings.Change`、`DeleteAll`、`Initialize`、`Unlock`、`Next`、`Experimental`、`AiGenerateImage`、`AiGenerateSubtitles`、`AiEditImage`、`AiGenerateVideo`、`VersionControl_ChangedFiles`、`VersionControl_Diff`、`VersionControl_DiffEmptyHint`、`NodeGraphStrings.Shapes`（`Geometry` に変わりました）、`SettingsStrings.Telemetry_ShortDescription`、`ShowExactBoundaries`、`ShowExactBoundaries_Description`、`GraphicsStrings.DipToWhiteTransition`、`DipToWhiteTransition_LibraryDescription` はなくなりました。独自の文字列を用意してください。3D のグループの名前には `GraphicsStrings.LibraryGroup3D` を使います。
 - **3D シーン**: 新しい `Scene3D.AntiAliasing`（`Off`、`Msaa2x`、`Msaa4x`、`Msaa8x`）は、以前に保存した 3D シーンでも既定で `Msaa4x` になるため、輪郭が以前より滑らかに描画されます。以前の描画とピクセルを比べる場合は `Off` に設定してください。
 - **ツールウィンドウ**: `ToolWindowExtension` も `ViewExtension` と同じようにキーボードのコマンドを提供できます。[コマンド](./editor-integration.mdx#commands)を参照してください。
@@ -117,22 +117,22 @@ preview.15 の拡張機能を移行するときは、次の変更を確認して
 - **プロキシ**: `IProxyStore` の `TryGet`、`TryTransition`、`Delete`、`Touch` と `IProxyJobQueue` の `EnqueueAsync` は、最後の引数に省略可能な `VideoDeinterlaceOptions deinterlace` を受け取ります。これらを呼ぶコードは再ビルドするだけで済みますが、どちらかのインターフェースを実装するクラスには引数の追加が必要で、preview.15 向けにビルドしたパッケージがこれらのいずれかを実装していると、preview.16 では読み込まれません。プロキシのジェネレーターは、要素のインターレース解除の設定を `ProxyJob.Deinterlace` で受け取り、同じ `Deinterlace` を持つ `ProxyEntry` を登録します。Beutl は、設定が一致する要素にだけプロキシを使います。ストアは preview.15 が作成したプロキシを読まなくなったため、作り直す必要があります。
 - **`SpeedIntegrator`**: コンストラクターはサンプルレートを受け取らない `SpeedIntegrator(Action? invalidateCallback = null)` になり、`SampleRate` と `TryGetCache(int)` は削除されました。キーフレームを設定した速度を、毎秒 60 回の合計ではなく、キーフレームからキーフレームまで正確に積分します。そのため、速度にキーフレームを設定したクリップは、以前とわずかに異なるソースの時刻に対応し、急な変化では最大で数フレームずれます。また、前回の積分の後に追加、削除、移動されたキーフレームにも追従します。
 - **動画のソース**: `SourceVideo` は、ソースの伝達曲線の解釈と、インターレース解除をするかどうかの 2 つの設定を新しく保存します。ユーザーは、**「ソース」** プロパティのメニューの **「伝達曲線」** と **「インターレース解除」** で設定します。`IDecoderInfo` には `Capabilities` が、`IProxyResolver` にはインターレース解除の設定を受け取る `Resolve` のオーバーロードが追加され、いずれも既定の実装があります。デコーダーは、報告する内容を通してこれらの設定に従います。[デコーダー](./media-providers.mdx#decoders)を参照してください。
-- **成分ごとに欄があるプロパティエディタ**: コントロールは、ユーザーが入力した成分を `IValueEditorContext<TEdit>.PreviewEdit(value, relative, editedComponents)` でコンテキストに伝えられるようになり、`PropertyEditorViewModel<TValue>` はそれを新しい `ReplaceUnderExpression` のオーバーロードに渡します。どちらも既定では成分を受け取らないオーバーロードを呼ぶため、既存のコンテキストはこれまでどおりに動作します。[式の下の値を編集する](./editor-integration.mdx#editing-under-an-expression)を参照してください。
+- **成分ごとに欄があるプロパティエディター**: コントロールは、ユーザーが入力した成分を `IValueEditorContext<TEdit>.PreviewEdit(value, relative, editedComponents)` でコンテキストに伝えられるようになり、`PropertyEditorViewModel<TValue>` はそれを新しい `ReplaceUnderExpression` のオーバーロードに渡します。どちらも既定では成分を受け取らないオーバーロードを呼ぶため、既存のコンテキストはこれまでどおりに動作します。[式の下の値を編集する](./editor-integration.mdx#editing-under-an-expression)を参照してください。
 
 ## preview.14 からの移行 [#migrating-from-preview-14]
 
 preview.14 の拡張機能を移行するときは、次の変更を確認してください。preview.14 でほかの多くのサービスがそうなったように、デコーダーもホストのものになりました。メディアを自分で開く拡張機能、シーンを描画する拡張機能、以下のインターフェースを実装する拡張機能は変更が必要です。メディアを開く多くのメソッドに省略可能な `DecoderRegistry? decoders` 引数が加わったため、それ以外の拡張機能も再ビルドが必要です。削除した API に互換用の API はありません。
 
 - **テスト用のプロジェクト**: ターゲットフレームワークは `net11.0`、Avalonia は 12.1.6、ファイル形式の下限は preview.11 のままです。preview.15 で保存したプロジェクトは preview.11 でも開けます。[バージョンの対応表](./version-mapping.mdx)を参照してください。
-- **`DecoderRegistry`**: static ではなくなりました。ホストがそれぞれ 1 つ持ち、`Load` の `context.Services` とエディタの `GetService` から取得できます。`Register`、`Unregister`、`EnumerateDecoder`、`GuessDecoder`、`OpenMediaFile`、`ProxyResolver`、`DecodersChanged` はそのインスタンスのメンバーになり、`DecoderRegistry.Initialize(config)` はコンストラクター `new DecoderRegistry(config)` になりました。static だった `DecoderFileExtensions` の機能は、その `FileExtensions` にあります。`DecodingExtension` は、読み込まれたコンテキストのレジストリにデコーダーを登録します。[デコーダーのレジストリ](./media-providers.mdx#decoder-registry)を参照してください。
+- **`DecoderRegistry`**: static ではなくなりました。ホストがそれぞれ 1 つ持ち、`Load` の `context.Services` とエディターの `GetService` から取得できます。`Register`、`Unregister`、`EnumerateDecoder`、`GuessDecoder`、`OpenMediaFile`、`ProxyResolver`、`DecodersChanged` はそのインスタンスのメンバーになり、`DecoderRegistry.Initialize(config)` はコンストラクター `new DecoderRegistry(config)` になりました。static だった `DecoderFileExtensions` の機能は、その `FileExtensions` にあります。`DecodingExtension` は、読み込まれたコンテキストのレジストリにデコーダーを登録します。[デコーダーのレジストリ](./media-providers.mdx#decoder-registry)を参照してください。
 - **メディアを開く**: `MediaReader.Open` は最後の引数にレジストリを受け取ります。ファイルを持つ `VideoSource` や `SoundSource` は、`Decoders` が `null` の `CompositionContext` で `Reconcile` されると `InvalidOperationException` を投げます。`SceneRenderer`、`ExportRendererFactory.Create`、`SourceSound` と `SourceVideo` の `TryGetOriginalDuration` など、`DecoderRegistry? decoders` を受け取る API には、ホストのレジストリを渡してください。テストでは、独自のレジストリにデコーダーを登録します。
 - **独自の `IOriginalDurationProvider`、`IThumbnailsProvider`、`IProxyGeneratorFactory`**: `TryGetOriginalDuration`、`GetThumbnailStripAsync`、`GetWaveformChunksAsync` は最後の引数に `DecoderRegistry? decoders = null` を受け取り、`IProxyGeneratorFactory.Create` はソースを開くための `DecoderRegistry` を受け取ります。これらを実装するクラスには引数の追加が必要で、preview.14 向けにビルドしたパッケージがこれらのいずれかを実装していると、preview.15 では読み込まれません。`GetClipLayout` をオーバーライドする `Sound` にも、同じ最後の引数が必要です。メディアは受け取ったレジストリで開いてください。
 - **独自の `ITimeMappedSource`**: `GetSourceDuration()` は `GetSourceDuration(DecoderRegistry? decoders = null)` になりました。既定の実装があるため、引数のないメソッドを残したクラスもコンパイルできますが、Beutl はそれを呼ばなくなり、編集で `OffsetPosition` が時間軸の長さに収まらなくなります。引数を追加してください。[時間で変わる内容と分割](#time-based-content-and-splitting)を参照してください。
 - **独自の `IGenerativeRunHost`**: 新しい `Decoders` プロパティには既定の実装がないため、このインターフェースを実装するクラスには追加が必要です。`GenerativeGraphRunner` は、このレジストリでグラフを評価し、ノードのプレビューを読み込みます。
 - **拡張機能が開くウィンドウ**: ウィンドウを開くコントロールから、`ControlDecoders.Decoders` もコピーしてください。[拡張機能が開くウィンドウ](#windows-that-your-extension-opens)を参照してください。
-- **プロジェクトのフォント**: プロジェクトを開いても、同梱のフォントはホストの `FontManager` に読み込まれなくなりました。各シーンエディタは、ホストのものをフォークした独自の `FontManager` でこれらを解決します。そのため、`Load` で取得した `FontManager` で描画や測定をすると、プロジェクトのテキストは別のフォントに置き換わります。エディタのものを使ってください。[テキストと画素の描画](#drawing-text-and-pixels)を参照してください。
-- **キーフレームと式の併用**: 式がキーフレームを `Value` として読めるようになったため、エディタは、ユーザーがキーフレームを追加しても式を削除せず、式を設定してもキーフレームを削除しなくなりました。`HasExpression` が `true` の間は、`GetKeyFrameAnimation()` がキーフレームを返しても、値は式で決まります。[キーフレームと式](./engine-object.mdx#keyframes-and-expressions)を参照してください。
-- **プロパティエディタ**: 値のエディタは、プロパティに式があっても編集できる状態のまま、式の下の値を編集できるようになりました。`IValueEditorContext<TEdit>` に追加されたメンバーには既定の実装があるため、既存のコンテキストもそのままコンパイルでき、これまでどおりに動作します。[式の下の値を編集する](./editor-integration.mdx#editing-under-an-expression)を参照してください。
+- **プロジェクトのフォント**: プロジェクトを開いても、同梱のフォントはホストの `FontManager` に読み込まれなくなりました。各シーンエディターは、ホストのものをフォークした独自の `FontManager` でこれらを解決します。そのため、`Load` で取得した `FontManager` で描画や測定をすると、プロジェクトのテキストは別のフォントに置き換わります。エディターのものを使ってください。[テキストと画素の描画](#drawing-text-and-pixels)を参照してください。
+- **キーフレームと式の併用**: 式がキーフレームを `Value` として読めるようになったため、エディターは、ユーザーがキーフレームを追加しても式を削除せず、式を設定してもキーフレームを削除しなくなりました。`HasExpression` が `true` の間は、`GetKeyFrameAnimation()` がキーフレームを返しても、値は式で決まります。[キーフレームと式](./engine-object.mdx#keyframes-and-expressions)を参照してください。
+- **プロパティエディター**: 値のエディターは、プロパティに式があっても編集できる状態のまま、式の下の値を編集できるようになりました。`IValueEditorContext<TEdit>` に追加されたメンバーには既定の実装があるため、既存のコンテキストもそのままコンパイルでき、これまでどおりに動作します。[式の下の値を編集する](./editor-integration.mdx#editing-under-an-expression)を参照してください。
 - **ブラウザのダウンロード**: `BrowserDownloadOffer` が、`Source` が応答したリクエストのメソッドを伝えるようになりました。`Source` を自分で要求する拡張機能は、先に `CanRequestAgain` を確認してください。[ブラウザのダウンロード](./editor-integration.mdx#browser-downloads)を参照してください。
 - **Windows での Beutl のフォルダー**: 新しいインストールは、既定で現在のユーザー向けに、管理者権限なしで `%LOCALAPPDATA%\Programs\Beutl` に入ります。更新では、置き換えるインストールのフォルダーが維持されます。`Program Files` を前提にせず、Beutl 自身のファイルは `AppContext.BaseDirectory` から探してください。
 
@@ -142,7 +142,7 @@ preview.13 の拡張機能を移行するときは、次の変更を確認して
 
 - **テスト用のプロジェクト**: ターゲットフレームワークは `net11.0`、Avalonia は 12.1.6、ファイル形式の下限は preview.11 のままです。preview.14 で保存したプロジェクトは preview.11 でも開けます。[バージョンの対応表](./version-mapping.mdx)を参照してください。
 - **`Extension.Load()` と `Unload()`**: `Load(IExtensionContext context)` と `Unload(IExtensionContext context)` に変わり、`context.Services` からホストのサービスを取得できます。`ThemeExtension`、`DecodingExtension`、`ProxyExtension`、`TutorialExtension` の派生クラスでこれらをオーバーライドする場合は、基底クラスのメソッドにコンテキストを渡してください。preview.13 向けにビルドしたパッケージが `Load()` や `Unload()` をオーバーライドしていると、preview.14 では読み込まれません。[ホストのサービス](#services-from-the-host)を参照してください。
-- **`LibraryService.Current`、`ObjectTemplateService.Instance`**: 削除されました。`LibraryService` や `ObjectTemplateService` は、`context.Services` か、エディタの `IEditorContext` から取得してください。[ライブラリへの登録](./engine-object.mdx#registering-with-the-library)を参照してください。
+- **`LibraryService.Current`、`ObjectTemplateService.Instance`**: 削除されました。`LibraryService` や `ObjectTemplateService` は、`context.Services` か、エディターの `IEditorContext` から取得してください。[ライブラリへの登録](./engine-object.mdx#registering-with-the-library)を参照してください。
 - **`TutorialService`**: `Current` とともに削除されました。`TutorialExtension` は、コンテキストの `ITutorialService` にチュートリアルを登録します。テストなどで `Load` を直接呼ぶコードは、`ITutorialService` を提供するコンテキストを渡してください。
 - **`GlobalConfiguration.Instance`**: 削除されました。`GlobalConfiguration` を取得し、`EditorConfig` など必要なセクションを読んでください。コンストラクターが public になったため、テストでは独自のインスタンスを作れます。`RenderCacheOptions.CreateFromGlobalConfiguration()` は `CreateFromConfiguration(EditorConfig)` になりました。
 - **`Scene.AddChild`、`MoveChild`、`MoveChildren`、`CloseGapAfter`、`CloseAllGaps`**: `GlobalConfiguration.Instance` から **「設定」→「エディター」→「自動でシーンの長さを調整」** を読まなくなり、代わりに既定値が `true` の `bool autoAdjustDuration` を受け取ります。省略すると、ユーザーが設定をオフにしていても、要素が収まるようにシーンを延ばします。設定に従うには、ホストの `GlobalConfiguration` の `EditorConfig.AutoAdjustSceneDuration.Value` を渡してください。
@@ -164,7 +164,7 @@ preview.12 の拡張機能を移行するときは、次の変更を確認して
 - **テスト用のプロジェクト**: ターゲットフレームワークは `net11.0`、Avalonia は 12.1.6、ファイル形式の下限は preview.11 のままです。preview.13 で保存したプロジェクトは preview.11 でも開けます。[バージョンの対応表](./version-mapping.mdx)を参照してください。
 - **独自の `ILayerAttributeService`**: 新しい `SetName(Scene scene, int zIndex, string name)` には既定の実装がないため、このインターフェースを実装するクラスには追加が必要です。このメソッドは `zIndex` のレイヤーに名前を付け、`TimelineLayer` がなければ作るので、名前はレイヤーと一緒に移動します。空の名前を渡すと名前を消し、既定値だけが残った `TimelineLayer` を削除します。名前が変わったときは `true` を返し、履歴に 1 つの項目をコミットします。サービスを呼び出すだけのコードは変更不要です。
 - **BT.709 の動画**: `BitmapColorSpaceMapping.GetTransferFunction` は、BT.709 と BT.2020 SDR のタグを新しい `BitmapColorSpaceTransferFn.CoreMedia709` に対応させます。このような動画は、シャドウが暗くデコードされ、書き出しではシャドウのコード値が明るくなります。[デコーダー](./media-providers.mdx#decoders)を参照してください。
-- **プロパティエディタ**: 複数の要素を選ぶと、プロパティパネルは要素の 1 つのコピーを通してまとめて編集し、コピーへの変更をすべての要素で繰り返します。[複数の要素を選んだとき](./editor-integration.mdx#several-selected-elements)を参照してください。
+- **プロパティエディター**: 複数の要素を選ぶと、プロパティパネルは要素の 1 つのコピーを通してまとめて編集し、コピーへの変更をすべての要素で繰り返します。[複数の要素を選んだとき](./editor-integration.mdx#several-selected-elements)を参照してください。
 - **文字列プロパティのコード**: シェーダーやスクリプトを保持するプロパティに `[DataType(CustomDataTypes.Code)]` を付けると、行を折り返さず Tab キーを受け付ける等幅の欄になります。`DataType.MultilineText` の欄は長い行を折り返すようになりました。[プロパティの宣言](./engine-object.mdx#declaring-properties)を参照してください。
 
 ## preview.11 からの移行 [#migrating-from-preview-11]
@@ -174,7 +174,7 @@ preview.11 の拡張機能を移行するときは、次の変更を確認して
 - **ターゲットフレームワーク**: パッケージと `Beutl.Extensibility.Sdk` は `net11.0` を対象にしています。.NET 11 SDK（Visual Studio 2026 18.12 以降）でビルドしてください。フレームワークを指定していないプロジェクトには SDK が `net11.0` を設定します。`net10.0` を指定しているプロジェクトやテスト用のプロジェクトは変更してください。preview.11 向けに `net10.0` でビルドした拡張機能も、preview.12 で読み込めます。[プロジェクトの作成](./create-csproj.mdx)を参照してください。
 - **テスト用のプロジェクト**: ファイル形式の下限は preview.11 のままなので、preview.12 で保存したプロジェクトは preview.11 でも開けます。`Avalonia.Headless` などの Avalonia のパッケージを Beutl と同じバージョンに固定しているテスト用のプロジェクトは、12.1.6 に更新してください。[バージョンの対応表](./version-mapping.mdx)を参照してください。
 - **音声エフェクト**: ソースのサンプルレートがプロジェクトと異なる場合、エフェクトはソースのサンプルレートで処理され、プロジェクトのサンプルレートへの変換はそのあとで行われます。サンプルレートはプロジェクトからではなく、`AudioProcessContext.SampleRate` かバッファから取得してください。[サンプルレート](./audio-effects.mdx#sample-rates)を参照してください。
-- **表示する時刻**: エディタは既定で時刻をタイムコードで表示し、ユーザーは時間やフレーム番号の表示にも切り替えられます。エディタの表示に合わせるには、ユーザーの `EditorConfig.TimeDisplayFormat` に従い、`TimeDisplayFormatter.Format` で時刻を書式化してください。[メディア時刻](./media-providers.mdx#media-time-and-project-rates)を参照してください。
+- **表示する時刻**: エディターは既定で時刻をタイムコードで表示し、ユーザーは時間やフレーム番号の表示にも切り替えられます。エディターの表示に合わせるには、ユーザーの `EditorConfig.TimeDisplayFormat` に従い、`TimeDisplayFormatter.Format` で時刻を書式化してください。[メディア時刻](./media-providers.mdx#media-time-and-project-rates)を参照してください。
 - **ライブラリのエフェクト**: ライブラリとエフェクトのピッカーは、各エフェクトを動くサムネイルで表示します。エフェクトごとにレシピを登録してください。登録しないと、サムネイルはサンプル画像の上で既定値のまま再生されます。[ライブラリのサムネイル](./implement-effect.mdx#library-thumbnails)を参照してください。
 - **`ColorBalancePad.DragStarted`**: 押したときではなく、押したまま 3 ピクセル動いたときに発生し、ポインターのロックもそこで始まります。クリックだけでは `DragStarted` も `DragCompleted` も発生しません。
 - **独自の `IPreviewPlayer`**: 新しい `CleanPreviewImage` は既定で `PreviewImage` を返し、`AcquireCleanPreview()` は何もしないハンドルを返します。選択範囲の枠などをフレームに重ねて描くプレーヤーでは、これらをオーバーライドしてください。ライブラリは、このフレームの上にエフェクトのサムネイルを描きます。
@@ -286,7 +286,7 @@ public sealed class ShapesExtension : Extension
 ```
 
 - Beutl は拡張機能を 1 つずつ読み込みます。組み込みの拡張機能が最初で、次にインストールされたパッケージを名前順に、最後にサイドロードされた拡張機能を読み込みます。`Load` が失敗したときにも `Unload` を呼ぶため、`Unload` は `Load` で完了した処理だけを元に戻し、何度呼ばれても問題がないように書いてください。
-- コマンド、ツールタブ、そのほかのファクトリでは、`execution.EditorContext` やツールタブの作成時に渡される `IEditorContext` など、対象のエディタからサービスを取得してください。シーンエディタは、上記のサービスと独自のサービスを `GetService` で提供します。1 つの拡張機能のインスタンスが複数のホストに使われることがあるため、`Load` で保持したサービスよりも、こちらを優先してください。preview.15 以降、エディタの `FontManager` は、シーンのプロジェクトに同梱されたフォントをホストのフォントより優先して解決するフォークです。
+- コマンド、ツールタブ、そのほかのファクトリでは、`execution.EditorContext` やツールタブの作成時に渡される `IEditorContext` など、対象のエディターからサービスを取得してください。シーンエディターは、上記のサービスと独自のサービスを `GetService` で提供します。1 つの拡張機能のインスタンスが複数のホストに使われることがあるため、`Load` で保持したサービスよりも、こちらを優先してください。preview.15 以降、エディターの `FontManager` は、シーンのプロジェクトに同梱されたフォントをホストのフォントより優先して解決するフォークです。
 
 ### 読み込みは全部成功するか、全部取り消されるか
 
@@ -362,17 +362,17 @@ public abstract partial class TimedDrawable : Drawable, ITimeMappedSource
 
 ### 保存するがパネルに出さない値
 
-`EngineObject` の protected メソッド `HideProperties(...)` を使うと、プロパティをプロパティパネルに表示しないようにできます。保存・元に戻す・コピーの対象には残るので、独自のエディタで設定する値に使えます。
+`EngineObject` の protected メソッド `HideProperties(...)` を使うと、プロパティをプロパティパネルに表示しないようにできます。保存・元に戻す・コピーの対象には残るので、独自のエディターで設定する値に使えます。
 
 ### 保存する状態はプロパティに持たせる [#keep-saved-state-in-properties]
 
-preview.11 以降、明示的な保存では、前回の保存以降にプロパティ（キーフレームとリストを含みます）が変更された要素だけを書き出します。シーンを開いてから最初の保存と、ファイルを移動する保存やメディアを修復する保存では、引き続きすべての要素を書き出します。オブジェクトが保存する値はプロパティに持たせてください。フィールドだけに保持し、独自の `Serialize` で書き出す値は、同じ要素のほかの部分が変更されるまでファイルに反映されません。独自のエディタで設定するプロパティは、`HideProperties(...)` でパネルに表示しないようにできます。
+preview.11 以降、明示的な保存では、前回の保存以降にプロパティ（キーフレームとリストを含みます）が変更された要素だけを書き出します。シーンを開いてから最初の保存と、ファイルを移動する保存やメディアを修復する保存では、引き続きすべての要素を書き出します。オブジェクトが保存する値はプロパティに持たせてください。フィールドだけに保持し、独自の `Serialize` で書き出す値は、同じ要素のほかの部分が変更されるまでファイルに反映されません。独自のエディターで設定するプロパティは、`HideProperties(...)` でパネルに表示しないようにできます。
 
 ### 複数の変更を 1 回の「元に戻す」にまとめる [#one-undo-step-for-several-changes]
 
-プロパティエディタは、`IPropertyEditorContext.Accept` に渡される `IServiceProvider` の visitor から `HistoryManager` を取得できます。明示的な編集では `BeginEdit` を呼び、`edit.Enter()` の中でプロパティを変更してから `Complete()` で確定します。未完了のセッションを破棄すると、その変更は取り消されます。
+プロパティエディターは、`IPropertyEditorContext.Accept` に渡される `IServiceProvider` の visitor から `HistoryManager` を取得できます。明示的な編集では `BeginEdit` を呼び、`edit.Enter()` の中でプロパティを変更してから `Complete()` で確定します。未完了のセッションを破棄すると、その変更は取り消されます。
 
-preview.23 以降、`ExecuteInTransaction(action, name)` は、エディタのサービスの呼び出しも 1 回の「元に戻す」にまとめます。処理の中では、`IElementStructureService`、`IElementSlipService`、`IElementGapService`、`IElementResizeService`、`IElementDuplicateService`、そして入れ子の `ExecuteInTransaction` が、外側のトランザクションに加わります。処理は同期で、`Commit`、`Rollback`、`Undo`、`Redo` を呼んではいけません。自分でコミットするサービスは、この中では呼べません。
+preview.23 以降、`ExecuteInTransaction(action, name)` は、エディターのサービスの呼び出しも 1 回の「元に戻す」にまとめます。処理の中では、`IElementStructureService`、`IElementSlipService`、`IElementGapService`、`IElementResizeService`、`IElementDuplicateService`、そして入れ子の `ExecuteInTransaction` が、外側のトランザクションに加わります。処理は同期で、`Commit`、`Rollback`、`Undo`、`Redo` を呼んではいけません。自分でコミットするサービスは、この中では呼べません。
 
 同時に開ける編集セッションは 1 つだけです。独立した変更は UI スレッドから `RunAfterEditAsync` を呼び、現在のセッションが閉じるまで待機させてください。`Enter()` のスコープを `await` の前後にまたがらせないでください。
 
@@ -402,13 +402,13 @@ public static class TimingEdits
 
 拡張機能は、ユーザーが変更できる設定を `ExtensionSettings` に持たせ、`Settings` から返します。各設定は `Property.CreateValue` で作った `IProperty<T>` として宣言し、コンストラクターで `ScanProperties<T>()` を呼び、値が変わったら `OnChanged()` を呼んでください。Beutl は `Load` を呼ぶ前に保存した値を復元し、拡張機能を **「設定」→「拡張機能」→「拡張機能の設定」** に並べます。ユーザーはそこで設定を編集します。`OnChanged()` が呼ばれるたびに、Beutl は設定を自身のホームフォルダーの `extensionsSettings.json` に、拡張機能の型の完全な名前で保存します。
 
-preview.18 以降、設定の同期で、これらの設定をユーザーのほかの環境（同じ Beutl アカウントでサインインしているほかのパソコン）に送れるようになりました。`Beutl.Configuration` の `[SyncScope]` を設定に付けるか、設定のクラスに付けて、そのクラスが宣言するすべての設定に適用します。設定自身の属性が、クラスの属性より優先されます。
+preview.18 以降、設定の同期で、これらの設定をユーザーのほかの環境（同じ Beutl アカウントでサインインしているほかのコンピューター）に送れるようになりました。`Beutl.Configuration` の `[SyncScope]` を設定に付けるか、設定のクラスに付けて、そのクラスが宣言するすべての設定に適用します。設定自身の属性が、クラスの属性より優先されます。
 
 - `SettingSyncScope.Shared`: すべての環境で 1 つの値を使います。ある環境での変更はほかの環境にも届きます。
-- `SettingSyncScope.PerEnvironment`: 各環境がそれぞれの値を持ちます。スレッド数やハードウェアの選択のように、パソコンに依存する値に使います。
-- `SettingSyncScope.NotSynced`: 設定はそのパソコンから出ません。
+- `SettingSyncScope.PerEnvironment`: 各環境がそれぞれの値を持ちます。スレッド数やハードウェアの選択のように、コンピューターに依存する値に使います。
+- `SettingSyncScope.NotSynced`: 設定はそのコンピューターから出ません。
 
-設定自身にもクラスにも属性がない設定は同期されないため、何も宣言しない拡張機能の設定は、これまでどおり各パソコンに留まります。設定が送られるのは、ユーザーが **「拡張機能の設定」** を同期している間（[設定の同期](../settings/settings-sync.mdx)を参照してください）で、拡張機能が読み込まれている間だけです。各値は設定ファイルに保存される形のまま送られるため、トークンのような秘密の値や、ファイルパスのように 1 台のパソコンでしか意味を持たない値は同期しないでください。設定の同期は、ほかの環境で変更された設定を、Beutl の実行中にも設定します。そのため、設定を `Load` で 1 度だけ読むのではなく、`ValueChanged` などで変更に追従してください。
+設定自身にもクラスにも属性がない設定は同期されないため、何も宣言しない拡張機能の設定は、これまでどおり各コンピューターに留まります。設定が送られるのは、ユーザーが **「拡張機能の設定」** を同期している間（[設定の同期](../settings/settings-sync.mdx)を参照してください）で、拡張機能が読み込まれている間だけです。各値は設定ファイルに保存される形のまま送られるため、トークンのような秘密の値や、ファイルパスのように 1 台のコンピューターでしか意味を持たない値は同期しないでください。設定の同期は、ほかの環境で変更された設定を、Beutl の実行中にも設定します。そのため、設定を `Load` で 1 度だけ読むのではなく、`ValueChanged` などで変更に追従してください。
 
 ```csharp
 using Beutl;
@@ -447,7 +447,7 @@ public sealed class SampleExtension : Extension
 }
 ```
 
-## エディタとの連携
+## エディターとの連携
 
 ### タイムラインに対応するライブラリ項目を登録する
 
@@ -472,7 +472,7 @@ public static class ShapeLibrary
 
 再生中の `IEditorClock.CurrentTime` は、描画済みのフレームを表示したときにだけ進みます。フレーム単位でしか動かず、描画が重いと音声より遅れたり止まったりします。再生に合わせて入力の時刻を計る場合は、代わりに `IPreviewPlayer.GetPlaybackTime()` を読んでください。ユーザーが聞いている音声に従い、音声を再生していない間は実時間に従います。再生が止まっている間は `null` を返します。再生を開始している途中と、音声を再生しない早送りや逆再生の間は、再生位置を返します。
 
-`IPreviewPlayer.Play()` は、再生位置から通常の速度で再生を開始します。再生中に呼んでも何もしません。再生側が参照するシーンの状態を変更する前には、`IPreviewPlayer.Pause()` の完了を待ってください。シーンエディタは、プレーヤーを `IEditorContext` のサービスとして提供します。`Play()` と `GetPlaybackTime()` には既定の実装があるため、ほかの `IPreviewPlayer` の実装もそのままコンパイルできます。その実装がオーバーライドするまで、`Play()` は何もせず、`GetPlaybackTime()` は `null` を返します。
+`IPreviewPlayer.Play()` は、再生位置から通常の速度で再生を開始します。再生中に呼んでも何もしません。再生側が参照するシーンの状態を変更する前には、`IPreviewPlayer.Pause()` の完了を待ってください。シーンエディターは、プレーヤーを `IEditorContext` のサービスとして提供します。`Play()` と `GetPlaybackTime()` には既定の実装があるため、ほかの `IPreviewPlayer` の実装もそのままコンパイルできます。その実装がオーバーライドするまで、`Play()` は何もせず、`GetPlaybackTime()` は `null` を返します。
 
 ```csharp
 using Beutl;
@@ -507,7 +507,7 @@ public sealed class TapRecorder(IPreviewPlayer player)
 }
 ```
 
-`IEditorClock.CurrentTime` は読み取り専用で、値は `MediaTime` です。移動には `IEditorClock.Seek(time)` を使います。同様に、選択対象の変更には `IEditorSelection.Select(obj)`、共有されるタイムラインの選択には `SelectedElements` を使います。コマンドの登録は[エディタとの連携](./editor-integration.mdx)を参照してください。
+`IEditorClock.CurrentTime` は読み取り専用で、値は `MediaTime` です。移動には `IEditorClock.Seek(time)` を使います。同様に、選択対象の変更には `IEditorSelection.Select(obj)`、共有されるタイムラインの選択には `SelectedElements` を使います。コマンドの登録は[エディターとの連携](./editor-integration.mdx)を参照してください。
 
 ### ツールタブ
 
@@ -521,7 +521,7 @@ public sealed class TapRecorder(IPreviewPlayer player)
 
 ### 共通のコントロールを使う [#use-the-shared-controls]
 
-`Beutl.Controls` は公開パッケージになり、SDK から自動参照されます。非公開のテーマリソースキーから組み直す代わりに `Beutl.Controls.ToolTabBar` を使ってください。組み込みのプロパティエディタとの連携には、`Beutl.Extensibility` の[型付き登録](./editor-integration.mdx#property-editors)を使います。
+`Beutl.Controls` は公開パッケージになり、SDK から自動参照されます。非公開のテーマリソースキーから組み直す代わりに `Beutl.Controls.ToolTabBar` を使ってください。組み込みのプロパティエディターとの連携には、`Beutl.Extensibility` の[型付き登録](./editor-integration.mdx#property-editors)を使います。
 
 フォントやコーデックのピッカーのように検索とピン留めができる一覧には、`SearchablePickerViewModel<TSearchKey>` を継承して `Search` を実装し、`SearchablePickerFlyout` で開きます。外観と文言は `PresenterThemeKey` と `NoResultsText` で設定します。
 
@@ -579,8 +579,8 @@ preview.11 以降の macOS では、**「設定」→「表示」→「ネイテ
 
 ## テキストと画素の描画 [#drawing-text-and-pixels]
 
-- preview.14 以降、`FormattedText`、`TextElements`、`TextElementsBuilder` は、フォントを解決する `FontManager` を受け取ります。リソースでは、[`TextBlock`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Graphics/Shapes/TextBlock.cs) と同じように、`Reconcile` のときに `CompositionContext.Fonts` から取得します。Beutl がシーンを描画している間、これはそのシーンのエディタのフォントマネージャーです。描画の外では、テキストが属するシーンのエディタの `FontManager` を使い、プロジェクトに属さないテキストにはホストのものを使ってください。
-- preview.15 以降、エディタのフォントマネージャーはフォークです。`FontManager.Fork()` が作るマネージャーは、`LoadProjectFonts` で読み込んだフォントを親のフォントより優先して解決し、それ以外は親に問い合わせます。これらのフォントは親には届きませんが、`AddFont` で追加したフォントは、すべてのフォークが共有するインストール済みのフォントに加わります。Beutl は、開いているプロジェクトのためにホストのフォントをフォークし、そのプロジェクトのシーンエディタごとにそれをさらにフォークします。`ControlFonts.SetFonts` でコントロールに渡したフォークは、コントロールが表示しなくなったら `ControlFonts.Release` で解放してください。
+- preview.14 以降、`FormattedText`、`TextElements`、`TextElementsBuilder` は、フォントを解決する `FontManager` を受け取ります。リソースでは、[`TextBlock`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Graphics/Shapes/TextBlock.cs) と同じように、`Reconcile` のときに `CompositionContext.Fonts` から取得します。Beutl がシーンを描画している間、これはそのシーンのエディターのフォントマネージャーです。描画の外では、テキストが属するシーンのエディターの `FontManager` を使い、プロジェクトに属さないテキストにはホストのものを使ってください。
+- preview.15 以降、エディターのフォントマネージャーはフォークです。`FontManager.Fork()` が作るマネージャーは、`LoadProjectFonts` で読み込んだフォントを親のフォントより優先して解決し、それ以外は親に問い合わせます。これらのフォントは親には届きませんが、`AddFont` で追加したフォントは、すべてのフォークが共有するインストール済みのフォントに加わります。Beutl は、開いているプロジェクトのためにホストのフォントをフォークし、そのプロジェクトのシーンエディターごとにそれをさらにフォークします。`ControlFonts.SetFonts` でコントロールに渡したフォークは、コントロールが表示しなくなったら `ControlFonts.Release` で解放してください。
 - preview.20 以降、テキストのレイアウトや測定結果のキャッシュは、`FontManager.Revision` でフォントが変わった可能性を検知できます。たとえば、ディスク上のフォントファイルが変わったとき、プロジェクトのフォントを読み込んだり消去したりしたとき、フォールバックの順序が変わったときです。この値は、同じマネージャーでは減ることがなく、フォーク元のマネージャーの変更も数え、見た目に変化がなくても変わることがあります。異なるマネージャー同士の値には意味がないため、マネージャーと値の両方を保持して比較してください。解決中に起きた変更を次回に検知できるように、フォントを解決する前に読み取ってください。どのスレッドからでも読み取れます。
 - `context.DrawText(text, fill, pen)` が縁取りを描くのは、`FormattedText.Pen` が設定されているときだけです。引数の pen だけでは縁取りは描かれません。
 - `FormattedText.Bounds` は文字の送り幅と文字間隔を含み、`ActualBounds` は縁取りを含むインクの範囲、`RasterBounds` はラスタライズされるグリフのマスクの範囲です。いずれも行の高さではありません。行の高さは負の値の `Metrics.Ascent` と `Metrics.Descent` から求め、ベースラインを `top - Ascent` に置いてください。

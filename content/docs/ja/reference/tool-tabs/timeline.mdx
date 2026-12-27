@@ -8,7 +8,7 @@ description: "タイムラインタブの役割と主な操作を説明します
 
 ## タブの特性
 
-- **デフォルトで開く**: はい
+- **既定で開く**: はい
 - **複数同時に開く**: できない
 
 ## 開き方
@@ -36,7 +36,7 @@ description: "タイムラインタブの役割と主な操作を説明します
 - 要素の左右端付近にカーソルを合わせるとリサイズ可能（端をドラッグして開始時刻・尺を変更）
 - 要素本体をドラッグ中に **`Alt`** を押すと、移動先に **複製** を作成します（元の要素はその場に残ります）。
 - 要素が極端に小さく、リサイズのハンドルのみが表示される場合は、**`Ctrl`** を押しながらドラッグしてリサイズせずに移動が可能
-- ドラッグ中、端は他の要素・シーンの開始/終了・プレイヘッド・タイムライン原点・マーカーにスナップします。近くにそれらがないときは、現在の拡大率で表示されている **BPMグリッド** の線にスナップします。ドラッグ中に **`Alt`** を押している間はスナップしません。スナップはレイヤーヘッダーの上の **スナップ** ボタン、または何もない場所の右クリックメニューの **スナップ** で切り替えられます。
+- ドラッグ中、端は他の要素・シーンの開始/終了・再生ヘッド・タイムライン原点・マーカーにスナップします。近くにそれらがないときは、現在の拡大率で表示されている **BPMグリッド** の線にスナップします。ドラッグ中に **`Alt`** を押している間はスナップしません。スナップはレイヤーヘッダーの上の **スナップ** ボタン、または何もない場所の右クリックメニューの **スナップ** で切り替えられます。
 - 端のドラッグや、スリップ・ロール・スライドの操作中も、フィルムストリップと波形は引き伸ばされず、同じ縮尺のまま新しい位置のフレームと音声を表示します。
 
 ### 選択
@@ -98,7 +98,7 @@ description: "タイムラインタブの役割と主な操作を説明します
 
 要素本体のダブルクリックでもリネームできます。隣接要素との境界やトランジションのダブルクリックは、トランジションの操作になります。従来の **除外** は **削除** に統合されました。
 
-### 再生とプレイヘッドの移動
+### 再生と再生ヘッドの移動
 
 | 操作 | Windows / Linux | macOS |
 |------|------|------|
@@ -117,7 +117,7 @@ description: "タイムラインタブの役割と主な操作を説明します
 
 ### コマンドパレット
 
-**`Ctrl + Shift + P`**（macOS では `Cmd + Shift + P`）で検索可能なコマンドパレットを開きます。エディタやツールタブで使えるコマンドが一覧表示され、メニューを探さなくても目的の操作を検索して実行でき、ショートカットも確認できます。
+**`Ctrl + Shift + P`**（macOS では `Cmd + Shift + P`）で検索可能なコマンドパレットを開きます。エディターやツールタブで使えるコマンドが一覧表示され、メニューを探さなくても目的の操作を検索して実行でき、ショートカットも確認できます。
 
 コマンドはパレット内で文字列の入力や項目の選択を求めることがあります。たとえば、最近使ったプロジェクトを開く、テーマを変更する、選択した要素の名前を変更する操作に対応します。選択した要素のリネーム・現在のフレームで分割・テンプレートとして保存は、タイムラインタブを閉じていても実行できます。タブを閉じている場合のテンプレート保存では、エディターが保持している選択と各要素のグループを保存します。
 
@@ -261,7 +261,7 @@ description: "タイムラインタブの役割と主な操作を説明します
 - トラックパッド（Windows ではプレシジョンタッチパッド）のピンチでも、トラックやルーラーの上でズームイン/アウト
 - タッチスクリーンでは、トラックやルーラーの上で 2 本指のピンチでズームします。トラックやルーラーでは、タッチやペンで押してもシーク、選択、移動、長さの変更はできません。これらの操作にはマウス、トラックパッド、タッチパッドを使ってください。
 
-ホイールやピンチでズームすると、ポインタ位置の時刻がその場にとどまります。
+ホイールやピンチでズームすると、ポインター位置の時刻がその場にとどまります。
 
 ### シーンや選択範囲に合わせて表示する [#fit-the-view]
 
@@ -285,7 +285,7 @@ description: "タイムラインタブの役割と主な操作を説明します
 - **BPMグリッド…**（BPM・拍子・オフセットの設定）
 - **拡大率** サブメニュー: **全体を表示** / **選択範囲を表示**（[シーンや選択範囲に合わせて表示する](#fit-the-view)を参照）、続いて 200% / 170% / 150% / 120% / 100% / 70% / 50% / 20%
 
-### ドラッグ&ドロップ
+### ドラッグ＆ドロップ
 
 - ライブラリの項目（描画オブジェクト・テンプレートなど）をドロップして要素を追加
 - ライブラリのトランジションを要素にドロップして、要素のポインターに近い側の端に設定
@@ -318,7 +318,7 @@ description: "タイムラインタブの役割と主な操作を説明します
 
 ### 開き方・閉じ方
 
-- プロパティの右側にある **︙（三点リーダ縦）メニュー** から **「インライン表示でアニメーションを編集」** を選ぶと、その要素の下にインラインレイヤーが追加されます。
+- プロパティの右側にある **︙（縦三点リーダー）メニュー** から **「インライン表示でアニメーションを編集」** を選ぶと、その要素の下にインラインレイヤーが追加されます。
 - または、要素を右クリックして **アニメーション** を開きます。サブメニューには、キーフレームのあるプロパティが `矩形 › 塗りつぶし › 不透明度` のようなパスで並びます。プロパティをクリックするとインラインレイヤーを開き、開いているときは閉じます。**すべて表示** をクリックすると、すべてのプロパティのインラインレイヤーを開きます。キーフレームのない要素では **アニメーションはありません** と表示され、ロックした要素では項目を選べません。
 - 同じプロパティのアニメーションを二重に開くことはできません。
 - インラインレイヤーのヘッダーにある **× ボタン** で閉じられます（プロパティのアニメーション自体は残ります）。
@@ -342,7 +342,7 @@ description: "タイムラインタブの役割と主な操作を説明します
 ### キーフレームの操作
 
 - **左ドラッグ**でキーフレームの時刻を変更します。
-  - ドラッグ中、キーフレームはプレイヘッド・マーカー・シーンの開始/終了・タイムライン原点・すべての要素の端・ほかに開いているインラインレイヤーのキーフレームにスナップします。近くにそれらがないときは、現在の拡大率で表示されている **BPMグリッド** の線にスナップします。同じインラインレイヤーのほかのキーフレームにはスナップしません。**`Alt`** を押しながらドラッグするとスナップしません。スナップはタイムラインの **スナップ** の設定に従います。
+  - ドラッグ中、キーフレームは再生ヘッド・マーカー・シーンの開始/終了・タイムライン原点・すべての要素の端・ほかに開いているインラインレイヤーのキーフレームにスナップします。近くにそれらがないときは、現在の拡大率で表示されている **BPMグリッド** の線にスナップします。同じインラインレイヤーのほかのキーフレームにはスナップしません。**`Alt`** を押しながらドラッグするとスナップしません。スナップはタイムラインの **スナップ** の設定に従います。
   - リリース時にシーンのフレームレートにスナップ（丸め）されます。
   - ドロップ後の値は履歴（Undo/Redo）に記録されます。
 - **`Shift` + ドラッグ**で、同じインライン内の他のキーフレームも一緒に移動します（相対関係を維持）。ドラッグしたキーフレームがスナップし、ほかのキーフレームはそれについて動きます。**`Alt`** も押すと、スナップせずに移動します。
@@ -362,7 +362,7 @@ description: "タイムラインタブの役割と主な操作を説明します
   - プロパティの型が一致しないキーフレームを貼り付けた場合は、イージングのみが適用されます。
 - **アニメーションを削除** — このプロパティのアニメーションを丸ごと削除（プロパティは静的な値に戻ります）
 
-### イージングのドラッグ&ドロップ
+### イージングのドラッグ＆ドロップ
 
 ライブラリのイージング項目をインラインレイヤーへドロップすると、ドロップ位置を基準に動作が変わります。
 
@@ -408,7 +408,7 @@ macOS のトラックパッドでは、ドラッグが揃える対象に達す�
 
 ## 再生中の自動スクロール
 
-**設定 > エディタ > 再生時のタイムライン自動スクロール** の設定に応じて、再生中は再生位置に合わせて自動でスクロールします。
+**設定 > エディター > 再生時のタイムライン自動スクロール** の設定に応じて、再生中は再生位置に合わせて自動でスクロールします。
 
 ## 関連ドキュメント
 
@@ -447,7 +447,7 @@ macOS のトラックパッドでは、ドラッグが揃える対象に達す�
 - [`ElementCaptionTemplateAdapter.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor/Services/Captions/ElementCaptionTemplateAdapter.cs)（要素のテンプレートを字幕に使う処理）
 - [`TimelineSelectionMenu.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/TimelineTab/Views/TimelineSelectionMenu.cs) / [`TimelineTabViewModel.Selection.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/TimelineTab/ViewModels/TimelineTabViewModel.Selection.cs)（まとめて選択）
 - [`GotoTimecodeParser.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.ProjectSystem/GotoTimecodeParser.cs) / [`TimeDisplayFormatter.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.ProjectSystem/TimeDisplayFormatter.cs) / [`TimelineScale.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/Views/TimelineScale.cs)（時刻とスケール）
-- [`TimelineTabView.DragDrop.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/TimelineTab/Views/TimelineTabView.DragDrop.cs)（ドラッグ&ドロップ）
+- [`TimelineTabView.DragDrop.cs`](https://github.com/b-editor/beutl/blob/70d09a97d4491bf6616e248fec809faa58e47db7/src/Beutl.Editor.Components/TimelineTab/Views/TimelineTabView.DragDrop.cs)（ドラッグ＆ドロップ）
 - [`TimelineTabView.axaml.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/TimelineTab/Views/TimelineTabView.axaml.cs) / [`NativeScrollInput.Windows.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/Helpers/NativeScrollInput.Windows.cs)（ピンチでのズーム）
 - [`TimelineTabView.axaml`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/TimelineTab/Views/TimelineTabView.axaml) / [`TimelineTabExtension.Commands.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/TimelineTab/TimelineTabExtension.Commands.cs)（ツールバー、拡大率サブメニュー、シーンや選択範囲に合わせた表示）
 - [`SnapHelper.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/Helpers/SnapHelper.cs) / [`BpmGridLines.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/Helpers/BpmGridLines.cs) / [`InlineKeyFrameViewModel.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/TimelineTab/ViewModels/InlineKeyFrameViewModel.cs) / [`TimelineSnapFeedback.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/TimelineTab/Views/TimelineSnapFeedback.cs)（スナップ先）

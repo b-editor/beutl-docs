@@ -8,12 +8,12 @@ description: "Beutl 2.x におけるプロパティオブジェクト、式、�
 ## `EngineObject` が提供するもの
 
 - 値のプロパティ（`IProperty<T>`）、式を持つプロパティ（`IExpressionProperty<T>`）、リストのプロパティ（`IListProperty<T>`）。
-- 派生クラスに必要なボイラープレート（入れ子の `Resource` クラス、`ToResource(...)` メソッド、`ScanPropertiesCore<T>()`）を自動生成するソースジェネレータ `Beutl.Engine.SourceGenerators`。
+- 派生クラスに必要なボイラープレート（入れ子の `Resource` クラス、`ToResource(...)` メソッド、`ScanPropertiesCore<T>()`）を自動生成するソースジェネレーター `Beutl.Engine.SourceGenerators`。
 - 時間範囲・Z インデックス・有効/無効といった共通機能の組み込み実装。
 
 ## `EngineObject` の宣言
 
-要点は 2 つだけです。クラスを `partial` にすること、コンストラクタで `ScanProperties<T>()` を呼ぶこと。
+要点は 2 つだけです。クラスを `partial` にすること、コンストラクターで `ScanProperties<T>()` を呼ぶこと。
 
 ```cs
 using Beutl.Engine;
@@ -29,13 +29,13 @@ public sealed partial class MySampleObject : EngineObject
 }
 ```
 
-`partial` 修飾子があるおかげで、ソースジェネレータが `Resource` クラスや `ToResource` メソッドを追加できます。`ScanProperties<T>()` は宣言された `IProperty<T>` メンバを走査し、エディタが表示・アニメーション化・シリアライズできる形で登録します。
+`partial` 修飾子があるおかげで、ソースジェネレーターが `Resource` クラスや `ToResource` メソッドを追加できます。`ScanProperties<T>()` は宣言された `IProperty<T>` メンバーを走査し、エディターが表示・アニメーション化・シリアライズできる形で登録します。
 
 実際の拡張機能では `EngineObject` を直接継承するよりも、`Drawable` / `Shape` / `FilterEffect` などのサブクラスを継承するのが普通です。代表的な継承先は[共通の派生クラス](#共通の派生クラス)を参照してください。
 
 ## プロパティの宣言 [#declaring-properties]
 
-`Property`、`IProperty<T>`、`IExpressionProperty<T>`、`IListProperty<T>` は **Beutl.Core** の `Beutl` 名前空間にあります。`Property.CreateAnimatable` 拡張メンバを使うには `Beutl.Engine` もインポートします。
+`Property`、`IProperty<T>`、`IExpressionProperty<T>`、`IListProperty<T>` は **Beutl.Core** の `Beutl` 名前空間にあります。`Property.CreateAnimatable` 拡張メンバーを使うには `Beutl.Engine` もインポートします。
 
 ```cs
 using System.ComponentModel.DataAnnotations;
@@ -76,7 +76,7 @@ public sealed partial class MyProperties : EngineObject
 
 </div>
 
-`IProperty<T>` は保存された `Value`、`DefaultValue`、`ValueChanged`、`IsValueSet` を公開します。`Expression`、`HasExpression`、`IsAnimatable`、`Evaluate(EvaluationContext)` など、式に関するメンバは `IExpressionProperty<T>` にあります。式を使えるかどうかは `property is IExpressionProperty` で調べます。`SupportsExpression` は削除されました。実装型の `SimpleProperty<T>`、`ValueOnlyProperty<T>`、`ListProperty<T>` も Beutl.Core にあります。
+`IProperty<T>` は保存された `Value`、`DefaultValue`、`ValueChanged`、`IsValueSet` を公開します。`Expression`、`HasExpression`、`IsAnimatable`、`Evaluate(EvaluationContext)` など、式に関するメンバーは `IExpressionProperty<T>` にあります。式を使えるかどうかは `property is IExpressionProperty` で調べます。`SupportsExpression` は削除されました。実装型の `SimpleProperty<T>`、`ValueOnlyProperty<T>`、`ListProperty<T>` も Beutl.Core にあります。
 
 `System.ComponentModel.DataAnnotations` の検証属性（例: `[Range]`）は自動で適用されます。`[Display(Name = ..., ResourceType = ...)]` はプロパティパネルに表示されるラベルを制御し、リソース型を介したローカライズにも対応します。
 
@@ -92,7 +92,7 @@ public IExpressionProperty<string> Script { get; } = Property.CreateExpression("
 
 ### 値の読み書き
 
-プロパティオブジェクトの `Value` を読み書きします。継承した `Name`、`Id`、`IsEnabled`、`ZIndex`、`TimeRange` も同様です。これらのメンバには、別の静的な `XxxProperty` フィールドや値だけのアクセサーはありません。
+プロパティオブジェクトの `Value` を読み書きします。継承した `Name`、`Id`、`IsEnabled`、`ZIndex`、`TimeRange` も同様です。これらのメンバーには、別の静的な `XxxProperty` フィールドや値だけのアクセサーはありません。
 
 ```cs
 using System;
@@ -139,7 +139,7 @@ KeyFrameAnimation<float>? current = obj.Size.GetKeyFrameAnimation();
 
 上位の式がない場合、`Expression` はキーフレームを返しますが、`HasExpression` はキーフレームを数えません。`IAnimation`、`IAnimation<T>`、非ジェネリックの `KeyFrameAnimation` は削除されました。`IKeyFrameAnimation` または `KeyFrameAnimation<T>` を使います。`UseGlobalClock` と、各キーフレームの `KeyTime`、`Value`、`Easing` もプロパティオブジェクトです。
 
-preview.15 以降、式はその下のキーフレームを基にできます。スクリプトでは、`Value` は現在時刻でのプロパティのキーフレームの値（キーフレームがない場合は設定値）で、`ValueAtTime(seconds)` は別の時刻での同じ値です。秒数は `Time` と同じく要素の開始から数えます。`Value + 10` はアニメーションをずらします。そのため、エディタは、ユーザーがキーフレームを追加しても式を残し、式を設定してもキーフレームを残します。`GetKeyFrameAnimation()` を読むコードは、`HasExpression` も確認してください。`true` の間は、値は式で決まります。
+preview.15 以降、式はその下のキーフレームを基にできます。スクリプトでは、`Value` は現在時刻でのプロパティのキーフレームの値（キーフレームがない場合は設定値）で、`ValueAtTime(seconds)` は別の時刻での同じ値です。秒数は `Time` と同じく要素の開始から数えます。`Value + 10` はアニメーションをずらします。そのため、エディターは、ユーザーがキーフレームを追加しても式を残し、式を設定してもキーフレームを残します。`GetKeyFrameAnimation()` を読むコードは、`HasExpression` も確認してください。`true` の間は、値は式で決まります。
 
 プロパティのメニューの **成分を分離** を使うと、ベクトルや色などのプロパティは成分ごとに独立したトラックを持ちます。このときアニメーションは `IComponentAnimation` になり、`GetKeyFrameAnimation` は `null` を返します。両方の種類を扱うコードでは `GetPropertyAnimation` と `SetPropertyAnimation` を使ってください。`KeyFrameAnimation<T>` と成分のアニメーションはどちらも `IPropertyAnimation` を実装し、`IPropertyAnimation<T>.EvaluateAt(time)` でどちらの値も読み取れます。`IComponentAnimation.Components` は成分のプロパティの一覧です。`ComponentAnimations.IsSupported(type)`、`Separate(property)`、`Unseparate(property, time)` はメニューと同じ操作を行います。分離を解除すると、`time` で評価した値が保持されます。
 
@@ -149,7 +149,7 @@ preview.15 以降、式はその下のキーフレームを基にできます。
 
 ### 2 つか 3 つのプロパティを 1 行で編集する [#combined-editor]
 
-アニメーション可能な 2 つの `float` または `int` プロパティのうち、1 つ目に `[CombinedEditor(nameof(Second))]` を付けると、両方がプロパティパネルではベクトルエディタの 1 行に、インライン表示では 1 つのレイヤーに、グラフエディタでは 1 行にまとまります。`[CombinedEditor(nameof(Second), nameof(Third))]` は、3 つの `float` プロパティを同じようにまとめます。各プロパティは、モデルでもファイルでも、それぞれの値、範囲、キーフレーム、式を保ちます。行の名前は `[Display]` と同じく `Name` と `ResourceType` で指定し、指定しない場合は 1 つ目のプロパティの名前になります。
+アニメーション可能な 2 つの `float` または `int` プロパティのうち、1 つ目に `[CombinedEditor(nameof(Second))]` を付けると、両方がプロパティパネルではベクトルエディターの 1 行に、インライン表示では 1 つのレイヤーに、グラフエディタでは 1 行にまとまります。`[CombinedEditor(nameof(Second), nameof(Third))]` は、3 つの `float` プロパティを同じようにまとめます。各プロパティは、モデルでもファイルでも、それぞれの値、範囲、キーフレーム、式を保ちます。行の名前は `[Display]` と同じく `Name` と `ResourceType` で指定し、指定しない場合は 1 つ目のプロパティの名前になります。
 
 ```cs
 using System.ComponentModel.DataAnnotations;
@@ -182,9 +182,9 @@ public sealed partial class MyPanel : EngineObject
 
 ## 自動生成される `Resource` クラス
 
-具象 `partial class : EngineObject` ごとに、ソースジェネレータが入れ子の `Resource` クラスを出力します。レンダリングパイプラインはこれを「ある時点でのオブジェクトのスナップショット」として扱うため、アニメーション・式・コンポジションシステムは編集中のインスタンスに触らずに値をサンプリングできます。
+具象 `partial class : EngineObject` ごとに、ソースジェネレーターが入れ子の `Resource` クラスを出力します。レンダリングパイプラインはこれを「ある時点でのオブジェクトのスナップショット」として扱うため、アニメーション・式・コンポジションシステムは編集中のインスタンスに触らずに値をサンプリングできます。
 
-ジェネレータは `ToResource(CompositionContext)`、スナップショットのプロパティ、`Reconcile(EngineObject, CompositionContext, ref bool versionBumped)` を生成します。`Reconcile` はコンテキストの時刻で式を評価して子リソースを更新し、値が変わると `Version` を進めます。以前の `Update`、`PreUpdate`、`PostUpdate` は `Reconcile`、`PreReconcile`、`PostReconcile` に変わりました。
+ジェネレーターは `ToResource(CompositionContext)`、スナップショットのプロパティ、`Reconcile(EngineObject, CompositionContext, ref bool versionBumped)` を生成します。`Reconcile` はコンテキストの時刻で式を評価して子リソースを更新し、値が変わると `Version` を進めます。以前の `Update`、`PreUpdate`、`PostUpdate` は `Reconcile`、`PreReconcile`、`PostReconcile` に変わりました。
 
 生成されたリソースは partial メソッドのフックで拡張できます。上の `MyProperties` に、次の partial 宣言を追加します。
 
@@ -218,7 +218,7 @@ public sealed partial class MyProperties
 
 `PostReconcile` ではスナップショット値から派生データを作り、自分で所有するリソースは破棄時のフックで解放します。生成された実装は `disposing` が `true` のときに自身の子リソースを解放します。[`RectShape`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Engine/Graphics/Shapes/RectShape.cs) もこのパターンを使います。[描画オブジェクトのガイド](./implement-drawing-object.mdx) には、公開 API を使った拡張機能の完全な実装例があります。
 
-別の `EngineObject` から派生したクラスでは、生成された `Reconcile` は、そのクラスの `PreReconcile`、基底クラスの `Reconcile`（基底クラスのフックを含みます）の順に実行し、そのあとでそのクラス自身のプロパティを評価して `PostReconcile` を実行します。そのため、`AudioVisualizerDrawable.Resource` が `PostReconcile` から `ComputeSampleWindow` を呼ぶように、基底クラスのフックからオーバーライドが呼ばれると、派生クラスのプロパティは前回の値のままで、新しいリソースでは既定値です。このようなオーバーライドが読む値は `PreReconcile` で評価し、`_windowFftSize = context.Get(obj.FftSize)` のように専用のフィールドに保持してください。`_fftSize` のように、ジェネレータがプロパティのために持つフィールドには書き込まないでください。生成された `Reconcile` は、新しい値をこのフィールドと比べて、リソースが変わったかどうかを判断します。
+別の `EngineObject` から派生したクラスでは、生成された `Reconcile` は、そのクラスの `PreReconcile`、基底クラスの `Reconcile`（基底クラスのフックを含みます）の順に実行し、そのあとでそのクラス自身のプロパティを評価して `PostReconcile` を実行します。そのため、`AudioVisualizerDrawable.Resource` が `PostReconcile` から `ComputeSampleWindow` を呼ぶように、基底クラスのフックからオーバーライドが呼ばれると、派生クラスのプロパティは前回の値のままで、新しいリソースでは既定値です。このようなオーバーライドが読む値は `PreReconcile` で評価し、`_windowFftSize = context.Get(obj.FftSize)` のように専用のフィールドに保持してください。`_fftSize` のように、ジェネレーターがプロパティのために持つフィールドには書き込まないでください。生成された `Reconcile` は、新しい値をこのフィールドと比べて、リソースが変わったかどうかを判断します。
 
 ## 編集時 vs 描画時
 
@@ -294,7 +294,7 @@ public sealed class MyExtension : Extension
 }
 ```
 
-`KnownLibraryItemFormats` にはエディタが認識するフォーマット（`EngineObject`、`Drawable`、`FilterEffect`、`Brush`、`Geometry`、`Pen`、`Sound`、`Transform` など）の定数が並んでいます。`AddMultiple` の `BindDrawable<T>()` ショートカットを使うと、フォーマット文字列を書かずに `Drawable` を図形ピッカーへ登録できます。
+`KnownLibraryItemFormats` にはエディターが認識するフォーマット（`EngineObject`、`Drawable`、`FilterEffect`、`Brush`、`Geometry`、`Pen`、`Sound`、`Transform` など）の定数が並んでいます。`AddMultiple` の `BindDrawable<T>()` ショートカットを使うと、フォーマット文字列を書かずに `Drawable` を図形ピッカーへ登録できます。
 
 `AddDrawable<T>()` と `AddSound<T>()` は `EngineObject` の形式も登録するようになったため、項目をタイムラインに追加できます。1 つの項目に複数の表現をまとめる場合は、引き続き `AddMultiple` が使えます。
 
@@ -308,7 +308,7 @@ preview.21 以降、`SplineEasing` や新しい `SpringEasing`（**「バネ」*
 
 - キーフレームのイージングを別のキーフレームやプロパティに渡すコードでは、`easing.Copy()` を渡して、両方が同時に変わらないようにしてください。
 - 独自のイージングが変更できる値を持つ場合は、`Copy` と `ValuesEqual` をオーバーライドしてください。既定では同じインスタンスを返し、型だけを比較します。値を変更したら `OnChanged()` を呼んでください。
-- preview.23 以降、`ParameterNames` に挙げた値は、そのイージングを使う各キーフレームと一緒に保存されます。保存時は `TryGetParameter` で読み、読み込み時は `TrySetParameter` で戻します。引数なしのコンストラクタを残してください。有限でない値、`TryGetParameter` が答えない名前、`$type` という名前があると保存に失敗します。`ParameterNames` に含まれない値は保存されず、読み込むと新しいインスタンスの値になります。
+- preview.23 以降、`ParameterNames` に挙げた値は、そのイージングを使う各キーフレームと一緒に保存されます。保存時は `TryGetParameter` で読み、読み込み時は `TrySetParameter` で戻します。引数なしのコンストラクターを残してください。有限でない値、`TryGetParameter` が答えない名前、`$type` という名前があると保存に失敗します。`ParameterNames` に含まれない値は保存されず、読み込むと新しいインスタンスの値になります。
 - 曲線が細かく振動する場合は、`IntegrationPanels` をオーバーライドしてください。アニメーションする速度を積分するときに使われます。
 
 ### 設定済みのライブラリ項目 [#configured-library-items]
@@ -351,7 +351,7 @@ public sealed class BlurPresets : Extension
 }
 ```
 
-ライブラリとその検索、エフェクトやオブジェクトのピッカー、ドラッグ＆ドロップ、サムネイルは、いずれもファクトリで項目のインスタンスを作ります。プロジェクトに保存されるのは値を持ったオブジェクトで、項目ではありません。設定済みの項目が持てる形式は 1 つです。タイムラインに追加する項目には `KnownLibraryItemFormats.EngineObject` を使ってください。自分でインスタンスを作るときは `library.CreateInstance(id, type)` を呼びます。その ID を持つ設定済みの項目がなければ、`type` の引数なしコンストラクタを使います。ファクトリが別の型を返すと例外になり、ライブラリにすでにある ID を登録しても例外になります。
+ライブラリとその検索、エフェクトやオブジェクトのピッカー、ドラッグ＆ドロップ、サムネイルは、いずれもファクトリで項目のインスタンスを作ります。プロジェクトに保存されるのは値を持ったオブジェクトで、項目ではありません。設定済みの項目が持てる形式は 1 つです。タイムラインに追加する項目には `KnownLibraryItemFormats.EngineObject` を使ってください。自分でインスタンスを作るときは `library.CreateInstance(id, type)` を呼びます。その ID を持つ設定済みの項目がなければ、`type` の引数なしコンストラクターを使います。ファクトリが別の型を返すと例外になり、ライブラリにすでにある ID を登録しても例外になります。
 
 ### フローの入力がないときの警告 [#flow-input-warnings]
 
@@ -376,7 +376,7 @@ public abstract partial class SoundMeterDrawable : Drawable, IFlowInputOperator
 
 ### Beutl のグループに加える [#library-group-ids]
 
-preview.17 以降、グループは言語に依存しない ID を持てます。ID は、`string? id` を受け取る `RegisterGroup` と `AddGroup` のオーバーロードで設定します。Beutl は自身のグループを `KnownLibraryGroupIds`（名前空間 `Beutl.Services`）の ID で登録しています。`ThreeD`、`FilterEffect` と `FilterEffectColorCorrection` などのそのカテゴリー、`ClipTransition` とそのカテゴリー、`AudioEffect` とそのカテゴリーなどです。ID を持つグループは同じ ID のグループにまとめられ、そのグループの名前が使われます。ID を持たないグループはこれまでどおり同じ表示名のグループにまとめられますが、Beutl のグループ名は翻訳されるうえ preview.17 で変わったため、Beutl のグループに加えるときは ID を使ってください。ID が異なる 2 つのグループは、名前が同じでもまとめられません。
+preview.17 以降、グループは言語に依存しない ID を持てます。ID は、`string? id` を受け取る `RegisterGroup` と `AddGroup` のオーバーロードで設定します。Beutl は自身のグループを `KnownLibraryGroupIds`（名前空間 `Beutl.Services`）の ID で登録しています。`ThreeD`、`FilterEffect` と `FilterEffectColorCorrection` などのそのカテゴリ、`ClipTransition` とそのカテゴリ、`AudioEffect` とそのカテゴリなどです。ID を持つグループは同じ ID のグループにまとめられ、そのグループの名前が使われます。ID を持たないグループはこれまでどおり同じ表示名のグループにまとめられますが、Beutl のグループ名は翻訳されるうえ preview.17 で変わったため、Beutl のグループに加えるときは ID を使ってください。ID が異なる 2 つのグループは、名前が同じでもまとめられません。
 
 ```cs
 using Beutl.Graphics.Effects;

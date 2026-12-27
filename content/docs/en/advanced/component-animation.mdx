@@ -20,14 +20,14 @@ In the [Graph Editor](../reference/tool-tabs/graph-editor.mdx#properties-with-mu
 
 ## Values Shown in One Row [#joined-rows]
 
-Some values that belong together are stored as separate properties, such as a Translate's X and Y or a shape's Width and Height. The property panel shows them in one row with a box for each, and the inline view and the [Graph Editor](../reference/tool-tabs/graph-editor.mdx) show them as one lane or row with a channel for each value. Each property still keeps its own value, keyframes, and expression.
+Some values that belong together are stored as separate properties, such as a Translate's X and Y or a shape's Width and Height. The Element Property tab shows them in one row with a box for each, and the inline view and the [Graph Editor](../reference/tool-tabs/graph-editor.mdx) show them as one lane or row with a channel for each value. Each property still keeps its own value, keyframes, and expression.
 
 - A typed value goes to its own property and follows that property's range.
 - Reset and the row's keyframe commands (the ◇ button, the `<` and `>` buttons, and editing or deleting the animation) act on all of the values as one undo step.
 - A row takes one expression that returns the values together, such as `new Point(Sin(Time) * 100, 0)` for a position or `new Size(Sin(Time) * 100, 100)` for a size. The three values of a Rotation 3D take a `System.Numerics.Vector3`, such as `new System.Numerics.Vector3((float)Sin(Time) * 100, 100, 100)`.
 - In the row's menu, **Copy Property Path** and **Copy GetProperty Code** open a submenu that lists each property.
 
-When the values differ in keyframe times, easings, or clock, or do not share one expression, they stand apart: the property panel lists them as plain rows, such as **Width** and **Height**, and the inline view and the Graph Editor show a lane or a row for each. They join again once they match. You can also choose **Separate Components** from the row's menu to show them apart; this only changes the view and takes no undo step. To join them again, choose **Unseparate Components** from the menu of either row. It is available while the values have the same keyframe times and easings and share one expression or have none, and it keeps every value and keyframe. In a node graph, each property keeps a row and a port of its own.
+When the values differ in keyframe times, easings, or clock, or do not share one expression, they stand apart: the Element Property tab lists them as plain rows, such as **Width** and **Height**, and the inline view and the Graph Editor show a lane or a row for each. They join again once they match. You can also choose **Separate Components** from the row's menu to show them apart; this only changes the view and takes no undo step. To join them again, choose **Unseparate Components** from the menu of either row. It is available while the values have the same keyframe times and easings and share one expression or have none, and it keeps every value and keyframe. In a node graph, each property keeps a row and a port of its own.
 
 | Row | Properties | Objects |
 |-----|------------|---------|

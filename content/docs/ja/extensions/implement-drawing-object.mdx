@@ -30,8 +30,8 @@ public sealed partial class StarShape : Shape
 
 手順 1・2 はクラスの構成要素です。コンパイルする完全な実装は手順 3 にあります。意識すべき点は 2 つあります。
 
-- ソースジェネレータが対応する `Resource` クラスを生成できるよう、`partial` を付ける。
-- 以下で宣言する `IExpressionProperty<>` メンバをエディタが認識できるよう、コンストラクタで `ScanProperties<StarShape>()` を呼ぶ。
+- ソースジェネレーターが対応する `Resource` クラスを生成できるよう、`partial` を付ける。
+- 以下で宣言する `IExpressionProperty<>` メンバーをエディターが認識できるよう、コンストラクターで `ScanProperties<StarShape>()` を呼ぶ。
 
 ## 2. `Size` プロパティを追加
 
@@ -49,7 +49,7 @@ public sealed partial class StarShape : Shape
 }
 ```
 
-`Property.CreateAnimatable<float>(100)` はデフォルト値 100 のアニメーション可能なプロパティを生成します。`Shape` 基底クラスがすでに `Fill` / `Pen` / `Transform` / `Opacity` / `BlendMode` などを公開しているため、この派生クラスでは固有のプロパティだけを宣言すれば十分です。
+`Property.CreateAnimatable<float>(100)` は既定値 100 のアニメーション可能なプロパティを生成します。`Shape` 基底クラスがすでに `Fill` / `Pen` / `Transform` / `Opacity` / `BlendMode` などを公開しているため、この派生クラスでは固有のプロパティだけを宣言すれば十分です。
 
 ## 3. `Resource` 内でジオメトリを構築する
 
@@ -134,7 +134,7 @@ public sealed partial class StarShape : Shape
 
 ポイント：
 
-- `Resource` 内の `Size` はスナップショット値です。`Size` プロパティの現在値はジェネレータがフィールドにコピーしてくれます。
+- `Resource` 内の `Size` はスナップショット値です。`Size` プロパティの現在値はジェネレーターがフィールドにコピーしてくれます。
 - `ResourceReconciler.ReconcileResource` がジオメトリリソースを生成・更新し、変更があれば `Version++` で親にも伝えます。
 - `_geometry` はフレームをまたいで再利用し、`Size` が変わったときだけ図形を作り直します。`Geometry.Resource` は保持して再利用し、ヘルパーが `Geometry.Resource.Reconcile()` を呼びます。
 - 計測・塗り・線・境界の処理は `Shape.Resource` が行います。その `MeasureCore` と `OnDraw` は `GetGeometry()` の戻り値を使います。
