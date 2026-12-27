@@ -3,7 +3,7 @@ title: "エフェクトを実装する"
 description: "EngineObject パターンに基づくカスタム FilterEffect を実装します。"
 ---
 
-`FilterEffect` はレンダーターゲットを後処理する `EngineObject` です。基本的な書き方は[描画オブジェクトを実装](./implement-drawing-object.mdx)と同じで、`partial class` で宣言し、`IExpressionProperty<T>` メンバを公開し、自動生成された `Resource` で `ApplyTo` をオーバーライドします。`Resource` のプロパティは評価済みの値を保持しています。
+`FilterEffect` はレンダーターゲットを後処理する `EngineObject` です。基本的な書き方は[描画オブジェクトを実装](./implement-drawing-object.mdx)と同じで、`partial class` で宣言し、`IExpressionProperty<T>` メンバーを公開し、自動生成された `Resource` で `ApplyTo` をオーバーライドします。`Resource` のプロパティは評価済みの値を保持しています。
 
 [EngineObject リファレンス](./engine-object.mdx) を読んでいない場合は先に目を通してください。プロパティシステムや `Resource` のライフサイクルがそこで説明されています。
 
@@ -34,7 +34,7 @@ public sealed partial class MyFilterEffect : FilterEffect
 `Drawable` との違いは 2 つ：
 
 - `ApplyTo` が受け取るのは `FilterEffectContext` だけです。`Resource` の中でプロパティ名は描画時刻で評価された値を指すので、キャストは不要です。プロパティ以外の状態が必要なメソッドでは、`RequireOriginal()` でエフェクトを取得できます。
-- `MeasureCore` / `OnDraw` はありません。エディタが `FilterEffectContext` を介してレンダーターゲットを流し込んでくれるので、それをどう変換するかだけを記述します。
+- `MeasureCore` / `OnDraw` はありません。エディターが `FilterEffectContext` を介してレンダーターゲットを流し込んでくれるので、それをどう変換するかだけを記述します。
 
 ## 2. 既存のエフェクトを組み合わせる
 

@@ -15,7 +15,7 @@ Library → HTML Page
 
 ### Source
 
-The HTML file to draw. Pick it in the property panel. A folder stands for the `index.html` in it. The page can reach only the folder around the file, not the network.
+The HTML file to draw. Pick it in the Element Property tab. A folder stands for the `index.html` in it. The page can reach only the folder around the file, not the network.
 
 - **Type:** `HtmlSource?`
 - **Default:** `null`
@@ -55,7 +55,7 @@ A page can use a declared variable without a script, as HyperFrames documents do
 
 A timed image, video or sound that Beutl draws as its own Element follows the default of its `data-var-src` variable. An animated or linked value is not written to the file, so the Element keeps the default.
 
-#### Variables in the property panel [#variables-panel]
+#### Variables in the Element Property tab [#variables-panel]
 
 Each variable is one row under **Variables**, named by the `label` the page declares, or its ID. Resetting a row returns it to the declared default. The buttons in the header of **Variables** are:
 
@@ -96,7 +96,7 @@ An animated GIF, WebP, APNG or AVIF in an `<img>` shows the picture for the page
 
 ### HTML compositions on the timeline [#html-compositions]
 
-An HTML file with timed clips (a HyperFrames composition) can be placed on the timeline as one Element per top-level clip, plus one for the page itself, at the times and layers the file gives. Drop the file on the timeline, or choose **Add HTML composition...** in the timeline's context menu.
+An HTML file with timed clips (a HyperFrames composition) can be placed on the timeline as one Element per top-level clip, plus one for the page itself, at the times and layers the file gives. Drop the file on the timeline, or choose **Add HTML composition...** in the timeline's right-click menu.
 
 - An `<img>`, `<video>` or `<audio>` of the page becomes an image, video or sound Element of Beutl's, with the offset, speed and volume the page gives. An image becomes one only when the browser has reported where the page puts it. Otherwise, for example when the file is read back before CEF has been downloaded, the page draws the image itself and a note says so.
 - Each clip is drawn alone, so `mix-blend-mode` and `backdrop-filter` between clips see nothing behind them. Clips that are next to each other, with no Beutl change to one of them alone, are drawn in one render of the page.
@@ -111,4 +111,4 @@ An HTML file with timed clips (a HyperFrames composition) can be placed on the t
 - [`HtmlSource.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Media/Source/HtmlSource.cs)
 - [`HtmlVariable.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/HtmlVariable.cs)
 - [`IHtmlPageProvider.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Media/Html/IHtmlPageProvider.cs)
-- [`HtmlClipPropertiesEditor.axaml`](https://github.com/b-editor/beutl/blob/46b8b56e4cba5dc4163ddf9436d0f51bd68514aa/src/Beutl.Editor.Components/HtmlClipProperties/Views/HtmlClipPropertiesEditor.axaml) (the property panel)
+- [`HtmlClipPropertiesEditor.axaml`](https://github.com/b-editor/beutl/blob/46b8b56e4cba5dc4163ddf9436d0f51bd68514aa/src/Beutl.Editor.Components/HtmlClipProperties/Views/HtmlClipPropertiesEditor.axaml) (the Element Property tab)

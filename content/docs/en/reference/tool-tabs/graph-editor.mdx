@@ -34,7 +34,7 @@ You can also open the same animation in the Graph Editor tab from the **Open** i
 - Use the timer button to enable animation and the diamond button to insert or remove a keyframe at the playhead.
 - A property that has an expression shows a small fx badge on that button, and its tooltip says so. Enabling animation or adding keyframes keeps the expression. See [Keyframes and an expression together](../../advanced/expressions.mdx#keyframes-and-expressions).
 - On properties with several values, the button immediately left of the timer button separates or unseparates components. See [Properties with multiple components](#properties-with-multiple-components).
-- Remove an animation from its context menu. The tab remains when animations are removed; it closes when the target element is deleted.
+- Remove an animation from its right-click menu. The tab remains when animations are removed; it closes when the target element is deleted.
 
 ## Graph and selection tools
 
@@ -80,7 +80,7 @@ When the easing is a spline, **control points** are shown before and after each 
 
 ## Spring easing [#spring-easing]
 
-**Spring** easing follows a damped spring from one keyframe's value to the next. Choose it like any other easing, then adjust it with **Spring** on the toolbar or **Spring…** in the keyframe's right-click menu. The same parameters appear in the easing editor of the property panel.
+**Spring** easing follows a damped spring from one keyframe's value to the next. Choose it like any other easing, then adjust it with **Spring** on the toolbar or **Spring…** in the keyframe's right-click menu. The same parameters appear in the easing editor of the Element Property tab.
 
 | Parameter | Effect | Default | Range |
 |-----------|--------|---------|-------|
@@ -106,9 +106,9 @@ The curve updates while you edit, and each edit can be undone in one step. The s
 
 If **Swap the scroll direction of the timeline** is enabled in the settings, the vertical and horizontal behaviors are swapped.
 
-### Operating the playback position and scene start/end
+### Moving the playhead and the scene start/end
 
-- Click on the timeline scale to move the playback position (seek bar) to that time.
+- Click on the timeline scale to move the playhead to that time.
 - Drag the red scene start/end bars at the top to change the scene's start time and duration.
 
 ### Right-click menu on an empty area
@@ -157,7 +157,7 @@ Hold `Ctrl` (`Cmd` on macOS) and drag an empty area to box-select, adding `Shift
 | Move by 1 / 10 frames | `Alt + ←/→` / `Alt + Shift + ←/→` |
 | Seek previous / next keyframe | `J` / `K` |
 
-Shortcut paste inserts at the playhead while retaining relative intervals between selected keys. Paste from the empty-area context menu inserts at the pointer. Context-menu paste of a whole animation copied with **Copy All** replaces the existing animation.
+Shortcut paste inserts at the playhead while retaining relative intervals between selected keys. Paste from the right-click menu of an empty area inserts at the pointer. Pasting a whole animation copied with **Copy All** from the right-click menu replaces the existing animation.
 
 ### Transforming selected keyframes
 

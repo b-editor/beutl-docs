@@ -1,6 +1,6 @@
 ---
-title: "エディタとの連携"
-description: "公開された拡張契約を使って、コマンド、プロパティエディタ、MCP ツール、要素のソースを登録し、ブラウザのダウンロードを引き受けます。"
+title: "エディターとの連携"
+description: "公開された拡張契約を使って、コマンド、プロパティエディター、MCP ツール、要素のソースを登録し、ブラウザのダウンロードを引き受けます。"
 ---
 
 Beutl 2.0.0-preview.23 は、これらの契約を `Beutl.Extensibility` から公開しています。[preview.23 の SDK](./create-csproj.mdx) を使い、拡張機能を再ビルドしてください。以前のプレビューでは、名前空間が同じままアセンブリ間を移動した契約型があります。
@@ -9,12 +9,12 @@ Beutl 2.0.0-preview.23 は、これらの契約を `Beutl.Extensibility` から�
 
 `ViewExtension.ContextCommands` からコマンド定義を返します。各定義には固定の `Id` が必要です。キーマップはこの ID で割り当てを保存します。`IContextCommandHandler` と、以前のコマンド名による振り分けは削除されています。
 
-- 開いているエディタやツールのコンテキストを使う場合は、`ContextCommandDefinition<TContext>` に `ExecuteOnAsync` と、必要に応じて `CanExecuteOn` を設定します。
-- 自分のタブが開いていなくても使えるコマンドは、`ContextCommandDefinition` に `Scope = ContextCommandScope.Extension`、`ExecuteAsync`、必要に応じて `CanExecute` を設定します。アクティブなエディタも存在するとは限らないため、使用前に `execution.EditorContext` を確認してください。
+- 開いているエディターやツールのコンテキストを使う場合は、`ContextCommandDefinition<TContext>` に `ExecuteOnAsync` と、必要に応じて `CanExecuteOn` を設定します。
+- 自分のタブが開いていなくても使えるコマンドは、`ContextCommandDefinition` に `Scope = ContextCommandScope.Extension`、`ExecuteAsync`、必要に応じて `CanExecute` を設定します。アクティブなエディターも存在するとは限らないため、使用前に `execution.EditorContext` を確認してください。
 - パレットから実行したコマンドは、`execution.Interaction` の `ShowInputAsync` と `ShowQuickPickAsync` で入力や選択を求められます。キーボードからの実行では `null` です。各要求の完了を待ち、結果が `null` なら中止し、`execution.CancellationToken` も確認してください。
-- 実行可能な状態が変わるハンドラーは `IContextCommandStateNotifier` を実装します。アクティブなエディタの状態に依存する共有の拡張機能は `IContextCommandEditorStateNotifier` を実装できます。
+- 実行可能な状態が変わるハンドラーは `IContextCommandStateNotifier` を実装します。アクティブなエディターの状態に依存する共有の拡張機能は `IContextCommandEditorStateNotifier` を実装できます。
 
-次のコマンドは、アクティブなエディタの再生位置を先頭へ移します。
+次のコマンドは、アクティブなエディターの再生位置を先頭へ移します。
 
 ```csharp
 using Beutl;
@@ -42,11 +42,11 @@ public sealed class SeekCommands : ViewExtension
 }
 ```
 
-別の拡張機能の定義を実行するときは、`CanRun(context, execution)` を確認してから `RunAsync(context, execution)` を呼びます。シーンエディタの再生と一時停止を切り替えるコマンドの ID は `editor.playPause` です。再生を開始するには、代わりに `IPreviewPlayer.Play()` を呼んでください。[再生との連携](./pitfalls.mdx#the-playhead-during-playback)を参照してください。
+別の拡張機能の定義を実行するときは、`CanRun(context, execution)` を確認してから `RunAsync(context, execution)` を呼びます。シーンエディターの再生と一時停止を切り替えるコマンドの ID は `editor.playPause` です。再生を開始するには、代わりに `IPreviewPlayer.Play()` を呼んでください。[再生との連携](./pitfalls.mdx#the-playhead-during-playback)を参照してください。
 
 preview.17 以降、`ToolWindowExtension` も自身の `ContextCommands` から定義を返せます。Beutl は `TryCreateContext` が返した `IToolWindowContext` をウィンドウの `DataContext` に設定し、キー入力がウィンドウに届くと、`ContextCommandDefinition<TContext>` をそのコンテキストで実行します。そのため、`TContext` にはそのコンテキストの型を指定してください。これらのコマンドはキーマップの設定にウィンドウの名前で表示され、ユーザーが割り当てたキーはほかのコマンドと同じように保存されます。
 
-## プロパティエディタ [#property-editors]
+## プロパティエディター [#property-editors]
 
 拡張機能のアセンブリでは、`RegisterEditors(PropertyEditorRegistry)` を `protected override` でオーバーライドします。以前の `MatchProperty`、`TryCreateContext`、`TryCreateControl` のオーバーライドと `DefaultHandler` は削除されています。
 
@@ -54,17 +54,17 @@ preview.17 以降、`ToolWindowExtension` も自身の `ContextCommands` から�
 
 | 登録方法 | 用途 | 表示される場所 |
 | --- | --- | --- |
-| `Register<TValue, TContext>` | 独自の `IPropertyEditorContext` と Avalonia の `Control` | プロパティパネル。ノード、リスト項目、設定では `PropertyEditorOptions` に対応するコントロールのファクトリーを渡した場合のみ |
-| `RegisterGroup<TContext>` | 選んだ複数のプロパティアダプターを 1 つのエディタで編集 | プロパティパネル |
-| `RegisterValue<TValue, TEdit>` | `IValueEditorContext<TEdit>` と `IValueEditorControl<TEdit>` を組み合わせる標準エディタ | プロパティパネル、ノード、リスト項目、設定 |
+| `Register<TValue, TContext>` | 独自の `IPropertyEditorContext` と Avalonia の `Control` | プロパティパネル。ノード、リスト項目、設定では `PropertyEditorOptions` に対応するコントロールのファクトリを渡した場合のみ |
+| `RegisterGroup<TContext>` | 選んだ複数のプロパティアダプターを 1 つのエディターで編集 | プロパティパネル |
+| `RegisterValue<TValue, TEdit>` | `IValueEditorContext<TEdit>` と `IValueEditorControl<TEdit>` を組み合わせる標準エディター | プロパティパネル、ノード、リスト項目、設定 |
 
 </div>
 
-`Register` と `RegisterValue` は、値の型が `TValue` と完全に一致するプロパティを選びます。特定の所有者やプロパティに絞る場合は `PropertyEditorOptions.Match` を設定します。`Register` では `CreateNodeControl`、`CreateListItemControl`、`CreateSettingsControl` で各表示場所に対応します。省略した場所では、次の候補のエディタが選ばれます。
+`Register` と `RegisterValue` は、値の型が `TValue` と完全に一致するプロパティを選びます。特定の所有者やプロパティに絞る場合は `PropertyEditorOptions.Match` を設定します。`Register` では `CreateNodeControl`、`CreateListItemControl`、`CreateSettingsControl` で各表示場所に対応します。省略した場所では、次の候補のエディターが選ばれます。
 
 `IPropertyAdapter` と、そのジェネリック・アニメーション・式のインターフェースは **Beutl.Engine アセンブリ**にあり、名前空間は **`Beutl.Extensibility`** です。`GetCoreProperty()` は削除されています。アダプターが元の `Beutl.IProperty` を公開している場合は `GetEngineProperty()` で取得できます。`IAnimatablePropertyAdapter.Animation` は `IKeyFrameAnimation?`、ジェネリック版は `KeyFrameAnimation<T>?` です。
 
-次の登録は、`TextBlock.Text` の既定エディタを包みます。`TryCreateDefault` で内側のコンテキストを作り、`TryCreateControl` で呼ぶたびに新しいコントロールを作ります。内側のエディタの登録を上書きしないよう、ラッパーのコンテキストは別にしてください。visitor、UI 状態の保存・復元、破棄は内側に転送します。
+次の登録は、`TextBlock.Text` の既定エディターを包みます。`TryCreateDefault` で内側のコンテキストを作り、`TryCreateControl` で呼ぶたびに新しいコントロールを作ります。内側のエディターの登録を上書きしないよう、ラッパーのコンテキストは別にしてください。visitor、UI 状態の保存・復元、破棄は内側に転送します。
 
 ```csharp
 using System.Text.Json.Nodes;
@@ -120,19 +120,19 @@ public sealed class WrappedTextContext(
 }
 ```
 
-複数のプロパティを書き換えるエディタでは、[履歴の編集セッション](./pitfalls.mdx#one-undo-step-for-several-changes)を使ってください。複数の表示場所で同じ Avalonia コントロールを共有しないでください。
+複数のプロパティを書き換えるエディターでは、[履歴の編集セッション](./pitfalls.mdx#one-undo-step-for-several-changes)を使ってください。複数の表示場所で同じ Avalonia コントロールを共有しないでください。
 
 ### 複数の要素を選んだとき [#several-selected-elements]
 
 preview.13 以降、タイムラインで複数の要素を選ぶと、プロパティパネルはそれらをまとめて編集します。パネルは要素の 1 つのコピーを、選んだすべての要素が持つプロパティだけに絞って表示し、要素が 1 つのときと同じように、コピーのプロパティに対してコンテキストを作ります。コピーに書き込んだ変更は、選んだ各要素の対応するプロパティにも繰り返され、1 回の元に戻す操作にまとまります。渡されたプロパティアダプターを通して書き込んでください。プロジェクトから探した別のオブジェクトなどに加えた変更は、繰り返されません。
 
-`PropertyEditorViewModel` から派生したコンテキストは、複数の要素を表しているかどうかを知ることができます。そのとき `EditsSeveralElements` は `true` になり、`ValueDifference.Value` には、ほかの要素の値が表示中の値とどう違うかの説明が入ります。違いがなければ `null` です。値が違う間、エディタのメニューには **「すべての要素をこの値にする」** が表示され、`CanMatchOtherElements` が `true` なら `MatchOtherElements()` を呼びます。`PropertyEditorViewModel<TValue>` は、表示中の値をすべての要素に書き込むようにこの 2 つを実装しています。別の方法で値をそろえる必要があるエディタではオーバーライドしてください。
+`PropertyEditorViewModel` から派生したコンテキストは、複数の要素を表しているかどうかを知ることができます。そのとき `EditsSeveralElements` は `true` になり、`ValueDifference.Value` には、ほかの要素の値が表示中の値とどう違うかの説明が入ります。違いがなければ `null` です。値が違う間、エディターのメニューには **「すべての要素をこの値にする」** が表示され、`CanMatchOtherElements` が `true` なら `MatchOtherElements()` を呼びます。`PropertyEditorViewModel<TValue>` は、表示中の値をすべての要素に書き込むようにこの 2 つを実装しています。別の方法で値をそろえる必要があるエディターではオーバーライドしてください。
 
 ### 式の下の値を編集する [#editing-under-an-expression]
 
-preview.15 以降、プロパティは式の下にキーフレームや設定値を保持し、式はそれを `Value` として読めます。値のエディタは、欄に式の結果を表示したまま、その値を編集できます。`PropertyEditorViewModel` から派生したコンテキストは、`CanEditUnderExpression` で `true` を返すと、これに対応します。返さない場合は、これまでどおり、プロパティに式がある間 `CanEdit` は `false` のままです。対応させるのは、値全体を置き換えるエディタだけにしてください。ブラシやリストのようにオブジェクトをその場で変更するエディタは、式の結果を編集してしまいます。
+preview.15 以降、プロパティは式の下にキーフレームや設定値を保持し、式はそれを `Value` として読めます。値のエディターは、欄に式の結果を表示したまま、その値を編集できます。`PropertyEditorViewModel` から派生したコンテキストは、`CanEditUnderExpression` で `true` を返すと、これに対応します。返さない場合は、これまでどおり、プロパティに式がある間 `CanEdit` は `false` のままです。対応させるのは、値全体を置き換えるエディターだけにしてください。ブラシやリストのようにオブジェクトをその場で変更するエディターは、式の結果を編集してしまいます。
 
-式があるとき、入力した値は `ReplaceUnderExpression(underlying, shown, input)` の戻り値として書き込まれます。既定は `input` です。成分ごとに欄があるエディタは `ComponentAnimations.ReplaceEditedComponents(underlying, shown, input)` を返すと、ユーザーが入力しなかった成分にそれぞれの値を残せます。ドラッグやホイールの操作は、欄が動いた分だけ、`OffsetValue(value, from, to)` を通して式の下の値を動かします。既定では、`Point` や `Color` のように `ComponentAnimations` が分離できる型は成分ごとにずらし、それ以外の型では `to` をそのまま使うため、数値のエディタではオーバーライドします。
+式があるとき、入力した値は `ReplaceUnderExpression(underlying, shown, input)` の戻り値として書き込まれます。既定は `input` です。成分ごとに欄があるエディターは `ComponentAnimations.ReplaceEditedComponents(underlying, shown, input)` を返すと、ユーザーが入力しなかった成分にそれぞれの値を残せます。ドラッグやホイールの操作は、欄が動いた分だけ、`OffsetValue(value, from, to)` を通して式の下の値を動かします。既定では、`Point` や `Color` のように `ComponentAnimations` が分離できる型は成分ごとにずらし、それ以外の型では `to` をそのまま使うため、数値のエディターではオーバーライドします。
 
 ```csharp
 using Beutl.Animation;
@@ -162,15 +162,15 @@ preview.23 以降、コントロールは、どの種類の編集も `IValueEdit
 - `EditedComponents` は、ユーザーが編集した成分 `i` のビット `i` が立った値です。コントロールが伝えない場合は `null` です。
 - `Focused` は、式があるときにフォーカス中の欄へ入力した、式の下の値全体では `true` です。
 
-Beutl のコントロールが呼ぶほかの 2 つのメンバーには既定の実装がないため、インターフェースを自分で実装するコンテキストは両方を書きます。`TryGetFocusedEditValue` はフォーカス中の欄に表示する式の下の値を返し、`GetIncrementValue(shown)` は次の操作の起点になる値を返します。式の下を編集しないエディタは、前者で `false`、後者で `shown` を返せば足ります。`PropertyEditorViewModel<TValue, TEdit>` を継承するコンテキストは 3 つとも引き継ぎ、プレビューの適用方法を変える場合にだけ virtual の `PreviewEdit` をオーバーライドします。独自のコントロールも同じように呼んでください。
+Beutl のコントロールが呼ぶほかの 2 つのメンバーには既定の実装がないため、インターフェースを自分で実装するコンテキストは両方を書きます。`TryGetFocusedEditValue` はフォーカス中の欄に表示する式の下の値を返し、`GetIncrementValue(shown)` は次の操作の起点になる値を返します。式の下を編集しないエディターは、前者で `false`、後者で `shown` を返せば足ります。`PropertyEditorViewModel<TValue, TEdit>` を継承するコンテキストは 3 つとも引き継ぎ、プレビューの適用方法を変える場合にだけ virtual の `PreviewEdit` をオーバーライドします。独自のコントロールも同じように呼んでください。
 
-入力を欄の表示と比べるだけでは、欄にすでに表示されている値をユーザーが入力したとき、どの成分が入力されたのかを区別できません。そのため、どの欄を変更したかを知っているコントロールは `EditedComponents` を設定します。Beutl のベクトル、相対位置、相対矩形のエディタはこの方法を使います。`PropertyEditorViewModel<TValue, TEdit>` から派生したコンテキストは、続けて `ReplaceUnderExpression(underlying, shown, input, editedComponents)` を呼び、これは既定では成分を受け取らないオーバーロードを呼びます。成分ごとに欄があるエディタは、これをオーバーライドして `ComponentAnimations.ReplaceEditedComponents(underlying, input, editedComponents)` を返してください。これは、印の付いた成分を `input` から取り、`underlying` のほかの成分を残します。
+入力を欄の表示と比べるだけでは、欄にすでに表示されている値をユーザーが入力したとき、どの成分が入力されたのかを区別できません。そのため、どの欄を変更したかを知っているコントロールは `EditedComponents` を設定します。Beutl のベクトル、相対位置、相対矩形のエディターはこの方法を使います。`PropertyEditorViewModel<TValue, TEdit>` から派生したコンテキストは、続けて `ReplaceUnderExpression(underlying, shown, input, editedComponents)` を呼び、これは既定では成分を受け取らないオーバーロードを呼びます。成分ごとに欄があるエディターは、これをオーバーライドして `ComponentAnimations.ReplaceEditedComponents(underlying, input, editedComponents)` を返してください。これは、印の付いた成分を `input` から取り、`underlying` のほかの成分を残します。
 
 ### リンクされたプロパティ [#linked-properties]
 
-**「別のプロパティにリンク」** や **「シーンの入力にリンク」** で設定するように、エクスプレッションが別のプロパティを読み取るだけのとき、そのプロパティはリンクされています。preview.21 以降、リンクされている間、プロパティパネルの行には、リンクをたどった先のプロパティのエディタが表示され、編集するとそのプロパティが変わります。Beutl はこのエディタを、拡張機能のものを含む同じ登録から作成し、行の名前とメニューはそのまま残します。
+**「別のプロパティにリンク」** や **「シーンの入力にリンク」** で設定するように、エクスプレッションが別のプロパティを読み取るだけのとき、そのプロパティはリンクされています。preview.21 以降、リンクされている間、プロパティパネルの行には、リンクをたどった先のプロパティのエディターが表示され、編集するとそのプロパティが変わります。Beutl はこのエディターを、拡張機能のものを含む同じ登録から作成し、行の名前とメニューはそのまま残します。
 
-この動作の対象は、`PropertyEditorViewModel` を継承するコンテキストです。上のラッパーのように、行またはリンク先のコンテキストが継承していない場合、行には自身のエディタが表示されたままになります。対象になる独自のコンテキストでは、次の点に対応してください。
+この動作の対象は、`PropertyEditorViewModel` を継承するコンテキストです。上のラッパーのように、行またはリンク先のコンテキストが継承していない場合、行には自身のエディターが表示されたままになります。対象になる独自のコンテキストでは、次の点に対応してください。
 
 - 選択しているオブジェクトとは別のオブジェクトのプロパティに対して作成されることがあります。`Element` などのサービスは、`Accept` の後に `GetService` で解決してください。編集するプロパティのものが返ります。
 - リンク先の要素がロックされている間、行は読み取り専用です。書き込む前に `IsElementEditable` を確認してください。エクスプレッションがある場合は `BlocksValueEdit` も確認してください。プロパティ自体がリンクされていると `true` になります。
@@ -178,7 +178,7 @@ Beutl のコントロールが呼ぶほかの 2 つのメンバーには既定�
 
 ## MCP ツール [#mcp-tools]
 
-`McpToolExtension` を継承すると、エージェントにツールを提供できます。preview.22 以降、Beutl はエージェントが接続する 2 か所の両方でツールを一覧に載せます。実行中のエディタのライブ MCP エンドポイントと、インストール済みの MCP サーバー `beutl-agent` です。後者は、呼び出しが `instanceId` を指定しない限り、エディタなしでサーバー自身が呼び出しを実行します。`McpToolDefinition`、`McpToolCall`、`McpToolResult`、`McpToolContent`、`McpTextContent`、`McpImageContent` は、すべて **`Beutl.Extensibility`** にあります。以前の `Beutl.Editor.Services.Mcp` 名前空間は、拡張機能用の契約ではありません。
+`McpToolExtension` を継承すると、エージェントにツールを提供できます。preview.22 以降、Beutl はエージェントが接続する 2 か所の両方でツールを一覧に載せます。実行中のエディターのライブ MCP エンドポイントと、インストール済みの MCP サーバー `beutl-agent` です。後者は、呼び出しが `instanceId` を指定しない限り、エディターなしでサーバー自身が呼び出しを実行します。`McpToolDefinition`、`McpToolCall`、`McpToolResult`、`McpToolContent`、`McpTextContent`、`McpImageContent` は、すべて **`Beutl.Extensibility`** にあります。以前の `Beutl.Editor.Services.Mcp` 名前空間は、拡張機能用の契約ではありません。
 
 `Tools` は毎回同じ定義を返し、UI の状態に依存させないでください。ホストはバックグラウンドスレッドから読むことがあります。ツール名には、1～128 文字の ASCII の英数字、`_`、`-`、`.` が使えます。引数のスキーマは `type` が `object` の JSON オブジェクトである必要があります。`instanceId` はホストが予約しています。
 
@@ -190,13 +190,13 @@ preview.22 以降、Beutl は各ツールを `<接頭辞>.<名前>` として一
 
 ### 呼び出しが実行される場所 [#mcp-tool-hosts]
 
-- **実行中の Beutl:** `InvokeAsync` は UI スレッドで呼ばれ、`McpToolCall.EditorContext` は、後述のとおり呼び出しが対象にするエディタです。
-- **インストール済みのサーバー:** `instanceId` のない呼び出しは、サーバー自身のプロセスのスレッドプールのスレッドで実行され、`McpToolCall.EditorContext` は `null` です。`instanceId` のある呼び出しは、その実行中の Beutl に渡され、そのエディタで実行されます。エディタを必要とするツールは、説明にそれを書き、`EditorContext` が `null` のときは例外を投げず `McpToolResult.Error(...)` を返してください。書き込み先のフォルダーのように、対象を引数から受け取るツールは、どちらでも使えます。
+- **実行中の Beutl:** `InvokeAsync` は UI スレッドで呼ばれ、`McpToolCall.EditorContext` は、後述のとおり呼び出しが対象にするエディターです。
+- **インストール済みのサーバー:** `instanceId` のない呼び出しは、サーバー自身のプロセスのスレッドプールのスレッドで実行され、`McpToolCall.EditorContext` は `null` です。`instanceId` のある呼び出しは、その実行中の Beutl に渡され、そのエディターで実行されます。エディターを必要とするツールは、説明にそれを書き、`EditorContext` が `null` のときは例外を投げず `McpToolResult.Error(...)` を返してください。書き込み先のフォルダーのように、対象を引数から受け取るツールは、どちらでも使えます。
 
-インストール済みのサーバーは、起動時にインストール済みのすべての拡張機能パッケージのアセンブリを読み込みます。拡張機能が追加するドローアブルやエフェクトなど、プロジェクト内のオブジェクトの型を、エージェントがプロジェクトを開いたときに解決するためです。作成するのは、`McpToolExtension` を継承する公開の `[Export]` 型だけで、パッケージ名の順に作られます。ほかの拡張機能はエディタ用なので、`Load` は呼ばれず、それらが登録するライブラリ項目も提供されません。preview.23 以降、サーバーは代わりに、それらのアセンブリにあるエンジンの型を自身のライブラリに追加し、`get_schema` などのスキーマ系ツールで説明できるようにします。対象は、`EngineObject`（ドローアブル、エフェクト、ブラシ、トランジションなど）または `Easing` を継承し、公開・非抽象・非ジェネリックで、公開の引数なしコンストラクタを持つクラスです。`Load` が実行されないため、これらの型はクラス名で一覧に載り、[設定済みのライブラリ項目](./engine-object.mdx#configured-library-items)は提供されません。これはコードに次のように影響します。
+インストール済みのサーバーは、起動時にインストール済みのすべての拡張機能パッケージのアセンブリを読み込みます。拡張機能が追加するドローアブルやエフェクトなど、プロジェクト内のオブジェクトの型を、エージェントがプロジェクトを開いたときに解決するためです。作成するのは、`McpToolExtension` を継承する公開の `[Export]` 型だけで、パッケージ名の順に作られます。ほかの拡張機能はエディター用なので、`Load` は呼ばれず、それらが登録するライブラリ項目も提供されません。preview.23 以降、サーバーは代わりに、それらのアセンブリにあるエンジンの型を自身のライブラリに追加し、`get_schema` などのスキーマ系ツールで説明できるようにします。対象は、`EngineObject`（ドローアブル、エフェクト、ブラシ、トランジションなど）または `Easing` を継承し、公開・非抽象・非ジェネリックで、公開の引数なしコンストラクターを持つクラスです。`Load` が実行されないため、これらの型はクラス名で一覧に載り、[設定済みのライブラリ項目](./engine-object.mdx#configured-library-items)は提供されません。これはコードに次のように影響します。
 
 - サーバーには UI がないため、パッケージを読み込むときに Avalonia などの UI の型を必要としてはいけません。読み込めないパッケージや `McpToolExtension` は、サーバーやほかのパッケージを止めることなく、スキップされてログに記録されます。型を読み込めなかったオブジェクトは、データとしてプロジェクトに残り、描画されません。パッケージの UI に依存するコードは、`McpToolExtension` の外に置いてください。
-- `Extension.Load` が受け取るコンテキストと `McpToolCall.Services` が提供するのは、拡張機能プロバイダーだけです。`TryGetService<IExtensionProvider>` で取得できます。エディタのサービスは取得できません。`Extension.Unload` は、サーバーの終了時に呼ばれます。
+- `Extension.Load` が受け取るコンテキストと `McpToolCall.Services` が提供するのは、拡張機能プロバイダーだけです。`TryGetService<IExtensionProvider>` で取得できます。エディターのサービスは取得できません。`Extension.Unload` は、サーバーの終了時に呼ばれます。
 - サーバーはインストール済みのパッケージを起動時に 1 回だけ読むため、その後にインストールしたパッケージは、次の起動から一覧に載ります。Windows では、エージェントがサーバーを動かし続けている間、読み込んだパッケージのファイルはロックされたままで、パッケージの削除や更新はサーバーの終了後にしか完了しないことがあります。
 - 標準出力はプロトコルに使われるため、サーバーは `Console.Out` を標準エラー出力へリダイレクトします。ツールからプロセスの標準出力へ直接書き込まないでください。
 
@@ -206,13 +206,13 @@ preview.22 以降、Beutl は各ツールを `<接頭辞>.<名前>` として一
 
 ### 作ったメディアをエージェントに渡す [#mcp-media-files]
 
-ツールが作るものに、Beutl 独自の形式はありません。標準的なファイルを書き出し、その絶対パスを、配置に必要な長さなどとともに返してください。音声は WAV、字幕などのキューのタイミングは WebVTT、画像は PNG、動画は WebM です。書き込み先のフォルダーはツールの引数から受け取ると、エディタの有無にかかわらず動きます。エージェントは `apply_edit` でファイルをタイムラインに置き、HTML クリップはほかのファイルと同じようにそれを読み込みます。
+ツールが作るものに、Beutl 独自の形式はありません。標準的なファイルを書き出し、その絶対パスを、配置に必要な長さなどとともに返してください。音声は WAV、字幕などのキューのタイミングは WebVTT、画像は PNG、動画は WebM です。書き込み先のフォルダーはツールの引数から受け取ると、エディターの有無にかかわらず動きます。エージェントは `apply_edit` でファイルをタイムラインに置き、HTML クリップはほかのファイルと同じようにそれを読み込みます。
 
 ### 呼び出しの実行 [#mcp-tool-calls]
 
-エディタでは `InvokeAsync` は UI スレッドで呼ばれるため、重い処理は別のスレッドへ移してください。インストール済みのサーバーではスレッドプールのスレッドで呼ばれるので、ここでもブロックしないでください。キャンセルを確認し、`await` の間にエディタが閉じることがあるため、完了後にはエディタのサービスを取得し直します。呼び出し側が対処できる失敗は `McpToolResult.Error(...)` で返してください。`McpToolResult.Json(value)` は JSON の値をテキストとして返し、値がオブジェクトのときは構造化コンテンツとしても返します。preview.18 以降、このテキストは 1 行で書き出され、ASCII 以外の文字はそのまま残ります。
+エディターでは `InvokeAsync` は UI スレッドで呼ばれるため、重い処理は別のスレッドへ移してください。インストール済みのサーバーではスレッドプールのスレッドで呼ばれるので、ここでもブロックしないでください。キャンセルを確認し、`await` の間にエディターが閉じることがあるため、完了後にはエディターのサービスを取得し直します。呼び出し側が対処できる失敗は `McpToolResult.Error(...)` で返してください。`McpToolResult.Json(value)` は JSON の値をテキストとして返し、値がオブジェクトのときは構造化コンテンツとしても返します。preview.18 以降、このテキストは 1 行で書き出され、ASCII 以外の文字はそのまま残ります。
 
-`McpToolCall.EditorContext` は呼び出しが対象にするエディタで、対象がないときは `null` です。インストール済みのサーバーが自分で実行する呼び出しでは、常に `null` です。preview.20 以降、エージェントタブのスレッドからの呼び出しには、そのスレッドのタブのエディタが渡されます。そのプロジェクトは、ウィンドウが別のプロジェクトを表示している間、バックグラウンドで読み込まれているだけのことがあります。ほかのクライアントからの呼び出しには、呼び出しの開始時に Beutl で選択されていたタブのエディタが渡されます。バックグラウンドのプロジェクトのエディタは画面に表示されていません。エディタのサービスを通して操作し、ユーザーが見ていることを前提にしないでください。そのため、ツールの説明で、選択中のタブを対象にすると約束しないでください。preview.21 以降の Beutl 自身の説明と同じように、呼び出し元に応じたエディタを対象にすると説明してください。
+`McpToolCall.EditorContext` は呼び出しが対象にするエディターで、対象がないときは `null` です。インストール済みのサーバーが自分で実行する呼び出しでは、常に `null` です。preview.20 以降、エージェントタブのスレッドからの呼び出しには、そのスレッドのタブのエディターが渡されます。そのプロジェクトは、ウィンドウが別のプロジェクトを表示している間、バックグラウンドで読み込まれているだけのことがあります。ほかのクライアントからの呼び出しには、呼び出しの開始時に Beutl で選択されていたタブのエディターが渡されます。バックグラウンドのプロジェクトのエディターは画面に表示されていません。エディターのサービスを通して操作し、ユーザーが見ていることを前提にしないでください。そのため、ツールの説明で、選択中のタブを対象にすると約束しないでください。preview.21 以降の Beutl 自身の説明と同じように、呼び出し元に応じたエディターを対象にすると説明してください。
 
 ```csharp
 using Beutl.Editor.Services;
@@ -276,7 +276,7 @@ public static class ElementRequests
 }
 ```
 
-preview.23 以降、保存、プル、ブランチの切り替えなどでエディタが一時停止している間、`AddAsync` は何も追加せず、結果の `Failure` は `ElementEditorSuspendedFailure`（`ElementAddFailureIds.EditorSuspended`）になります。`IsSuccess` を確認し、エディタが再び有効になってから要求し直してください。
+preview.23 以降、保存、プル、ブランチの切り替えなどでエディターが一時停止している間、`AddAsync` は何も追加せず、結果の `Failure` は `ElementEditorSuspendedFailure`（`ElementAddFailureIds.EditorSuspended`）になります。`IsSuccess` を確認し、エディターが再び有効になってから要求し直してください。
 
 組み込みのファイルとエンジンオブジェクトのハンドラーは `Length` を必要とします。動画と音声のファイルは、代わりにそのメディアの長さになります。preview.11 以降、トランスフォームのグループが `Drawable` の作成した空のグループのままの新しい描画オブジェクトは、ユーザーが追加する描画オブジェクトと同じく `TranslateTransform`、`RotationTransform`、`ScaleTransform` を持った状態で始まり、`Position` はその `TranslateTransform` に入ります。独自のトランスフォームを設定した描画オブジェクトはそれを保ち、`Position` は `TranslateTransform` を追加します。既存の要素にオブジェクトを追加する `IElementObjectService.Add` と `InsertAt` も、空のグループを同じように埋めます。これらで追加する描画オブジェクトに、独自に `TranslateTransform` を追加しないでください。
 
@@ -314,12 +314,12 @@ public static class SequenceRequests
 
 ## ブラウザのダウンロード [#browser-downloads]
 
-preview.12 以降、`BrowserDownloadExtension` は、[ブラウザ](../reference/tool-tabs/web-browser.mdx)タブのページがダウンロード用に提供するファイルを引き受け、独自の方法でエディタに追加できます。たとえば、音声合成サイトが生成した音声を、そのセリフとともに配置できます。ページがファイルを提供すると、ブラウザは各 `BrowserDownloadExtension` に順に `Claim` で問い合わせ、最初に引き受けた拡張機能が処理します。拡張機能に問い合わせるのは、保存済みのプロジェクトにある保存済みのシーンに、エディタがファイルを追加できる間だけです。それ以外のときは、通常どおり保存先を確認します。
+preview.12 以降、`BrowserDownloadExtension` は、[ブラウザ](../reference/tool-tabs/web-browser.mdx)タブのページがダウンロード用に提供するファイルを引き受け、独自の方法でエディターに追加できます。たとえば、音声合成サイトが生成した音声を、そのセリフとともに配置できます。ページがファイルを提供すると、ブラウザは各 `BrowserDownloadExtension` に順に `Claim` で問い合わせ、最初に引き受けた拡張機能が処理します。拡張機能に問い合わせるのは、保存済みのプロジェクトにある保存済みのシーンに、エディターがファイルを追加できる間だけです。それ以外のときは、通常どおり保存先を確認します。
 
 - `Claim(BrowserDownloadOffer)` は、提供されるファイルごとに UI スレッドで呼ばれます。提供の内容だけで判断してすぐに戻り、ファイルをブラウザに任せる場合は `null` を返してください。`Page` は表示中のページ、`SuggestedName` はページかサーバーが示したファイル名、`Source` はファイルのアドレスです。ページのスクリプトが生成したファイル（`IsGenerated`）には再び要求できるアドレスがないため、`Source` はそのファイルの提供元とされるサイトになります。`Claim` で例外が発生するとログに記録され、次の拡張機能に問い合わせます。
 - preview.15 以降、`RequestMethod` は `Source` が応答したリクエストのメソッド（GET やフォームの POST など）で、ブラウザが知らない場合は `null` です。`CanRequestAgain` は、GET に応答したファイルでだけ `true` になり、生成されたファイル、ほかのメソッド、不明なメソッドでは `false` です。このようなアドレスを再び要求すると、失敗したり、フォームの処理を繰り返したりすることがあります。`Source` を自分で要求せず、提供を引き受けて、受け取り済みのレスポンスをブラウザに保存させてください。
 - `BrowserDownloadClaim.PageScript` は、ファイルを提供したページでブラウザがすぐに評価する JavaScript の式です。このとき、ページにはまだファイルを生成した内容が表示されています。値が文字列であれば、`ImportAsync` はどのプラットフォームでも、その文字列をそのまま `PageData` として受け取ります。スクリプトが失敗した場合や文字列以外の値になった場合、ユーザーが確定してから 5 秒以内にページが応答しない場合は、`PageData` は `null` です。ページからの入力として扱ってください。`Description` は、ダウンロードのバーでファイル名の代わりに表示されます。
-- ダウンロードは引き続きユーザーがバーで確定するため、ページが単独で何かを追加することはできません。確定すると、ブラウザはダウンロードのオプションを表示せずにファイルをプロジェクトの `resources/downloads` フォルダーに保存し、そのフルパスを `FileName` に入れて、UI スレッドで `ImportAsync` を呼びます。エディタのサービスは `EditorContext` から取得してください。`ImportAsync` が完了するまで、パッケージは読み込まれたままです。
+- ダウンロードは引き続きユーザーがバーで確定するため、ページが単独で何かを追加することはできません。確定すると、ブラウザはダウンロードのオプションを表示せずにファイルをプロジェクトの `resources/downloads` フォルダーに保存し、そのフルパスを `FileName` に入れて、UI スレッドで `ImportAsync` を呼びます。エディターのサービスは `EditorContext` から取得してください。`ImportAsync` が完了するまで、パッケージは読み込まれたままです。
 - `false` を返すとファイルはブラウザに任され、画像・動画・音声のファイルは 1 つの要素としてタイムラインに追加されます。例外は、保存したファイルを追加できなかったこととしてバーに表示され、ファイルはフォルダーに残ります。ユーザーがバーでキャンセルするとトークンが取り消されます。`OperationCanceledException` はそのまま伝播させてください。バーにはキャンセルとして表示されます。
 
 ```csharp
@@ -374,14 +374,14 @@ public sealed class SpeechDownloads : BrowserDownloadExtension
 }
 ```
 
-preview.12 以降は、シーンエディタの `IEditorContext` から `IExtensionProvider` も取得できます。その `Extensions` と `GetDescriptors<T>()` は登録された拡張機能をメタデータとして列挙し、`TryAcquire` は 1 つの処理のあいだ拡張機能を確保するリースを返します。ブラウザも、各 `BrowserDownloadExtension` をこの方法で呼び出しています。処理が終わったらリースを破棄してください。
+preview.12 以降は、シーンエディターの `IEditorContext` から `IExtensionProvider` も取得できます。その `Extensions` と `GetDescriptors<T>()` は登録された拡張機能をメタデータとして列挙し、`TryAcquire` は 1 つの処理のあいだ拡張機能を確保するリースを返します。ブラウザも、各 `BrowserDownloadExtension` をこの方法で呼び出しています。処理が終わったらリースを破棄してください。
 
 ### ページのメディアをダウンロードする [#downloading-the-pages-media]
 
 preview.14 以降、`BrowserDownloadExtension` は、ブラウザタブのメニューの **「ファイルをダウンロード…」** も処理できます。視聴ページの動画を見つけるダウンローダーなどに使います。`TryDownloadPageAsync` をオーバーライドしてください。`Claim` と `ImportAsync` には、すべてのファイルをブラウザに任せる既定の実装ができたため、このコマンドだけを実装する拡張機能も作れます。
 
 - ブラウザはコマンドの実行時に、表示中のページのアドレスを読み取ります。そのため、`pushState` で動画を切り替えたプレーヤーでは、切り替え後のアドレスになります。ブラウザはそのアドレスを、ページのタイトルが分かればタイトルとともに、各 `BrowserDownloadExtension` に順に渡し、いずれかが `true` を返すまで続けます。どれも処理しなかった場合は、そのページのダウンロードのオプションを開きます。PDF などのファイルを表示しているページは、拡張機能に問い合わせずにダウンロードのオプションを開きます。
-- 呼び出しは UI スレッドで行われ、完了するまでパッケージは読み込まれたままです。処理しないページでは、すぐに `false` を返してください。処理するページでは、独自の進捗表示と保存先でメディアをダウンロードし、エディタに追加して、完了してから `true` を返します。ファイルの提供とは異なり、このコマンドはプロジェクトが保存されているかどうかにかかわらず拡張機能に届きます。
+- 呼び出しは UI スレッドで行われ、完了するまでパッケージは読み込まれたままです。処理しないページでは、すぐに `false` を返してください。処理するページでは、独自の進捗表示と保存先でメディアをダウンロードし、エディターに追加して、完了してから `true` を返します。ファイルの提供とは異なり、このコマンドはプロジェクトが保存されているかどうかにかかわらず拡張機能に届きます。
 - ユーザーがバーでダウンロードをキャンセルするか、ブラウザタブを閉じると、トークンが取り消されます。例外が発生するとコマンドは終了してバーに失敗が表示され、ほかの拡張機能には問い合わせません。
 
 ```csharp
@@ -406,7 +406,7 @@ public sealed class VideoPageDownloads : BrowserDownloadExtension
 
 ## 復旧した要素の修復 [#element-recovery]
 
-独自のエディタも、通常の編集前に `Scene.IsElementLocked(element)` を確認してください。ユーザーによるロックだけでなく、復旧のために保存が保護されている要素も対象です。保護の原因となる値やオブジェクトを除去・置換する修復では、通常の公開プロパティ・キーフレーム・コレクション API で変更した後、同じシーンを監視する `HistoryManager` を渡して `ElementRecoveryService.TryCompleteRepair(element, history)`（`Beutl.Editor.Services`）を呼びます。その後、同じ履歴トランザクションを確定してください。
+独自のエディターも、通常の編集前に `Scene.IsElementLocked(element)` を確認してください。ユーザーによるロックだけでなく、復旧のために保存が保護されている要素も対象です。保護の原因となる値やオブジェクトを除去・置換する修復では、通常の公開プロパティ・キーフレーム・コレクション API で変更した後、同じシーンを監視する `HistoryManager` を渡して `ElementRecoveryService.TryCompleteRepair(element, history)`（`Beutl.Editor.Services`）を呼びます。その後、同じ履歴トランザクションを確定してください。
 
 このメソッドは、残る障害がなく保存を再開できた場合に `true` を返します。保護されていない場合や別の障害が残る場合は `false` です。メソッド自身は履歴を確定しません。元に戻す操作では、保護と保持されていた元データも復元されます。
 

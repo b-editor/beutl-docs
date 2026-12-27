@@ -80,3 +80,21 @@ html > body[data-scroll-locked] {
 .prose td img {
   margin-block: 0;
 }
+
+/* The list of source files that lib/remark-source-section.ts folds at the end of a page. */
+.prose .source-section {
+  margin-top: 3rem;
+  border-top: 1px solid var(--color-fd-border);
+  padding-top: 1rem;
+  font-size: 0.875rem;
+}
+
+.prose .source-section > summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--color-fd-muted-foreground);
+}
+
+.prose .source-section > summary:hover {
+  color: var(--color-fd-foreground);
+}
