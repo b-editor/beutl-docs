@@ -40,7 +40,11 @@ internal sealed class WaveTool : RuntimeComponent
             : new RuntimeComponentFailure(RuntimeComponentFailureKind.Unsupported, "There is no wavetool for this system.");
 
     public override Task<RuntimeComponentInfo?> FindInstalledAsync(CancellationToken cancellationToken)
-        => Task.FromResult(File.Exists(Path.Combine(Folder, "wavetool.exe")) ? new RuntimeComponentInfo(Version, Folder) : null);
+    {
+        // Written by InstallAsync, so that an older installation keeps its own version.
+        string marker = Path.Combine(Folder, "version.txt");
+        return Task.FromResult(File.Exists(marker) ? new RuntimeComponentInfo(File.ReadAllText(marker), Folder) : null);
+    }
 
     public override async Task InstallAsync(RuntimeComponentInstallContext context, CancellationToken cancellationToken)
     {
@@ -54,6 +58,7 @@ internal sealed class WaveTool : RuntimeComponent
             archive, cancellationToken);
         string files = Path.Combine(work, "files");
         await context.ExtractAsync(archive, files, cancellationToken);
+        await File.WriteAllTextAsync(Path.Combine(files, "version.txt"), Version, cancellationToken);
         await context.MoveIntoPlaceAsync(files, Folder, cancellationToken);
     }
 
