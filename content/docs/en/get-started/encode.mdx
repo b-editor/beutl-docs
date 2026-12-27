@@ -1,32 +1,50 @@
 ---
 title: "Exporting a Video"
-description: "How to export a Beutl project to a video file"
+description: "How to export a finished project to a video file such as MP4"
 ---
 
-<Callout type="info">
+When you have finished editing, export the scene to a video file. Exporting uses [FFmpeg](./install.mdx#ffmpeg).
 
-Work in progress
+## Check the length first [#check-length]
 
-</Callout>
+An export covers the scene from its start to its end. A new scene is five minutes long, so if your video is shorter, cut off the empty part at the end.
 
-This page explains how to export a project created in Beutl to a video file.
+1. Open **Scene > Scene settings** from the menu bar.
+2. Enter the length of the video for **Duration Time**.
+3. Click **Apply**.
 
-1. Select **View > Tools > Export** to open the Export tab.
-2. Choose the destination file path.
-3. Select an encoder and adjust detailed settings if needed.
-4. Click the **Export** button to start exporting.
+You can also drag the red end bar on the scale of the timeline.
+
+## Export to a video file [#export]
+
+1. Open the **Export** tab. If you cannot find it, choose **View > Tools > Export**.
+2. Click the button at the right end of **Destination to save to** and choose a folder and a file name. If you are not sure of the format, use `.mp4`.
+3. Select an **Encoder**. The list shows only those that support the extension of the destination.
+4. Click **Export**.
 
 ![The Export tab with the destination, the encoder, and the Export button](../reference/tool-tabs/_images/output/export.png)
 
-While exporting, you can continue editing. The Export tab displays progress, elapsed and remaining time, frame count, and output size, and the **Export** button changes to **Cancel** until the export finishes. See [Export](../reference/tool-tabs/output.mdx#progress).
+The frame rate, audio channels, and similar settings start with the values of the scene. To set everything for a certain quality or platform at once, use a [built-in preset](../reference/tool-tabs/output.mdx#built-in-presets).
+
+## Follow the export [#progress]
+
+The Export tab shows the progress, the remaining time, and the file size. Click **Cancel** to stop.
 
 ![An export in progress, with the Cancel button above the times, frames, and sizes](../reference/tool-tabs/_images/output/progress.png)
 
-A running export also appears in the title bar's **Status**, where you can stop it, and goes on when you close its tab or scene. Beutl asks before it exits while an export runs. See [Following exports in the title bar](../reference/tool-tabs/output.mdx#title-bar).
+You can go on editing during an export. The exported video shows the scene as it was when the export started. The export continues when you close its tab or scene, and you can follow and stop it from **Status** in the title bar.
 
-If a scene contains 3D content that cannot be rendered—for example, because Vulkan is unavailable or a 3D scene requires a larger buffer than the GPU supports—the export stops with an error explaining the cause rather than writing frames without the 3D content.
+## When an export does not work [#troubleshooting]
 
-New encoder settings inherit the scene's frame rate, audio sample rate, and audio channels, so 5.1 and 7.1 scenes [export their surround channels](./multichannel-audio.mdx#export-it) by default. FFmpeg provides a searchable codec picker and codec-specific option editors, and Windows also supports Media Foundation encoding. See [Export](../reference/tool-tabs/output.mdx) for full options and presets.
+- **You cannot press "Export"**: Check that both **Destination to save to** and **Encoder** are set.
+- **"FFmpeg Error" appears**: Install FFmpeg as described in [Installing FFmpeg](./install.mdx#ffmpeg).
+- **The video goes on with nothing to see**: Check the [length of the scene](#check-length).
+- **A scene with 3D stops with an error**: When Vulkan is unavailable or a 3D scene exceeds the limits of the GPU, Beutl stops the export instead of writing a video without the 3D content. The error explains the cause.
+
+## Learn more [#learn-more]
+
+- Codecs, presets, and exporting with several settings: [the Export tab](../reference/tool-tabs/output.mdx)
+- Exporting in 5.1 or 7.1: [Multichannel Audio](./multichannel-audio.mdx#export-it)
 
 ## Source
 

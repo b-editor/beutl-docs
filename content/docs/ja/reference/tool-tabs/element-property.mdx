@@ -101,17 +101,29 @@ description: "要素プロパティタブの役割と主な使い方を説明し
 
 アニメーションされているプロパティは、プロパティ右側の **︙（三点リーダ縦）メニュー** から [グラフエディタ](./graph-editor.mdx) を開いたり、タイムライン上にインライン展開したりできます。
 
-同じメニューの **式を編集…** で式を設定できます。式が設定されている間、入力欄には式の結果が表示されますが、ほとんどの種類のプロパティでは、それでも値を入力したり、ドラッグしたり、選んだりできます。その編集は式の下にある値を変え、式はその値を `Value` として読み取ります。[式](../../get-started/keyframe.mdx#expressions)を参照してください。
+同じメニューの **式を編集…** で式を設定できます。式が設定されている間、入力欄には式の結果が表示されますが、ほとんどの種類のプロパティでは、それでも値を入力したり、ドラッグしたり、選んだりできます。その編集は式の下にある値を変え、式はその値を `Value` として読み取ります。[式](../../advanced/expressions.mdx)を参照してください。
 
-参照のプロパティには既存の対象を選ぶ欄があり、単位が定義されたプロパティには `%`・`°`・`×` がラベルに表示されます。詳しくは [参照先を選ぶ](../../get-started/edit-element.mdx#reference-targets) と、その次の節を参照してください。
+参照のプロパティには既存の対象を選ぶ欄があり、単位が定義されたプロパティには `%`・`°`・`×` がラベルに表示されます。[参照先を選ぶ](#reference-targets)と[プロパティの単位と時間の入力](#units-and-times)を参照してください。
 
 ファイルの入力欄には、対応する種類のローカルファイルをドラッグ&ドロップして指定することもできます。イージングのプロパティには種類の選択とカーブのプレビューがあり、スプラインイージングではカーブの制御点をドラッグして直接調整できます。種類の選択では、組み込みのイージングが **円弧 · イーズインアウト** のように系統と種類で表示されます。カーブはキーボードでも操作できます。`Tab` で 2 つの制御点の間を移動してから次の項目へ進み、矢印キーで選択中の制御点を `0.01` ずつ、`Shift` を押しながらで `0.1` ずつ動かします。キーを 1 回押すごとに 1 回の取り消し単位になります。値の列が狭いときは、カーブが行の幅いっぱいに表示されます。
 
 [テキスト](../library/drawables/shapes/text.mdx)の **テキスト** のように複数行を入力する欄では、長い行が欄の幅で折り返されます。コードの欄は折り返さず、書いたとおりの行を保ち、横にスクロールします。対象は [GLSLスクリプト](../library/filter-effects/script/glsl-script.mdx)、[SKSLスクリプト](../library/filter-effects/script/sksl-script.mdx)、[C#スクリプト](../library/filter-effects/script/csharp-script.mdx) エフェクトのスクリプト、シェーダーのパスノードの **コード**、**C# 式** ノードのスクリプトです。コードの欄は等幅フォントで表示され、このタブでもノード上でも、`Tab` で次の欄へ移る代わりにタブ文字を入力します。`Shift + Tab` では、これまでどおり前の欄へ戻ります。**C# 式** ノードのスクリプトは複数行になり、`Enter` で改行します。
 
-複数の値を持つプロパティ（点や色など）では、同じメニューの **成分を分離** で値ごとに別々にアニメーションできます。[成分ごとにアニメーションする](../../get-started/keyframe.mdx#separate-components)を参照してください。移動の X と Y のように別々のプロパティとして保存されている値は、1 つの行にまとめて表示されます。[1 行にまとめて表示される値](../../get-started/keyframe.mdx#joined-rows)を参照してください。
+複数の値を持つプロパティ（点や色など）では、同じメニューの **成分を分離** で値ごとに別々にアニメーションできます。[成分ごとにアニメーションする](../../advanced/component-animation.mdx#separate-components)を参照してください。移動の X と Y のように別々のプロパティとして保存されている値は、1 つの行にまとめて表示されます。[1 行にまとめて表示される値](../../advanced/component-animation.mdx#joined-rows)を参照してください。
 
 サウンドには折りたたみ可能な **パンナー** と **チャンネルの割り当て** のセクションもあります。[マルチチャンネル音声](../../get-started/multichannel-audio.mdx)を参照してください。
+
+### 参照先を選ぶ [#reference-targets]
+
+既存のシーン・描画オブジェクト・エフェクト・トランスフォーム・ブラシを参照するプロパティには、参照先の選択欄が表示されます。欄をクリックして一覧から対応する対象を選びます（もう一度クリックすると変更せずに閉じます）。シーン参照では編集中のシーンも含めてプロジェクト内のすべてのシーンが候補に表示されます。自分自身を表示するシーンは[自分のコピーを 1 つだけ描画します](../library/references/scene-reference-video.mdx#参照するシーン-referencedscene)。オブジェクト参照では現在のシーン内の対象が候補に表示され、循環参照になる対象は自動で除外されます。
+
+欄には参照先の名前が表示されます。参照を外すには三点メニューから **参照を解除** を選びます。参照先を選んでもコピーは作られず、既存のオブジェクトへリンクされます。
+
+### プロパティの単位と時間の入力 [#units-and-times]
+
+単位を持つプロパティでは、ラベルに割合の **(%)**、角度の **(°)**、倍率の **(×)** が表示されます。ノードのポートエディターにも同じ単位が表示されます（例: 2D スケールはパーセント、3D スケールは倍率）。
+
+時間プロパティは引き続き `00:00:01.500` のような時刻形式で表示・入力します。preview.9 以降は内部的に flick 数の整数で保存されますが、入力欄に flick 数を直接入力する必要はありません。
 
 ### 数値のスクラブ
 
@@ -165,7 +177,7 @@ description: "要素プロパティタブの役割と主な使い方を説明し
 ![選択した 2 つのテキスト。値が異なるサイズとテキストの行に点が付いている](_images/element-property/several-elements.png)
 
 - **すべての要素が持つものだけが表示されます。** プロパティは名前と型で対応付けられます。エフェクトやトランスフォームなどのリストの項目は、各要素での並び順に型で対応付けられるので、ある要素の最初のぼかしは別の要素の最初のぼかしに対応します。テキストと矩形を選択すると、両者に共通する描画オブジェクトのプロパティが **テキスト / 矩形** のような見出しの下に表示されます。
-- **各要素は、その要素のエディターで編集したときと同じように変更を受け取ります。** 時刻は要素とともに移ります。値は、再生ヘッドが表示中の要素の先頭から進んでいるのと同じだけ各要素の先頭から進んだ位置のキーフレームに入り、**グローバル時計を使う** アニメーションでは再生ヘッドと同じ時刻のキーフレームに入ります。その時刻にキーフレームがないときは、単独の要素を編集するときと同じく、次のキーフレームに入ります。式で値が決まっている要素は式を保ち、その種類のエディターが[式の下の値を編集](../../get-started/keyframe.mdx#editing-under-an-expression)できる場合は、変更が式の下の値に入ります。そうでない場合、その要素は値を保ちます。キーフレームの追加や式の設定は、各要素の値に対して行われます。
+- **各要素は、その要素のエディターで編集したときと同じように変更を受け取ります。** 時刻は要素とともに移ります。値は、再生ヘッドが表示中の要素の先頭から進んでいるのと同じだけ各要素の先頭から進んだ位置のキーフレームに入り、**グローバル時計を使う** アニメーションでは再生ヘッドと同じ時刻のキーフレームに入ります。その時刻にキーフレームがないときは、単独の要素を編集するときと同じく、次のキーフレームに入ります。式で値が決まっている要素は式を保ち、その種類のエディターが[式の下の値を編集](../../advanced/expressions.mdx#editing-under-an-expression)できる場合は、変更が式の下の値に入ります。そうでない場合、その要素は値を保ちます。キーフレームの追加や式の設定は、各要素の値に対して行われます。
 - **値の違いには印が付きます。** 要素ごとに値が異なると、その行の ︙ ボタンに点が表示されます。ツールチップに各要素の値が表示され、メニューに **すべての要素をこの値にする** が表示されます。ブラシ、ペン、テクスチャーの行では、代わりに切り替え先の種類が表示されます。
 - **ロックされている要素は変更されません。** プロパティの上の注意書きに、変更されない要素の数、または選択中の要素に共通するプロパティがないことが表示されます。
 - **新しいメディアファイルは各要素の長さを決めます。** 映像や音声のファイルを選び直すと、そのファイルを受け取る各要素が、1 回の取り消し単位で新しいメディアの長さになります。
@@ -211,3 +223,8 @@ description: "要素プロパティタブの役割と主な使い方を説明し
 - [`PropertyEditorMenu.axaml.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml.cs) / [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs) / [`MeshWarp.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Graphics/FilterEffects/MeshWarp.cs)
 - [`IEditingStageProvider.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/IEditingStageProvider.cs) / [`PlayerViewModel.EditingStage.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl/ViewModels/PlayerViewModel.EditingStage.cs)
 - [`NumberEditorHelper.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/Helpers/NumberEditorHelper.cs) / [`NumericExpressionEvaluator.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/Helpers/NumericExpressionEvaluator.cs) / [`RelativeUnitParser.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/RelativeUnitParser.cs) / [`DragSession.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/Helpers/DragSession.cs)
+- [`ReferencePropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/ViewModels/ReferencePropertyEditorViewModel.cs)
+- [`ReferencePropertyEditor.axaml`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/Views/ReferencePropertyEditor.axaml)
+- [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
+- [`MediaTimeEditor.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Controls/PropertyEditors/MediaTimeEditor.cs)
+- [`MediaTimeJsonConverter.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Core/JsonConverters/MediaTimeJsonConverter.cs)

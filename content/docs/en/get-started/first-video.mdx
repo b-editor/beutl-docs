@@ -1,0 +1,89 @@
+---
+title: "Making Your First Video"
+description: "Go from a new project to an exported file, and finish a five-second video"
+---
+
+On this page you make a five-second video in which text fades in, and export it to an MP4 file. You need no footage. By the end, you will have been through the whole flow of editing a video in Beutl.
+
+If you do not have Beutl yet, start with [Installation](./install.mdx).
+
+<Callout type="info">
+
+If an **FFmpeg Error** notification appears when Beutl starts, click **Install** in it. You need FFmpeg to export. See [Installing FFmpeg](./install.mdx#ffmpeg).
+
+</Callout>
+
+## 1. Create a project [#create]
+
+1. Click **Create new project** on the start screen.
+2. Select the **Landscape Full HD** template.
+3. Enter a **Name** and a **Location**, and click **Create New**.
+
+![The Create new project dialog with templates on the left and the name and location on the right](_images/2.create-project/name-location.png)
+
+## 2. Get to know the screen [#screen]
+
+A project opens with four areas. This picture shows them after a shape and some text have been added.
+
+![The editor with the Library at the top left, the Preview in the middle, Element Property at the top right, and the Timeline at the bottom](_images/editor-overview.png)
+
+| Area | Where | What it is for |
+|------|-------|----------------|
+| Library | Top left | Choosing what to add to the video |
+| Preview | Middle | Checking how the video looks |
+| Element Property | Top right | Changing the settings of the selected element |
+| Timeline | Bottom | Arranging elements in time |
+
+Text, images, videos, and anything else you put on the timeline are called **elements**. The blue vertical line is the **playhead**, and the preview shows the video at its time.
+
+## 3. Add text [#add-text]
+
+1. Drag **Text** from the Library to the left end of the timeline. This creates an element that lasts five seconds.
+2. Click the new element to select it.
+3. In **Element Property** on the right, type `Hello, Beutl!` into the **Text** field.
+
+The preview stays empty until you type something.
+
+The next video adds a rectangle, but the steps are the same.
+
+<video controls muted playsInline title="Dragging an item from the Library to the timeline to add an element" src="_images/4.add-element/timeline-drag-and-drop.mp4" />
+
+## 4. Fade the text in [#animate]
+
+Change **Opacity** from `0` to `100` over one second. The marks that set a value at a certain time are called **keyframes**.
+
+1. Click the left end of the scale above the timeline to move the playhead to the start.
+2. Click the ︙ next to **Opacity** in **Element Property**, and choose **Edit Animation in Inline View**. The ︙ turns into a diamond icon, and a keyframe appears at the start.
+3. Enter `0` for **Opacity**.
+4. Click the one-second position on the scale to move the playhead there.
+5. Click the diamond icon to add a keyframe, and enter `100` for **Opacity**.
+
+## 5. Play it [#play]
+
+Move the playhead back to the start and press the play button below the preview. The `Space` key also plays and pauses. If the text appears over one second, it worked.
+
+## 6. Set the length of the video [#length]
+
+A new scene is five minutes long. If you exported it now, the video would go on with nothing to see after the text ends. Change the length to five seconds.
+
+1. Open **Scene > Scene settings** from the menu bar.
+2. Enter `00:00:05` for **Duration Time**.
+3. Click **Apply**.
+
+## 7. Export to a video file [#export]
+
+1. Open the **Export** tab at the top right. If you cannot find it, choose **View > Tools > Export**.
+2. Click the button at the right end of **Destination to save to**, choose a folder, and name the file `first-video.mp4`.
+3. Select **FFmpeg Encoder** for **Encoder**. You can leave the other settings as they are.
+4. Click **Export**.
+
+![The Export tab with the destination, the encoder, and the Export button](../reference/tool-tabs/_images/output/export.png)
+
+When the export finishes, the video file is in the folder you chose. Your first video is done.
+
+## Where to go next [#next-steps]
+
+- Use your own videos and images: [Adding Elements](./add-element.mdx)
+- Trim, split, and add effects: [Editing Elements](./edit-element.mdx)
+- Animate position and size too: [Keyframes](./keyframe.mdx)
+- Practice with on-screen guidance: **Help > Tutorials…** in Beutl

@@ -1,15 +1,24 @@
 ---
 title: "インストール"
-description: "Beutlをインストール・更新する方法を説明します"
+description: "Beutl と FFmpeg のインストール方法、更新方法を説明します"
 ---
 
-このページでは、Beutl のインストール方法と更新手順を説明します。
+[ダウンロードページ](https://beutl.beditor.net/ja#download)からファイルをダウンロードし、お使いの環境の手順でインストールします。すべてのバージョンとファイルは、[GitHub のリリースページ](https://github.com/b-editor/beutl/releases)にあります。
+
+- [Windows](#windowsの場合)
+- [macOS](#macosの場合)
+- [Debian・Ubuntu](#debianubuntuの場合)
+- [そのほかの Linux（Flatpak）](#linux-flatpak-の場合)
+
+インストールしたら、[FFmpeg](#ffmpeg) の準備も確認してください。動画の読み込みと書き出しに使います。
 
 以下の手順では、インストールする Beutl のバージョンを `{version}` と表記します。
 
 ## 動作環境 [#system-requirements]
 
-Beutl は x64 と ARM64 のコンピューターで動作します。x64 環境では、プロセッサーが x86-64-v2（CX16、POPCNT、SSE3、SSSE3、SSE4.1、SSE4.2）の命令セットに対応している必要があります。現在 Intel・AMD がサポートしているプロセッサーはすべて対応しており、非対応のプロセッサーは 2013 年ごろにサポートを終了しています。同梱の .NET 11 ランタイムがこれらの命令を[必要とする](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements)ため、2.0.0-preview.12 以降は非対応の x64 プロセッサーでは起動しません。ARM64 の要件に変更はありません。
+Beutl は x64 と ARM64 のコンピューターで動作します。Intel と AMD が現在サポートしているプロセッサーは、すべて対応しています。
+
+2013 年ごろにサポートが終了した古い x64 プロセッサーでは、2.0.0-preview.12 以降の Beutl は起動しません。同梱の .NET 11 ランタイムが、x86-64-v2 の命令セット（CX16、POPCNT、SSE3、SSSE3、SSE4.1、SSE4.2）を[必要とする](https://learn.microsoft.com/dotnet/core/compatibility/jit/11/minimum-hardware-requirements)ためです。
 
 ## Windowsの場合
 
@@ -30,13 +39,19 @@ Windows 版は x64 と ARM64 の両方に対応しています。ARM64 デバイ
 
 現在の配布パッケージには .NET ランタイムが同梱されています。軽量インストーラーおよびランタイム非同梱アーカイブの配布は終了しているため、以前の軽量版やポータブル版から更新する場合はスタンドアロンインストーラーをご利用ください。
 
+## macOSの場合
+
+1. `Beutl.osx_arm64.app.zip`（Apple シリコン）または `Beutl.osx_x64.app.zip`（Intel）をダウンロードします。
+2. ダウンロードしたファイルをダブルクリックして展開します。
+3. `Beutl.app` をダブルクリックして起動します。
+
 ## Debian・Ubuntuの場合
 
 Debian パッケージは、Ubuntu 22.04・24.04・26.04 および Debian 12・13 に対応しています。
 
 ### Debianパッケージからインストール
 
-1. x64 環境では `beutl_{version}_amd64.deb`、ARM64 環境では `beutl_{version}_arm64.deb` をダウンロードします。以下のコマンドのファイル名はダウンロードしたものに合わせてください。
+1. [GitHub のリリースページ](https://github.com/b-editor/beutl/releases)から、x64 環境では `beutl_{version}_amd64.deb`、ARM64 環境では `beutl_{version}_arm64.deb` をダウンロードします。以下のコマンドのファイル名はダウンロードしたものに合わせてください。
 2. 以下のコマンドを実行します。
 ```sh
 sudo apt update
@@ -60,7 +75,7 @@ Flathub リモートが設定された `flatpak` が必要です。初回イン�
 
 </Callout>
 
-1. リリースページから、x64 環境では `Beutl-{version}.flatpak`、ARM64 環境では `Beutl-arm64-{version}.flatpak` をダウンロードします。以下のコマンドのファイル名はダウンロードしたものに合わせてください。
+1. [GitHub のリリースページ](https://github.com/b-editor/beutl/releases)から、x64 環境では `Beutl-{version}.flatpak`、ARM64 環境では `Beutl-arm64-{version}.flatpak` をダウンロードします。以下のコマンドのファイル名はダウンロードしたものに合わせてください。
 2. 現在のユーザー向けにバンドルをインストールします。
 ```sh
 flatpak install --user Beutl-{version}.flatpak
@@ -78,11 +93,16 @@ Beutl 内蔵の更新機能は、新しい Flatpak バンドルをダウンロ�
 
 `flatpak install` や GNOME Software の既定である「すべてのユーザー向け」のインストールを更新する場合は、管理者認証が必要です。**インストール** を選ぶとパスワード入力画面が一度だけ表示されます。キャンセルまたは認証失敗となった場合は、**再試行** を選ぶか、**リリースノート** からバンドルをダウンロードして手動でインストールしてください。
 
-## macOSの場合
+## FFmpeg をインストールする [#ffmpeg]
 
-1. `Beutl.osx_arm64.app.zip`（Apple シリコン）または `Beutl.osx_x64.app.zip`（Intel）をダウンロードします。
-2. ダウンロードしたファイルをダブルクリックして展開します。
-3. `Beutl.app` をダブルクリックして起動します。
+Beutl は、動画や音声の読み込みと書き出しに [FFmpeg](https://ffmpeg.org/) を使います。FFmpeg が見つからないと、起動時に **FFmpegエラー** という通知が表示されます。
+
+1. 通知の **インストール** をクリックします。
+2. **FFmpegは正常にインストールされました。** と表示されるまで待ちます。
+
+Windows と Linux では、FFmpeg をダウンロードして Beutl のホームフォルダー（既定は `~/.beutl`）に保存します。macOS では Homebrew を使ってインストールし、Homebrew がなければ先に Homebrew をインストールします。
+
+通知を閉じてしまった場合は、Beutl を起動し直すともう一度表示されます。インストール後の確認に失敗したと表示された場合も、Beutl を起動し直してください。
 
 ## Beutl を更新する
 
@@ -110,6 +130,8 @@ Flatpak 版では代わりに **インストール** と **リリースノート
 
 **x64 環境では、preview.12 以降 x86-64-v2 対応プロセッサーが必要です。** 詳しくは[動作環境](#system-requirements)を参照してください。
 
+### preview.15 以前から更新する場合 [#updating-from-preview-15]
+
 preview.16 へ更新した際は、以下の機能を使っている箇所を確認してください。
 
 - **動画**: 速度にキーフレームを設定した動画は、速度カーブを正確に積分するようになったため、表示されるフレームがわずかに変わることがあります。詳しくは[動画](../reference/library/drawables/sources/video.mdx)を参照してください。
@@ -123,13 +145,17 @@ preview.15 への更新でも、既存プロジェクトの見た目が一部変
 - **[ポータル](../reference/library/portal/portal-object.mdx)で下層レイヤーを取り込むグループ同士のトランジション**も、同様にブレンドされます。
 - **画像ブラシや 3D テクスチャに使用した SVG** は表示密度に合わせて描画されるようになり、以前より鮮明に表示されることがあります。詳しくは[SVG ファイル](../reference/library/drawables/sources/image.mdx#svg-ファイル)を参照してください。
 
-キーフレームと式を併用できるようになりました。式を設定済みのプロパティにキーフレームを追加しても式は消えず、キーフレームがあるプロパティに式を設定してもキーフレームは保持されます。詳しくは[式](./keyframe.mdx#expressions)を参照してください。
+キーフレームと式を併用できるようになりました。式を設定済みのプロパティにキーフレームを追加しても式は消えず、キーフレームがあるプロパティに式を設定してもキーフレームは保持されます。詳しくは[式](../advanced/expressions.mdx#keyframes-and-expressions)を参照してください。
 
 Windows の **再起動して更新** は、ウィザードを表示せずに更新して自動再起動するようになりました（preview.15 への更新時のみ、旧バージョンがインストーラーを起動するためウィザードが表示されます）。新規インストールは既定で「現在のユーザー用」となり、既存の「すべてのユーザー用」環境はそのまま維持されます。詳しくは[Windowsの場合](#windowsの場合)を参照してください。
 
 Windows 11 では、プレシジョンタッチパッドのピンチ操作で、macOS のトラックパッドと同様にタイムライン、グラフエディター、ノードグラフ、プレビュー、パスエディター、**無音区間で自動分割** の波形をズームできるようになりました。それ以外の領域ではピンチが `Ctrl` + ホイールとして扱われなくなり、意図せず数値が変わったりリストがスクロールしたりする動作を防ぎます（Windows 10 では引き続き `Ctrl` + ホイールとして動作します）。
 
 AI コーディングエージェントを利用している場合は、更新後に [Beutl との連携を再インストール](../advanced/ai-agents.mdx)してください。
+
+## 次に読むページ [#next-steps]
+
+インストールが終わったら、[最初の動画を作る](./first-video.mdx)に進みます。
 
 ## ソース
 
@@ -151,3 +177,4 @@ AI コーディングエージェントを利用している場合は、更新�
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Core/Serialization/FileFormat.cs) / [`ElementTransitions.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.ProjectSystem/ProjectSystem/ElementTransitions.cs) / [`NativeScrollInput.Windows.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/Helpers/NativeScrollInput.Windows.cs)
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Core/Serialization/FileFormat.cs)
 - [`net.beditor.Beutl.yml`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/packages/flatpak/net.beditor.Beutl.yml)
+- [`FFmpegInstallNotifier.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallNotifier.cs) / [`FFmpegInstallService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallService.cs)（FFmpeg のインストール）

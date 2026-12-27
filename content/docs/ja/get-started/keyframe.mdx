@@ -1,202 +1,72 @@
 ---
 title: "キーフレーム"
-description: "Beutlでキーフレームアニメーションを使う方法を説明します"
+description: "キーフレームを打って、位置・大きさ・不透明度などを時間とともに変化させる方法を説明します"
 ---
 
-Beutl では、キーフレームや式を使ってさまざまなオブジェクトのプロパティにアニメーションを付けられます。
+**キーフレーム** は、「この時刻には、この値にする」という目印です。2 つの時刻にキーフレームを置くと、その間の値は Beutl が自動でつなぎます。たとえば不透明度を 0 秒で `0`、1 秒で `100` にすると、1 秒かけて現れる動きになります。
 
-このページでは、キーフレームの基本的な概念をすでに知っているものとして進めます。
+## アニメーションを有効にする [#enable]
 
-## 準備
+1. 動かしたいプロパティの ︙（縦三点リーダー）をクリックします。
+2. **インライン表示でアニメーションを編集** または **アニメーションを編集** を選びます。
+3. ︙ が ◇（ひし形）のアイコンに変わります。要素の先頭には、現在の値のキーフレームが 1 つ作られます。
 
-アニメーションを有効にする手順は次のとおりです。
+2 つの項目の違いは、編集する場所です。**インライン表示でアニメーションを編集** はタイムラインの中で、**アニメーションを編集** は[グラフエディタ](../reference/tool-tabs/graph-editor.mdx)で編集します。
 
-1. アニメーションを付けたいプロパティの ︙（縦三点リーダー）をクリックします。
-2. **インライン表示でアニメーションを編集** または **アニメーションを編集** をクリックします。
-3. アニメーションが有効になり、︙ が ◇（ひし形）アイコンに変わります。この状態では、◇ を右クリックしてメニューを開けます。
+<video controls muted playsInline title="プロパティのメニューからアニメーションを有効にする操作" src="_images/6.keyframe/enable-animation.mp4" />
 
-<video controls muted playsInline title="" src="_images/6.keyframe/enable-animation.mp4" />
+## キーフレームを追加・削除する [#add-and-remove]
 
-## キーフレームを追加/削除
+1. キーフレームを置きたい時刻に再生ヘッドを移動します。
+2. ◇ をクリックします。◆ に変わり、キーフレームが追加されます。
+3. 値を変更します。
 
-キーフレームを追加したいフレームで ◇ をクリックすると、◆ に変わってキーフレームが追加されます。イージング一覧から好みのイージングをドラッグ＆ドロップして追加することもできます。
+◆ をもう一度クリックすると、キーフレームを削除します。
 
-◆ をもう一度クリックするとキーフレームを削除できます。
+<video controls muted playsInline title="ひし形のアイコンでキーフレームを追加・削除する操作" src="_images/6.keyframe/edit-keyframe.mp4" />
 
-<video controls muted playsInline title="" src="_images/6.keyframe/edit-keyframe.mp4" />
+## 前後のキーフレームに移動する [#navigate]
 
-## キーフレームのあるフレームに移動する
+◇ の横にある `<` と `>` をクリックすると、前後のキーフレームの時刻へ移動します。
 
-アニメーションが有効なプロパティは、次のように表示されます。
+![アニメーションが有効なプロパティ。値の横に前後へ移動するボタンと ◇ が並ぶ](_images/6.keyframe/property.png)
 
-![アニメーションが有効になっているプロパティエディタ](_images/6.keyframe/property.png)
+## 動きの緩急を変える（イージング） [#easing]
 
-`<` または `>` をクリックすると、前後のキーフレームへ移動できます。
-
-## イージング
+キーフレームの間の変化のしかたを **イージング** と呼びます。ライブラリの **イージング** タブから選び、変更したいキーフレームへドラッグ＆ドロップします。何もない時刻にドロップすると、そのイージングのキーフレームが追加されます。
 
 ![ライブラリで選択できるイージングのプリセット](../reference/tool-tabs/_images/easings.png)
 
+<video controls muted playsInline title="イージングをドラッグして変更する操作" src="_images/6.keyframe/easing.mp4" />
+
+よく使うイージングには、次のものがあります。
+
+- **スプライン**: 既定のイージングです。[グラフエディタ](../reference/tool-tabs/graph-editor.mdx)で緑色の丸いコントロールポイントを動かし、加速と減速を調整します。
+- **ホールド**: 次のキーフレームまで値を保ち、そこで一瞬で切り替えます。
+- **バネ**: 目標の値を行き過ぎてから落ち着く動きです。[バネイージング](../reference/tool-tabs/graph-editor.mdx#spring-easing)を参照してください。
+
 ![グラフエディタ上のキーフレームとスプライン曲線](../reference/tool-tabs/_images/graph-editor.png)
-
-メニューの **アニメーションを編集** からアニメーションエディターを開くと、イージングを調整できます。既存のキーフレームへイージング一覧の項目をドロップすると、イージングを変更できます。
-
-既定のスプラインイージングでは、緑色の丸いコントロールポイントを動かして加減速を調整できます。
-
-イージング一覧には **ホールド**（Hold）イージングも用意されており、次のキーフレームまで値を一定に保ちます（ステップ補間）。中間アニメーションなしで状態を瞬時に切り替えたいときに便利です。
-
-**バネ** イージングはバネのように動き、目標の値を行き過ぎてから落ち着きます。**質量**、**ばね定数**、**減衰**、**初速度** を指定します。[バネイージング](../reference/tool-tabs/graph-editor.mdx#spring-easing)を参照してください。
-
-<video controls muted playsInline title="" src="_images/6.keyframe/easing.mp4" />
 
 <Callout type="idea">
 
-コントロールポイントとキーフレーム表示が重なって掴みにくい場合は、`Alt` キーを押しながらドラッグするとコントロールポイントを移動できます。
+コントロールポイントとキーフレームが重なって掴みにくい場合は、`Alt` キーを押しながらドラッグするとコントロールポイントを動かせます。
 
 </Callout>
 
-## 成分ごとにアニメーションする [#separate-components]
+## アニメーションを削除する [#delete]
 
-位置の X と Y や色の各チャンネルのように複数の値を持つプロパティは、既定ではキーフレームの時刻とイージングを共有します。値ごとに別々のアニメーションを設定するには、次の手順を実行します。
+◇ を右クリックし、**アニメーションを削除** を選びます。すべてのキーフレームが削除され、アニメーションが無効になります。
 
-1. プロパティの ︙ をクリックします。すでにアニメーションしている場合は ◇ を右クリックします。
-2. __成分を分離__ をクリックします。
+複雑なシーンでは、使っていないアニメーションを削除すると描画が速くなります。
 
-各成分が個別の行になり、それぞれのメニューからキーフレーム、イージング、式を設定できます。既存のキーフレームとイージングは保持されます。相対値を持つ位置や矩形では、単位の選択欄（**相対 (1 = 100%)** または **絶対 (px)**）を共有します。
+## X と Y を別々に動かす [#separate-components]
 
-__成分の分離を解除__ を選ぶと、現在時刻の値を保持し、成分のキーフレームと式を削除します。元に戻すと復元されます。
+位置の X と Y のように複数の値を持つプロパティでは、キーフレームの時刻とイージングが共有されます。別々に動かすには、プロパティのメニューから **成分を分離** を選びます。詳しくは[成分ごとのアニメーション](../advanced/component-animation.mdx)を参照してください。
 
-[グラフエディタ](../reference/tool-tabs/graph-editor.mdx#複数の成分を持つプロパティ)では、プロパティのタイマーボタンの左にあるトグルで同じ操作ができます。
+## 式で動かす [#expressions]
 
-## 1 行にまとめて表示される値 [#joined-rows]
-
-移動の X と Y や図形の幅と高さのように、組になる値でも別々のプロパティとして保存されているものがあります。プロパティパネルではこれらを値ごとのボックスを持つ 1 つの行にまとめ、インライン表示と[グラフエディタ](../reference/tool-tabs/graph-editor.mdx)では値ごとのチャンネルを持つ 1 つのレーンや行として表示します。各プロパティは、それぞれの値、キーフレーム、式を保ったままです。
-
-- 入力した値はそれぞれのプロパティに入り、そのプロパティの範囲に従います。
-- リセットと、行のキーフレーム操作（◇ ボタン、`<` と `>` ボタン、アニメーションの編集と削除）は、すべての値に対する 1 回の取り消し単位として働きます。
-- 行には、値をまとめて返す式を 1 つ設定します。位置なら `new Point(Sin(Time) * 100, 0)`、サイズなら `new Size(Sin(Time) * 100, 100)` のように書きます。回転3D の 3 つの値には、`new System.Numerics.Vector3((float)Sin(Time) * 100, 100, 100)` のように `System.Numerics.Vector3` を返します。
-- 行のメニューでは、**プロパティパスをコピー** と **GetPropertyコードをコピー** が、各プロパティを並べたサブメニューになります。
-
-キーフレームの時刻、イージング、時計が値によって違うときや、式を共有していないときは、値は分かれて表示されます。プロパティパネルでは **幅** と **高さ** のような通常の行として並び、インライン表示とグラフエディタではそれぞれのレーンや行になります。揃うと再び 1 行にまとまります。行のメニューの __成分を分離__ で、分けて表示することもできます。これは表示を変えるだけで、取り消し履歴には残りません。再びまとめるには、どちらかの行のメニューから __成分の分離を解除__ を選びます。すべての値でキーフレーム時刻とイージングが同じで、式が共通か式がないときに使え、値とキーフレームはすべてそのまま残ります。ノードグラフでは、各プロパティがそれぞれの行とポートを持ちます。
-
-| 行 | プロパティ | オブジェクト |
-|----|------------|--------------|
-| 位置 | X、Y | 移動、ディスプレイスメントマップの移動 |
-| XY拡大率 | X拡大率、Y拡大率 | スケール、ディスプレイスメントマップの拡大 |
-| 歪み | X傾き、Y傾き | 歪み |
-| 回転 | X回転、Y回転、Z回転 | 回転3D |
-| 中心 | 中心X、中心Y（と中心Z） | 回転3D、ディスプレイスメントマップの拡大と回転 |
-| サイズ | 幅、高さ | 矩形、楕円、角丸四角形、それらのジオメトリー、オーディオビジュアライザー、平面 |
-| エミッタサイズ | エミッタ幅、エミッタ高さ | パーティクルエミッタ |
-| レンダリングサイズ | レンダリング幅、レンダリング高さ | 3Dシーン |
-| テクスチャサイズ | テクスチャ幅、テクスチャ高さ | 描画テクスチャ |
-| 半径 | 半径X、半径Y | 膨張、収縮 |
-| 強さ | 強さX、強さY | 振動 |
-| 基本周波数 | 基本周波数X、基本周波数Y | パーリンノイズのブラシ |
-
-1 行にまとめた式は新しい種類の式として保存されるため、2.0.0-preview.11 で保存したプロジェクトはそれより前のバージョンでは開けません。[バージョン間の互換性](./project-structure.mdx#version-compatibility)を参照してください。
-
-## アニメーションを削除
-すべてのキーフレームを削除して、アニメーションを無効化するには、
-◇ を右クリックしてメニューの __アニメーションを削除__ をクリックします。
-
-複雑なシーンの場合、使っていないアニメーションを削除することで、より高速に描画できます。
-
-## 式 [#expressions]
-
-式は、`Sin(Time) * 100` のような 1 行の C# でプロパティの値を計算します。式を設定するには、次の手順を実行します。
-
-1. プロパティの ︙ をクリックします。アニメーションしている場合は ◇ を右クリックします。
-2. __式を編集…__ をクリックし、式を入力して、✓ または `Ctrl + Enter`（macOS では `Cmd + Enter`）で確定します。
-
-![fx アイコンから開いた、幅の式エディター](_images/6.keyframe/expression.png)
-
-キーフレームのないプロパティでは、︙ が fx のアイコンに変わり、クリックすると式をもう一度編集できます。空の式で確定すると、メニューの __式を削除__ と同じく式が削除されます。
-
-式で使えるものは、エディターの **ヘルプ** タブに一覧があります。主なものは次のとおりです。
-
-| 名前 | 意味 |
-|------|------|
-| `Value` | 式を適用する前のプロパティの値。現在時刻のキーフレームの値、キーフレームがなければ設定値 |
-| `ValueAtTime(time)` | 別の時刻での同じ値 |
-| `Time`、`Start`、`Duration` | 要素の開始からの時間、要素の開始時間、要素の長さ（秒） |
-| `Progress` | 現在時刻が要素のどこにあるか（`0` から `1`） |
-| `GetProperty<T>(path)`、`GetProperty<T>(path, time)` | 別のプロパティの、現在または別の時刻での値。プロパティのメニューの __GetPropertyコードをコピー__ で、そのプロパティを読む呼び出しをコピーできます。 |
-| `Wiggle(frequency, amplitude, octaves = 1, seed = null)` | なめらかなランダムのずれ |
-| `WiggleValue(frequency, amplitude, octaves = 1, seed = null)` | 成分ごとになめらかなランダムのずれを加えた `Value` |
-| `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`、`LoopIn(mode = LoopMode.Cycle, keyframes = 0)` | 最後のキーフレームの後、または最初のキーフレームの前で繰り返すキーフレーム。[キーフレームを繰り返す](#looping-keyframes)を参照してください。 |
-| `Spring(t, mass, stiffness, damping, initialVelocity)` | 0 から 1 に向かって放たれたバネの、放った `t` 秒後の位置（放つ前は 0）。引数は省略でき、既定値はバネのイージングと同じなので、同じ数値ならキーフレームでも式でも同じ動きになります。イージングと違い、決まった時刻にちょうど 1 へ引き寄せられることはありません。 |
-| `Ease(name, x)` | `x`（0〜1 に制限）でのイージングの値。名前はキーフレームで使うもの（例: `CubicEaseOut`）で、大文字小文字は区別しません。 |
-| `Marker(name)` | その名前のシーンのマーカーの時刻を、`Time` と同じ基準で返します。`Time - Marker("hit")` はマーカーからの経過秒数です。同じ名前のマーカーが複数ある場合は、最も早いものを使います。 |
-| `Beat(n)` | シーンの拍グリッドの拍 `n`（小数も可）の時刻を、`Time` と同じ基準で返します。拍 0 はグリッドのオフセットの位置で、1 拍は 60 / BPM 秒です。 |
-
-時刻は `Time` と同じく、要素の開始からの秒数で指定します。`Value + 10` はアニメーションを 10 だけ上げ、`ValueAtTime(Time - 0.5)` はプロパティ自身のアニメーションを 0.5 秒遅れてたどります。
-
-呼び出しを入力せずに別のプロパティにリンクするには、メニューの __別のプロパティにリンク__ を選び、リンク先のプロパティをクリックします。別の要素のプロパティも選べます。選べるのは値の型が同じプロパティだけで、`Esc` でキャンセルします。Beutl は対応する `GetProperty` の呼び出しを式に設定します。リンクを外すには __式を削除__ を使います。この項目は、1 つの要素だけを編集しているときに表示されます。
-
-プロパティが別のプロパティへのリンクだけを持つ間、その行にはリンク先のエディターが表示されます。入力、ドラッグ、ファイルの選択、リセット、キーフレームのボタンはリンク先を 1 回の取り消し単位で変更するので、同じ値に従うほかのプロパティも変わります。︙ ボタンはリンクのアイコンになり（リンク先にキーフレームがあるときはバッジ付き）、ツールチップにリンク先のプロパティと要素が表示されます。リンク先の要素がロックされている間や、リンクの先が存在しないプロパティ・別のシーン・循環になっている間は、行は読み取り専用です。複数の要素を選択している間は、行はリンクをたどりません。
-
-1 つの値で複数のプロパティを動かすには、[シーンの入力](../reference/tool-tabs/scene-settings.mdx#scene-inputs)にリンクします。プロパティのメニューで **シーンの入力にリンク** を選び、同じ型の入力か **新しい入力を作成** を選びます。
-
-`Wiggle` は 1 秒におよそ `frequency` 回変化し、正負とも `amplitude` の範囲に収まります。`Value + Wiggle(2, 10)` では、値がアニメーションを中心に最大 10 だけ揺れます。`octaves` を増やすと（最大 16）細かい揺れが加わります。揺れ方はプロパティごとに異なり、プレビューと書き出しで同じになります。複数のプロパティを同じように揺らすには、同じ `seed` を指定します。
-
-`Wiggle` が返すのは 1 つの数値で、同じ引数で呼ぶと同じ値になるため、X と Y の両方に足しても位置は斜めにしか動きません。`WiggleValue(frequency, amplitude, octaves = 1, seed = null)` は、`Value` の成分ごとに別々のずれを加えた値を返します。位置に `WiggleValue(2, 40)` を設定すると、X と Y がそれぞれ最大 40 ずつ別々に揺れます。数値と、位置・サイズ・矩形・色のように数値でできた値で使え、ほかの種類の値では式がエラーで止まります。色では赤・緑・青が 0〜255 の目盛りで最大 `amplitude` だけ揺れ、不透明度は変わりません。1 つの数値では、`WiggleValue(2, 10)` は `Value + Wiggle(2, 10)` と同じ結果になります。
-
-複数の値を 1 行にまとめた行では、`Value` もそれらをまとめた値になります。位置なら `Point` なので、`Value + new Point(10, 0)` でアニメーションする位置を 10 ピクセル右へずらせます。
-
-`Marker` と `Beat` を使うと、マーカーやテンポを変えたときに動きも一緒に動きます。たとえば `Ease("CubicEaseOut", (Time - Marker("hit")) / 0.5)` は、`hit` という名前のマーカーがどこにあっても、そこから 0.5 秒かけて動きます。これらはシーン内のプロパティでのみ使え、その名前のマーカーがないと式がエラーで止まります。要素自体をマーカーに合わせて動かす場合は、[マーカーと拍に追従する](../reference/tool-tabs/timeline.mdx#following-markers-and-beats)を参照してください。
-
-### キーフレームと式を併用する [#keyframes-and-expressions]
-
-プロパティにはキーフレームと式を同時に設定できます。式のあるプロパティにキーフレームを追加しても式は残り、最初のキーフレームは式の下の値を取るので、画面は変わりません。式を設定してもキーフレームは残ります。値を決めるのは式です。キーフレームの動きを生かすには、式に `Value` を書きます。
-
-このときプロパティのボタンには、小さな fx のバッジが付いた ◇ が表示され、ツールチップに両方が設定されていることが示されます。クリックすると、通常どおり再生位置のキーフレームを追加または削除し、右クリックでメニューが開きます。[グラフエディタ](../reference/tool-tabs/graph-editor.mdx)のプロパティツリーでも、式のあるプロパティに fx の印が付きます。
-
-### キーフレームを繰り返す [#looping-keyframes]
-
-`LoopOut` は最後のキーフレームの後で、`LoopIn` は最初のキーフレームの前で、プロパティのキーフレームを繰り返します。少ないキーフレームで、要素全体にわたって動きを続けられます。キーフレームのあるプロパティに、次のどちらかを式として設定します。
-
-- `LoopOut(mode = LoopMode.Cycle, keyframes = 0)`
-- `LoopIn(mode = LoopMode.Cycle, keyframes = 0)`
-
-`LoopOut` は最後のキーフレームまで、`LoopIn` は最初のキーフレームから先で `Value` を返すので、その間はキーフレームのとおりに再生されます。その外側での動き方は `mode` で選びます。
-
-- `LoopMode.Cycle`: キーフレームを何度も繰り返し再生します。
-- `LoopMode.PingPong`: 逆再生と再生を交互に繰り返します。
-- `LoopMode.Offset`: 毎回、前の回が終わった値から再生し直すので、変化が積み重なります。
-- `LoopMode.Continue`: 最後のキーフレーム（`LoopIn` では最初のキーフレーム）での速さと向きのまま動き続けます。そこでイージングによって止まっていれば、値はそのままです。
-
-`keyframes` を指定すると、`LoopOut` では最後から、`LoopIn` では最初から数えたその数のキーフレームの時刻だけを繰り返します。`0` ではすべてを使います。成分を個別にアニメーションしている場合や、複数の値を 1 行にまとめた行では、すべての値のキーフレームの時刻を合わせて数えます。キーフレームの時刻が 2 つ未満のときは、どちらも `Value` を返します。
-
-例:
-
-- `LoopOut()` は、アニメーション全体を要素の終わりまで繰り返します。
-- `LoopOut(LoopMode.PingPong)` は、最初と最後のキーフレームの間を往復します。
-- `0` から `90` へのキーフレームを打った回転に `LoopOut(LoopMode.Offset)` を設定すると、1 回ごとに 90 度ずつ回り続けます。
-- `LoopOut(LoopMode.Cycle, 2)` は、前のキーフレームを 1 回再生したあと、最後の 2 つだけを繰り返します。
-- `LoopIn(LoopMode.Continue)` は、最初のキーフレームより前でも、動き始めの速さのまま動きを続けます。
-
-`Offset` と `Continue` は値を足し合わせるので、数値と、位置・サイズ・色のように数値でできた値で使えます。スイッチのようなほかの種類の値では式がエラーで止まり、プロパティには式を適用する前の値が使われます。`Cycle` と `PingPong` はどの種類の値でも使えます。
-
-### 式の下の値を編集する [#editing-under-an-expression]
-
-式のあるプロパティの入力欄には式の結果が表示されますが、式の下にある値は編集できます。
-
-- 入力したり選んだりした値は、式の下の値を置き換えます。対象は再生位置のキーフレーム、キーフレームの間では次のキーフレーム、キーフレームがなければ設定値です。キーフレームの間では、入力欄には編集するキーフレームの時刻での結果が表示されます。
-- 点・サイズ・矩形のボックスの 1 つや、カラーホイールの R・G・B のボックスの 1 つに入力すると、式の下の値のうちその成分だけが変わります。ほかの成分はそれぞれの値のままです。
-- ボックスをドラッグすると、式の下の値がドラッグした分だけ動きます。値 `100` に式 `Value + 50` が設定されていると入力欄には `150` と表示され、`160` までドラッグすると値は `110` になります。
-- 入力するためにボックスをクリックすると、式の下の値が表示され、ボックスを離れると再び結果が表示されます。
-
-これは、数値、点・サイズ・矩形のボックス、色と[カラーグレーディング](../reference/tool-tabs/color-grading.mdx)タブのカラーホイール、スイッチ、選択肢、時間、フォント、イージングで使えます。ブラシ、ペン、トランスフォーム、リストのようにオブジェクトを変えるエディターと、テキストの入力欄は、式が設定されている間は無効になります。
+キーフレームの代わりに、`Sin(Time) * 100` のような短い式で値を動かすこともできます。揺れ、繰り返し、ほかのプロパティとの連動に便利です。詳しくは[式](../advanced/expressions.mdx)を参照してください。
 
 ## ソース
 
-- [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Animation/ComponentAnimations.cs)
 - [`PropertyEditorMenu.axaml`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml)
-- [`CombinedEditorAttribute.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Core/CombinedEditorAttribute.cs) / [`PropertyPair.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Editor.Components/PropertyEditors/ViewModels/PropertyPair.cs)
-- [`ComponentExpression.cs`](https://github.com/b-editor/beutl/blob/dadee0db956ddb874ab88f48329bc84a5ce5cf6b/src/Beutl.Engine/Engine/Expressions/ComponentExpression.cs)
-- [`ExpressionGlobals.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals.cs) / [`ExpressionGlobals{T}.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals%7BT%7D.cs) / [`WiggleNoise.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Engine/Engine/Expressions/WiggleNoise.cs)
-- [`ExpressionGlobals{T}.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/Expressions/ExpressionGlobals%7BT%7D.cs) / [`LoopMode.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Engine/LoopMode.cs) / [`KeyFrameContinuation.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Animation/KeyFrameContinuation.cs) / [`ComponentAnimations.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Engine/Animation/ComponentAnimations.cs)（`LoopOut`、`LoopIn`、`WiggleValue`）
-- [`VectorValues.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/VectorValues.cs) / [`GradingColorComponentsEditor.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Controls/PropertyEditors/GradingColorComponentsEditor.cs)（式の下で 1 つの成分を編集する処理）
-- [`PropertyEditorMenu.axaml.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/PropertyEditorMenu.axaml.cs) / [`ExpressionEditorFlyout.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/PropertyEditors/Views/ExpressionEditorFlyout.cs) / [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
-- [`Strings.ja.resx`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Language/Strings.ja.resx)

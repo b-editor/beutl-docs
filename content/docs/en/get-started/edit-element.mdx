@@ -1,85 +1,83 @@
 ---
 title: "Editing Elements"
-description: "How to add effects and transforms to elements, adjust timing, split, and recover damaged elements"
+description: "The basic edits: changing an element's length, splitting it, adding effects, and changing its position and size"
 ---
 
-This page explains how to edit elements on the timeline, including adding effects and transforms, adjusting timing, splitting, renaming, and recovering missing or damaged data.
+Edit the elements on the timeline with these operations.
 
-## Prerequisite Knowledge
+- On the timeline: [Changing position and length](#time), [Splitting](#split), [Changing the name and color](#rename)
+- In Element Property and the preview: [Adding effects](#effects), [Changing position, size, and rotation](#transform)
+- When something is wrong: [When a file cannot be found](#missing-media), [Recovering damaged elements](#recovering-damaged-elements)
 
-This page uses the term **Drawing Object**. See [Rendering Process](../advanced/rendering-process.mdx) for details.
+![The editor with a rectangle selected on the timeline and its properties on the right](./_images/editor-overview.png)
 
-![Scene editor with a selected rectangle](./_images/editor-overview.png)
+## Changing position and length [#time]
 
-## Adding Effects
+- **Change when it appears**: Drag the body of the element left or right.
+- **Change its length**: Drag the left or right edge of the element.
+- **Duplicate it**: Hold `Alt` and drag the body of the element.
 
-First, select the target element on the timeline to display its properties in the property editor on the right.
+<video controls muted playsInline title="Moving an element on the timeline and changing its length" src="_images/5.edit-element/move-element.mp4" />
 
-To add an effect directly to a drawing object, click the `+` button in **Filter Effects** and choose the effect you want to add.
+While you drag, the element sticks to the edges of other elements, the playhead, markers, and the start and end of the scene. This is called **snapping**, and the **Snap** button above the layer headers turns it on and off. Hold `Alt` while dragging to turn it off for a moment. See [Placing, moving, and resizing](../reference/tool-tabs/timeline.mdx#placing-moving-and-resizing).
 
-<video controls muted playsInline title="" src="_images/5.edit-element/add-effect-in-property-editor.mp4" />
+## Splitting [#split]
 
-You can also drag and drop an effect from the Library onto **Filter Effects**.
+1. Click the element to select it.
+2. Move the playhead to where you want to split it.
+3. Press `Ctrl + K` (`Cmd + K` on macOS).
 
-<video controls muted playsInline title="" src="_images/5.edit-element/add-effect-via-library.mp4" />
+You can also right-click the element and split it from the menu.
 
-## Transform
+![Splitting an element](_images/5.edit-element/split-element.webp)
 
-Transforms let you move, rotate, scale, or distort an object.
+To split audio at its silent parts automatically, choose **Auto Split by Silence…** from the right-click menu. See [Auto Split by Silence](../reference/tool-tabs/silence-split.mdx).
 
-To add a transform directly to a drawing object, click the `+` button in **Transform** and choose the transform type.
+## Adding effects [#effects]
 
-Every new object already includes **Translate**, **Rotation**, and **Scale** transforms so you can adjust its position, rotation, and scale right away. Clicking `+` always appends another transform instead of replacing existing ones. See [Transforms and effects](../reference/tool-tabs/element-property.mdx#transforms-and-effects).
+Blur, shadows, color adjustments, and more are added as **filter effects**.
 
-### Editing transforms on the preview
+1. Select the element on the timeline. Its settings appear in **Element Property** on the right.
+2. Click the `+` button of **Filter Effect**.
+3. Choose the effect you want to add.
 
-When the preview's **Move** tool is active and playback is stopped, Beutl displays transform handles around the selected object so you can adjust it directly on screen:
+<video controls muted playsInline title="Adding an effect with the + button in Element Property" src="_images/5.edit-element/add-effect-in-property-editor.mp4" />
 
-- Drag the **center** to move it (adds or updates a `Translate` transform).
-- Drag a **corner or edge** handle to resize it (adds or updates a `Scale` transform).
-- Drag the **rotation** handle just outside a corner to rotate it (adds or updates a `Rotation` transform).
+You can also drag an effect from the Library onto **Filter Effect**.
 
-Dragging a handle automatically adds the matching transform if the object does not already have one. Transforms placed inside a filter effect cannot be edited from the preview. Handles also appear over the [HDR preview](../settings/preview.mdx#hdr-preview). On a macOS trackpad, snapping rotation with `Shift` provides [haptic feedback](../reference/tool-tabs/timeline.mdx#trackpad-haptic-feedback).
+<video controls muted playsInline title="Dragging an effect from the Library to add it" src="_images/5.edit-element/add-effect-via-library.mp4" />
 
-<video controls muted playsInline title="" src="_images/5.edit-element/add-transform.mp4" />
+See the [list of filter effects](../reference/library/filter-effects/index.mdx) for what is available.
 
-## Choosing reference targets [#reference-targets]
+## Changing position, size, and rotation [#transform]
 
-Properties that reference an existing scene, drawable, effect, transform, or brush display a target picker. Click the target field and pick a compatible object from the list, or click the field again to close the list without making changes. Scene references list every scene in the project, including the one you are editing; a scene that shows itself draws [one copy of itself](../reference/library/references/scene-reference-video.mdx#referenced-scene-referencedscene). Object references list compatible targets within the current scene, and targets that would cause a circular reference are automatically excluded.
+### Directly in the preview [#transform-on-preview]
 
-The field displays the referenced target's name. To clear it, open the three-dot menu and choose **Clear Reference**. Selecting a target links to the existing object rather than copying it.
+Stop playback and select an element, and handles appear around the object in the preview. They are available while the preview's **Move** tool is active.
 
-## Property units and time fields
+- **Move**: Drag the center.
+- **Resize**: Drag a handle at a corner or an edge.
+- **Rotate**: Drag the handle just outside a corner.
 
-When a property defines a unit, its label shows **(%)** for percentages, **(°)** for degrees, or **(×)** for ratios. These units also appear in node-port editors (for example, 2D scale uses percentages while 3D scale uses ratios).
+<video controls muted playsInline title="Transforming an object with the handles in the preview" src="_images/5.edit-element/add-transform.mp4" />
 
-Time properties continue to display and accept formatted time strings such as `00:00:01.500`. Even though preview.9 stores media time internally as integer flick counts, you do not need to enter flick counts in these fields.
+On a macOS trackpad, you feel [haptic feedback](../reference/tool-tabs/timeline.mdx#trackpad-haptic-feedback) when the angle snaps while you rotate with `Shift` held. Transforms inside a filter effect cannot be edited in the preview.
 
-## Editing Element Time
+### With numbers [#transform-by-value]
 
-Drag an element or its edges on the timeline to change its start time and duration.
+**Transform** in **Element Property** has **Translate**, **Rotation**, and **Scale** from the start. Enter their values to set an exact position, angle, and size.
 
-While dragging, elements automatically snap to other elements' edges, the playhead, markers, the scene's start and end, and BPM grid lines when no closer snap target is nearby. Toggle snapping with the **Snap** button above the layer headers or via **Snap** in the timeline's empty-area right-click menu. Hold `Alt` while dragging to temporarily disable snapping; holding `Alt` while dragging an element's body also duplicates it. See [Placing, moving, and resizing](../reference/tool-tabs/timeline.mdx#placing-moving-and-resizing).
+To skew an object or rotate it in 3D, click the `+` button of **Transform** and choose a type. The `+` button adds a new transform and keeps the existing ones. See [Transforms and effects](../reference/tool-tabs/element-property.mdx#transforms-and-effects).
 
-<video controls muted playsInline title="" src="_images/5.edit-element/move-element.mp4" />
+## Changing the name and color [#rename]
 
-## Splitting Elements
+Right-click the element and change its name or color from the menu. To rename it, you can also press `F2` (`Enter` on macOS) or double-click the body of the element.
 
-To split an element, right-click it on the timeline and select Split from the context menu, or press `Ctrl + K` (`Cmd + K` on macOS) to split the selected element at the current frame.
+Double-clicking a transition or the boundary between two elements performs a [transition operation](../reference/tool-tabs/transition.mdx) instead.
 
-![Splitting Elements](_images/5.edit-element/split-element.webp)
+## When a file cannot be found [#missing-media]
 
-To split an audio element at silent intervals automatically, right-click it and select **Auto Split by Silence…**. See [Auto Split by Silence](../reference/tool-tabs/silence-split.mdx).
-
-## Renaming Elements
-
-You can change an element's name and color from its right-click menu.
-
-To rename an element quickly, press `F2` (`Enter` on macOS) or double-click its body. Note that double-clicking a transition or a shared boundary between adjacent elements performs a [transition operation](../reference/tool-tabs/transition.mdx) instead.
-
-## Relinking missing media
-
-If a source file has been moved or cannot be found, click **Open repair tool** in the missing-media notification. The [Relink Missing Media](../reference/tool-tabs/missing-media.mdx) tab lets you pick replacement files, review suggested matches for other missing files, and apply the fixes.
+If you move or delete the original file of a video or an image, a missing-media notification appears. Choose **Open repair tool** in it, and pick a replacement in the [Relink Missing Media](../reference/tool-tabs/missing-media.mdx) tab. The tab also suggests matches for other missing files, so you can repair them together.
 
 ![Three missing files, one with a replacement and two with candidates](../reference/tool-tabs/_images/missing-media.png)
 
@@ -92,12 +90,7 @@ If saving would risk losing loaded data, Beutl protects the original file by mak
 ## Source
 
 - [`SceneRecovery.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneRecovery.cs)
-- [`ReferencePropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/ViewModels/ReferencePropertyEditorViewModel.cs)
-- [`ReferencePropertyEditor.axaml`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/PropertyEditors/Views/ReferencePropertyEditor.axaml)
-- [`PropertyEditorViewModel.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor/PropertyEditors/PropertyEditorViewModel.cs)
-- [`MediaTimeEditor.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Controls/PropertyEditors/MediaTimeEditor.cs)
 - [`TimelineTabExtension.Commands.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Editor.Components/TimelineTab/TimelineTabExtension.Commands.cs)
 - [`SceneRecovery.ElementRestore.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/SceneRecovery.ElementRestore.cs)
 - [`Element.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.ProjectSystem/ProjectSystem/Element.cs)
-- [`MediaTimeJsonConverter.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Core/JsonConverters/MediaTimeJsonConverter.cs)
 - [`SnapHelper.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Editor.Components/Helpers/SnapHelper.cs) (snap targets)
