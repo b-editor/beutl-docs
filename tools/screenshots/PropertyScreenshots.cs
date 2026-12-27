@@ -85,7 +85,7 @@ internal static class PropertyScreenshots
         await using var project = await SampleProject.Create();
         var element = await project.AddPictureAsync("Meadow.png", SamplePicture.Meadow, 0, 8, 0);
         await project.RenderPreviewAsync(2);
-        await Capture(project, element, 560, 760, output, async (view, host) =>
+        await Capture(project, element, 560, 900, output, async (view, host) =>
         {
             HeadlessTestHelpers.Click(Find<ObjectListSection>(view).FindControl<Button>("addButton")!);
             LibraryItemPickerFlyoutPresenter? picker = null;
@@ -120,7 +120,7 @@ internal static class PropertyScreenshots
         await Capture(project, element, 520, 900, output, (view, host) =>
         {
             HeadlessTestHelpers.Click(FillEditor(view).GetVisualDescendants().OfType<Button>().Single(button => button.Name == "fieldButton"));
-            if (palette) HeadlessTestHelpers.Click(Find<BrushEditorFlyoutPresenter>(host.Window).GetVisualDescendants().OfType<ToggleButton>().Single(button => button.Name == "PaletteTabButton"));
+            if (palette) HeadlessTestHelpers.Click(Find<BrushEditorFlyoutPresenter>(host.Window).GetVisualDescendants().OfType<ToggleButton>().Single(button => button.Name == "PaletteButton"));
             host.MovePointerAway();
             return Task.CompletedTask;
         }, (view, host) => Rows(host, Find<BrushEditorFlyoutPresenter>(host.Window), FillEditor(view)));
