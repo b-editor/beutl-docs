@@ -84,6 +84,10 @@ description: "How to install and update Beutl"
 ## 動作環境 [#system-requirements]
 ```
 
+### ソースの欄
+
+ページの最後に `## ソース`（英語版は `## Source`）を置き、説明の根拠になった Beutl のファイルへのリンクを並べます。サイトでは `lib/remark-source-section.ts` がこの欄を折りたたみ、目次と検索から外します。ほかの言語では、見出しに `[#source]` を付けてください。
+
 ### 注意書き
 
 ```mdx
