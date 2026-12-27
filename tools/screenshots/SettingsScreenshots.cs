@@ -75,7 +75,7 @@ internal static class SettingsScreenshots
     {
         // A source build has no server beside it.
         using var command = SampleProject.Set(Configuration.AiAgentConfig.StdioCommand, "/opt/beutl/Beutl.AgentToolkit.McpServer");
-        using var model = DesktopInternals.Create<AiAgentSettingsPageViewModel>(Configuration.AiAgentConfig, (Action)(() => { }), false);
+        using var model = DesktopInternals.Create<AiAgentSettingsPageViewModel>(Configuration.AiAgentConfig, (Action)(() => { }), false, null, null);
         var page = new AiAgentSettingsPage { DataContext = model };
         using var host = new CaptureHost(page, 960, 2400);
         await host.WaitUntilStableAsync();
