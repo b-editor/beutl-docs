@@ -92,7 +92,7 @@ public sealed class ScreenshotApp : Application
         return AppBuilder.Configure<ScreenshotApp>()
             .UseReactiveUI(builder => builder.WithMainThreadScheduler(DesktopInternals.UiScheduler))
             .UseSkia()
-            .With(UiFonts.CreateFontManagerOptions(CultureInfo.CurrentUICulture))
+            .UseUiFonts(CultureInfo.CurrentUICulture)
             .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
     }
 

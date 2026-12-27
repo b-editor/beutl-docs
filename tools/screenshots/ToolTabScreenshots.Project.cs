@@ -18,7 +18,6 @@ using Beutl.Editor.Components.HistoryTab;
 using Beutl.Editor.Components.MissingMediaTab;
 using Beutl.Editor.Components.MissingMediaTab.ViewModels;
 using Beutl.Editor.Components.OutputTab;
-using Beutl.Editor.Components.OutputTab.ViewModels;
 using Beutl.Editor.Components.PathEditorTab;
 using Beutl.Editor.Components.PathEditorTab.ViewModels;
 using Beutl.Editor.Components.PropertyEditors.Services;
@@ -149,55 +148,76 @@ internal static partial class ToolTabScreenshots
         });
     }
 
-    private static async Task Export(bool running, string output)
+    // The panel that the export button of the title bar opens. The image keeps the name it had as the Export tab.
+    private static Task ExportPage(string output) => ExportPanel(output, async (panel, _) =>
     {
-        await using var project = await SampleProject.Create();
-        var ffmpeg = AddEncoder(project);
-        await Capture(project.Editor, OutputTabExtension.Instance, 640, running ? 560 : 860, output, (context, _, _) =>
-        {
-            var profile = ((OutputTabViewModel)context).SelectedItem.Value!;
-            var model = (OutputViewModel)profile.Context;
-            model.DestinationFile.Value = "/home/user/Videos/Storyboard.mp4";
-            model.SelectedEncoder.Value = ffmpeg;
-            if (running)
-            {
-                DesktopInternals.Field<ReactivePropertySlim<bool>>(profile, "_isRunning").Value = true;
-                model.HasProgress.Value = true;
-                model.ProgressText.Value = Strings.Encoding;
-                model.ProgressMax.Value = 100;
-                model.ProgressValue.Value = 42;
-                model.Elapsed.Value = "00:00:12";
-                model.Eta.Value = "00:00:16";
-                model.FrameProgressText.Value = "101 / 240";
-                model.CurrentSize.Value = "3.4 MB";
-                model.EstimatedSize.Value = "8.1 MB";
-            }
-            Settle();
-            return Task.CompletedTask;
-        });
-    }
+        object thumbnail = DesktopInternals.Property<object>(panel, "Thumbnail");
+        var picture = DesktopInternals.Property<object>(thumbnail, "Image");
+        await HeadlessTestHelpers.WaitUntilAsync(() => picture.GetType().GetProperty("Value")!.GetValue(picture) != null,
+            TimeSpan.FromSeconds(30), "The export panel did not draw its picture.");
+    });
 
-    private static async Task ExportProfiles(string output)
+    // The queue of the panel with three entries. An export needs FFmpeg, so the running one is only set to look so.
+    private static Task ExportQueue(bool running, string output) => ExportPanel(output, async (panel, checking) =>
+    {
+        foreach (string purpose in (string[])["Mp4", "YouTube", "X"])
+        {
+            object choice = DesktopInternals.Property<System.Collections.IEnumerable>(panel, "Purposes").Cast<object>()
+                .Single(item => DesktopInternals.Property<object>(item, "Purpose").ToString() == purpose);
+            DesktopInternals.Method(choice.GetType(), "Select").Invoke(choice, null);
+            await checking();
+            DesktopInternals.Method(panel.GetType(), "AddToQueue").Invoke(panel, null);
+            Settle();
+        }
+
+        object[] jobs = DesktopInternals.Property<System.Collections.IEnumerable>(panel, "ActiveJobs").Cast<object>().ToArray();
+        if (jobs.Length != 3) throw new InvalidOperationException($"The export queue has {jobs.Length} entries.");
+        if (!running) return;
+
+        Type state = DesktopInternals.Type("Beutl.ViewModels.Export.ExportJobState");
+        for (int i = 0; i < jobs.Length; i++)
+            DesktopInternals.Method(jobs[i].GetType(), "Update").Invoke(jobs[i], [Enum.Parse(state, i == 0 ? "Running" : "Waiting")]);
+
+        Assembly components = typeof(Beutl.Editor.Components.OutputTab.OutputService).Assembly;
+        object progress = DesktopInternals.Create(DesktopInternals.Type(components, "Beutl.Editor.Components.OutputTab.OutputProgress"),
+            Enum.Parse(DesktopInternals.Type(components, "Beutl.Editor.Components.OutputTab.OutputStage"), "Running"),
+            0.42, TimeSpan.FromSeconds(16));
+        DesktopInternals.Method(jobs[0].GetType(), "Show").Invoke(jobs[0], [progress]);
+        DesktopInternals.Property<IReactiveProperty<bool>>(panel, "IsQueueRunning").Value = true;
+
+        Type format = DesktopInternals.Type("Beutl.ViewModels.Export.ExportFormat");
+        object time = DesktopInternals.Method(format, "Time").Invoke(null, [TimeSpan.FromSeconds(52)])!;
+        object about = DesktopInternals.Method(format, "About").Invoke(null, [time])!;
+        var remaining = (string)DesktopInternals.Type(typeof(Strings).Assembly, "Beutl.Language.ExportStrings")
+            .GetProperty("Remaining", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)!.GetValue(null)!;
+        DesktopInternals.Property<IReactiveProperty<string>>(panel, "QueueText").Value = string.Format(remaining, about);
+    });
+
+    private static async Task ExportPanel(string output, Func<object, Func<Task>, Task> prepare)
     {
         await using var project = await SampleProject.Create();
         AddEncoder(project);
-        await Capture(project.Editor, OutputTabExtension.Instance, 640, 400, output, (context, view, host) =>
-        {
-            var model = (OutputTabViewModel)context;
-            string[] names = [Text("Master", "マスター"), "YouTube 1080p", Text("Preview copy", "確認用")];
-            while (model.Items.Count < names.Length) model.AddItem(SceneOutputExtension.Instance);
-            for (int i = 0; i < names.Length; i++) model.Items[i].Context.Name.Value = names[i];
-            model.SelectedItem.Value = model.Items[0];
-            foreach (var profile in model.Items.Take(2))
-                DesktopInternals.Property<IReactiveProperty<bool>>(profile, "IsChecked").Value = true;
-            Settle();
-            HeadlessTestHelpers.Click(view.FindControl<DropDownButton>("ProfilesButton")!);
-            var picker = host.Window.GetVisualDescendants().OfType<OutputPickerFlyoutPresenter>().SingleOrDefault()
-                ?? throw new InvalidOperationException("The profile picker did not open.");
-            HeadlessTestHelpers.Click(picker.GetVisualDescendants().OfType<Button>().Single(button => button.Name == "ProfilesTabButton"));
-            host.MovePointerAway();
-            return Task.CompletedTask;
-        });
+        object panel = DesktopInternals.Property<object>(project.Editor, "ExportPanel");
+        Task Checking() => DesktopInternals.Property<Task>(panel, "Checking");
+        DesktopInternals.Method(panel.GetType(), "Toggle").Invoke(panel, null);
+        // A folder of this run stands for the one of the computer that renders it. The panel shows only its name.
+        string folder = Path.Combine(project.ProjectFolder, "Videos");
+        Directory.CreateDirectory(folder);
+        DesktopInternals.Method(panel.GetType(), "SetFolder").Invoke(panel, [folder]);
+        await Checking();
+
+        var view = (Control)DesktopInternals.Create(DesktopInternals.Type("Beutl.Views.Export.ExportPanelView"));
+        view.DataContext = panel;
+        view.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center;
+        view.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top;
+        view.Margin = new Avalonia.Thickness(16);
+        using var host = new CaptureHost(view, 452, 900);
+        await prepare(panel, Checking);
+        await Checking();
+        host.MovePointerAway();
+        await host.WaitUntilStableAsync();
+        await host.SaveAsync(output, () => CaptureHost.Bounds(view, host.Window).Inflate(16));
+        view.DataContext = null;
     }
 
     // The FFmpeg encoder comes from an extension that the desktop adds at startup. Its settings need no FFmpeg.
