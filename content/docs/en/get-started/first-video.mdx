@@ -9,7 +9,7 @@ If you do not have Beutl yet, start with [Installation](./install.mdx).
 
 <Callout type="info">
 
-If an **FFmpeg Error** notification appears when Beutl starts, click **Install** in it. You need FFmpeg to export. See [Installing FFmpeg](./install.mdx#ffmpeg).
+When Beutl starts for the first time, it installs FFmpeg by itself. You can go on while it does. See [Installing FFmpeg](./install.mdx#ffmpeg).
 
 </Callout>
 
@@ -53,10 +53,10 @@ The next video adds a rectangle, but the steps are the same.
 Change **Opacity** from `0` to `100` over one second. The marks that set a value at a certain time are called **keyframes**.
 
 1. Click the left end of the scale above the timeline to move the playhead to the start.
-2. Click the ︙ next to **Opacity** in **Element Property**, and choose **Edit Animation in Inline View**. The ︙ turns into a diamond icon, and a keyframe appears at the start.
+2. In **Element Property**, click the ◇ next to **Opacity**. It turns into ◆, and a keyframe is made at the start.
 3. Enter `0` for **Opacity**.
 4. Click the one-second position on the scale to move the playhead there.
-5. Click the diamond icon to add a keyframe, and enter `100` for **Opacity**.
+5. Enter `100` for **Opacity**. A keyframe is added there.
 
 ## 5. Play it [#play]
 
@@ -72,14 +72,12 @@ A new scene is five minutes long. If you exported it now, the video would go on 
 
 ## 7. Export to a video file [#export]
 
-1. Open the **Export** tab at the top right. If you cannot find it, choose **View > Tools > Export**.
-2. Click the button at the right end of **Destination to save to**, choose a folder, and name the file `first-video.mp4`.
-3. Select **FFmpeg Encoder** for **Encoder**. You can leave the other settings as they are.
+1. Click **Export** in the title bar, at the top right.
+2. Keep **MP4** selected.
+3. Enter `first-video` for **File Name**. The video goes to the folder under **Save To**.
 4. Click **Export**.
 
-![The Export tab with the destination, the encoder, and the Export button](../reference/tool-tabs/_images/output/export.png)
-
-When the export finishes, the video file is in the folder you chose. Your first video is done.
+The title bar button shows the progress. When it says **Export Completed**, click it and choose **Open Folder**. Your first video is done.
 
 ## Where to go next [#next-steps]
 

@@ -77,7 +77,7 @@ EngineObject
 - **既定値:** 空の `FilterEffectGroup`
 - **アニメーション:** 不可
 
-### ブレンドモード (BlendMode)
+### ブレンド (BlendMode)
 
 この描画オブジェクトをキャンバスに合成する際のブレンドモード。
 
@@ -102,7 +102,7 @@ EngineObject
 
 宣言ファイル: [`src/Beutl.Engine/Graphics/Shapes/Shape.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Engine/Graphics/Shapes/Shape.cs)、継承元: `Drawable`。
 
-### ストローク (Pen)
+### 線 (Pen)
 
 輪郭線を描画する Pen。なし (`null`) のとき輪郭は描画されません。
 
@@ -116,7 +116,7 @@ EngineObject
 
 左上は端の形状の**フラット**、**ラウンド**、**スクエア**で、細い線がパスそのものです。右上は結合の**マイター結合**、**円形結合**、**斜めの結合**です。左下は位置の**内側**、**中央**、**外側**です。右下は破線と、**トリム終了**で短くしたストロークです。
 
-### 塗りつぶし (Fill)
+### 塗り (Fill)
 
 内部を塗るブラシ。なし (`null`) のとき塗りなしになります。
 
@@ -134,7 +134,7 @@ EngineObject
 
 宣言ファイル: [`src/Beutl.Engine/Audio/Sound.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Audio/Sound.cs)、継承元: `EngineObject`。
 
-### オフセット位置 (OffsetPosition)
+### 開始位置 (OffsetPosition)
 
 ソース音声内のどの時刻から再生を開始するか。
 
@@ -142,7 +142,7 @@ EngineObject
 - **既定値:** `00:00:00`
 - **アニメーション:** 不可
 
-### ゲイン (Gain)
+### 音量 (Gain)
 
 音量（パーセント。100 が原音）。マスター出力はすべてのサンプルをフルスケール内に収めるので、大きなゲインでも 0 dBFS を超えません。
 
@@ -151,7 +151,7 @@ EngineObject
 - **アニメーション:** 可
 - **範囲:** `[0, ∞)`
 
-### スピード (Speed)
+### 速さ (Speed)
 
 再生速度（パーセント。100 が等倍）。
 
@@ -168,7 +168,7 @@ EngineObject
 - **既定値:** 空の `AudioEffectGroup`
 - **アニメーション:** 不可
 
-### パン (Pan)
+### 左右 (Pan)
 
 左右のバランス。`0` では左右とも元のレベルで、`-100` では右側、`100` では左側が無音になります。このプロパティと続く 3 つのプロパティは **パンナー** セクションで編集します。[マルチチャンネル音声](../../get-started/multichannel-audio.mdx#パンナーで音を配置する)を参照してください。
 
@@ -236,7 +236,7 @@ EngineObject
 
 要素プロパティタブでは、**幅** と **高さ** が 1 つの **サイズ** の行にまとめて表示されます。[1 行にまとめて表示される値](../../advanced/component-animation.mdx#joined-rows)を参照してください。
 
-### 塗りつぶし (Fill)
+### 塗り (Fill)
 
 バーや線を描くブラシ。
 
@@ -244,7 +244,7 @@ EngineObject
 - **既定値:** `#FFFFFFFF` (白)
 - **アニメーション:** 不可
 
-### ゲイン (Gain)
+### 音量 (Gain)
 
 描画前に適用するビジュアライザー専用のゲイン（1 が原寸）。
 

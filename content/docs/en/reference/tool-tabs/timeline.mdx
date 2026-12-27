@@ -54,7 +54,7 @@ When **Move the playhead with a click on the timeline** is turned off in the [Ed
 The **Select Multiple** submenu, in the right-click menu of an element or of an empty area, selects elements by where they are. It measures from the point you right-clicked: its time, and the layer of the element or of the empty area.
 
 - **Select All** / **Deselect All**: the same as `Ctrl + A` / `Ctrl + Shift + A` (`Cmd` on macOS).
-- **Elements in the Same Group**: the elements grouped with the element you right-clicked, or, from an empty area, with the selected elements. It is unavailable when none of them is in a group.
+- **Linked Elements**: the elements [linked](#linked) with the element you right-clicked, or, from an empty area, with the selected elements. It is unavailable when none of them is linked.
 - **Elements on the Same Layer**: every element on the layer.
 - **Elements at This Position (All Layers)**: the elements on any layer that span the time.
 - **Preceding Elements** / **Following Elements**: the elements on the layer that start at or before the time, or that end after it.
@@ -77,7 +77,8 @@ Each command replaces the selection, and it includes locked elements. Commands t
 | Fit the whole scene / the selected elements to the view | `F` / `Shift + F` | `F` / `Shift + F` |
 | Delete selected elements | `Delete` or `Ctrl + Delete` | `Back` or `Cmd + Back` |
 | Split by current frame | `Ctrl + K` | `Cmd + K` |
-| Toggle group / ungroup | `Ctrl + G` | `Cmd + G` |
+| Group / ungroup | `Ctrl + G` / `Ctrl + Shift + G` | `Cmd + G` / `Cmd + Shift + G` |
+| Link / unlink | `Ctrl + L` | `Cmd + L` |
 | Rename element | `F2` | `Enter` |
 | Snap scene start time to current frame | `[` | `[` |
 | Snap scene end time to current frame | `]` | `]` |
@@ -138,7 +139,7 @@ Commands can ask for text or a selection inside the palette. For example, open a
 - **Add Marker** (a marker on the element moves with it)
 - **Follow** submenu: one item per marker name in time order, **Nearest beat**, and **Stop following**. See [Following markers and beats](#following-markers-and-beats)
 - **Select Multiple** submenu (see [Selecting several elements at once](#select-multiple))
-- **Group Selected Elements** / **Ungroup Selected Elements**
+- **Group Selected Elements** / **Ungroup Selected Elements**, and **Link Selected Elements** / **Unlink Selected Elements** (see [Groups](#groups))
 - **Change Color…**
 - Toggle **Disable Thumbnails**
 - **Track Matte** submenu (see [Track mattes](#track-mattes))
@@ -146,6 +147,24 @@ Commands can ask for text or a selection inside the palette. For example, open a
 - **Save as Template…** (see [Saving elements as a template](#saving-clips-as-a-template))
 - **Send to Agent** (passes the element, or the selected elements, to the Agent tab's message box)
 - **Animation** submenu: **Show All** and each property that has keyframes, to open or close its inline lane, then **Finish Editing** / **Bring to the Top** (see [Inline animation editing](#inline-animation-editing))
+
+## Groups [#groups]
+
+A group is an element that holds other elements. Select one or more elements and press **`Ctrl + G`** (`Cmd + G`), or choose **Group Selected Elements**. Beutl puts the group on the free row above them. Sounds alone make a [Sound Group](../library/containers/sound-group.mdx), 3D objects alone a 3D scene, and anything else a [Group](../library/containers/group.mdx). **Ungroup** (`Ctrl + Shift + G`) leaves the content where it is and selects it.
+
+- **The box:** the timeline draws a box around the rows of the content, and the rows end with what is in the group. Drag an element into the box or out of it to add or remove it; a label says so before you drop.
+- **Moving and editing:** moving, deleting, copying, cutting, and nudging the group's bar includes its content. A trim changes the bar alone. Locking a group locks everything in it.
+- **Time:** the group's transform and effects apply only within the group's time. What is outside it is hatched. When the range of a group is larger than its content, the selected group has a **Fit to Content** button.
+- **Folding:** **Collapse** and **Expand** hide and show the rows of a group. Folding changes neither the project nor its history.
+- **Properties:** the [Element Property](./element-property.mdx#groups) tab of a group lists its elements.
+
+### Actions for several elements [#selection-bar]
+
+When two or more elements are selected, a bar with their actions appears on the timeline, including **Group**, duplicate, delete, and **Align**: **Align start**, **Align end**, **Align to playhead**, and **Place in sequence**. A group takes its content along, and linked elements stay together.
+
+### Linked elements [#linked]
+
+Linking makes elements be selected and edited together without putting them in a group. Press **`Ctrl + L`** (`Cmd + L`), or choose **Link Selected Elements** / **Unlink Selected Elements**. Until this version, `Ctrl + G` did this.
 
 ## Following markers and beats [#following-markers-and-beats]
 
@@ -191,7 +210,7 @@ An element with a matte shows its source on the timeline: **↑** for the layer 
 
 ## Saving elements as a template [#saving-clips-as-a-template]
 
-**Save as Template…** saves the elements **Copy** would take, which are the selection plus every group it touches. A single element saves on its own. Several elements save as one template, which the [Files](./file-browser.mdx) tab identifies as **Multiple Elements**.
+**Save as Template…** saves the elements **Copy** would take, which are the selection plus what is linked to it and the content of its groups. A single element saves on its own. Several elements save as one template, which the [Files](./file-browser.mdx) tab identifies as **Multiple Elements**.
 
 Add it with **Add from Template**, from the Library, or by dropping the template file. Beutl recreates every element with new IDs and keeps their relative start times, layers, names, lengths, and groups as one undo step. If the requested place is taken, the elements go to the nearest free place together; a locked requested layer refuses the template. Elements that overlap on one layer stay overlapped. A matte that names its source layer moves with the set, so it keeps the same source.
 
@@ -318,7 +337,7 @@ An element marks the time of each of its keyframes with a small diamond along it
 
 ### Opening and closing
 
-- Click the **vertical three-dot menu (⋮)** to the right of a property and choose **Edit Animation in Inline View** to add an inline lane below that element.
+- Right-click a property's field (or click its **⋮** menu in the list of all properties) and choose **Edit Animation in Inline View** to add an inline lane below that element.
 - Or right-click the element and open **Animation**. The submenu lists each property of the element that has keyframes, by its path, such as `Rectangle › Fill › Opacity`. Click a property to open its lane, or to close the lane when it is open, and click **Show All** to open a lane for every one. An element without keyframes shows **No animations**, and on a locked element the items are unavailable.
 - The same property's animation cannot be opened inline twice at once.
 - Close it with the **× button** in the inline lane's header (the property's animation itself remains).

@@ -42,7 +42,7 @@ You can toggle the visibility of each tab from the right-click menu on a tab, or
 
 ### Search
 
-Type a keyword into the input box to search across the items in every tab. Results show the item name, description, and type (drawable, effect, etc.), sorted by relevance.
+Type a keyword into the input box to search across the items in every tab. Results show the item name, description, and type (drawable, effect, etc.), sorted by relevance. With several words, an item has to match every one of them. Full-width and half-width forms, and hiragana and katakana, are treated as the same. Other list searches in Beutl read words this way too.
 
 ![Search results with the group, description, and kind of each item](_images/library/search.png)
 
@@ -79,7 +79,7 @@ Representative categories:
 - **Transitions**, grouped as **Fades & Dissolves**, **Wipes**, **Motion**, and **Stylized**
 - **Audio effects**, grouped as **EQ & Cleanup**, **Dynamics**, **Time & Pitch**, and **Delay & Modulation**
 
-When you add a container such as **Group**, **Decorator**, **Sound Group**, or **3D Scene** on its own, by dropping it on the timeline or the preview or with **Add Element**, its element gets a [portal](../library/portal/portal-object.mdx) that takes in the elements on the five layers below it. A **3D Scene** also brings a **Cube** on the layer just below it, so the scene shows something right away; see [3D Scene](../library/3d-objects/3d-scene.mdx#usage).
+When you add a container such as **Group**, **Decorator**, **Sound Group**, or **3D Scene** on its own, by dropping it on the timeline or the preview or with **Add Element**, its element takes in what is on the layer right below it, and is shown on the timeline as a [group](./timeline.mdx#groups). A **3D Scene** also brings a **Cube** on the layer just below it, so the scene shows something right away; see [3D Scene](../library/3d-objects/3d-scene.mdx#usage).
 
 For details on each item, see the [Library reference](../library/index.mdx).
 

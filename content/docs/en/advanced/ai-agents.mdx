@@ -9,15 +9,15 @@ Beutl installs one **`beutl-agent` MCP server** for both live editing and headle
 
 ## Setting up from the app
 
-Open **Settings → AI Agents**.
+Open **Settings → AI Agents**. The page lists your providers, with whether each is ready, and under **External agents** every agent Beutl is installed for. Each installation there can be updated or removed on its own, and **Update all** updates them together.
 
 ![The agent, the install scope, and the components to install](../settings/_images/ai-agents.png)
 
-1. Choose the **Agent** and **Install scope**: **Project** or **Global (user profile)**. For a project installation, select the **Project folder**.
+1. Under **External agents**, open **Choose where to install** to pick the **Agent** and the **Install scope**: **Project** or **All projects**. For a project installation, select the **Project folder**.
 2. Under **Components**, select **Skills**, **Subagents** (where supported), and **MCP server**.
 3. Press **Install**. Beutl writes the configuration or registers the server through the agent's CLI. If automatic registration is unavailable or fails, follow the instructions shown on the page.
 
-The MCP executable ships with Beutl. If it cannot be found, reinstall Beutl or specify an existing server under **Advanced → Command** and **Arguments (one per line)**. The generated configuration sets `BEUTL_HOME` to Beutl's profile directory so the server can discover the editors in that profile. You do not need to copy a live URL or bearer token into the agent configuration.
+The MCP executable ships with Beutl. If it cannot be found, reinstall Beutl or specify an existing server under **Advanced → MCP server command** and **Arguments (one per line)**. The generated configuration sets `BEUTL_HOME` to Beutl's profile directory so the server can discover the editors in that profile. You do not need to copy a live URL or bearer token into the agent configuration.
 
 <Callout type="info" title="Upgrading an older integration">
 
@@ -36,13 +36,26 @@ The Agent tab runs a coding agent CLI installed on your computer, and the CLI ke
 
 Each provider shows its own mark here and in the Agent tab. The tab's model picker also lists, dimmed, presets whose CLI is installed but not added; choosing one, or **Set up providers**, opens this page. The tab remembers the models each provider reported last, so their names and reasoning levels show as soon as it opens, and asks the provider again when you open the model picker.
 
+## Working in the Agent tab [#agent-tab]
+
+The Agent tab runs on Node.js. Beutl downloads it the first time you use an agent, and a notice above the message box shows the progress. See [Additional Components](../settings/components.mdx).
+
+- **Notes on the preview and timeline:** turn on the note tool in the preview (`N`), then click an element, drag a box, or draw a line, and write what should change. A drag on the timeline's ruler marks a range. The notes wait above the message box and go to the agent in one message, each with its time, region, elements, and a picture of the frame. A marker's editor has **Send to Agent** too.
+- **What a turn changed:** the row under a reply lists the changes by element, with the frame before and after. Click a change to go to it.
+- **Going back:** **Regenerate response** and **Edit from here** can take the scene back together with the conversation, or leave the scene as it is. The first choice is unavailable when the scene was edited after that turn, or after a restart.
+- **Titles:** a thread takes the name the agent gives its session. **Regenerate title** asks a model for a new one.
+- **Usage limits:** for Claude Code and Codex, the context meter lists each limit of your plan and when it resets. From 80% a notice appears above the message box, and at the limit you can choose another model or have the message sent once the limit resets. A scheduled message is lost when you close Beutl.
+- **Background commands:** a command that Claude Code leaves running goes on after its turn, with a stop button above the message box, and the agent continues by itself when it ends.
+- **Suggest the next message:** turn it on in **Settings → AI Agents** under **Messages and notifications**. After a turn, the empty message box shows what you may want to write next, and `Tab` writes it without sending. Claude Code only; it uses a little of your plan each turn.
+- **Project instructions:** **Project instructions** in the tab's **⋯** menu edits `AGENTS.md` in the project's folder, which agents read for rules that hold for the whole project, such as fonts and colors.
+
 ## Editing a running editor
 
 1. Call `list_instances` and identify the desired editor by its process ID, project, and active scene.
 2. Pass its `instanceId` to `list_scenes` and choose a returned `sceneId`.
 3. Include `instanceId` on every subsequent live call, including job polling. Include `sceneId` on scene reads, edits, history operations, and renders. Catalog queries and job polling do not need `sceneId`.
 
-There is no attach step or shared selected scene. Scene calls normally preserve the visible editor selection. Enable **Follow live MCP edits (experimental)** in **Settings → AI Agents** to follow edits and still renders in the scene tab, selection, playhead, and property editor. Follow mode does not move into a project kept in the background.
+There is no attach step or shared selected scene. Scene calls normally preserve the visible editor selection. Enable **Follow live edits (experimental)** in **Settings → AI Agents** to follow edits and still renders in the scene tab, selection, playhead, and property editor. Follow mode does not move into a project kept in the background.
 
 Live tools reach the scenes of every project loaded in a window, not only the one on screen, and `list_scenes` lists them with each scene's project path. `open_project` and `create_project` show the project only while the window shows none; otherwise they load it in the background and leave your view as it is. A call from an Agent tab thread that has no `sceneId`, such as opening a browser tab, works in the thread's own project.
 
@@ -125,7 +138,7 @@ For a scene of more than 40 Elements, `get_started` lists 40 of them spread over
 
 [HTML clips](../reference/library/drawables/scripted/html-page.mdx) are part of the project like any other element. `get_started` describes them, and when an edit with `apply_edit` inserts a page whose top-level elements have `data-start`, `data-duration` and `data-track-index`, the page is split into one Element for each clip in the same undo step. A page that `apply_edit` adds, or whose source it changes, gets a variable for each declaration in its `data-composition-variables`, so you can edit them in the Element Property tab. `reload_from_disk` brings in changes made to the HTML file and lists the Elements that lost their clips.
 
-An export that an agent starts with `export_video` in a running editor appears with your own exports in the title bar and can be stopped there, as described in [Export](../reference/tool-tabs/output.mdx#title-bar).
+An export that an agent starts with `export_video` in a running editor appears below the queue of the export panel and can be stopped there, as described in [Export Panel](../reference/tool-tabs/output.mdx#queue).
 
 `send_feedback` lets an agent report a defect, a missing capability, or confusing behavior in Beutl to its developers, on its own judgment. The report carries the title and message the agent writes, the Beutl version and OS, an ID of the Beutl session when there is one, and, when given, a tool name and an error code. The tool tells the agent to leave project content, file paths, media names, prompts, and account details out of what it writes, but the text is sent as written. The agent goes on with its work whether or not the report is sent.
 
@@ -173,6 +186,8 @@ The browser tools open, read, and act on the [Browser](../reference/tool-tabs/we
 `undo` and `redo` reverse and replay edits through history. Live sessions share the user's history, so inspect `read_history` and its `nextUndo` before undoing. Save a file-backed session again after undoing.
 
 ## Source
+
+- [`AiAgentSettingsPage.axaml`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl/Pages/SettingsPages/AiAgentSettingsPage.axaml) / [`AgentStrings.resx`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl.Language/AgentStrings.resx) (the settings page and the Agent tab)
 
 - [`AgentToolkitMcpServer.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.AgentToolkit/AgentToolkitMcpServer.cs)
 - [`LiveInstanceTools.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.AgentToolkit/Live/LiveInstanceTools.cs)

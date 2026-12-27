@@ -161,7 +161,7 @@ This object inherits from `Drawable` and exposes the [common properties](../comm
 
 ## Usage
 
-When you add a **3D Scene** on its own from the Library, by dropping it on the timeline or the preview or with **Add Element**, Beutl also adds a **Cube** on the layer just below it, so the scene shows something right away. The 3D Scene's element takes in the 3D objects and lights on the five layers below it through its [portal](../portal/portal-object.mdx), so you can add more of them on the next layers. Both elements are added in one undo step, on neighboring layers; when a layer there is taken or locked, they go to free layers together. When no 3D object on those layers overlaps the scene in time and the scene has no skybox, its element shows a [warning](../../tool-tabs/timeline.mdx#element-warnings).
+When you add a **3D Scene** on its own from the Library, by dropping it on the timeline or the preview or with **Add Element**, Beutl also adds a **Cube** on the layer just below it, so the scene shows something right away. The 3D Scene is a [group](../../tool-tabs/timeline.mdx#groups) on the timeline that holds the cube. Drag more 3D objects and lights into its box to add them. Both elements are added in one undo step, on neighboring layers; when a layer there is taken or locked, they go to free layers together. When no 3D object on those layers overlaps the scene in time and the scene has no skybox, its element shows a [warning](../../tool-tabs/timeline.mdx#element-warnings).
 
 ## Source
 

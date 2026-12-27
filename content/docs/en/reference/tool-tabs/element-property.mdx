@@ -21,45 +21,37 @@ Use **Pin Tab** in the tab header's right-click menu to keep that element visibl
 
 ## Layout
 
-The objects contained in the selected element are listed vertically as **expandable panels**.
-Each panel consists of the following parts.
+The tab shows the element as a panel that is arranged by what you change, not as a list of all its properties.
 
-- **Reorder handle** (dots at the far left): Drag vertically to change the object's order
-- **Visibility toggle**: Enable or disable the object
-- **Name label**: The object's type name (hover to see a tooltip with its description)
-- **Expand/collapse button**: Click to open or close the property area
-- **Property area**: Shows a dedicated editor for each property when expanded
+- **The first line** shows the element's icon, color, name, and length, with buttons to hide it, to lock it, and a menu (**Rename**, **Lock**, **Save as Template…**, **Send to Agent**, **Show all properties**). Double-click the name to change it.
+- **Below it** lies the time of the element with the keyframes of its values. Click a keyframe to go there, or drag to move the playhead. While the pointer is over a field, only that field's keyframes show.
+- **Sections** follow: first what only this kind of object has, such as the text and font of a text, then **Placement**, **Appearance**, and the effects. Position, scale, and rotation are fields whichever transform holds them, and a missing transform is added with your first edit. Transforms stacked on top follow as rows.
+- **Effects** are one line each, with a grip to reorder, the name, and what it is set to. Click to open one in place. While all effects or the whole transform are off, the section shows a crossed eye that turns them on.
+- **Media files** show a thumbnail or a waveform instead of a path, with the size or length, how much of a video the element uses, and a **Replace** button.
 
-If the element contains many objects, scroll the tab vertically to browse them all.
+**Show all properties** opens the full list, with a search box. Each tab remembers which of the two it shows. The **Edit** button of a brush's picture, the objects of a 3D scene, and a [transition](./transition.mdx) use the same fields.
 
-Lists inside a panel, such as transforms, filter effects, audio effects, and path figures, show their items the same way. An expanded item's rows start under its name, and a line under its grip runs beside them. The items of a nested group start under their group's name, with a line for each level.
+![Expanded rectangle properties with animated width](_images/element-properties.png)
+
+### Groups [#groups]
+
+The panel of a [group](./timeline.mdx#groups) has an **Elements** section: a row for each element in it, with its color, name, and an eye. Click a row to select the element, and use the button beside the title to add one from the library. The **Placement** fields move, scale, and rotate the group as a whole, and you can ungroup from the panel. What you drop on the panel goes into the group, while an effect or another group works on the group itself.
 
 ## Working with objects
 
-### Reordering
+- Drag the grip of an effect, a transform, or another listed item to change the order in which they apply.
+- Right-click a field or a row for its menu.
+- Drop items (drawables, sounds, etc.) from the [Library](./library.mdx) onto this tab to add objects to the selected element.
 
-Drag the handle on the left edge of a panel up or down to rearrange objects within the same element. The order directly affects the order in which drawing and effects are applied.
+### Changing how a value moves [#movement]
 
-### Toggling enabled / disabled
+A value that moves shows its number in amber, and a small curve behind its name. Click the curve to open a window with the values it goes **From** and **To**, the way it moves (**Linear**, **Ease out**, **Ease in**, **Ease in-out**, **Overshoot**, **Bounce**), and the time it takes. **Play** plays only this part, the arrows go to the previous or next segment, and **Remove animation** ends the animation. Other curves are set in the [Graph Editor](./graph-editor.mdx).
 
-Use the eye icon in the header (the visibility toggle) to enable or disable the object. Disabled objects are excluded from drawing and processing.
+A row shows the value at the playhead. An edit between two keyframes adds a keyframe there, and the rest of the movement stays as it was. For values with nothing in between, such as a text, a font, or a choice, the edit changes the next keyframe instead.
 
-### Expanding / collapsing
+### Brushes
 
-Click the button at the right end of the header to open or close the property area. The expand/collapse state is saved per element and restored the next time you open the same element.
-
-### Right-click menu (on a panel header)
-
-| Item | Action |
-|------|--------|
-| **Remove** | Removes this object from the element |
-| **Save as Template…** | Names the object and registers it in the library as a template |
-
-## Adding objects
-
-### Drag and drop from the library
-
-Drop items (drawables, sounds, etc.) from the [Library](./library.mdx) onto this tab to add objects to the selected element. The drop position determines where the new object is inserted.
+The window of a brush has a tab for each kind: none, solid, gradient, image, and noise. The common settings are on the first page, and **Details** has the rest. The **X**, **Y**, **Scale**, and **Rotation** fields move the picture of a brush, as **Placement** does for an object.
 
 ## Transforms and effects
 
@@ -99,7 +91,7 @@ When effects come after Mesh Warp, Corner Pin, or Puppet, the preview hides them
 
 Expanding an object reveals a per-property editor.
 
-For animated properties, use the **vertical three-dot menu (⋮)** on the right side of the property to open the [Graph Editor](./graph-editor.mdx) or to inline-expand the animation onto the timeline.
+Right-click a field for its menu; in the list of all properties, the **vertical three-dot menu (⋮)** on the right of a row is the same. For animated properties, it opens the [Graph Editor](./graph-editor.mdx) or expands the animation onto the timeline.
 
 The same menu sets an expression with **Edit Expression…**. While a property has an expression, its field shows the expression's result, and you can still type, drag, or pick a value for most kinds of property: the edit changes the value under the expression, which the expression reads as `Value`. See [Expressions](../../advanced/expressions.mdx).
 
@@ -178,7 +170,7 @@ When several elements are selected on the timeline, a tab that is not pinned edi
 
 - **Only what every element has is shown.** Properties match by name and type. Effects, transforms, and other list items match by type, in the order each element holds them, so the first blur of one element stands for the first blur of another. When a text and a rectangle are selected, the properties of a drawable that they share appear under a header such as **Text / Rectangle**.
 - **Each element takes an edit as its own editor would.** Times move with the element: a value goes to the keyframe as far into each element as the playhead is into the one shown, or at the playhead itself in an animation that uses **Use the Global Clock**. When no keyframe sits at that time, the value goes to the next one, as it does when you edit one element. An element whose value an expression gives keeps its expression, and the edit goes to the value under it, where that kind of editor can [edit under an expression](../../advanced/expressions.mdx#editing-under-an-expression); otherwise that element keeps its value. Adding a keyframe or setting an expression works on each element's own values.
-- **Differing values are marked.** When the elements hold different values, a dot appears on the row's ⋮ button. Its tooltip lists each element's value, and its menu offers **Set All Elements to This Value**. Brush, pen, and texture rows offer the types to switch to instead.
+- **Differing values are marked.** When the elements hold different values, the field reads **Mixed** (in the list of all properties, a dot appears on the row’s ⋮ button). Right-click the field and choose **Same Value for All** (**Set All Elements to This Value** in the list). Brush, pen, and texture rows offer the types to switch to instead.
 - **Locked elements stay as they are.** A note above the properties says how many are left out, or that the selected elements have nothing in common to edit.
 - **A new media file sets each length.** When you choose a new video or sound file, each element that receives it takes the length of its new media, in one undo step.
 - **Some edits stay with the element shown.** The ⋮ menu does not offer the inline animation view, and edits inside a node graph reach only the element shown.

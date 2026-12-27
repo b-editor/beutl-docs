@@ -95,14 +95,11 @@ Beutl 内蔵の更新機能は、新しい Flatpak バンドルをダウンロ�
 
 ## FFmpeg をインストールする [#ffmpeg]
 
-Beutl は、動画や音声の読み込みと書き出しに [FFmpeg](https://ffmpeg.org/) を使います。FFmpeg が見つからないと、起動時に **FFmpegエラー** という通知が表示されます。
+Beutl は、動画と音声の読み込みと書き出しに [FFmpeg](https://ffmpeg.org/) を使います。起動時に FFmpeg がない場合は、自動でインストールします。進み具合はタイトルバーの[ステータス](../reference/index.mdx#application-status)ボタンで確認できます。
 
-1. 通知の **インストール** をクリックします。
-2. **FFmpegは正常にインストールされました。** と表示されるまで待ちます。
+Windows と Linux では、Beutl が自分のホームフォルダー（既定は `~/.beutl`）に FFmpeg をダウンロードします。macOS では Homebrew がインストールします。Homebrew がない場合は、管理者のパスワードが必要になるため、インストールする前に通知で確認します。
 
-Windows と Linux では、FFmpeg をダウンロードして Beutl のホームフォルダー（既定は `~/.beutl`）に保存します。macOS では Homebrew を使ってインストールし、Homebrew がなければ先に Homebrew をインストールします。
-
-通知を閉じてしまった場合は、Beutl を起動し直すともう一度表示されます。インストール後の確認に失敗したと表示された場合も、Beutl を起動し直してください。
+ダウンロードをキャンセルした場合は、次の起動時にもう一度試します。自分でインストール、再インストール、削除するには、設定の[追加コンポーネント](../settings/components.mdx)を使います。
 
 ## Beutl を更新する
 
@@ -177,4 +174,4 @@ AI コーディングエージェントを利用している場合は、更新�
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Core/Serialization/FileFormat.cs) / [`ElementTransitions.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.ProjectSystem/ProjectSystem/ElementTransitions.cs) / [`NativeScrollInput.Windows.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/Helpers/NativeScrollInput.Windows.cs)
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Core/Serialization/FileFormat.cs)
 - [`net.beditor.Beutl.yml`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/packages/flatpak/net.beditor.Beutl.yml)
-- [`FFmpegInstallNotifier.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallNotifier.cs) / [`FFmpegInstallService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallService.cs)（FFmpeg のインストール）
+- [`FFmpegComponent.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.24/src/Beutl.Extensions.FFmpeg/FFmpegComponent.cs) / [`FFmpegInstallNotifier.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.24/src/Beutl.Extensions.FFmpeg/FFmpegInstallNotifier.cs)

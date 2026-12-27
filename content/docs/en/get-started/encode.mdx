@@ -17,40 +17,33 @@ You can also drag the red end bar on the scale of the timeline.
 
 ## Export to a video file [#export]
 
-1. Open the **Export** tab. If you cannot find it, choose **View > Tools > Export**.
-2. Click the button at the right end of **Destination to save to** and choose a folder and a file name. If you are not sure of the format, use `.mp4`.
-3. Select an **Encoder**. The list shows only those that support the extension of the destination.
+1. Click **Export** in the title bar. You can also choose **File > Export…** or press `Ctrl + E` (`Cmd + E` on macOS).
+2. Choose what the video is for. If you are not sure, keep **MP4**.
+3. Enter a **File Name** and check the folder under **Save To**.
 4. Click **Export**.
 
-![The Export tab with the destination, the encoder, and the Export button](../reference/tool-tabs/_images/output/export.png)
-
-The frame rate, audio channels, and similar settings start with the values of the scene. To set everything for a certain quality or platform at once, use a [built-in preset](../reference/tool-tabs/output.mdx#built-in-presets).
+The frame size and frame rate start with the values of the scene. YouTube, X, Vertical, Discord, and the other purposes set what suits them. See [Choosing what the video is for](../reference/tool-tabs/output.mdx#purposes).
 
 ## Follow the export [#progress]
 
-The Export tab shows the progress, the remaining time, and the file size. Click **Cancel** to stop.
+The panel closes, and the button in the title bar shows the progress and the time left. Click it to open the queue, where you can stop the export. When it ends, click the button to play the video or open its folder.
 
-![An export in progress, with the Cancel button above the times, frames, and sizes](../reference/tool-tabs/_images/output/progress.png)
-
-You can go on editing during an export. The exported video shows the scene as it was when the export started. The export continues when you close its tab or scene, and you can follow and stop it from **Status** in the title bar.
+You can go on editing during an export. The exported video shows the scene as it was when the export started, and the export continues when you close the scene.
 
 ## When an export does not work [#troubleshooting]
 
-- **You cannot press "Export"**: Check that both **Destination to save to** and **Encoder** are set.
-- **"FFmpeg Error" appears**: Install FFmpeg as described in [Installing FFmpeg](./install.mdx#ffmpeg).
-- **The video goes on with nothing to see**: Check the [length of the scene](#check-length).
+- **You cannot press "Export"**: Read the warnings in the panel. They name what stands in the way, such as missing media, a scene without elements, or a missing FFmpeg.
+- **"This export needs FFmpeg" appears**: Click **Install** beside it, or see [Installing FFmpeg](./install.mdx#ffmpeg).
+- **The video goes on with nothing to see**: Check the [length of the scene](#check-length), or choose **Exclude** in the warning.
 - **A scene with 3D stops with an error**: When Vulkan is unavailable or a 3D scene exceeds the limits of the GPU, Beutl stops the export instead of writing a video without the 3D content. The error explains the cause.
 
 ## Learn more [#learn-more]
 
-- Codecs, presets, and exporting with several settings: [the Export tab](../reference/tool-tabs/output.mdx)
+- Purposes, detailed settings, presets, and the queue: [the export panel](../reference/tool-tabs/output.mdx)
 - Exporting in 5.1 or 7.1: [Multichannel Audio](./multichannel-audio.mdx#export-it)
 
 ## Source
 
-- [`OutputViewModel.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl/ViewModels/Tools/OutputViewModel.cs)
-- [`Scene3DRenderNode.cs`](https://github.com/b-editor/beutl/blob/3c91433e54ac8a83c96bf80e899ec590a1c23c16/src/Beutl.Engine/Graphics3D/Scene3DRenderNode.cs) (3D content that cannot be rendered)
-- [`MFEncodingExtension.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Extensions.MediaFoundation/Encoding/MFEncodingExtension.cs)
-- [`EncoderOptionsEditor.cs`](https://github.com/b-editor/beutl/blob/f9cbaeef9da0077f6745010a2d69955e12c45187/src/Beutl.Extensions.FFmpeg/PropertyEditors/EncoderOptionsEditor.cs)
-- [`CodecPickerViewModel.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Extensions.FFmpeg/PropertyEditors/CodecPickerViewModel.cs)
-- [`AudioEncoderSettings.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Engine/Media/Encoding/AudioEncoderSettings.cs)
+- [`ExportPanelViewModel.Settings.cs`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl/ViewModels/Export/ExportPanelViewModel.Settings.cs) / [`ExportPanelViewModel.Checks.cs`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl/ViewModels/Export/ExportPanelViewModel.Checks.cs)
+- [`SceneEditorExtension.Commands.cs`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl/Services/PrimitiveImpls/SceneEditorExtension.Commands.cs)
+- [`Scene3DRenderNode.cs`](https://github.com/b-editor/beutl/blob/0591cec00c402700056c6c6f87b26834f489168d/src/Beutl.Engine/Graphics3D/Scene3DRenderNode.cs)

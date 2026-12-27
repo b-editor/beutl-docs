@@ -13,10 +13,10 @@ description: "Set up an AI coding agent and edit your Beutl project using natura
 ## 1. Install the integration
 
 1. Open **Settings → AI Agents**.
-2. Select your **Agent** (Claude Code, Codex, Cursor, Gemini CLI, and many others are supported).
+2. Under **External agents**, open **Choose where to install** and select your **Agent** (Claude Code, Codex, Cursor, Gemini CLI, and many others are supported).
 3. Choose an **Install scope**:
    - **Project**: Installs into a single project folder—ideal for trying it out.
-   - **Global (user profile)**: Makes the integration available across all folders.
+   - **All projects**: Makes the integration available across all folders.
 4. Keep **Components** (Skills, Subagents, MCP server) checked and click **Install**.
 
 ![The agent, the install scope, and the components to install](../settings/_images/ai-agents.png)
@@ -39,7 +39,7 @@ The agent calls the `beutl-agent` server's `list_instances` and `list_scenes` to
 
 <Callout type="idea">
 
-Enable **Follow live MCP edits (experimental)** in **Settings → AI Agents** to automatically follow the agent's edits across the active scene, playhead, and property editor. If the agent omits `instanceId`, the edit runs headlessly against project files instead of modifying the running editor.
+Enable **Follow live edits (experimental)** in **Settings → AI Agents** to automatically follow the agent's edits across the active scene, playhead, and property editor. If the agent omits `instanceId`, the edit runs headlessly against project files instead of modifying the running editor.
 
 </Callout>
 

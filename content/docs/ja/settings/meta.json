@@ -3,6 +3,7 @@
   "pages": [
     "editor",
     "extension",
+    "components",
     "font",
     "performance",
     "preview",

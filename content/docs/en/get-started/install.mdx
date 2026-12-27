@@ -95,14 +95,11 @@ System-wide installations (the default for `flatpak install` and GNOME Software)
 
 ## Installing FFmpeg [#ffmpeg]
 
-Beutl uses [FFmpeg](https://ffmpeg.org/) to read and export video and audio. If it cannot find FFmpeg, an **FFmpeg Error** notification appears when it starts.
+Beutl uses [FFmpeg](https://ffmpeg.org/) to read and export video and audio. When Beutl starts without it, it installs it by itself. The [Status](../reference/index.mdx#application-status) button in the title bar shows the progress.
 
-1. Click **Install** in the notification.
-2. Wait until it says **FFmpeg has been installed successfully.**
+On Windows and Linux, Beutl downloads FFmpeg into its home folder (`~/.beutl` by default). On macOS, Homebrew installs it. If you do not have Homebrew, a notification asks before installing it, as that needs an administrator's password.
 
-On Windows and Linux, Beutl downloads FFmpeg into its home folder (`~/.beutl` by default). On macOS, it installs FFmpeg with Homebrew, and installs Homebrew first if you do not have it.
-
-If you closed the notification, restart Beutl to see it again. Restart Beutl as well if it says that the verification failed after the installation.
+If you cancel the download, Beutl tries again at the next start. To install, reinstall, or remove FFmpeg yourself, use [Additional Components](../settings/components.mdx) in Settings.
 
 ## Updating Beutl
 
@@ -177,4 +174,4 @@ Once Beutl is installed, go on to [Making Your First Video](./first-video.mdx).
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Core/Serialization/FileFormat.cs) / [`ElementTransitions.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.ProjectSystem/ProjectSystem/ElementTransitions.cs) / [`NativeScrollInput.Windows.cs`](https://github.com/b-editor/beutl/blob/002aefdf04748db026dfeaf506d5e465576ca08c/src/Beutl.Editor.Components/Helpers/NativeScrollInput.Windows.cs)
 - [`FileFormat.cs`](https://github.com/b-editor/beutl/blob/2c662378061e338f16e0f6f70e03704c172c5891/src/Beutl.Core/Serialization/FileFormat.cs)
 - [`net.beditor.Beutl.yml`](https://github.com/b-editor/beutl/blob/97ec3fb0e4a778a68c5de64aec537ec862dfdc5e/packages/flatpak/net.beditor.Beutl.yml)
-- [`FFmpegInstallNotifier.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallNotifier.cs) / [`FFmpegInstallService.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.23/src/Beutl.Extensions.FFmpeg/FFmpegInstallService.cs) (installing FFmpeg)
+- [`FFmpegComponent.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.24/src/Beutl.Extensions.FFmpeg/FFmpegComponent.cs) / [`FFmpegInstallNotifier.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.24/src/Beutl.Extensions.FFmpeg/FFmpegInstallNotifier.cs)
