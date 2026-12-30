@@ -28,7 +28,8 @@ internal sealed class WaveTool : RuntimeComponent
 {
     private const string Version = "1.4.0";
 
-    private static string Folder => Path.Combine(BeutlEnvironment.GetHomeDirectoryPath(), "wavetool");
+    private static string Folder
+        => Path.Combine(BeutlEnvironment.GetExtensionDirectoryPath("Vendor.WaveTools"), "wavetool");
 
     public override string Id => "vendor.wavetool";
 
@@ -66,6 +67,8 @@ internal sealed class WaveTool : RuntimeComponent
         => RuntimeComponentFiles.DeleteDirectoryAsync(Folder, cancellationToken);
 }
 ```
+
+The example installs into [the folder of its package](./pitfalls.mdx#extension-folder), which needs preview.25. `"Vendor.WaveTools"` stands for your package ID.
 
 ## Asking for it [#asking-for-it]
 
@@ -133,7 +136,7 @@ If frames that are already drawn, or files that are already open, can look diffe
 - `Id` is saved and must be unique among all extensions, so begin it with the ID of your package. Registering a second component with the same `Id` throws.
 - `FindInstalledAsync` is called whenever something needs the software, where that asks for it, which can be the UI thread. Look at the files and return a completed task; avoid starting a program or asking a server there. When it throws, the software counts as not installed.
 - Prepare everything in the folder of `CreateWorkDirectory` and end with `MoveIntoPlaceAsync`. An installation that fails or is canceled then leaves nothing behind, and what was there before stays. On Windows, a file that is held open keeps its folder from being replaced or removed, which fails with the kind `InUse`. A program that runs from the folder does not: it goes on with the old files, which are deleted later.
-- Give a checksum whenever the publisher has one. Without it, only the connection vouches for the file.
+- Give a checksum whenever the publisher has one. Without it, only the connection vouches for the file. Since preview.25, `DownloadAsync` goes on with a download that breaks off, if the server knows range requests; without a checksum it starts again from the beginning.
 - `InstallAsync`, `UninstallAsync` and `FindReleaseAsync` should not touch the UI: they are not called on the UI thread.
 - The installed MCP server loads the `RuntimeComponentExtension`s of packages that offer [agent tools](./editor-integration.mdx#mcp-tools), so a tool can ask for its software there too. It installs nothing when it starts, whatever `AutoInstall` says.
 

@@ -222,6 +222,49 @@ In preview.9 these overrides lived on the object class and received a `resource`
 
 </div>
 
+## Fitting a picture to the frame [#frame-fit]
+
+Since preview.25, a drawable that shows a picture of a fixed size can offer the **Fit**, **Fill** and **Original** choice of Beutl's images and videos. Declare a property of type `Beutl.Media.FrameFit`, and scale what you measure and draw by `CalculateScale(frameSize, contentSize)`. The editor shows the switch for every property of this type.
+
+```csharp
+using Beutl;
+using Beutl.Engine;
+using Beutl.Graphics;
+using Beutl.Graphics.Rendering;
+using Beutl.Media;
+
+public sealed partial class Card : Drawable
+{
+    public Card()
+    {
+        ScanProperties<Card>();
+    }
+
+    public IExpressionProperty<FrameFit> FrameFit { get; } = Property.CreateExpression(Beutl.Media.FrameFit.None);
+
+    public new partial class Resource
+    {
+        protected override Size MeasureCore(Size availableSize)
+        {
+            var picture = new Size(1920, 1080);
+            return picture * FrameFit.CalculateScale(availableSize, picture);
+        }
+
+        protected override void OnDraw(GraphicsContext2D context)
+        {
+            var picture = new Size(1920, 1080);
+            float scale = FrameFit.CalculateScale(context.Size, picture);
+            using (context.PushTransform(Matrix.CreateScale(scale, scale)))
+            {
+                context.DrawRectangle(new Rect(0, 0, picture.Width, picture.Height), Brushes.Resource.White, null);
+            }
+        }
+    }
+}
+```
+
+`Fit` keeps the whole picture inside the frame, `Fill` covers the frame and cuts off what is outside, and `None` keeps the size of the picture. The element's own transform applies on top.
+
 ## Editing points in the preview [#editing-handles]
 
 Implement `IEditingHandleProvider` to show draggable points on the preview. The host asks the selected object first, so an effect inside a drawable can provide handles as well as the drawable itself. Positions are in the owning drawable's local logical coordinates; the host applies its transform and commits each drag to the history on release.

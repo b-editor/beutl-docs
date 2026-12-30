@@ -3,7 +3,7 @@ title: "エディターとの連携"
 description: "公開された拡張契約を使って、コマンド、プロパティエディター、MCP ツール、要素のソースを登録し、ブラウザのダウンロードを引き受けます。"
 ---
 
-Beutl 2.0.0-preview.24 は、これらの契約を `Beutl.Extensibility` から公開しています。[preview.24 の SDK](./create-csproj.mdx) を使い、拡張機能を再ビルドしてください。以前のプレビューでは、名前空間が同じままアセンブリ間を移動した契約型があります。
+Beutl 2.0.0-preview.25 は、これらの契約を `Beutl.Extensibility` から公開しています。[preview.25 の SDK](./create-csproj.mdx) を使い、拡張機能を再ビルドしてください。以前のプレビューでは、名前空間が同じままアセンブリ間を移動した契約型があります。
 
 ## コマンド [#commands]
 
@@ -61,6 +61,8 @@ preview.17 以降、`ToolWindowExtension` も自身の `ContextCommands` から�
 </div>
 
 `Register` と `RegisterValue` は、値の型が `TValue` と完全に一致するプロパティを選びます。特定の所有者やプロパティに絞る場合は `PropertyEditorOptions.Match` を設定します。`Register` では `CreateNodeControl`、`CreateListItemControl`、`CreateSettingsControl` で各表示場所に対応します。省略した場所では、次の候補のエディターが選ばれます。
+
+ノード用のコントロールは、高さ 32 px のフィールドが 4 px 間隔で並ぶ間に置かれるため、独自の余白は不要です。preview.25 以降は、ノードの入力が持つオブジェクトのプロパティにも表示されます。この場所では、`CreateNodeControl` のないエディターはプロパティパネルのコントロールを表示します。書き出しパネルの詳細もこれらのエディターを使うため、コントロールのファクトリは呼び出しのたびに新しいコントロールを返してください。
 
 `IPropertyAdapter` と、そのジェネリック・アニメーション・式のインターフェースは **Beutl.Engine アセンブリ**にあり、名前空間は **`Beutl.Extensibility`** です。`GetCoreProperty()` は削除されています。アダプターが元の `Beutl.IProperty` を公開している場合は `GetEngineProperty()` で取得できます。`IAnimatablePropertyAdapter.Animation` は `IKeyFrameAnimation?`、ジェネリック版は `KeyFrameAnimation<T>?` です。
 
@@ -122,9 +124,9 @@ public sealed class WrappedTextContext(
 
 複数のプロパティを書き換えるエディターでは、[履歴の編集セッション](./pitfalls.mdx#one-undo-step-for-several-changes)を使ってください。複数の表示場所で同じ Avalonia コントロールを共有しないでください。
 
-### 要素プロパティタブのフィールド [#element-fields]
+### 「プロパティ」タブのフィールド [#element-fields]
 
-preview.24 以降、**「要素プロパティ」** タブは要素をフィールドのパネルとして表示し、幅に余裕があれば 2 つを 1 行に並べます。**「すべてのプロパティ」** では、これまでの一覧が表示されます。`Register`、`RegisterGroup`、`RegisterValue` の登録は、このパネルのエディターも提供します。
+preview.24 以降、**「プロパティ」** タブ（preview.24 では **「要素プロパティ」**）は要素をフィールドのパネルとして表示し、幅に余裕があれば 2 つを 1 行に並べます。**「すべてのプロパティ」** では、これまでの一覧が表示されます。`Register`、`RegisterGroup`、`RegisterValue` の登録は、このパネルのエディターも提供します。
 
 - `PropertyEditor` から派生したコントロールには、パネルで `EditorStyle = PropertyEditorStyle.Field` が設定されます。塗りのある枠の先頭に名前、末尾に値が入る表示です。独自のテンプレートを持つコントロールは、このスタイル（疑似クラス `:field`）の見た目を用意してください。フィールドの内側のレイアウトは `Beutl.Controls.PropertyEditors` の `PropertyFieldPanel` が行い、名前、名前に続く内容、末尾の値の順に並べます。
 - このスタイルでは、`PropertyEditor.UnitSymbol` が値の直後に表示されます。`PropertyEditorViewModel` から派生したコンテキストでは、Beutl がプロパティの `[Unit]` 属性（`PropertyUnit.Percent`、`Degrees`、`Ratio`）から単位を設定し、`Header` には単位を除いた名前を設定します。
@@ -175,6 +177,8 @@ preview.23 以降、コントロールは、どの種類の編集も `IValueEdit
 Beutl のコントロールが呼ぶほかの 2 つのメンバーには既定の実装がないため、インターフェースを自分で実装するコンテキストは両方を書きます。`TryGetFocusedEditValue` はフォーカス中の欄に表示する式の下の値を返し、`GetIncrementValue(shown)` は次の操作の起点になる値を返します。式の下を編集しないエディターは、前者で `false`、後者で `shown` を返せば足ります。`PropertyEditorViewModel<TValue, TEdit>` を継承するコンテキストは 3 つとも引き継ぎ、プレビューの適用方法を変える場合にだけ virtual の `PreviewEdit` をオーバーライドします。独自のコントロールも同じように呼んでください。
 
 入力を欄の表示と比べるだけでは、欄にすでに表示されている値をユーザーが入力したとき、どの成分が入力されたのかを区別できません。そのため、どの欄を変更したかを知っているコントロールは `EditedComponents` を設定します。Beutl のベクトル、相対位置、相対矩形のエディターはこの方法を使います。`PropertyEditorViewModel<TValue, TEdit>` から派生したコンテキストは、続けて `ReplaceUnderExpression(underlying, shown, input, editedComponents)` を呼び、これは既定では成分を受け取らないオーバーロードを呼びます。成分ごとに欄があるエディターは、これをオーバーライドして `ComponentAnimations.ReplaceEditedComponents(underlying, input, editedComponents)` を返してください。これは、印の付いた成分を `input` から取り、`underlying` のほかの成分を残します。
+
+preview.25 以降、プロパティに式を設定できるかどうかは `IExpressionPropertyAdapter.SupportsExpression` が示します。既定値は `true` で、式を設定できない値のアダプターは `false` を返します。
 
 ### 動いている値 [#values-that-move]
 
@@ -278,7 +282,7 @@ public sealed class PlayheadTool : McpToolExtension
 
 `ElementDescription`、`ElementSource` とソースハンドラーの契約は **`Beutl.Extensibility`** にあります。要求は `IElementAdder.AddAsync`（`Beutl.Editor.Services`）に渡します。`Start` は `MediaTime`、`Length` は nullable な `MediaTime` です。`Length: null` ならハンドラーが長さを決めるか維持し、ゼロは明示的に長さゼロを要求します。
 
-組み込みのソースは `ElementSource.File`、`ElementSource.EngineObject`、`ElementSource.ElementTemplate`、`ElementSource.ElementSetTemplate` です。`ElementSetTemplate` は、保存された `ElementSet` から複数の完全な要素とそれらのグループを作成します。名前、長さ、トランスフォームと、互いの開始位置・レイヤーの関係を保つため、名前、長さ、位置を指定した要求は拒否されます。
+組み込みのソースは `ElementSource.File`、`ElementSource.EngineObject`、`ElementSource.ElementTemplate`、`ElementSource.ElementSetTemplate` です。`ElementSetTemplate` は、保存された `ElementSet` から複数の完全な要素とそれらのグループを作成します。名前、長さ、トランスフォームと、互いの開始位置・レイヤーの関係を保つため、名前、長さ、位置を指定した要求は拒否されます。`ElementSource.File` は画像、動画、音声、HTML のファイルを受け取ります。preview.25 以降は、プロジェクトのシーンのファイルを渡すと、そのシーンを配置します。このときの長さは、`Length` の指定に関係なく、シーンの長さになります。
 
 ```csharp
 using Beutl;

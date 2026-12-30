@@ -9,7 +9,7 @@ Beutl's own default dark theme is written this way, so an extension theme is not
 
 <Callout type="info">
 
-`ThemeExtension` was added in Beutl 2.0.0-preview.7. The examples in this guide target `Beutl.Extensibility.Sdk` version `2.0.0-preview.24` — see [Creating a C# Project for Extensions](./create-csproj.mdx).
+`ThemeExtension` was added in Beutl 2.0.0-preview.7. The examples in this guide target `Beutl.Extensibility.Sdk` version `2.0.0-preview.25` — see [Creating a C# Project for Extensions](./create-csproj.mdx).
 
 </Callout>
 
@@ -101,6 +101,12 @@ public override void OnReverted()
 `ThemeApplyContext.Accent` is the user's custom accent when one is configured, otherwise the descriptor's `AccentColor`. `null` means the OS accent, which the host does not resolve itself — read `SystemAccentColor` from the application resources for the value FluentAvalonia settled on.
 
 An exception thrown from any of these callbacks is caught and logged; it does not abort the theme switch.
+
+## Color tokens [#color-tokens]
+
+Since preview.25, Beutl's views take their colors from color tokens, brushes named by what they are for, such as `SurfacePanelBrush`, `TextPrimaryBrush` and `FillRestBrush`. A theme can set them by name; [the color tokens](https://github.com/b-editor/beutl/blob/main/docs/development/ui-design.md#colors) lists them all.
+
+A theme that names only FluentAvalonia's keys, as the example above does, keeps working: a token that the theme leaves out takes the brush of the key that stood for it, such as `TextPrimaryBrush` from `TextFillColorPrimaryBrush`. When the theme names neither, the base theme gives the token. Set the token when you want the two to differ.
 
 ## Reference files in the Beutl source
 

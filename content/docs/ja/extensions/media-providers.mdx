@@ -98,6 +98,8 @@ public static class SequentialConsumers
 
 Beutl は `Encode` が戻った後に、任意のスレッドで `OutputFiles` を読み、最初のファイルを移動する前にすべてのファイルを確認します。別のフォルダーにあるファイルや、書き出されていないファイルがあると、書き出しは失敗します。そのあと、各ファイルはそれぞれの名前で、`OutputFile` は選択された名前で、選択されたフォルダーに移動します。途中で移動に失敗した場合は、置き換えたファイルをできる限り元に戻し、元に戻せなかったファイルがあればエラーにその名前が示されます。preview.17 以降、ファイルを選択されたフォルダーに移動できないときは、Beutl は書き出したファイルを一時フォルダーに残し、エラーにそのフォルダーが示されます。途中までの移動を元に戻せなかった場合は、書き出したファイルの一部が選択されたフォルダーに残ることがあり、エラーにそのファイルが示されます。**「書き出し」** タブには、ファイルの合計サイズが表示されます。
 
+preview.25 以降、ユーザーはリンクした別のコンピューターでも書き出せます。複数のファイルが戻ってくるのは、すべての名前が `OutputFile` の名前そのもの、または拡張子の前に番号を付けた名前の場合だけです。番号の前には空白、`_`、`.`、`-` のどれかを入れられます。たとえば `clip.png` なら `clip.png`、`clip0001.png`、`clip_0001.png` です。大文字と小文字は区別しません。それ以外の名前があると書き出しは失敗します。ファイルが 1 つだけの場合は、常にユーザーが選択した名前になります。そのため、1 フレームの連番画像は `clip_0001.png` ではなく `clip.png` として戻ります。
+
 ```csharp
 using System;
 using System.Collections.Generic;
@@ -275,7 +277,7 @@ public static class MediaTiming
 }
 ```
 
-エディターでは、**「シーン設定」** タブと同じように `ISceneSettingsService` で変更してください。エディターからこれを取得し、`settings.Apply(scene, SceneSettings.From(scene) with { FrameRate = new Rational(60) })` のように変える値を渡します。値が異なるときは 1 つの履歴として記録し、異ならないときは記録せずに `false` を返します。
+エディターでは、何も選んでいないときの **「プロパティ」** タブと同じように `ISceneSettingsService` で変更してください。エディターからこれを取得し、`settings.Apply(scene, SceneSettings.From(scene) with { FrameRate = new Rational(60) })` のように変える値を渡します。値が異なるときは 1 つの履歴として記録し、異ならないときは記録せずに `false` を返します。
 
 他の API や表示との境界では `MediaTime.FromTimeSpan` と `ToTimeSpan()` を使用できます。`MediaTime.ToString()` はタイムコードではなく flick 数を表示します。音声処理の時間範囲には、[音声エフェクトの実装](./audio-effects.mdx)に記載したサンプル数の変換ヘルパーを使用してください。
 

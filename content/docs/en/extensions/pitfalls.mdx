@@ -3,7 +3,26 @@ title: "Pitfalls in Extension Development"
 description: "Behaviors of Beutl 2.x that are easy to miss when building, packaging and testing an extension, and how to work with them."
 ---
 
-This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.24; rebuild extensions against its SDK after migrating the APIs below.
+This page collects behaviors that the API does not make obvious and that extension authors have run into. Where Beutl itself should change, the item links to the issue that tracks it. This page targets Beutl 2.0.0-preview.25; rebuild extensions against its SDK after migrating the APIs below.
+
+## Migrating from preview.24 [#migrating-from-preview-24]
+
+Check these changes when you move an extension from preview.24. Most extensions only need a rebuild against the preview.25 SDK. The target framework stays `net11.0` and Avalonia stays at 12.2.2. Removed APIs have no compatibility shims.
+
+- **File format floor:** The floor moves from preview.22 to preview.25, so preview.24 cannot open a project that preview.25 saves. Raise the floor of your test projects accordingly. See the [version table](./version-mapping.mdx).
+- **Letter spacing:** `TextBlock.Spacing` and `TextBlock.Resource.Spacing` are now `LetterSpacing`, a percentage of the text size instead of pixels. To keep a spacing in pixels, set `pixels * 100 / size`. Code that writes the property by name, such as saved JSON, a template or the arguments of an agent tool, changes too. `GraphicsStrings.TextBlock_Spacing` is `TextBlock_LetterSpacing`. `TextElement.Spacing`, `FormattedText.Spacing` and `TextElementsBuilder.PushSpacing` stay in pixels; `PushLetterSpacing` takes a percentage.
+- **Italic text:** A font that has the chosen weight upright but not italic now draws italic text in the nearest italic weight. Update the expected images of tests that draw such text. `TextBlock.FontWeight` is animatable, so read it from the resource while rendering.
+- **Folders in the Beutl home:** Keep your files in [the folder of your package](#extension-folder). The app's own files moved into folders of the home, so do not read them there. When `BEUTL_HOME` names a folder that does not exist, Beutl now creates and uses it instead of `~/.beutl`.
+- **Popups:** A `Flyout` without a theme of its own has a padding of 8 px instead of 16. The resource keys `PropertyFieldFlyoutPresenter`, `SimpleColorPickerWithFields`, `PickerListBoxItemBase` and `PickerPinToggleButton`, and the class `SimpleColorPickerFlyoutPresenter`, are gone: leave out the first, use `SimpleColorPicker` as it is for the second, and `DraggablePickerFlyoutPresenter` for the class. `LibraryItemPickerFlyoutPresenter` has no `ShowSearchBox`, `Categories` and `SelectedCategoryIndex`; for categories, set `HasSections` and set `Section` in the initializer of each `PinnableLibraryItem`.
+- **Editors in nodes:** A control of `PropertyEditorOptions.CreateNodeControl` stands between fields and needs no inset of its own. `GradientStopsEditorViewModel.NodeItems` is gone. See [property editors](./editor-integration.mdx#property-editors).
+- **Editor controls are created again:** The details of the export panel now bind your editors to their own context. A control factory that returns the same instance on every call can fail with "already has a parent", so create a new control each time.
+- **Tabs:** `ToolTabNavigation`, with `PreventReleaseReselection`, is removed; delete the attached property from your markup. The **Scene settings** tab and `SceneSettingsTabExtension` are gone: the **Properties** tab shows the scene while nothing is selected.
+- **`FileBrowserTabViewModel`:** `ProjectDirectoryItems`, `HasNoMediaFiles`, `IsFavoritesIconView`, `IsProjectDirIconView` and `IsMediaFilesIconView` are gone. Set `RootPath` and use `Items`, check `MediaFileItems.Count` once `IsLoadingMediaFiles` is `false`, and use `ViewMode`.
+- **Resource strings:** In `Strings`, `ElementProperty` is now `Properties`, `BringToTop` `InlineView_MoveToTop`, `DisableThumbnails` `Element_Thumbnails` (the state that is on, not the change) and `UnlinkSelectedElements` `Element_Unlink`. `AllEffectCategories`, `AlwaysDisplay`, `Apply`, `DeleteSelectedItems`, `DiscardChanges`, `EffectCategory`, `MediaFiles`, `NoAnimations`, `NoFavorites`, `NoMediaFilesFound` and `ProjectDirectory`, and `MessageStrings.ConfirmDeleteFile`, `SceneInputs_Empty` and `SceneSettings_ApplyCanceledInputsInvalid`, are gone. Provide your own strings.
+- **Exports on another computer:** An encoder that writes several files gets them back only under [names made from the output's name](./media-providers.mdx#writing-several-files).
+- **Scene inputs:** A scene that another scene shows can have a value of its own there, in `SceneDrawable.InputValues`. `Scene.Inputs` holds only the values of the scene itself. `SceneInput` derives from the new `SceneInputContent`, with the same members.
+- **ONNX Runtime:** Beutl now ships `Microsoft.ML.OnnxRuntime.Managed` 1.24.4. An extension that uses ONNX Runtime should [build against Beutl's copy](#libraries-that-beutl-already-ships).
+- **New, optional:** [Colors by what they are for](#use-the-shared-controls), [fitting a picture to the frame](./implement-drawing-object.mdx#frame-fit) and `IExpressionPropertyAdapter.SupportsExpression`.
 
 ## Migrating from preview.23 [#migrating-from-preview-23]
 
@@ -29,7 +48,7 @@ Check these changes when you move an extension from preview.23. Most extensions 
 - **Groups:** `Strings.SelectGroupElements` is removed; use `Strings.SelectLinkedElements`. `IElementStructureService.Group` and `Ungroup` still link and unlink elements.
 - **Other resource strings:** `DockStrings.DragPreviewControlDockString` and `DragPreviewControlNoneString`, and the `AiAgents_*` strings of the old agent settings page in `SettingsStrings`, are gone.
 - **Frames and animation:** Keyframe animations hold the first keyframe's value before 0 s. A scene that starts between two frames exports the frames that the preview shows, and `ISceneTimeRangeService` stores a start on a frame.
-- **New, optional:** [Software an extension installs](./runtime-components.mdx) and the [fields of the Element Property tab](./editor-integration.mdx#element-fields).
+- **New, optional:** [Software an extension installs](./runtime-components.mdx) and the [fields of the Properties tab](./editor-integration.mdx#element-fields).
 
 ## Migrating from preview.22 [#migrating-from-preview-22]
 
@@ -424,6 +443,31 @@ public static class TimingEdits
 }
 ```
 
+### Files that your extension keeps [#extension-folder]
+
+Since preview.25, keep your extension's data, and software that it downloads, in the folder of its package. `BeutlEnvironment.GetExtensionDirectoryPath(packageId)` returns `extensions/<package ID>` in the Beutl home. Do not make folders directly in the home.
+
+```csharp
+using Beutl;
+
+public static class ExtensionFiles
+{
+    public static string EnsureModelsFolder()
+    {
+        // "Vendor.MyExtension" is the ID of the extension's NuGet package.
+        string folder = Path.Combine(
+            BeutlEnvironment.GetExtensionDirectoryPath("Vendor.MyExtension"), "models");
+        Directory.CreateDirectory(folder);
+        return folder;
+    }
+}
+```
+
+- Pass the ID of your NuGet package. An ID holds letters, digits, `.`, `-` and `_`, and not dots only; anything else throws `ArgumentException`.
+- Beutl does not create the folder, and keeps it when the package is updated or uninstalled.
+- A folder that an earlier version of your extension made directly in the home stays where it is; Beutl does not move it.
+- The app's own files are in `config`, `state`, `components` and `cache`, and move there at the first start of preview.25. For example, `settings.json` is in `config`, and Node.js and CEF are in `components`. Ask the services of Beutl instead of reading these files. `ffmpeg`, `extensionsSettings.json` and `sideloads` stay directly in the home.
+
 ### Extension settings [#extension-settings]
 
 An extension keeps the settings that the user can change in an `ExtensionSettings`, which it returns from `Settings`. Declare each setting as an `IProperty<T>` made with `Property.CreateValue`, call `ScanProperties<T>()` in the constructor, and call `OnChanged()` when a value changes. Beutl restores the saved values before it calls `Load`, lists the extension under **Settings → Extensions → Extensions Settings**, where the user edits them, and saves them to `extensionsSettings.json` in its home folder, under the full name of the extension's type, each time `OnChanged()` is called.
@@ -548,6 +592,8 @@ public sealed class TapRecorder(IPreviewPlayer player)
 ### Use the shared controls [#use-the-shared-controls]
 
 `Beutl.Controls` is now a public package automatically referenced by the SDK. Use `Beutl.Controls.ToolTabBar` instead of rebuilding it from private theme resource keys. For built-in property editor integration, use the [typed registrations](./editor-integration.mdx#property-editors) in `Beutl.Extensibility`.
+
+Since preview.25, take colors from Beutl's color tokens with `DynamicResource`, not from literals or FluentAvalonia's keys. A token is a brush named by what it is for, such as `SurfacePanelBrush` for a panel, `TextPrimaryBrush` and `TextSecondaryBrush` for text, `FillRestBrush` for a field, `LineDividerBrush` for a line, `AnimatedBrush` for a keyframe and `WarningBrush` for a warning. [The color tokens](https://github.com/b-editor/beutl/blob/main/docs/development/ui-design.md#colors) lists them all. The keys of FluentAvalonia still resolve. Check your views in the light, dark and high contrast themes. A `Flyout` without a theme of its own already looks like Beutl's popups.
 
 For a searchable, pinnable list like the font and codec pickers, derive from `SearchablePickerViewModel<TSearchKey>`, implement `Search`, and open it with `SearchablePickerFlyout`. Set `PresenterThemeKey` and `NoResultsText` for the look and wording.
 
