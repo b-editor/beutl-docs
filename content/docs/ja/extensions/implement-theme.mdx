@@ -106,7 +106,7 @@ public override void OnReverted()
 
 preview.25 以降、Beutl の画面は色を色トークンから取得します。色トークンは `SurfacePanelBrush`、`TextPrimaryBrush`、`FillRestBrush` のように用途を名前にしたブラシです。テーマは名前を指定して設定できます。一覧は[色トークン](https://github.com/b-editor/beutl/blob/main/docs/development/ui-design.md#colors)を参照してください。
 
-上の例のように FluentAvalonia のキーだけを指定するテーマも、そのまま使えます。テーマが指定しないトークンには、対応するキーのブラシが使われます。たとえば `TextPrimaryBrush` には `TextFillColorPrimaryBrush` のブラシが使われます。2 つを変えたいときはトークンを指定してください。
+上の例のように FluentAvalonia のキーだけを指定するテーマも、そのまま使えます。テーマが指定しないトークンには、対応するキーのブラシが使われます。たとえば `TextPrimaryBrush` には `TextFillColorPrimaryBrush` のブラシが使われます。テーマがどちらも指定しない場合は、ベーステーマのトークンが使われます。2 つを変えたいときはトークンを指定してください。
 
 ## Beutl ソースの参考ファイル
 

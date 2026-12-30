@@ -282,7 +282,7 @@ public sealed class PlayheadTool : McpToolExtension
 
 `ElementDescription`, `ElementSource` and the source-handler contracts are in **`Beutl.Extensibility`**. Submit descriptions through `IElementAdder.AddAsync` (`Beutl.Editor.Services`). A description uses `MediaTime` for `Start` and nullable `Length`; `Length: null` lets the source handler choose or preserve the length, while zero explicitly requests zero.
 
-Built-in sources are `ElementSource.File`, `ElementSource.EngineObject`, `ElementSource.ElementTemplate` and `ElementSource.ElementSetTemplate`. `ElementSetTemplate` creates several complete elements, with the groups among them, from a saved `ElementSet`. They keep their names, lengths and transforms, and where each starts and lies relative to the others, so a description that asks for a name, a length or a position is refused. `ElementSource.File` takes an image, video, audio or HTML file; since preview.25, a scene file of the project places that scene. For example:
+Built-in sources are `ElementSource.File`, `ElementSource.EngineObject`, `ElementSource.ElementTemplate` and `ElementSource.ElementSetTemplate`. `ElementSetTemplate` creates several complete elements, with the groups among them, from a saved `ElementSet`. They keep their names, lengths and transforms, and where each starts and lies relative to the others, so a description that asks for a name, a length or a position is refused. `ElementSource.File` takes an image, video, audio or HTML file; since preview.25, a scene file of the project places that scene, always with the duration of the scene, whatever `Length` says. For example:
 
 ```csharp
 using Beutl;

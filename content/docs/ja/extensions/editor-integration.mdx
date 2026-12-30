@@ -282,7 +282,7 @@ public sealed class PlayheadTool : McpToolExtension
 
 `ElementDescription`、`ElementSource` とソースハンドラーの契約は **`Beutl.Extensibility`** にあります。要求は `IElementAdder.AddAsync`（`Beutl.Editor.Services`）に渡します。`Start` は `MediaTime`、`Length` は nullable な `MediaTime` です。`Length: null` ならハンドラーが長さを決めるか維持し、ゼロは明示的に長さゼロを要求します。
 
-組み込みのソースは `ElementSource.File`、`ElementSource.EngineObject`、`ElementSource.ElementTemplate`、`ElementSource.ElementSetTemplate` です。`ElementSetTemplate` は、保存された `ElementSet` から複数の完全な要素とそれらのグループを作成します。名前、長さ、トランスフォームと、互いの開始位置・レイヤーの関係を保つため、名前、長さ、位置を指定した要求は拒否されます。`ElementSource.File` は画像、動画、音声、HTML のファイルを受け取ります。preview.25 以降は、プロジェクトのシーンのファイルを渡すと、そのシーンを配置します。
+組み込みのソースは `ElementSource.File`、`ElementSource.EngineObject`、`ElementSource.ElementTemplate`、`ElementSource.ElementSetTemplate` です。`ElementSetTemplate` は、保存された `ElementSet` から複数の完全な要素とそれらのグループを作成します。名前、長さ、トランスフォームと、互いの開始位置・レイヤーの関係を保つため、名前、長さ、位置を指定した要求は拒否されます。`ElementSource.File` は画像、動画、音声、HTML のファイルを受け取ります。preview.25 以降は、プロジェクトのシーンのファイルを渡すと、そのシーンを配置します。このときの長さは、`Length` の指定に関係なく、シーンの長さになります。
 
 ```csharp
 using Beutl;
