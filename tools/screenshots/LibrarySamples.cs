@@ -224,7 +224,7 @@ internal static partial class LibrarySamples
     {
         TextBlock block = CreateText(text, size);
         block.FontWeight.Value = weight;
-        block.Spacing.Value = spacing;
+        block.LetterSpacing.Value = spacing * 100 / size; // LetterSpacing is a percent of the size
         block.Fill.Value = Solid(Ivory);
         return block;
     }
