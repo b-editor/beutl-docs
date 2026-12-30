@@ -222,6 +222,49 @@ preview.9 では、これらのオーバーライドはオブジェクトのク�
 
 </div>
 
+## 画像をフレームに合わせる [#frame-fit]
+
+preview.25 以降、大きさの決まった画像を表示する描画オブジェクトは、Beutl の画像や動画と同じ **「フィット」**、**「フィル」**、**「元の大きさ」** の選択肢を持てます。`Beutl.Media.FrameFit` 型のプロパティを宣言し、計測と描画を `CalculateScale(frameSize, contentSize)` の倍率で拡大縮小してください。エディターは、この型のすべてのプロパティに切り替えを表示します。
+
+```csharp
+using Beutl;
+using Beutl.Engine;
+using Beutl.Graphics;
+using Beutl.Graphics.Rendering;
+using Beutl.Media;
+
+public sealed partial class Card : Drawable
+{
+    public Card()
+    {
+        ScanProperties<Card>();
+    }
+
+    public IExpressionProperty<FrameFit> FrameFit { get; } = Property.CreateExpression(Beutl.Media.FrameFit.None);
+
+    public new partial class Resource
+    {
+        protected override Size MeasureCore(Size availableSize)
+        {
+            var picture = new Size(1920, 1080);
+            return picture * FrameFit.CalculateScale(availableSize, picture);
+        }
+
+        protected override void OnDraw(GraphicsContext2D context)
+        {
+            var picture = new Size(1920, 1080);
+            float scale = FrameFit.CalculateScale(context.Size, picture);
+            using (context.PushTransform(Matrix.CreateScale(scale, scale)))
+            {
+                context.DrawRectangle(new Rect(0, 0, picture.Width, picture.Height), Brushes.Resource.White, null);
+            }
+        }
+    }
+}
+```
+
+`Fit` は画像全体をフレーム内に収め、`Fill` はフレームを覆って外側を切り取り、`None` は画像の大きさを保ちます。要素の変換は、その上に適用されます。
+
 ## プレビューで点を編集する [#editing-handles]
 
 `IEditingHandleProvider` を実装すると、プレビューにドラッグできる点を表示できます。ホストはまず選択中のオブジェクトを確認するので、描画オブジェクトだけでなく、その中のエフェクトもハンドルを提供できます。位置は所有する描画オブジェクトのローカルな論理座標で指定します。トランスフォームの適用はホストが行い、ドラッグを離したときに編集を履歴へ確定します。

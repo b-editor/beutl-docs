@@ -3,7 +3,26 @@ title: "拡張機能開発の注意点"
 description: "拡張機能のビルド・パッケージ作成・テストで見落としやすい Beutl 2.x の動作と、その対処方法をまとめます。"
 ---
 
-API からは読み取りにくく、拡張機能の作者が実際につまずいた動作をまとめたページです。Beutl 本体で直すべきものには、対応する Issue へのリンクを付けています。対象は Beutl 2.0.0-preview.24 です。以下の API を移行してから、対応する SDK で拡張機能を再ビルドしてください。
+API からは読み取りにくく、拡張機能の作者が実際につまずいた動作をまとめたページです。Beutl 本体で直すべきものには、対応する Issue へのリンクを付けています。対象は Beutl 2.0.0-preview.25 です。以下の API を移行してから、対応する SDK で拡張機能を再ビルドしてください。
+
+## preview.24 からの移行 [#migrating-from-preview-24]
+
+preview.24 の拡張機能を移行するときは、次の変更を確認してください。ほとんどの拡張機能は preview.25 の SDK で再ビルドするだけで済みます。ターゲットフレームワークは `net11.0`、Avalonia は 12.2.2 のままです。削除された API に互換用の代替はありません。
+
+- **ファイル形式の下限**: 下限が preview.22 から preview.25 に上がるため、preview.25 で保存したプロジェクトは preview.24 で開けません。テストプロジェクトの下限も合わせて上げてください。[バージョン対応表](./version-mapping.mdx)を参照してください。
+- **字間**: `TextBlock.Spacing` と `TextBlock.Resource.Spacing` は `LetterSpacing` になり、ピクセルではなくテキストのサイズに対する割合になりました。ピクセルでの字間を保つには `ピクセル * 100 / サイズ` を設定してください。保存した JSON、テンプレート、エージェントツールの引数のように、名前でプロパティを書くコードも変更します。`GraphicsStrings.TextBlock_Spacing` は `TextBlock_LetterSpacing` です。`TextElement.Spacing`、`FormattedText.Spacing`、`TextElementsBuilder.PushSpacing` はピクセルのままで、`PushLetterSpacing` は割合を受け取ります。
+- **斜体**: 選んだ太さの正体はあるが斜体がないフォントでは、斜体のテキストを最も近い太さの斜体で描くようになりました。このようなテキストを描くテストは期待画像を更新してください。`TextBlock.FontWeight` はアニメーションできるため、描画中はリソースから読んでください。
+- **Beutl のホームのフォルダー**: ファイルは[パッケージのフォルダー](#extension-folder)に保存してください。アプリ自身のファイルはホームの中のフォルダーに移ったため、直接読まないでください。`BEUTL_HOME` が指すフォルダーがない場合は、`~/.beutl` を使わず、そのフォルダーを作って使います。
+- **ポップアップ**: 独自のテーマを持たない `Flyout` の内側の余白は、16 px から 8 px になりました。リソースキー `PropertyFieldFlyoutPresenter`、`SimpleColorPickerWithFields`、`PickerListBoxItemBase`、`PickerPinToggleButton` と、クラス `SimpleColorPickerFlyoutPresenter` は削除されました。1 つ目は指定をやめ、2 つ目の代わりには `SimpleColorPicker` をそのまま使い、クラスの代わりには `DraggablePickerFlyoutPresenter` を使ってください。`LibraryItemPickerFlyoutPresenter` の `ShowSearchBox`、`Categories`、`SelectedCategoryIndex` はありません。カテゴリで分けるには `HasSections` を設定し、各 `PinnableLibraryItem` のオブジェクト初期化子で `Section` を指定します。
+- **ノードのエディター**: `PropertyEditorOptions.CreateNodeControl` のコントロールはフィールドの間に並ぶため、独自の余白は不要です。`GradientStopsEditorViewModel.NodeItems` は削除されました。[プロパティエディター](./editor-integration.mdx#property-editors)を参照してください。
+- **エディターのコントロールは作り直される**: 書き出しパネルの詳細は、エディターを独自のコンテキストにバインドするようになりました。呼び出しのたびに同じインスタンスを返すファクトリは「already has a parent」で失敗することがあるため、毎回新しいコントロールを作ってください。
+- **タブ**: `ToolTabNavigation` と `PreventReleaseReselection` は削除されたので、マークアップから添付プロパティを消してください。**「シーン設定」** タブと `SceneSettingsTabExtension` は廃止され、何も選んでいないときの **「プロパティ」** タブがシーンを表示します。
+- **`FileBrowserTabViewModel`**: `ProjectDirectoryItems`、`HasNoMediaFiles`、`IsFavoritesIconView`、`IsProjectDirIconView`、`IsMediaFilesIconView` は削除されました。`RootPath` を設定して `Items` を使い、`IsLoadingMediaFiles` が `false` のときに `MediaFileItems.Count` を確認し、表示形式には `ViewMode` を使ってください。
+- **リソース文字列**: `Strings` の `ElementProperty` は `Properties`、`BringToTop` は `InlineView_MoveToTop`、`DisableThumbnails` は `Element_Thumbnails`（切り替えの操作ではなく、オンの状態の名前）、`UnlinkSelectedElements` は `Element_Unlink` に置き換えます。`AllEffectCategories`、`AlwaysDisplay`、`Apply`、`DeleteSelectedItems`、`DiscardChanges`、`EffectCategory`、`MediaFiles`、`NoAnimations`、`NoFavorites`、`NoMediaFilesFound`、`ProjectDirectory` と、`MessageStrings.ConfirmDeleteFile`、`SceneInputs_Empty`、`SceneSettings_ApplyCanceledInputsInvalid` は削除されました。独自の文字列を用意してください。
+- **別のコンピューターでの書き出し**: 複数のファイルを書き出すエンコーダーは、[出力の名前から作った名前](./media-providers.mdx#writing-several-files)のファイルだけを受け取れます。
+- **シーンの入力**: 別のシーンに配置したシーンは、その配置だけの値を `SceneDrawable.InputValues` に持てます。`Scene.Inputs` にあるのはシーン自体の値だけです。`SceneInput` は新しい `SceneInputContent` から派生し、メンバーは同じです。
+- **ONNX Runtime**: Beutl は `Microsoft.ML.OnnxRuntime.Managed` 1.24.4 を同梱するようになりました。ONNX Runtime を使う拡張機能は、[Beutl が同梱しているものを参照してビルド](#libraries-that-beutl-already-ships)してください。
+- **任意で使える新機能**: [用途で選ぶ色](#use-the-shared-controls)、[画像をフレームに合わせる](./implement-drawing-object.mdx#frame-fit)、`IExpressionPropertyAdapter.SupportsExpression` です。
 
 ## preview.23 からの移行 [#migrating-from-preview-23]
 
@@ -29,7 +48,7 @@ preview.23 の拡張機能を移行するときは、次の変更を確認して
 - **グループ**: `Strings.SelectGroupElements` は削除されたので、`Strings.SelectLinkedElements` を使ってください。`IElementStructureService.Group` と `Ungroup` は、引き続き要素のリンクと解除を行います。
 - **その他のリソース文字列**: `DockStrings.DragPreviewControlDockString` と `DragPreviewControlNoneString`、`SettingsStrings` にある以前のエージェント設定画面の `AiAgents_*` は削除されました。
 - **フレームとアニメーション**: キーフレームアニメーションは、0 秒より前では最初のキーフレームの値を保ちます。開始位置がフレームの間にあるシーンは、プレビューと同じフレームを書き出し、`ISceneTimeRangeService` は開始位置をフレーム上に保存します。
-- **任意で使える新機能**: [拡張機能がインストールするソフトウェア](./runtime-components.mdx)と[要素プロパティタブのフィールド](./editor-integration.mdx#element-fields)です。
+- **任意で使える新機能**: [拡張機能がインストールするソフトウェア](./runtime-components.mdx)と[「プロパティ」タブのフィールド](./editor-integration.mdx#element-fields)です。
 
 ## preview.22 からの移行 [#migrating-from-preview-22]
 
@@ -424,6 +443,31 @@ public static class TimingEdits
 }
 ```
 
+### 拡張機能が保存するファイル [#extension-folder]
+
+preview.25 以降、拡張機能のデータと、拡張機能がダウンロードするソフトウェアは、パッケージのフォルダーに保存してください。`BeutlEnvironment.GetExtensionDirectoryPath(packageId)` は、Beutl のホームの `extensions/<パッケージ ID>` を返します。ホームの直下にはフォルダーを作らないでください。
+
+```csharp
+using Beutl;
+
+public static class ExtensionFiles
+{
+    public static string EnsureModelsFolder()
+    {
+        // "Vendor.MyExtension" は拡張機能の NuGet パッケージ ID です。
+        string folder = Path.Combine(
+            BeutlEnvironment.GetExtensionDirectoryPath("Vendor.MyExtension"), "models");
+        Directory.CreateDirectory(folder);
+        return folder;
+    }
+}
+```
+
+- NuGet パッケージ ID を渡します。ID に使えるのは文字、数字、`.`、`-`、`_` で、ドットだけの ID は使えません。それ以外は `ArgumentException` になります。
+- Beutl はこのフォルダーを作成しません。パッケージを更新またはアンインストールしても、フォルダーは残ります。
+- 以前のバージョンの拡張機能がホームの直下に作ったフォルダーは、その場所に残ります。Beutl は移動しません。
+- アプリ自身のファイルは `config`、`state`、`components`、`cache` にあり、preview.25 の初回起動時に移動します。たとえば `settings.json` は `config`、Node.js と CEF は `components` にあります。これらを直接読まず、Beutl のサービスを使ってください。`ffmpeg`、`extensionsSettings.json`、`sideloads` はホームの直下のままです。
+
 ### 拡張機能の設定 [#extension-settings]
 
 拡張機能は、ユーザーが変更できる設定を `ExtensionSettings` に持たせ、`Settings` から返します。各設定は `Property.CreateValue` で作った `IProperty<T>` として宣言し、コンストラクターで `ScanProperties<T>()` を呼び、値が変わったら `OnChanged()` を呼んでください。Beutl は `Load` を呼ぶ前に保存した値を復元し、拡張機能を **「設定」→「拡張機能」→「拡張機能の設定」** に並べます。ユーザーはそこで設定を編集します。`OnChanged()` が呼ばれるたびに、Beutl は設定を自身のホームフォルダーの `extensionsSettings.json` に、拡張機能の型の完全な名前で保存します。
@@ -548,6 +592,8 @@ public sealed class TapRecorder(IPreviewPlayer player)
 ### 共通のコントロールを使う [#use-the-shared-controls]
 
 `Beutl.Controls` は公開パッケージになり、SDK から自動参照されます。非公開のテーマリソースキーから組み直す代わりに `Beutl.Controls.ToolTabBar` を使ってください。組み込みのプロパティエディターとの連携には、`Beutl.Extensibility` の[型付き登録](./editor-integration.mdx#property-editors)を使います。
+
+preview.25 以降、色は直接の指定や FluentAvalonia のキーではなく、Beutl の色トークンから `DynamicResource` で取得してください。トークンは用途を名前にしたブラシです。パネルには `SurfacePanelBrush`、テキストには `TextPrimaryBrush` と `TextSecondaryBrush`、フィールドには `FillRestBrush`、区切り線には `LineDividerBrush`、キーフレームには `AnimatedBrush`、警告には `WarningBrush` を使います。一覧は[色トークン](https://github.com/b-editor/beutl/blob/main/docs/development/ui-design.md#colors)を参照してください。FluentAvalonia のキーも引き続き使えます。ライト、ダーク、ハイコントラストの各テーマで表示を確認してください。独自のテーマを持たない `Flyout` は、そのまま Beutl のポップアップと同じ見た目になります。
 
 フォントやコーデックのピッカーのように検索とピン留めができる一覧には、`SearchablePickerViewModel<TSearchKey>` を継承して `Search` を実装し、`SearchablePickerFlyout` で開きます。外観と文言は `PresenterThemeKey` と `NoResultsText` で設定します。
 

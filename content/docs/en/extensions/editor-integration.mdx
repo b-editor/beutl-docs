@@ -3,7 +3,7 @@ title: "Integrating with the Editor"
 description: "Register commands, property editors, MCP tools and element sources, and take over browser downloads, using the public extension contracts."
 ---
 
-Beutl 2.0.0-preview.24 exposes these contracts through `Beutl.Extensibility`. Use the [preview.24 SDK](./create-csproj.mdx) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
+Beutl 2.0.0-preview.25 exposes these contracts through `Beutl.Extensibility`. Use the [preview.25 SDK](./create-csproj.mdx) and rebuild your extension: several contract types have moved between assemblies in earlier previews, even where their namespaces stayed the same.
 
 ## Commands [#commands]
 
@@ -61,6 +61,8 @@ Override `RegisterEditors(PropertyEditorRegistry)` with `protected override` in 
 </div>
 
 `Register` and `RegisterValue` select the exact value type `TValue`. Set `PropertyEditorOptions.Match` to restrict a registration to a particular owner or property. For `Register`, use `CreateNodeControl`, `CreateListItemControl` and `CreateSettingsControl` to opt into those surfaces; an omitted surface falls through to another editor.
+
+A control for a node stands between fields that are 32 px high with 4 px between them, and needs no inset of its own. Since preview.25, it also shows for the properties of an object that an input of a node holds; there, an editor without `CreateNodeControl` shows its control of the property panel. The details of the export panel use these editors too, so every control factory has to return a new control on each call.
 
 `IPropertyAdapter` and its generic, animation and expression interfaces are in the **Beutl.Engine assembly**, with the namespace **`Beutl.Extensibility`**. `GetCoreProperty()` is gone; use `GetEngineProperty()` when an adapter exposes an underlying `Beutl.IProperty`. `IAnimatablePropertyAdapter.Animation` is an `IKeyFrameAnimation?`; its generic counterpart uses `KeyFrameAnimation<T>?`.
 
@@ -122,9 +124,9 @@ public sealed class WrappedTextContext(
 
 For an editor that writes several properties, use a [history edit session](./pitfalls.mdx#one-undo-step-for-several-changes). Do not share an Avalonia control instance between editor surfaces.
 
-### Fields of the Element Property tab [#element-fields]
+### Fields of the Properties tab [#element-fields]
 
-Since preview.24, the **Element Property** tab shows an element as a panel of fields, two in a row where there is room; **All properties** keeps the list. A registration made with `Register`, `RegisterGroup` or `RegisterValue` also supplies the editor in the panel.
+Since preview.24, the **Properties** tab (**Element Property** in preview.24) shows an element as a panel of fields, two in a row where there is room; **All properties** keeps the list. A registration made with `Register`, `RegisterGroup` or `RegisterValue` also supplies the editor in the panel.
 
 - A control that derives from `PropertyEditor` gets `EditorStyle = PropertyEditorStyle.Field` there: a filled box with the name at its start and the value at its end. A control with a template of its own needs a look for this style, the `:field` pseudo class. `PropertyFieldPanel` in `Beutl.Controls.PropertyEditors` lays out the inside of a field: the name, what follows the name, and the value at the end.
 - `PropertyEditor.UnitSymbol` is shown right after the value in this style. For a context that derives from `PropertyEditorViewModel`, Beutl sets it from the `[Unit]` attribute of the property (`PropertyUnit.Percent`, `Degrees` or `Ratio`) and sets `Header` to the name without the unit.
@@ -175,6 +177,8 @@ Since preview.23, a control previews every kind of edit through one method of `I
 The other two members that Beutl's controls call have no default implementations, so a context that implements the interface itself writes both: `TryGetFocusedEditValue` gives the value under the expression that a focused box shows, and `GetIncrementValue(shown)` the value that the next step starts from. An editor without an expression to edit under can return `false` from the first and `shown` from the second. A context that derives from `PropertyEditorViewModel<TValue, TEdit>` inherits all three, and overrides the virtual `PreviewEdit` only to change how a preview is applied. A control of your own calls them the same way.
 
 Comparing typed input with what the fields show cannot tell which component the user typed in when the user types the value that a field already shows. A control that knows which fields it changed therefore sets `EditedComponents`, as Beutl's vector, relative point and relative rectangle editors do. A context that derives from `PropertyEditorViewModel<TValue, TEdit>` then calls `ReplaceUnderExpression(underlying, shown, input, editedComponents)`, which calls the overload without the components by default. An editor with a field per component overrides it to return `ComponentAnimations.ReplaceEditedComponents(underlying, input, editedComponents)`, which takes the marked components from `input` and keeps the others of `underlying`.
+
+Since preview.25, `IExpressionPropertyAdapter.SupportsExpression` says whether a property can have an expression. It is `true` by default; an adapter for a value that cannot have one returns `false`.
 
 ### Values that move [#values-that-move]
 
@@ -278,7 +282,7 @@ public sealed class PlayheadTool : McpToolExtension
 
 `ElementDescription`, `ElementSource` and the source-handler contracts are in **`Beutl.Extensibility`**. Submit descriptions through `IElementAdder.AddAsync` (`Beutl.Editor.Services`). A description uses `MediaTime` for `Start` and nullable `Length`; `Length: null` lets the source handler choose or preserve the length, while zero explicitly requests zero.
 
-Built-in sources are `ElementSource.File`, `ElementSource.EngineObject`, `ElementSource.ElementTemplate` and `ElementSource.ElementSetTemplate`. `ElementSetTemplate` creates several complete elements, with the groups among them, from a saved `ElementSet`. They keep their names, lengths and transforms, and where each starts and lies relative to the others, so a description that asks for a name, a length or a position is refused. For example:
+Built-in sources are `ElementSource.File`, `ElementSource.EngineObject`, `ElementSource.ElementTemplate` and `ElementSource.ElementSetTemplate`. `ElementSetTemplate` creates several complete elements, with the groups among them, from a saved `ElementSet`. They keep their names, lengths and transforms, and where each starts and lies relative to the others, so a description that asks for a name, a length or a position is refused. `ElementSource.File` takes an image, video, audio or HTML file; since preview.25, a scene file of the project places that scene. For example:
 
 ```csharp
 using Beutl;
