@@ -19,7 +19,7 @@ Open it from the menu bar via **View → Tools → Timeline**.
 
 ## Layout
 
-- **Timeline scale (top)**: The time-axis ruler. Shows the playback position, scene start/end bars, markers, and the frame cache.
+- **Timeline scale (top)**: The time-axis ruler. Shows the playback position, scene start/end handles, markers, and the frame cache. It shows short, round times at every zoom level, such as `0:05` or `10f`.
 - **Toolbar (above the layer headers)**: Buttons for the **Razor Tool**, **Slip Tool**, **Roll Tool**, and **Slide Tool** on the left, and for **Ripple Edit** and **Snap** on the right. See [Editing modes](#editing-modes).
 - **Layer headers (left)**: Toggle each layer's lock / video mute / audio mute / solo state, and change its color and name.
 - **Timeline panel (center)**: The work area where elements are laid out across time and layers.
@@ -29,6 +29,8 @@ You can drag the splitters between the columns to change their widths.
 ![Clips, titles, music, and a narration on named layers, with two markers on the scale](_images/timeline/layers.png)
 
 ## Working with elements
+
+Video and audio elements show their name on a colored tag. The name and the fold button stay in view while you scroll, and a long name appears when you point at it. An element that its layer keeps out of the output (video or audio off, or another layer soloed) is dimmed.
 
 ### Placing, moving, and resizing
 
@@ -51,7 +53,7 @@ When **Move the playhead with a click on the timeline** is turned off in the [Ed
 
 #### Selecting several elements at once [#select-multiple]
 
-The **Select Multiple** submenu, in the right-click menu of an element or of an empty area, selects elements by where they are. It measures from the point you right-clicked: its time, and the layer of the element or of the empty area.
+The **Select** submenu, in the right-click menu of an element or of an empty area, selects elements by where they are. It measures from the point you right-clicked: its time, and the layer of the element or of the empty area.
 
 - **Select All** / **Deselect All**: the same as `Ctrl + A` / `Ctrl + Shift + A` (`Cmd` on macOS).
 - **Linked Elements**: the elements [linked](#linked) with the element you right-clicked, or, from an empty area, with the selected elements. It is unavailable when none of them is linked.
@@ -120,43 +122,35 @@ Press **`G`**, or click the current time on the preview, to type an exact positi
 
 Press **`Ctrl + Shift + P`** (`Cmd + Shift + P` on macOS) to open a searchable command palette that lists the available editor and tool-tab commands, so you can find and run an action — and see its shortcut — without hunting through the menus.
 
+With nothing typed, the commands you last ran from the palette come first, so `Enter` right after opening it runs the last one again. A search ranks a match of the whole name first, then part of the name, the description and the category.
+
 Commands can ask for text or a selection inside the palette. For example, open a recent project, change the theme, or rename the selected element. Rename, split at the current frame, and save as a template can run for the selected element even when the Timeline tab is closed. With the tab closed, saving as a template takes the selection the editor keeps, with each element's group.
 
 ### Element right-click menu
 
 ![The right-click menu of a video element](_images/timeline/element-menu.png)
 
-- Toggle **Enable Element**
-- Toggle **Lock** (a locked element cannot be moved, trimmed, split, or deleted)
-- **Editing Mode** submenu: the same tool modes and **Ripple Edit** as in the [empty-area menu](#right-click-menu-on-empty-area)
+The most common actions are nearest to the pointer, so the order is reversed when the menu opens upward. Items that cannot be used are hidden. From the pointer, the order is:
+
+- **Open Scene** (on a [scene reference](../library/references/scene-reference-video.mdx)) and **Close Inline View** (while inline views are open)
 - **Split** / **Split by Current Frame**
-- **Auto Split by Silence…** (for elements with audio; opens the [Auto Split by Silence](./silence-split.mdx) tab)
-- **Estimate BPM…** (for elements with audio): estimates the tempo and the first beat from up to the first 60 seconds of the element's audio, and applies them to the **BPM Grid** when you confirm
-- **Detect Cuts…** (for elements with video): opens a tab that finds the shot changes in the element, then splits the element or adds markers at them
 - **Cut** / **Copy** / **Duplicate** / **Delete**
-- **Rename…**
-- **Change to Original Length** (restore media elements and the like to their original duration)
-- **Add Marker** (a marker on the element moves with it)
-- **Follow** submenu: one item per marker name in time order, **Nearest beat**, and **Stop following**. See [Following markers and beats](#following-markers-and-beats)
-- **Select Multiple** submenu (see [Selecting several elements at once](#select-multiple))
-- **Group Selected Elements** / **Ungroup Selected Elements**, and **Link Selected Elements** / **Unlink Selected Elements** (see [Groups](#groups))
-- **Change Color…**
-- Toggle **Disable Thumbnails**
-- **Track Matte** submenu (see [Track mattes](#track-mattes))
-- **Transition** submenu: **Start Transition** / **End Transition**
-- **Save as Template…** (see [Saving elements as a template](#saving-clips-as-a-template))
-- **Send to Agent** (passes the element, or the selected elements, to the Agent tab's message box)
-- **Animation** submenu: **Show All** and each property that has keyframes, to open or close its inline lane, then **Finish Editing** / **Bring to the Top** (see [Inline animation editing](#inline-animation-editing))
+- **Auto Split by Silence…** (on elements with sound; opens the [Auto Split by Silence](./silence-split.mdx) tab), **Estimate BPM…** (estimates the tempo and first beat from up to the first 60 seconds and applies them to the **BPM Grid**), **Detect Cuts…** (finds the shot changes, to split or add markers), **Change to Original Length** and **Add Marker** (a marker added to an element moves with it)
+- **Group** / **Ungroup**, **Link** / **Unlink** (see [Groups](#groups)), **Align** (with several elements selected), **Transition** (**Start Transition** / **End Transition**), [**Track Matte**](#track-matte), **Animation** (see [Inline animation editing](#inline-animation-editing)) and **Follow** (see [Following markers and beats](#following-markers-and-beats))
+- **Rename…**, **Change Color…**, **Enabled**, **Lock** and **Thumbnails**
+- **Select** (see [Selecting several elements at once](#select-multiple)), [**Save as Template…**](#saving-clips-as-a-template) and **Send to Agent**
+
+**Enabled**, **Lock** and **Change Color…** act on every selected element in one undo step, and the check shows the state of the element you clicked. A locked element keeps its color and enabled state; select it alone to change it. A locked element cannot be moved, trimmed, split or deleted.
 
 ## Groups [#groups]
 
-A group is an element that holds other elements. Select one or more elements and press **`Ctrl + G`** (`Cmd + G`), or choose **Group Selected Elements**. Beutl puts the group on the free row above them. Sounds alone make a [Sound Group](../library/containers/sound-group.mdx), 3D objects alone a 3D scene, and anything else a [Group](../library/containers/group.mdx). **Ungroup** (`Ctrl + Shift + G`) leaves the content where it is and selects it.
+A group is an element that holds other elements. Select one or more elements and press **`Ctrl + G`** (`Cmd + G`), or choose **Group**. Beutl puts the group on the free row above them. Sounds alone make a [Sound Group](../library/containers/sound-group.mdx), 3D objects alone a 3D scene, and anything else a [Group](../library/containers/group.mdx). **Ungroup** (`Ctrl + Shift + G`) leaves the content where it is and selects it.
 
 - **The box:** the timeline draws a box around the rows of the content, and the rows end with what is in the group. Drag an element into the box or out of it to add or remove it; a label says so before you drop.
 - **Moving and editing:** moving, deleting, copying, cutting, and nudging the group's bar includes its content. A trim changes the bar alone. Locking a group locks everything in it.
 - **Time:** the group's transform and effects apply only within the group's time. What is outside it is hatched. When the range of a group is larger than its content, the selected group has a **Fit to Content** button.
 - **Folding:** **Collapse** and **Expand** hide and show the rows of a group. Folding changes neither the project nor its history.
-- **Properties:** the [Element Property](./element-property.mdx#groups) tab of a group lists its elements.
+- **Properties:** the [Properties](./element-property.mdx#groups) tab of a group lists its elements.
 
 ### Actions for several elements [#selection-bar]
 
@@ -164,7 +158,7 @@ When two or more elements are selected, a bar with their actions appears on the 
 
 ### Linked elements [#linked]
 
-Linking makes elements be selected and edited together without putting them in a group. Press **`Ctrl + L`** (`Cmd + L`), or choose **Link Selected Elements** / **Unlink Selected Elements**. Until this version, `Ctrl + G` did this.
+Linking makes elements be selected and edited together without putting them in a group. Press **`Ctrl + L`** (`Cmd + L`), or choose **Link** / **Unlink**. Until this version, `Ctrl + G` did this.
 
 ## Following markers and beats [#following-markers-and-beats]
 
@@ -173,7 +167,7 @@ An element can follow a marker or a beat of the scene's grid, so that moving the
 - Right-click an element and choose **Follow**, then a marker name, or **Nearest beat**. The element keeps where it is now and remembers its distance from the marker or beat as an offset. With several elements selected, the choice applies to all of them in one undo step.
 - A following element shows a flag and the marker's name, or ♩ and the beat, at its left edge. Its tooltip names the offset.
 - Add, move, rename or delete a marker, or change **BPM** or the offset of the BPM grid, and the elements that follow move with it. With several markers of the same name, the earliest one counts. While no marker has the name, the element stays where it is.
-- Dragging a following element, or typing its start in the Element Property tab, changes its offset and keeps it following. Choose **Stop following** to detach it and keep its start.
+- Dragging a following element, or typing its start in the Properties tab, changes its offset and keeps it following. Choose **Stop following** to detach it and keep its start.
 - Marker and tempo changes and the elements they move are one undo step.
 
 ![One element that follows the marker Drop, and one that follows beat 10 of the grid](_images/timeline/follow.png)
@@ -297,10 +291,10 @@ Zooming with the wheel or a pinch keeps the time under the pointer in place.
 - **Paste** (elements, files, or images on the clipboard). When nothing can be pasted, for example onto a locked layer or before the project is saved, the timeline says why.
 - **Set Start Time** / **Set End Time** (snap to the click position)
 - **Gaps** submenu: **Close Gap** (the gap at the click position) / **Close All Gaps** / **Go to Next Gap** / **Go to Previous Gap**
-- **Select Multiple** submenu (see [Selecting several elements at once](#select-multiple))
+- **Select** submenu (see [Selecting several elements at once](#select-multiple))
 - Toggle **Automatically Adjust Scene Duration**
 - Toggle **Snap**
-- **Scene settings** (open the Scene settings tab)
+- **Scene settings** (clears the selection and shows the scene in the Properties tab)
 - **BPM Grid…** (configure BPM, beat, and offset)
 - **Zoom** submenu: **Fit All** / **Fit Selection** (see [Fitting the view](#fit-the-view)), then 200% / 170% / 150% / 120% / 100% / 70% / 50% / 20%
 
@@ -309,6 +303,8 @@ Zooming with the wheel or a pinch keeps the time under the pointer in place.
 - Drop an item from the Library (drawables, templates, etc.) to add an element.
 - Drop a transition from the Library onto an element to set it on the element's edge nearer the pointer.
 - Drop a file (image, including [SVG](../library/drawables/sources/image.mdx), video, audio, or template JSON) to add an element.
+- Drop a scene of the same project, from the [Files](./file-browser.mdx) tab, to place it in this scene.
+- Drop an effect, transform or audio effect from the Library onto an element to add it to the element.
 - Drop several files to add them all in one undo step. They line up one after another from the drop point, in name order with numbers in order (`1`, `2`, `10`). Sound-only files go on a layer of their own from the same frame, so background music runs under the pictures. Files that no decoder can open are left out.
 - Drop an HTML file (`.html` or `.htm`) to place its clips as elements, as **Add HTML composition...** does. See [HTML Page](../library/drawables/scripted/html-page.mdx#html-compositions).
 - Drop a subtitle file (SRT, WebVTT, or ASS/SSA) to add one text element per cue at the times the file gives, on new layers above the scene. See [Subtitle files](#subtitle-files).
@@ -338,10 +334,10 @@ An element marks the time of each of its keyframes with a small diamond along it
 ### Opening and closing
 
 - Right-click a property's field (or click its **⋮** menu in the list of all properties) and choose **Edit Animation in Inline View** to add an inline lane below that element.
-- Or right-click the element and open **Animation**. The submenu lists each property of the element that has keyframes, by its path, such as `Rectangle › Fill › Opacity`. Click a property to open its lane, or to close the lane when it is open, and click **Show All** to open a lane for every one. An element without keyframes shows **No animations**, and on a locked element the items are unavailable.
+- Or right-click the element and open **Animation**. The submenu lists each property of the element that has keyframes, by its path, such as `Rectangle › Fill › Opacity`. Click a property to open its lane, or to close the lane when it is open, and click **Show All** to open a lane for every one. The submenu is hidden for an element without keyframes, and on a locked element the items are unavailable.
 - The same property's animation cannot be opened inline twice at once.
 - Close it with the **× button** in the inline lane's header (the property's animation itself remains).
-- The element's right-click menu → **Animation → Finish editing** closes all of that element's inlines at once.
+- The element's right-click menu → **Close Inline View** closes all of that element's inlines at once.
 
 ### Inline lane layout
 
@@ -391,7 +387,7 @@ Dropping a Library easing item onto an inline lane behaves differently depending
 ### Reordering and display order
 
 - When multiple inlines are open on the same layer, drag the reorder handle on the header vertically to change the order.
-- The element's right-click menu → **Animation → Bring to the top** moves all of that element's inlines to the top of the layer at once.
+- The element's right-click menu → **Animation → Move Inline View to the Top** moves all of that element's inlines to the top of the layer at once.
 
 ### Global clock and element clock
 
@@ -402,7 +398,7 @@ When an animation's **Use the Global Clock** is enabled, moving the element does
 - Click or drag on the scale to move the playhead.
 - The scale's times follow the [time display format](../../settings/editor.mdx#time-display-format): timecodes by default, or times or frame numbers.
 - Drag the red scene start/end bars to change the scene's start time and duration.
-- Click a marker on the upper part of the scale to edit it; drag to move it.
+- Click a marker on the lower part of the scale to edit it; drag to move it.
 - To find a marker, press **Search markers…** (the magnifying glass on the toolbar, or in the scale's right-click menu) and type part of its name or note. The results list the scene, element, and property markers of the current scene in time order, each with where it is. Press `Enter` or double-click one to move the playhead there.
 - Right-click the frame-cache display along the bottom edge for **Delete All Cached Frames** / **Delete Cached Frame Range** / **Lock Cached Frame Range** / **Unlock Cached Frame Range**.
 
@@ -420,6 +416,7 @@ On a macOS trackpad, Beutl gives a haptic pulse when a drag reaches an alignment
 
 - **Timeline**: an element move, an edge trim, a slip, roll, or slide trim, or a keyframe drag in an inline lane reaches a new snap target.
 - **Preview**: a `Shift` rotation with the transform handles reaches a new 15° step.
+- **Preview**: a dragged object snaps to the frame or to another object.
 - **Number fields**: a [scrub](./element-property.mdx#scrubbing-number-values) reaches or crosses zero or the property's default value, including each component of a vector.
 - **[Node Graph](./node-graph.mdx)**: a wire snaps to a port it can connect to.
 
