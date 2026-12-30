@@ -1,7 +1,7 @@
 {
   "desktop": {
     "repository": "https://github.com/b-editor/beutl",
-    "commit": "0591cec00c402700056c6c6f87b26834f489168d",
+    "commit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
     "dirty": false
   },
   "profile": {
@@ -19,7 +19,7 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/4.add-element/timeline-drag-and-drop.mp4",
-      "sha256": "59da9bcc0a00507d6605b6b29a32a9c7bb763497f494292c971effab591d0e89",
+      "sha256": "c13c71ef3fb635bf917b3bed2a0349caffab680175b917c9e3c8dd9df6e16460",
       "width": 1500,
       "height": 900,
       "frames": 163,
@@ -33,7 +33,7 @@
         "scale": 1,
         "frameRate": 30
       },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -41,7 +41,7 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/4.add-element/timeline-right-click.mp4",
-      "sha256": "17e361ecd4c57ad17c6537cdbab872265d2b3ef3f2fa3cba19ca7d8dc282a147",
+      "sha256": "05b996d2b77a7ae5c13cfbffd68cf6af8c3792a89033f9683d2130d8acf6b03a",
       "width": 1500,
       "height": 900,
       "frames": 205,
@@ -55,7 +55,7 @@
         "scale": 1,
         "frameRate": 30
       },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -63,7 +63,7 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/4.add-element/file-drag-and-drop.mp4",
-      "sha256": "cfb072a1c8be30fcfda4ac5ff3f046a5011dea5a9977fcd9d8c9de232ae583ec",
+      "sha256": "3a6149d14662e1dc9baf80028496fe8b25df3fb00d211c5c1b9f303395d1b174",
       "width": 1500,
       "height": 900,
       "frames": 177,
@@ -77,7 +77,7 @@
         "scale": 1,
         "frameRate": 30
       },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -85,117 +85,7 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/5.edit-element/add-effect-in-property-editor.mp4",
-      "sha256": "61160fa565896e53cdf4ed3c3de6c14b114ef1a4c8e526cd77716788eb5e3088",
-      "width": 1500,
-      "height": 900,
-      "frames": 240,
-      "duration": 8,
-      "profile": {
-        "platform": "linux",
-        "architecture": "x64",
-        "dotnetSdk": "11.0.101",
-        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
-        "theme": "beutl.dark.border",
-        "scale": 1,
-        "frameRate": 30
-      },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
-      "desktopDirty": false
-    },
-    {
-      "id": "add-effect-via-library",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/get-started/_images/5.edit-element/add-effect-via-library.mp4",
-      "sha256": "39a99c20a44fbbda397d49350e074832ac27a27c25838d6c83b7067d2cf18d8a",
-      "width": 1500,
-      "height": 900,
-      "frames": 205,
-      "duration": 6.833333,
-      "profile": {
-        "platform": "linux",
-        "architecture": "x64",
-        "dotnetSdk": "11.0.101",
-        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
-        "theme": "beutl.dark.border",
-        "scale": 1,
-        "frameRate": 30
-      },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
-      "desktopDirty": false
-    },
-    {
-      "id": "add-transform",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/get-started/_images/5.edit-element/add-transform.mp4",
-      "sha256": "7bd7407719dfae30ff3a953fd72c5275b57f7b073b9b6d9aa0b182193c08883c",
-      "width": 1500,
-      "height": 900,
-      "frames": 327,
-      "duration": 10.9,
-      "profile": {
-        "platform": "linux",
-        "architecture": "x64",
-        "dotnetSdk": "11.0.101",
-        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
-        "theme": "beutl.dark.border",
-        "scale": 1,
-        "frameRate": 30
-      },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
-      "desktopDirty": false
-    },
-    {
-      "id": "move-element",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/get-started/_images/5.edit-element/move-element.mp4",
-      "sha256": "8becfd7f0824df9e30064ca54d44557e418552b93fd8b864004c9f68f18fbe0a",
-      "width": 1500,
-      "height": 900,
-      "frames": 163,
-      "duration": 5.433333,
-      "profile": {
-        "platform": "linux",
-        "architecture": "x64",
-        "dotnetSdk": "11.0.101",
-        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
-        "theme": "beutl.dark.border",
-        "scale": 1,
-        "frameRate": 30
-      },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
-      "desktopDirty": false
-    },
-    {
-      "id": "enable-animation",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/get-started/_images/6.keyframe/enable-animation.mp4",
-      "sha256": "08827508432883c1f5e2762462d71ee28d2e85d72688bb2959fec034e2b620c5",
-      "width": 1500,
-      "height": 900,
-      "frames": 117,
-      "duration": 3.9,
-      "profile": {
-        "platform": "linux",
-        "architecture": "x64",
-        "dotnetSdk": "11.0.101",
-        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
-        "theme": "beutl.dark.border",
-        "scale": 1,
-        "frameRate": 30
-      },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
-      "desktopDirty": false
-    },
-    {
-      "id": "edit-keyframe",
-      "locale": "en",
-      "culture": "en-US",
-      "path": "content/docs/en/get-started/_images/6.keyframe/edit-keyframe.mp4",
-      "sha256": "00a72b28c265943054fa1751aa235532e2d5a8dddf6c52598ee060dc254f7b9a",
+      "sha256": "e39c5fe1d0c7b631c3ee99eb661ebcc495cee836c2a3bdc2e93a0cced5d87b91",
       "width": 1500,
       "height": 900,
       "frames": 198,
@@ -209,59 +99,15 @@
         "scale": 1,
         "frameRate": 30
       },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
-      "id": "easing",
+      "id": "add-effect-via-library",
       "locale": "en",
       "culture": "en-US",
-      "path": "content/docs/en/get-started/_images/6.keyframe/easing.mp4",
-      "sha256": "c3dd526e94385632a1d201d660d2aca20f2d572f50653fab2921ca1b86847b1e",
-      "width": 1500,
-      "height": 900,
-      "frames": 163,
-      "duration": 5.433333,
-      "profile": {
-        "platform": "linux",
-        "architecture": "x64",
-        "dotnetSdk": "11.0.101",
-        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
-        "theme": "beutl.dark.border",
-        "scale": 1,
-        "frameRate": 30
-      },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
-      "desktopDirty": false
-    },
-    {
-      "id": "timeline-drag-and-drop",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/get-started/_images/4.add-element/timeline-drag-and-drop.mp4",
-      "sha256": "3f35f173dbbdc133c01817bb75fea62defaca97ec54207ccd9576a3f64fc0676",
-      "width": 1500,
-      "height": 900,
-      "frames": 163,
-      "duration": 5.433333,
-      "profile": {
-        "platform": "linux",
-        "architecture": "x64",
-        "dotnetSdk": "11.0.101",
-        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
-        "theme": "beutl.dark.border",
-        "scale": 1,
-        "frameRate": 30
-      },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
-      "desktopDirty": false
-    },
-    {
-      "id": "timeline-right-click",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/get-started/_images/4.add-element/timeline-right-click.mp4",
-      "sha256": "68a2bde99a0a0b128604a09c50368b0b23c814e57a09c61a26bc47aeddbef1dd",
+      "path": "content/docs/en/get-started/_images/5.edit-element/add-effect-via-library.mp4",
+      "sha256": "ba22e3f5bc482e21416f3bdb1625edf3cfab334d66e55d246b3291e0f6fa071d",
       "width": 1500,
       "height": 900,
       "frames": 205,
@@ -275,7 +121,161 @@
         "scale": 1,
         "frameRate": 30
       },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "add-transform",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/get-started/_images/5.edit-element/add-transform.mp4",
+      "sha256": "f68104a5ac0e3b81dee2446784dc5e2838ebb49fb40492363dac80c8c2ddd17a",
+      "width": 1500,
+      "height": 900,
+      "frames": 327,
+      "duration": 10.9,
+      "profile": {
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      },
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "move-element",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/get-started/_images/5.edit-element/move-element.mp4",
+      "sha256": "4ed32ceac1e7543a1baf3cd4e737b9ed5bfbf855bc93beefc925e8b0909ca409",
+      "width": 1500,
+      "height": 900,
+      "frames": 163,
+      "duration": 5.433333,
+      "profile": {
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      },
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "enable-animation",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/get-started/_images/6.keyframe/enable-animation.mp4",
+      "sha256": "4bcc6323a116c40eb99a850e7ba2e5987c25f4f7a4778cbf5a8e909b520ff4ac",
+      "width": 1500,
+      "height": 900,
+      "frames": 117,
+      "duration": 3.9,
+      "profile": {
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      },
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "edit-keyframe",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/get-started/_images/6.keyframe/edit-keyframe.mp4",
+      "sha256": "b7d85689a19d211b754d84245dcd72c69bc2ad604cfa72f9348879ba2649e69b",
+      "width": 1500,
+      "height": 900,
+      "frames": 198,
+      "duration": 6.6,
+      "profile": {
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      },
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "easing",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/get-started/_images/6.keyframe/easing.mp4",
+      "sha256": "a885529ae29ffd066d8d01ef2f964a1c0b77fe6c5a6bcc17a1cb7be00971c0d6",
+      "width": 1500,
+      "height": 900,
+      "frames": 163,
+      "duration": 5.433333,
+      "profile": {
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      },
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "timeline-drag-and-drop",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/get-started/_images/4.add-element/timeline-drag-and-drop.mp4",
+      "sha256": "ab47fdb18fcfa2ca13c08db531ed58f9c8fd1a6eadb0662c4c81b2b35dc4e991",
+      "width": 1500,
+      "height": 900,
+      "frames": 163,
+      "duration": 5.433333,
+      "profile": {
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      },
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "timeline-right-click",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/get-started/_images/4.add-element/timeline-right-click.mp4",
+      "sha256": "78fa58a42d6bce8cf5eb4cc455b5125ffdde28ce1cda5bc4644a247cc85deea9",
+      "width": 1500,
+      "height": 900,
+      "frames": 205,
+      "duration": 6.833333,
+      "profile": {
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      },
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -283,7 +283,7 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/get-started/_images/4.add-element/file-drag-and-drop.mp4",
-      "sha256": "83c279f3f19e1b1fbe2b1349cb82826c6d22f4f1397b027228ee9e2a09d3de04",
+      "sha256": "faeb8f79c793fb27954ad705c4b336cfa75b659f4582159c564b7d9415d25127",
       "width": 1500,
       "height": 900,
       "frames": 177,
@@ -297,7 +297,7 @@
         "scale": 1,
         "frameRate": 30
       },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -305,117 +305,7 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/get-started/_images/5.edit-element/add-effect-in-property-editor.mp4",
-      "sha256": "5372d4a6f1524b002daaee353daf8898731f782aea5862507fdd879aefa5b03c",
-      "width": 1500,
-      "height": 900,
-      "frames": 240,
-      "duration": 8,
-      "profile": {
-        "platform": "linux",
-        "architecture": "x64",
-        "dotnetSdk": "11.0.101",
-        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
-        "theme": "beutl.dark.border",
-        "scale": 1,
-        "frameRate": 30
-      },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
-      "desktopDirty": false
-    },
-    {
-      "id": "add-effect-via-library",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/get-started/_images/5.edit-element/add-effect-via-library.mp4",
-      "sha256": "ab005d543a0f3217343bff0b87eaf3ca3c7606393c83eaef500f45bb50cb36f1",
-      "width": 1500,
-      "height": 900,
-      "frames": 205,
-      "duration": 6.833333,
-      "profile": {
-        "platform": "linux",
-        "architecture": "x64",
-        "dotnetSdk": "11.0.101",
-        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
-        "theme": "beutl.dark.border",
-        "scale": 1,
-        "frameRate": 30
-      },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
-      "desktopDirty": false
-    },
-    {
-      "id": "add-transform",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/get-started/_images/5.edit-element/add-transform.mp4",
-      "sha256": "fa5aef4756a2920eaa35bc0d2f34f9c712e6c72e0f99cc6fe0da17c0e2677d07",
-      "width": 1500,
-      "height": 900,
-      "frames": 327,
-      "duration": 10.9,
-      "profile": {
-        "platform": "linux",
-        "architecture": "x64",
-        "dotnetSdk": "11.0.101",
-        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
-        "theme": "beutl.dark.border",
-        "scale": 1,
-        "frameRate": 30
-      },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
-      "desktopDirty": false
-    },
-    {
-      "id": "move-element",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/get-started/_images/5.edit-element/move-element.mp4",
-      "sha256": "35b064b31b5e738f2e127ccbcf770db10eff7c2a4ccfd7ff6c53fe2e7a898a74",
-      "width": 1500,
-      "height": 900,
-      "frames": 163,
-      "duration": 5.433333,
-      "profile": {
-        "platform": "linux",
-        "architecture": "x64",
-        "dotnetSdk": "11.0.101",
-        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
-        "theme": "beutl.dark.border",
-        "scale": 1,
-        "frameRate": 30
-      },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
-      "desktopDirty": false
-    },
-    {
-      "id": "enable-animation",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/get-started/_images/6.keyframe/enable-animation.mp4",
-      "sha256": "18b8c769ce1d5e5704c68b63f55016960bdb31eb451333e04be64f4e3e6977a2",
-      "width": 1500,
-      "height": 900,
-      "frames": 117,
-      "duration": 3.9,
-      "profile": {
-        "platform": "linux",
-        "architecture": "x64",
-        "dotnetSdk": "11.0.101",
-        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
-        "theme": "beutl.dark.border",
-        "scale": 1,
-        "frameRate": 30
-      },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
-      "desktopDirty": false
-    },
-    {
-      "id": "edit-keyframe",
-      "locale": "ja",
-      "culture": "ja-JP",
-      "path": "content/docs/ja/get-started/_images/6.keyframe/edit-keyframe.mp4",
-      "sha256": "7e16b7f3795add644463aff0a805be13d2c041bc256c770f8509b03408da7114",
+      "sha256": "6c9552ec77d8d9071b1977e8d0e774e05c70412b269f0f8de3d61acc2d0f1f82",
       "width": 1500,
       "height": 900,
       "frames": 198,
@@ -429,15 +319,59 @@
         "scale": 1,
         "frameRate": 30
       },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
-      "id": "easing",
+      "id": "add-effect-via-library",
       "locale": "ja",
       "culture": "ja-JP",
-      "path": "content/docs/ja/get-started/_images/6.keyframe/easing.mp4",
-      "sha256": "08cc18edb94d702a5ae828301394f0810a6cc61a30c668197393aab2a7769ac8",
+      "path": "content/docs/ja/get-started/_images/5.edit-element/add-effect-via-library.mp4",
+      "sha256": "0f4d6dd7df30bbe2981a25d3bb83e989a7eb36e3c29a37d4172d074e9d012f25",
+      "width": 1500,
+      "height": 900,
+      "frames": 205,
+      "duration": 6.833333,
+      "profile": {
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      },
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "add-transform",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/get-started/_images/5.edit-element/add-transform.mp4",
+      "sha256": "049a2a7c384c0d2249472f0d75cb7b6b4e8eaa162ab7fda623fa34fd3f686458",
+      "width": 1500,
+      "height": 900,
+      "frames": 327,
+      "duration": 10.9,
+      "profile": {
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      },
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "move-element",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/get-started/_images/5.edit-element/move-element.mp4",
+      "sha256": "1c9d89127be9a659558cab19552e6d4737817dd0c9e9983c6d2ba3d0508955d3",
       "width": 1500,
       "height": 900,
       "frames": 163,
@@ -451,7 +385,73 @@
         "scale": 1,
         "frameRate": 30
       },
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "enable-animation",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/get-started/_images/6.keyframe/enable-animation.mp4",
+      "sha256": "4bff91921a24cbcfb9701e8c9a68330440f5d48ab26574f3a1c0eda6ded09112",
+      "width": 1500,
+      "height": 900,
+      "frames": 117,
+      "duration": 3.9,
+      "profile": {
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      },
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "edit-keyframe",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/get-started/_images/6.keyframe/edit-keyframe.mp4",
+      "sha256": "052d92c138b90ca83863ef0206c9a87be375dda037053ac227510dda6c51f72d",
+      "width": 1500,
+      "height": 900,
+      "frames": 198,
+      "duration": 6.6,
+      "profile": {
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      },
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "easing",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/get-started/_images/6.keyframe/easing.mp4",
+      "sha256": "4cc5163702b9f35879a1bd3f398d757a15105e1431e9d2fcd4e4247d2c4314bc",
+      "width": 1500,
+      "height": 900,
+      "frames": 163,
+      "duration": 5.433333,
+      "profile": {
+        "platform": "linux",
+        "architecture": "x64",
+        "dotnetSdk": "11.0.101",
+        "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "theme": "beutl.dark.border",
+        "scale": 1,
+        "frameRate": 30
+      },
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     }
   ]

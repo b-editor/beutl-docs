@@ -1,3 +1,6 @@
+using Avalonia.VisualTree;
+using Avalonia.Input;
+using Avalonia.Headless;
 using System.Numerics;
 using Avalonia.Controls;
 using Beutl.Animation;
@@ -39,6 +42,8 @@ internal static class PreviewScreenshots
         ["preview-effect-comparison"] = EffectComparison,
         ["preview-effect-handles"] = EffectHandles,
         ["preview-3d-editing"] = Edit3D,
+        ["preview-action-bar"] = ActionBar,
+        ["preview-motion-path"] = MotionPath,
     };
 
     private static async Task Capture(SampleProject project, double seconds, string output, Func<PlayerView, Task>? prepare = null)
@@ -61,6 +66,44 @@ internal static class PreviewScreenshots
         project.Scene.Markers.Add(new SceneMarker(MediaTime.FromSeconds(6), "Ending", Colors.MediumSeaGreen));
         project.Select(title);
         await Capture(project, 3, output);
+    }
+
+    // The bar shows beside what is selected in the preview itself, so the title is clicked there.
+    private static async Task ActionBar(string output)
+    {
+        await using var project = await SampleProject.Create();
+        await project.AddPictureAsync("Lake.png", SamplePicture.Lake, 0, 8, 0);
+        await project.AddTitleAsync(0, 8, 1, size: 180);
+        var view = new PlayerView { DataContext = project.Editor.Player };
+        using var host = new CaptureHost(view, 960, 600);
+        await project.RenderPreviewAsync(3);
+        await host.WaitUntilStableAsync();
+        var frame = view.GetVisualDescendants().OfType<Control>().Single(part => part.Name == "framePanel" || part.Name == "image");
+        var middle = CaptureHost.Bounds(frame, host.Window).Center;
+        // On the stem of the B: between the letters, the click would pick the picture behind.
+        middle = middle.WithX(middle.X - 145);
+        host.Window.MouseDown(middle, MouseButton.Left);
+        host.Window.MouseUp(middle, MouseButton.Left);
+        Settle();
+        host.MovePointerAway();
+        await host.WaitUntilStableAsync();
+        if (!view.GetVisualDescendants().OfType<Control>().Any(part => part.Name == "selectionBar" && part.IsEffectivelyVisible))
+            throw new InvalidOperationException("The preview shows no action bar.");
+        await host.SaveAsync(output);
+        view.DataContext = null;
+    }
+
+    private static async Task MotionPath(string output)
+    {
+        await using var project = await SampleProject.Create();
+        var position = new TranslateTransform();
+        position.X.SetKeyFrameAnimation(TimelineScreenshots.Keys((0, -420, null), (3, 0, new SineEaseInOut()), (6, 420, new SineEaseInOut())));
+        position.Y.SetKeyFrameAnimation(TimelineScreenshots.Keys((0, 180, null), (3, -200, new SineEaseInOut()), (6, 120, new SineEaseInOut())));
+        var ball = new EllipseShape { Width = { Value = 150 }, Height = { Value = 150 }, Fill = { Value = new SolidColorBrush(0xFFF97316) } };
+        ball.Transform.Value = position;
+        var element = await project.AddObjectAsync(ball, Text("Ball", "ボール"), 0, 8, 0);
+        project.Select(element);
+        await Capture(project, 2, output);
     }
 
     private static async Task Guides(string output)

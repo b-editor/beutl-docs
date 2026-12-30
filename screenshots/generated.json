@@ -1,7 +1,7 @@
 {
   "desktop": {
     "repository": "https://github.com/b-editor/beutl",
-    "commit": "0591cec00c402700056c6c6f87b26834f489168d",
+    "commit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
     "dirty": false
   },
   "profile": {
@@ -17,10 +17,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/2.create-project/menu.png",
-      "sha256": "0150be9c75662b1d2d7c5a9d9dbebd60f3d99a671bde2bb7e842b93f21855cff",
+      "sha256": "87ca57ddc2691391ae70aaaef12f2a32613b091dbb94a2841f67d3e306b51eb2",
       "width": 700,
       "height": 360,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -28,10 +28,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/2.create-project/start.png",
-      "sha256": "d866097e96319851178a2edd8e137727c1d7932fbe8d74c2e2e49ab64bfb10a0",
+      "sha256": "fbba17c7757f9580b492b884e790954997accc6a6ccd31cffced23a19d645c7d",
       "width": 1100,
       "height": 310,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -39,10 +39,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/2.create-project/name-location.png",
-      "sha256": "bd0db49e89aa93888ce496ab550f1691450fa8a76fb7ea895a4097272a0ee996",
+      "sha256": "88f2072c646313d8b7cb01b31e5d2bf0479718adc6c3e127a417b19c3b1b096d",
       "width": 944,
       "height": 704,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -50,10 +50,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/2.create-project/options.png",
-      "sha256": "97053cb91bb98117da01683342e426f8128c0ef738ad1a66a919a4660abb4e05",
+      "sha256": "ee8b97465978ecfbd4480fd57c0250fc3834e883b89efca9552e467bf467a43c",
       "width": 372,
       "height": 316,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -61,10 +61,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/view-settings.png",
-      "sha256": "82c24893cb464ecd5df63da7b94e6b5761f74060289e63889c0fb4ff1130a8e3",
+      "sha256": "37e7735686ad021f67f9c063c07b8876eed281554368e6765c53e3f46c3c0e6c",
       "width": 960,
       "height": 438,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -72,10 +72,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/accent-color.png",
-      "sha256": "36e4090a6da5b46fda9509dd589c677c5810bbaf6a42c0493249d8b9c0439470",
+      "sha256": "9158323549aec5e7d625daebae808bf7db542736d9662f0f7898ca820958fd20",
       "width": 902,
       "height": 522,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -83,10 +83,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/editor-settings.png",
-      "sha256": "4da8efc1c7cc7b0a920923bd79cef71c1f416201c0a551de8a0d4d47e103edc1",
+      "sha256": "4eb08d37d763e2d51ca463d4b114c04871f6f1c39109906af3717ad838445e49",
       "width": 904,
       "height": 584,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -94,10 +94,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/frame-cache.png",
-      "sha256": "cbf788465826944e997ae9c0357e997e802f73ae01320e0f69cd9d604e2ac859",
+      "sha256": "bbc31c98064bbd18dc9eb08e05d48d7b7eafdbe865e0fc4a10635b018221ccfc",
       "width": 904,
       "height": 285,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -105,10 +105,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/node-cache.png",
-      "sha256": "80a295c24dc9dcaec2414201c1205e7726dd161c602b1b113b15d27f7a8e9f12",
+      "sha256": "58edf2e11775306c5cf8ec323121e4e279effc59112d01e0332cda99c86b6794",
       "width": 904,
       "height": 221,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -116,10 +116,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/property-editor.png",
-      "sha256": "00a7179a70b6d5537bf2825b51830562256c55429336f652f012d51595b98993",
+      "sha256": "4f7bcc536fed34518d1ba06e84dabb0e39bd61ce57c8e440de480da7308eb382",
       "width": 904,
       "height": 90,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -127,10 +127,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/font-settings-on-linux.png",
-      "sha256": "c0a059abf494d6d70a9d8dd0a0760a0c063108ec97447cdaa3759190550f4cb6",
+      "sha256": "98d2ab2eb3bf473a90359d95657cd219e41996551f7bc59a866bb9bc1f2f86d1",
       "width": 960,
       "height": 220,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -138,10 +138,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/font-settings-on-windows.png",
-      "sha256": "4e160df4ab26d9684c1fdca7109799ee0ae95b1d3391fd02c7a42278f2c1fba1",
+      "sha256": "8b4244d69a069cdd19b25ad6b60b218987aeaf60fdf26d28a8ce48efc106f21b",
       "width": 960,
       "height": 220,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -149,10 +149,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/extension-settings.png",
-      "sha256": "41fc2329ad796f63bc75c13cb5e48b992aa50227332010740ae3c04f9b39844b",
+      "sha256": "eabbcb18606dc5423b1125f4bd1bea3b615769661db3f3c41beb4b21647e08c8",
       "width": 960,
       "height": 396,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -160,10 +160,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/decoder-priority-settings.png",
-      "sha256": "4ee30df3c6f8b1ad9e84cdeeaf599b929496b3dd91b62c34dd23f775245585b6",
+      "sha256": "dc4702ac00ccff2d4067dd01797eee0ab1d5a968b096e57682617d92c8da533d",
       "width": 960,
       "height": 433,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -171,10 +171,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/ffmpeg-decoder-settings.png",
-      "sha256": "7a4e38ac9d20fde2277b0910090918239b6df6b3ebdcbceb173245189084966a",
+      "sha256": "0696c9767ac362a78e29c84c875993ddafc44b2cc54355d71cd7e8d023529c82",
       "width": 960,
       "height": 219,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -182,10 +182,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/editor-overview.png",
-      "sha256": "9f1adb6991958f9fc2774ae71e93c34c17db760ef5240d86d35e6428698fdc1e",
+      "sha256": "5e69ad22a58e961ea42e109f56c44a0756b6aabaa74be89331e10505458e2518",
       "width": 1500,
       "height": 900,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -193,10 +193,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/library.png",
-      "sha256": "4c54c79f799f412e81b877e441dcc70ab7cbba4afe2eb0e78e519ae7bd6bb22a",
+      "sha256": "145e0c2a89f25faf7499b981d8c1233d3cac61d65010293db9a70436b0499780",
       "width": 620,
       "height": 650,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -204,10 +204,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/easings.png",
-      "sha256": "eddfdbc67330848e2db11a5549618e4b1b761c2e544ce5f8b10da6ba0d5bd8ac",
+      "sha256": "967dcbeb507ffeb352dfcf54eb185940b5331c8dbe611e8de27cc8c9698fdd7d",
       "width": 620,
       "height": 650,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -215,10 +215,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/timeline.png",
-      "sha256": "361d300566775a12fd530e61681e33280b9b3d92e59cd6b870f0d94a382e4e84",
+      "sha256": "4b65a56f7a07f70761a394ccca366999e6379a2a25e7e9604e14c0e33e527cac",
       "width": 1200,
       "height": 430,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -226,10 +226,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/element-properties.png",
-      "sha256": "31d77d6bdfd2d8a166c727b99d06845f688fc2290fc74cde35cb2d6b12acd12d",
+      "sha256": "8cedba6ab975ec688678ae38b5b75714ed0a65d034a6e8353a2ab3152faba22d",
       "width": 520,
       "height": 850,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -237,10 +237,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/scene-settings.png",
-      "sha256": "f6bfa1fea78bc05f2522a48a6bfbbde4c9b126e6fea0f497d598c56195a36846",
+      "sha256": "78447e9cbf44119b20ca9baa0db7746dcaf3328e2144dfb4670232c50aa27cc6",
       "width": 520,
-      "height": 308,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "height": 465,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -248,10 +248,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/preview-settings.png",
-      "sha256": "0b696bd301c8bc25c5745d3d6d3a9152b4939c47f4ed0e37f71cc2080fdfbf7f",
+      "sha256": "586a7a89576b16c91340444ab12aaa8cee4682ab113c062ffc2c7c414576854f",
       "width": 620,
       "height": 1000,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -259,10 +259,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/graph-editor.png",
-      "sha256": "c71f276ece073aa30ff390f3c23201754970155c81d556c40e32b18c3cf4def5",
+      "sha256": "bdd519fe464ca12a8d9eb5000f50b307e286a2c54f9a583cbf13a7ef6b8c7521",
       "width": 1120,
       "height": 650,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -270,10 +270,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/node-graph.png",
-      "sha256": "a82ac6486054739a5a84ddbf11ee80b845b7ccf3af2c023ad2dac607586747bb",
+      "sha256": "d212c8f9ee2371bde0d15f786a2c91d25358a2efa58df06cfce281f9312469b3",
       "width": 940,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -281,10 +281,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/telemetry-settings.png",
-      "sha256": "d53735206e0e733d82cd03c9bd12c020c2053eadfc1034b0570fabd2ff58a33e",
+      "sha256": "2a0f1af6fc13c3e78d1067a2a3d7a9578eca0f5cb1410129b8b9d77440c86095",
       "width": 960,
       "height": 496,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -292,10 +292,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/6.keyframe/property.png",
-      "sha256": "979610b0c873c8c4429c42feb8804855c3713b98242b858fff77735ce0084c86",
+      "sha256": "aac349e534c40db0c7d2c1888f768172a1ad133b7eeea48e609c8178d22f6bb2",
       "width": 520,
       "height": 88,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -303,10 +303,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/3d-scene.png",
-      "sha256": "000237b539244b2d43e34d0e3029c16a6ac0bb17e5c3c89c91c0d40a1883d7d4",
+      "sha256": "73d4f0024784594ff6eacc6a9a464b23116791ccb5016f07a2dc5c0835c83230",
       "width": 420,
       "height": 320,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -314,10 +314,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/audio-visualizer/waveform.png",
-      "sha256": "88aa9a7eb1bb1e539bb0801be8eed2395e1fb43e1d3f9487102f0956d463c2ff",
+      "sha256": "9c6ee80dc848a48a1cdfb8db48d43e1cb3ea35de73bc052084ed11114fe839fa",
       "width": 620,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -325,10 +325,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/audio-visualizer/spectrum.png",
-      "sha256": "8bce4d39e686530dfb7862389f1a231b00bdd74090a1856947a5b894f9011010",
+      "sha256": "30ced8ef9cb99be1d7948a0744fa56f16fe7aa419cd2df51f03bca92ee6ad236",
       "width": 620,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -336,10 +336,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/audio-visualizer/meter.png",
-      "sha256": "44050ca454e45037d11aefe428e8293d5f0692c3cf1218e1b17a267f32362b1c",
+      "sha256": "98fe8707ae0a24a81270f37d0a08c7c1da875b72632ef72aa9eeb40b461071e7",
       "width": 320,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -347,10 +347,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/audio-visualizer/spectrogram.png",
-      "sha256": "3f8f45e35b61c24ef3eaec87fb184bedec451cb5ba813a208b9451a001dc8705",
+      "sha256": "8e1f89e1f1e45432a00b841fed21bad85ef77b070ca7cca5930ebd47a71b2b5c",
       "width": 620,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -358,10 +358,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/audio-visualizer/phase-scope.png",
-      "sha256": "84b6e8cba58ee5797cbcc16975e8c631322ba9273687c0ac94599238830f6409",
+      "sha256": "830d55e7369a8002ae66d682c6a71f1d8cee6aa627355757a1df265923f61808",
       "width": 620,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -369,10 +369,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/color-grading/wheels.png",
-      "sha256": "b934bd69b647eff80ed01899779d6c363cf6ef5e5d9f8175a8628bde66e1ff88",
+      "sha256": "69926ff67ac7cfc4a634cd268b48258d015debd1b94b56ab35aa2854fa49bb4d",
       "width": 1080,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -380,10 +380,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/color-grading/tonal-range.png",
-      "sha256": "f8af3c608cdd3a811de6f4ba5785e165efd90da996cb107cef36c63b29c5c149",
+      "sha256": "847142fdb5a72881284ae6c8e2804bab23ab217729bbe3a8276891919766bbb8",
       "width": 1080,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -391,10 +391,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/color-scopes/waveform.png",
-      "sha256": "8f3c140d3bfc6f7beabd5fa4cded45355b40025c106e542abd2fd51eb8708aa8",
+      "sha256": "e52e2656f6083615584fbf8cb4234d763454e23ab9c6c050995d37c1367029b4",
       "width": 620,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -402,10 +402,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/color-scopes/histogram.png",
-      "sha256": "d52c991b2ae89a2e5c07ff6499afc6ace02f34d52d83994e005f5e228179e8a1",
+      "sha256": "c2faa08d85c78d98cb4e980285f669f62a3fa8271343fe1c50bac559d3f11fa5",
       "width": 620,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -413,10 +413,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/color-scopes/vectorscope.png",
-      "sha256": "83948e4daafef2795b16173211624c54f461068697556bcacd913acf8459361c",
+      "sha256": "f2b6914ea085b27e266bdef860eedca780ebaedf13b136361a7a9bf392a87a25",
       "width": 620,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -424,10 +424,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/color-scopes/false-color.png",
-      "sha256": "c72b7fd922b84310d43aa38823bc487b38bf2f7488ed4a7794dad56fb1b529ed",
+      "sha256": "c6e1f5bee24e3e4750c76c10c3910c92deca1e8114df08f85a3891b5f64f4d35",
       "width": 620,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -435,10 +435,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/color-scopes/zebra.png",
-      "sha256": "a66d9c09436c60abafbe359ab59bc4ad085430e513819a313000c6dd3f1b43ff",
+      "sha256": "c7aadc31e99f1aa8dda0841d545e66b4d3afdf0c79736a7dfeda52c0ed450c5c",
       "width": 620,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -446,10 +446,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/curves/custom.png",
-      "sha256": "ac707f530e375d5bd080eb334b8fc88fa4bc6493109a868b9c40dbbb433fab1a",
+      "sha256": "bb5bad833349994ad77bd8084f7f54d2c2b960ce1e99882da3288c0389c62845",
       "width": 520,
       "height": 440,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -457,10 +457,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/curves/hue-saturation.png",
-      "sha256": "1a296c0e3b3df9642ac591e6edc892d5e2c606d09e3bc3cb77057c309b0fe9ae",
+      "sha256": "e38561dabd499de961bb3c5420d66d4747c4d8df954891a79c7fc14fa8d45c8a",
       "width": 520,
       "height": 440,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -468,10 +468,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/dock-layout.png",
-      "sha256": "0571e212742635d389ead724905fc2d84d2d2378f42bb67a57ca91da81537e1a",
+      "sha256": "2ac4fb176e375b500960f1138a6c2ec0b81c035615f885fe72ed72bedcf2dece",
       "width": 420,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -479,10 +479,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/file-browser/home.png",
-      "sha256": "084a4296637e03a550d09a3b3b7c6658a911a546a65dab2bebc2de3be6fd2e9b",
+      "sha256": "e44944afb234a9c9b9d795a39e66732cb3e22af03a94028623dc6957ac1d2d69",
       "width": 560,
       "height": 470,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -490,10 +490,32 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/file-browser/folder.png",
-      "sha256": "632e9f880d5a2c5567db3e6f5acff40f306cf614ebbae307638704e2d9adf380",
+      "sha256": "8a36911aeacc23b9cbf8652bd08dc3007ee8e0674c0c3649a37f6b167cb8ab97",
       "width": 560,
       "height": 260,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "file-browser-this-device",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/reference/tool-tabs/_images/file-browser/this-device.png",
+      "sha256": "3e99b43859ba9ed893be5921be0385d18394fe66c626252296714cdc3297d5a9",
+      "width": 560,
+      "height": 470,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "property-scene",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/reference/tool-tabs/_images/element-property/scene.png",
+      "sha256": "78447e9cbf44119b20ca9baa0db7746dcaf3328e2144dfb4670232c50aa27cc6",
+      "width": 520,
+      "height": 465,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -501,10 +523,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/history.png",
-      "sha256": "f8b11d689927eeec5d3b41e68f7534d0facfca301d4fd745e31d6d52781cf523",
+      "sha256": "de224e6180751a75f8b5ed010dc932828b6c9cd1e6097ffa2d9d1d3a23e67372",
       "width": 420,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -512,10 +534,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/missing-media.png",
-      "sha256": "1a7bc69487c9f99560517f1b8351bb80c306ad799f9c53aed7d870b69e0499a6",
+      "sha256": "0f41fe1009d6355209f50e9d7a6661289115f6d02decd2c50d2e518a169e01cd",
       "width": 620,
       "height": 560,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -523,10 +545,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/mobile-preview.png",
-      "sha256": "203e7d094007444a451fcfaa1273321bfbdab13bda2c7c46159b1d9ef96d5691",
+      "sha256": "3deae60a4f2b15e034934b4cadaa1e9d97e796f1ef9964672333bd261709c1dd",
       "width": 420,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -534,10 +556,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/output/export.png",
-      "sha256": "c33625949059ed4a6c44551555a3f1e6f422401dde55e02536b88a1bf30c4735",
+      "sha256": "9966fd2390de9ac448127cb8ec3d9402b0b542c9915b54fbb297d4a167759f85",
       "width": 452,
       "height": 692,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -545,10 +567,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/output/progress.png",
-      "sha256": "4144a07b42f0b42c97ee1c778e57063dc29fa5330705d590386fbbba7cf28f3c",
+      "sha256": "80e9069b8a3136eb0d72accdd193bbf3ce84e588e510ff65b97295b081f92b3d",
       "width": 452,
       "height": 314,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -556,10 +578,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/output/profiles.png",
-      "sha256": "9349da459eddfb6d9ffda6157f96c28c65c094232fd52445f11a27e34a0284b8",
+      "sha256": "5d0ae47d2198bd2e384f6e1b5a4b9a0fb7ca198c9c914b157104cd745ac3e6b9",
       "width": 452,
       "height": 314,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -567,10 +589,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/path-editor.png",
-      "sha256": "89ca4aa8c183aa78d78aff813f052bf9b8b5e45601c9cf76706ec23d874ad9ba",
+      "sha256": "0e6473dab750d8c9d0d0e124a3c28d201a1695a6dd60f5f8a4e96a7febc5d30f",
       "width": 900,
       "height": 520,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -578,10 +600,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/proxies.png",
-      "sha256": "ccb8fa5f32621593118f08803cdde3cdde20a88d3bb86317cc11b835ab01db1e",
+      "sha256": "899620478a2182f1e24b3aab1d30f709793cd49a8c93b20e69cd5e777b05a066",
       "width": 620,
       "height": 780,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -589,10 +611,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/silence-split.png",
-      "sha256": "9ae4ab0a2e410f412399e9e64e0f4248efc644b372c1918d73ad2c1a8bb9f55d",
+      "sha256": "716b8929083ef80e517a0e3d070ee13cb8c2bdf5b34584c2a82c67e6463060ac",
       "width": 760,
       "height": 640,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -600,10 +622,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/terminal.png",
-      "sha256": "60308cddc1b2e95ef2d8ec29c0a6dcf21c13ee718e87f16ae5e7e8228bee342d",
+      "sha256": "e546589dc46398ea45822ff434de651d77bf19f024cb08eaadf568ad1e3c1e9c",
       "width": 760,
       "height": 260,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -611,10 +633,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/transition.png",
-      "sha256": "5c1c36ce7ee8f7142f88881f7fd3be51ec72d1ae1886571060dc3af473de0ba8",
+      "sha256": "9c92878a9a069fee7404463047feb3ac9a480116d20aeddb0e39b3a47810d5cd",
       "width": 480,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -622,10 +644,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/undisplayable-data.png",
-      "sha256": "28ba6032488aa41bb5be9170b2ab0b2a0529fac9f6fe3fef7c84c1015ec90000",
+      "sha256": "6282d11b6965a613a603dcbfa68d8c43eaca0d59373c8ed3081579a922bddd52",
       "width": 620,
       "height": 560,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -633,10 +655,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/version-control.png",
-      "sha256": "58da1a3f2f7d2a5e52ebea48fee8918fa65269396da3d5852939ae63fe9b25db",
+      "sha256": "127c67ca9e61b02f4a6f6294773b00fb7054224bfca806597a0c6353d0d905d1",
       "width": 1000,
       "height": 560,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -644,10 +666,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/web-browser.png",
-      "sha256": "73f4c3b093360d932e13c3e63459316aee4f23b8132239dc135f3180c86283f3",
+      "sha256": "2992fc5ffcca9c60067df9dab42082baeabb12e22c73b9c236377a08b57c6728",
       "width": 760,
       "height": 380,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -655,10 +677,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/library/search.png",
-      "sha256": "a9009f1c84b9e31d40757274bb44dc1a7faca4c148ec67c21cc0d06407f10164",
+      "sha256": "5a7aad1678cf0f66b7a1d7da1c3f1d61722d94b8ba09a67813b44887584c093f",
       "width": 620,
       "height": 560,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -666,10 +688,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/library/filter-effects.png",
-      "sha256": "9c89c7be640a3c76580c862e057dff9c0e61a09c7c71841d7fa54354ed67c03a",
+      "sha256": "70e9dd3925f957e94a655619b44603958c73600c3f4b718827c246b38f0a2fbc",
       "width": 620,
       "height": 560,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -677,10 +699,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/library/transitions.png",
-      "sha256": "83284a1de343441d004b4ccf7ad1f252e506a6e41272a6ee2bc66496b3d6eaa1",
+      "sha256": "65c8e6e659a91d0be6f01499cabdbbc0d9b701da159db6d1ad25a1772606330c",
       "width": 620,
       "height": 560,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -688,10 +710,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/graph-editor/spring.png",
-      "sha256": "e714da4ee2421d336d9364147e2b53aa3417c33f959d458533e7ff9023897df9",
+      "sha256": "dcc6e65cff19bff98c68a395cecfe8dfd010c6a3c0e09ce3ad3adffa26839686",
       "width": 1120,
       "height": 560,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -699,10 +721,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/graph-editor/speed.png",
-      "sha256": "d90d618d6a40b530358c7cf912f21059ca332ae923e4161ee6be87b7f71b3f9d",
+      "sha256": "b1724d2202107bc302f56547b46c412aef163b7231d4599374ad22becc990817",
       "width": 1120,
       "height": 480,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -710,10 +732,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/node-graph/shader.png",
-      "sha256": "b1a74605e62a0d66ae3568242f3b7253d8ad1e7b760f9039c151e769dd0dbe53",
+      "sha256": "775a44962c0ad55942937860ded0c31e4895f98fd3394769bfbec94383e55c26",
       "width": 980,
       "height": 620,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -721,10 +743,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/timeline/layers.png",
-      "sha256": "8b1d97c3d1dfc36b3b07d7b9cc9dd393163d7836a9df96f7b55c30996241753e",
+      "sha256": "ca6fde89fefb2728a4c6da11507e32c6e031b9b75aefc25ea620fb71ded2623a",
       "width": 1200,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -732,10 +754,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/timeline/element-menu.png",
-      "sha256": "92c496bcb573d84bde7d7cdd06d33f96b836f5f29c731c56edbc4c56b7385e44",
-      "width": 527,
-      "height": 952,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "sha256": "3ee49dbbed078ef8a26c6befd743101376c804fab2623f0941d7f25e35f290ed",
+      "width": 490,
+      "height": 781,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -743,10 +765,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/timeline/panel-menu.png",
-      "sha256": "57bd7100d7d6094826df8e8c8ac28e6e5c229f893d5c5d2b0440c0a67f297abc",
+      "sha256": "10ee8af1603f0d36a5169150f6a2458850544f0b6692fb30e156771297561440",
       "width": 584,
       "height": 773,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -754,10 +776,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/timeline/transition.png",
-      "sha256": "643d746a1d0bbf288d08c995ede982e6933067fc7e8cbcc78c750b51762d4c0e",
+      "sha256": "08ba38dfdb4a04926493976403df3410b46cdd4804e7c6e36c5bdd068c3da456",
       "width": 1200,
       "height": 200,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -765,10 +787,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/timeline/follow.png",
-      "sha256": "904574ddab8cdf053e170e36f0d4a50e28ca4b0cd931bf2d702af47fff34909f",
+      "sha256": "7907994cc1ca1bf040b68d27b8851721304f5ee9012e9562ac496df1d696376c",
       "width": 1200,
       "height": 230,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -776,10 +798,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/timeline/track-matte.png",
-      "sha256": "377d3b9a4ca85529e4f8e12e2f02de10ff5909df60c461df57eb72347d86ab23",
+      "sha256": "4d87ae479fb76fb4101178abdf5ca783fca5f891585b18fa1ea161e266bc5a22",
       "width": 1100,
       "height": 240,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -787,10 +809,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/timeline/layer-headers.png",
-      "sha256": "e4294da6faef91c4caf55c435bb7228336e0545548f3b0c0ee82df151a4eb16a",
+      "sha256": "368297310430a8ef0509379825ecc6f3e818a164d832a3a8bb1815764761e215",
       "width": 900,
       "height": 260,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -798,10 +820,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/timeline/warning.png",
-      "sha256": "9a2ffdb1834c5e9eadc109b014643c52fa78343ac06f1a8f4bcb16631ebc5b55",
+      "sha256": "836a48ed0115a71b5a093ad0f5b6f50b5a7ac5c3a1e36c08907c3390693e7551",
       "width": 900,
       "height": 230,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -809,10 +831,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/timeline/keyframe-marks.png",
-      "sha256": "09b210d0034bcaad795ce5dac07a6ecdf99219a5b9f6c104913e0a8b18b5b258",
+      "sha256": "3df176760790d896048ac6afc35f6cbe34f6fc10d9a280fee9f2340b3285303d",
       "width": 1200,
       "height": 200,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -820,10 +842,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/timeline/inline-animation.png",
-      "sha256": "9b8582ee2480bfa2002fd3ecb732c77df987688be0b0ebc4ed8ce666abc4c4c5",
+      "sha256": "3b4c6b6c8a39362a1f4ffeab6a4b2ce18075411d4adc7ddc76be456aef5b199b",
       "width": 1200,
       "height": 260,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -831,10 +853,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/timeline/sound.png",
-      "sha256": "cbdc9c4b0e92971bc5111b6a24c048465672b0da66dc0631d116f8902d1e53be",
+      "sha256": "2ca35d88bb56427307ec5a7b287da545d4207bdca5fad5f099412f4c2436e0a8",
       "width": 1200,
       "height": 190,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -842,10 +864,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/timeline/portal.png",
-      "sha256": "97b36b7486b0b25e7760b51ac4ad08e51f355896fbaf2897ea296c220e7a2d23",
+      "sha256": "b5cfc14ed350191653bdf474dd974ed4597b274949c9e785b981c68c798408c4",
       "width": 1000,
       "height": 200,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -853,10 +875,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/preview/controls.png",
-      "sha256": "1575fa5129cd2c5c4411323d9cd0e3c421ad12c346bb17e50718ffb2707a402f",
+      "sha256": "6643079dbd5fec623d0fe549c9a29be3a576531087de1c1673ba07ca60e92789",
       "width": 960,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -864,10 +886,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/preview/guides.png",
-      "sha256": "8b247893fae9e8206bf2f70734864c921377c64d73426b13f938e3dc8f609917",
+      "sha256": "e068a6c215b66fa7fbabb5839fdcbed805164470168f05ac5d8a636e6d8af6af",
       "width": 960,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -875,10 +897,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/preview/onion-skin.png",
-      "sha256": "62889d103658fd038eb268f7a14ac1858995cb3203299188d9fd0233795ab8a4",
+      "sha256": "cc36dc239050b9f845a2cc96e241a3a43fed775667e90f14f1873ca83830fa48",
       "width": 960,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -886,10 +908,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/preview/checkerboard.png",
-      "sha256": "e0efa532872d4c03898c009c555a3827b68daf65aadd0eb8b68fb90bd166d26c",
+      "sha256": "f83a8c49f81d97da461a12a592a0f68b9acd5b4e56c40c93df66b86cf4be8eb0",
       "width": 960,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -897,10 +919,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/preview/effect-comparison.png",
-      "sha256": "5ffd6ae8d65ecc26f6c13c1d0040f6d597fdbbed16cbdd94e9ccbd2ec0344966",
+      "sha256": "ff49e3440bba5b27f144a2bea1044cfacd0fb205490d65b3daade6fe59c733c4",
       "width": 960,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -908,10 +930,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/preview/effect-handles.png",
-      "sha256": "74f8bfc516bbc965767733c2506b729840dd867b2b05004072100b1481e7cdde",
+      "sha256": "ea341feb68e3889e265bd17fb0d0abaee22e1b2999d532f74d1d07b8e7ca8b67",
       "width": 960,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -919,10 +941,32 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/preview/3d-editing.png",
-      "sha256": "430c31e81caf62e48e60e05db52ce1773e112de2c214492951e229fa83323b0d",
+      "sha256": "decc617598a2ff2b526aba73fea666a3e38d24c425e310821b636e765b9d4b45",
       "width": 960,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "preview-action-bar",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/reference/tool-tabs/_images/preview/action-bar.png",
+      "sha256": "d56c61fc6bb50fe56e8fde74432b5c9ec7fcdac021f96df18b15b599e0e0516a",
+      "width": 960,
+      "height": 600,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "preview-motion-path",
+      "locale": "en",
+      "culture": "en-US",
+      "path": "content/docs/en/reference/tool-tabs/_images/preview/motion-path.png",
+      "sha256": "7d04081b9dd431a31a0d1ecd539055a842d305258b916bbbc8c45ebe19c2a1da",
+      "width": 960,
+      "height": 600,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -930,10 +974,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/element-property/effect-picker.png",
-      "sha256": "7797449421e727e5557a50f1f05baa6a0a447659ea4edd2362809b50f65c2e6e",
+      "sha256": "204d6052b00d9e12bcadf9804188130a83580ebb9f47d18e4feb54d554b34bb7",
       "width": 560,
-      "height": 497,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "height": 504,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -941,10 +985,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/element-property/transforms.png",
-      "sha256": "60fd027d2a355d4ce93afdd3c1769683c6b3c0fbc2dfdfe9ff560007efa95cce",
+      "sha256": "51fd890b39ee7883906a1c39394631748489d0fdf06c387ea946a4a8b04f7fd3",
       "width": 520,
       "height": 144,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -952,10 +996,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/element-property/color-picker.png",
-      "sha256": "389f14ddc7df86e55a22a062932ec28ee3714b674b6853bac2e6cba5f4bd88c2",
+      "sha256": "520f85da88d5326eda41ed8d8ee1b2bfcdd1ace11b1a2f3e60e878c21557900a",
       "width": 520,
       "height": 395,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -963,10 +1007,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/element-property/color-palette.png",
-      "sha256": "9dad3c94ed5caaa09b861255020c73246ae736f19af6c7f97c7899e4e53d848d",
+      "sha256": "21114a153e9ca06fbb3b68829b89d58d056ac263fd2e568ff024553f4f0ea316",
       "width": 520,
       "height": 355,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -974,10 +1018,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/tool-tabs/_images/element-property/several-elements.png",
-      "sha256": "1fa8655e583e9938fefaa6c1ad6367ed5dc182bc3cd607531cf02643ab279ac6",
+      "sha256": "84b330b55489a9577f6ab138c39604724472b8b9c1f0d4656709783bdf6b408a",
       "width": 520,
       "height": 424,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -985,10 +1029,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/6.keyframe/expression.png",
-      "sha256": "5b32d3d2a6112634e15c158687777f2f323383d9aa1975b232a57f19af75d48f",
+      "sha256": "baaa4f495f76b4ea6e386ee8ef3727258c816655233d52db79449418114eb5b1",
       "width": 560,
       "height": 520,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -996,10 +1040,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/library/audio-effects/_images/equalizer-editor.png",
-      "sha256": "ff7c3080f3d6de4376c4f5fb32918a0255af93eba2672e2f9cd31bfef158a767",
+      "sha256": "8082c505b923a14d3d4f9c8b23ce29eeb0d8a472838c2eecb33ab2ec0a855ae5",
       "width": 560,
       "height": 322,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1007,10 +1051,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/library/audio-effects/_images/compressor-editor.png",
-      "sha256": "9c0bd7b438f7277e2da1fbadaef8d232bfe22b971e4f55345506496737de302f",
+      "sha256": "a4beb85498a377ab0561273a584af5678bf16965d98a3ec7b105455aa2acbbe7",
       "width": 560,
       "height": 382,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1018,10 +1062,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/multichannel-audio/panner.png",
-      "sha256": "f60bfbbe8bb066c814d97a4c3f3ea427540b90b33e2a19136e1bcb69483ec9bb",
+      "sha256": "ba8b86df96478892a2d5348e8c13c4660b5d889f33246de9d0435342d3ea1bbe",
       "width": 560,
       "height": 410,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1029,10 +1073,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/get-started/_images/multichannel-audio/channel-assignment.png",
-      "sha256": "236112c95602b7b2a2c933d45f0cf0138683e8770d544f8b24241a8697b2d569",
+      "sha256": "e9045dfd261886b317e76333f1b9cd92b7201e1e560ef55cdd62b940feab145d",
       "width": 560,
       "height": 162,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1040,10 +1084,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/preview-settings.png",
-      "sha256": "35650bf44396429962e061dbc4125be6d6b850197005c748d1b1214b4fe87f82",
+      "sha256": "281925f87ab9673146bc33791feef7784f531e13586a6c872fc88005a5d8ccb5",
       "width": 960,
-      "height": 963,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "height": 1093,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1051,10 +1095,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/gpu.png",
-      "sha256": "847edfbd31e76f85d7a0e6549d3196a1c149a97de8936c3f7ae8ec56928fa9bf",
+      "sha256": "3c53501346f02c41837cd8c7b3600ef1b12919fbef133203def18daf81b0a75c",
       "width": 904,
       "height": 90,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1062,10 +1106,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/proxy-media.png",
-      "sha256": "c1ac46aadc676789e7c2e0dca65e2a6cea8984e3be7890d9468b8d3bc5d26c1e",
+      "sha256": "0bedc91eaee6dbd22360618265797d523099fe79ced6e6f51a9076feded0b728",
       "width": 904,
       "height": 233,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1073,10 +1117,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/ai-agents.png",
-      "sha256": "64d7a5493fb8752c7e4e1f0ebf17fcff014a536bec2a21c17b86b48d5c2c4315",
+      "sha256": "df70185df622df2764211c0dce8ec443dd6383096ddcc8ca24a28e482353a744",
       "width": 960,
       "height": 413,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1084,10 +1128,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/version-control.png",
-      "sha256": "9481fb84d3ea9be19e753a18491dc62ed39af66bf8ae3d221eea57c05de580a3",
+      "sha256": "e7334643d7d750d83aaa7db5927355485640a8532670ac0c98294cfa1169a068",
       "width": 960,
       "height": 498,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1095,10 +1139,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/browser.png",
-      "sha256": "4a005dd7f71a3cb9d71532185fb395b70ca1f44bb78b966b503b8f32577e63e1",
+      "sha256": "3ed7a34bdc66fd1fafa96295493b5a11ff77098557d6f734ca2cf6b7442c8435",
       "width": 960,
       "height": 723,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1106,10 +1150,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/terminal.png",
-      "sha256": "20627e8346fb52972e14b3f4ab976116b92af7b8b1871a8219cadf73fcc93955",
+      "sha256": "5980c81b67c43f01f82394d76ea1c4a2926864de2638845861ff0fa85f890643",
       "width": 960,
       "height": 627,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1117,10 +1161,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/remote-control.png",
-      "sha256": "50e68a86560fc2499d536e9b534ce64e944137da10977c108478ea73b295aa17",
+      "sha256": "75330ebf596488fee3e25d07d0a745fd7ee808809c318cbfafa81a922fd1d680",
       "width": 936,
       "height": 296,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1128,10 +1172,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/settings/_images/settings-sync.png",
-      "sha256": "3ea7804065f2bd4e085753989d16430f187b29c9531f3bcf06e5fc1610251f37",
+      "sha256": "97306e6c028f591a4dfcf1eca424b7e29d4433959cd232bf5c89a036d91cb3ae",
       "width": 936,
       "height": 407,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1142,7 +1186,7 @@
       "sha256": "bd4bd7157da3850d84d1cb16a9451e3f124c93f33f9f4fadfb047414087b1ca0",
       "width": 1280,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1153,7 +1197,7 @@
       "sha256": "e890cfcf322cd906a92a355aaad8dc9483f6b46a0691edbc0a61675a05fa41da",
       "width": 1280,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1164,7 +1208,7 @@
       "sha256": "09b344f952563969a07f8fc5b8c789267c643733d10dd5140fb8081bbdff4142",
       "width": 1280,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1175,7 +1219,7 @@
       "sha256": "7722a45a10e379abdd42d18365e3f889201756581d3210f98be740a0422afc18",
       "width": 1280,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1186,7 +1230,7 @@
       "sha256": "e080d4bdafd67a24981c759304ccc3ff5130410cc5bd9e48fa9a50911f3dd45e",
       "width": 1280,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1197,7 +1241,7 @@
       "sha256": "3c0358725f326f69b509f8414eeb5bd90291eda5462af68ea8fc8f94cfa59a52",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1208,7 +1252,7 @@
       "sha256": "f2f4bb3998ffc0522ad6b11f921a8ea92b09c1d9b00bf0feace23b8fd5aab34d",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1219,7 +1263,7 @@
       "sha256": "549ba38a46cea264b29f86e436bb4f2a9304ed6a39746df2c575f76809e07261",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1230,7 +1274,7 @@
       "sha256": "6d9a55c71a30dbded67b32e01f38d4b38ade125f3aa7782e772fb10f79c4a024",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1241,7 +1285,7 @@
       "sha256": "12fbfd67fb69d139a3415a14b6937d8dc62e9d22f7dff88f1bcd3886f40a263e",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1252,7 +1296,7 @@
       "sha256": "a89fc1d510dcfbe1ba73700cabf09dd314d1c559b7691129a3ec547adcb66ebf",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1263,7 +1307,7 @@
       "sha256": "ef27ad16b083e6249ad54375c714ff6ffd66f0e5971d599810192b2d064978b7",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1271,10 +1315,10 @@
       "locale": "en",
       "culture": "en-US",
       "path": "content/docs/en/reference/library/drawables/sources/_images/backdrop.png",
-      "sha256": "d853ea56af5c97db8fa9294ec14c3dce95d10f1a5dc62176878a06308128d4ba",
+      "sha256": "0f8529c8c9d676b0d047a70cfdcebcecfa5c6f132c49109ce426c16f96356b06",
       "width": 1280,
       "height": 540,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1285,7 +1329,7 @@
       "sha256": "1ecff4a708d0b033164e6e2695c7926e52f0e3de80c7d3099e64dc0360ee063a",
       "width": 1280,
       "height": 480,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1296,7 +1340,7 @@
       "sha256": "c9951dc0153ef5a414da5ac62181208b658030b475d51a89d456b240cc910338",
       "width": 1280,
       "height": 480,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1307,7 +1351,7 @@
       "sha256": "466d8bfa3c1406bb9f1ad464ab419112e799086e2b582873e5378e9046721ce6",
       "width": 1280,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1318,7 +1362,7 @@
       "sha256": "9529ab79808187733882eb2370b21d1f1f9254695c0e0661d439aab3d4ba27f5",
       "width": 1280,
       "height": 460,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1329,7 +1373,7 @@
       "sha256": "9dd1e228f205a2128f4bedbd909fc9818205a9f315d64cf311a2ada3b77a280e",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1340,7 +1384,7 @@
       "sha256": "db7bef2dae40e0726a79df67799ea96843610292328bac05646c19a619fd4ad9",
       "width": 1280,
       "height": 480,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1351,7 +1395,7 @@
       "sha256": "a809dde620f06fa88ca7a0df7b778308f49ef9306f1f4c77095922dfdc99898c",
       "width": 1280,
       "height": 380,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1362,7 +1406,7 @@
       "sha256": "e3b5bb5126916981172633cc62f5c808893595e0bc1dc8ebb9d7e393c5c7c1ec",
       "width": 1280,
       "height": 380,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1373,7 +1417,7 @@
       "sha256": "b760db4df42893e56403ae30019ed972b4ae5515eb01cf2ad73dee5d763ea651",
       "width": 1280,
       "height": 380,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1384,7 +1428,7 @@
       "sha256": "64fff2658102a679ce7434ae082e547db0783ce4160d7782684471709a09f01e",
       "width": 1280,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1395,7 +1439,7 @@
       "sha256": "3a6f0450e9c55a8fddfc781baa8dd539068389c689488164b736e3f820a76ae5",
       "width": 1280,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1406,7 +1450,7 @@
       "sha256": "954e3cb2714063bb66f3ca7af81e3ecd98edc724284af5dc0681f55ca9c139d7",
       "width": 1280,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1417,7 +1461,7 @@
       "sha256": "f747d45eb2d6f7ea1682e73f90e82275b7b7f5cbb974c911ef08e5450bf094fe",
       "width": 1280,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1428,7 +1472,7 @@
       "sha256": "ad373b4fa6f2fa99fc1efa079f0d7a87ddb4fe2a22867b52db5afb2c93562c6a",
       "width": 1280,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1439,7 +1483,7 @@
       "sha256": "aae8cfc6573912e3ff9cfea300e38ceea98b68bc665f266f8c1d35a5cd58469c",
       "width": 1280,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1450,7 +1494,7 @@
       "sha256": "af9951f57ac86936ed0373caf682704463c9f6f74d55c12fffaed46aa1f7468f",
       "width": 1280,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1461,7 +1505,7 @@
       "sha256": "10d7f8de7a8eeab69e765c31f77c4eff74ba5e620d37c1d87055db1ce93c0faa",
       "width": 1280,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1472,7 +1516,7 @@
       "sha256": "bf491671f715ca749e61790c40934057b318a224c5c3a8a42e88e226d7dae1ff",
       "width": 1280,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1483,7 +1527,7 @@
       "sha256": "f1a6f1ec2556d615cef1dba40682d18e71ccad845a94c6c602ffa43553cc584b",
       "width": 1280,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1494,7 +1538,7 @@
       "sha256": "66ead32677fc96a937ee04bac0d0ee85188f84d03a81a7dbb8b6430a1e1efb35",
       "width": 1280,
       "height": 480,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1505,7 +1549,7 @@
       "sha256": "1dd9ffb3e70cc72d83914869ad1424b25421117b7f03a5e471c50e06866f408a",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1516,7 +1560,7 @@
       "sha256": "56b1825c3410d0d1f3f741b3754356d4e96034be276a67fb2783cc8772fcb783",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1527,7 +1571,7 @@
       "sha256": "52cdfd9aeac0be907d1c7562c5a02c158f4c5b206c879edcc21fe553de80659b",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1538,7 +1582,7 @@
       "sha256": "bb151d1b6f90bd153280a198331cb6b0b635092f1273ffa93d99171ce7f34290",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1549,7 +1593,7 @@
       "sha256": "c9e4ddd2a25847a3a8c87179eff18e2dfee194645acb1cc542defb135a1170fb",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1560,7 +1604,7 @@
       "sha256": "a829064180fbdf1268f3f59b5b65231281473881b3cd5bcbeaa449b5ce04e1d1",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1571,7 +1615,7 @@
       "sha256": "3d35a6144e5b4a0483977d81f73ec8fe29e844255a254fba7cdf0af6586fb2ce",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1582,7 +1626,7 @@
       "sha256": "8244efb2fa6d3db0815a0c747d11913de064ae39281a4f2dd0a565f90a87e1db",
       "width": 1280,
       "height": 480,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1593,7 +1637,7 @@
       "sha256": "1f500a791801b64ba1260835452738146dfecb37d21bb0914a818da7cfd6aa50",
       "width": 1280,
       "height": 480,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1604,7 +1648,7 @@
       "sha256": "8d1515fa39e4e16e1c3bc302f3e390f6d9efdf2435e83a292531f17e73f59666",
       "width": 1280,
       "height": 480,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1615,7 +1659,7 @@
       "sha256": "df02339abd30fa97e9faec364742e1484fc54a150106dfed7a5d3d893e457860",
       "width": 1280,
       "height": 540,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1626,7 +1670,7 @@
       "sha256": "31d08186183bdb7460309efdaaa57a383e30b18d24ec3497a0904177d8ef5171",
       "width": 1280,
       "height": 540,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1637,7 +1681,7 @@
       "sha256": "d078f82466d1ac95691c4038c4b45ec04e97dd2ffba6cf4f470238eefabdb31c",
       "width": 1280,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1648,7 +1692,7 @@
       "sha256": "0e5dc5d1951dd387c9b2d103d4f940cdbf4a77039f5ae32cb4b89560e6445a94",
       "width": 1280,
       "height": 480,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1659,7 +1703,7 @@
       "sha256": "3a24ade4483f6a4d040cfe3459f29669cf5bfb6832f62d8b47b8abe2cf15f709",
       "width": 1280,
       "height": 480,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1670,7 +1714,7 @@
       "sha256": "996a84c5ff9c36dbdb9f905e91357defb0a7391c6125a08f72bb3a2ccbc5f4e0",
       "width": 1280,
       "height": 480,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1681,7 +1725,7 @@
       "sha256": "4299f527b5dd0dc7bdfcd41d88dc9f44808d9f7feb18cb6d775ace9a779f2dca",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1692,7 +1736,7 @@
       "sha256": "6aa2e5c455a4723a51fe29d2ee86926c99c10bbaf719acc8d0af79435246a56b",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1703,7 +1747,7 @@
       "sha256": "4e3deb8751e2f98886b0e7c490042f9d0e0e921a5e82257f0358f358379c3bab",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1714,7 +1758,7 @@
       "sha256": "44867de01c6f8a1b8c71d7a96cdbdf680988a45e623c2da9f77b4e04e055a5db",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1725,7 +1769,7 @@
       "sha256": "6283095e9fabdc63de3bf7a1207fad403108fd33d263fa0814e2880695dbbbb7",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1736,7 +1780,7 @@
       "sha256": "1a8460e98fcc5d85f92b7a2f76f04408f0e85dbc8edc186c7fb6cd89be9c8ef3",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1747,7 +1791,7 @@
       "sha256": "5de6ab93db9cb3a501c7c8fbc1edfee60f2c785b59990445daea6c2ae9e97059",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1758,7 +1802,7 @@
       "sha256": "1a0cdb6abb58cde6fb2c48b43bda5febf8ed1e73a07358ceb1626eeb04923963",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1769,7 +1813,7 @@
       "sha256": "68ddff24f6ee05f321b656634c67fe2f0de98c4ec14aa011144f5e1131c14749",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1780,7 +1824,7 @@
       "sha256": "b8d94977b6f2996fc353c24b9562cc6384452167dfb14667de5f801a87d15e5d",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1791,7 +1835,7 @@
       "sha256": "81bcd13ff614f20440993865014dafd2021b2352ebf00f415eeee14ef2c08d8e",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1802,7 +1846,7 @@
       "sha256": "6b2ef15e9062c4e4bbb3fbe748b5ca2fd9d517ca0afa0ea1e67de65fd8f63275",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1813,7 +1857,7 @@
       "sha256": "6a52869dc5ab51b0359f77e7a3665e2e78e25031878528f740c57c57223c825d",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1824,7 +1868,7 @@
       "sha256": "5a9679b0a1500113c13afdfba237c21815450e5668f15f4ea1baad909702eb6b",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1835,7 +1879,7 @@
       "sha256": "44bc772a248c36e89cd50754e35e03534e569f1c28f73758db43d7e46f2df33f",
       "width": 480,
       "height": 270,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1843,10 +1887,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/get-started/_images/2.create-project/menu.png",
-      "sha256": "7589bb7a966712bb170da7e415c565ded28cb334e505260fd8dde30eb9996fcc",
+      "sha256": "19ded1b8f8f771be0ba8fd1e0654ea32570f1f21a274d14ee389b66b5f058a7d",
       "width": 700,
       "height": 360,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1854,10 +1898,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/get-started/_images/2.create-project/start.png",
-      "sha256": "b803d9ec893c2fbb9d5bf70929a0c3ed37768ee6e80cc6aa26b2b3362441ab6f",
+      "sha256": "491ce6b089900d79d17890c86df4121688bc95454f594681ae3fc060226a6ea9",
       "width": 1100,
       "height": 310,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1865,10 +1909,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/get-started/_images/2.create-project/name-location.png",
-      "sha256": "56fd3de0cab74065931d1185d07e6177ec98810c9de4374a45bcd5b75de81728",
+      "sha256": "7a311dc3a3e5cb9c838337ccc3592f407c683700552be67df7c7ee93a06628c6",
       "width": 944,
       "height": 704,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1876,10 +1920,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/get-started/_images/2.create-project/options.png",
-      "sha256": "b7d21d7b26881a2d8a27ff32db4a05f532104990d0cfe51df0bd493224c26062",
+      "sha256": "0f1d12e3f6d2841e723b1529eec5d06b00bb3c56449cb236c9060b820d91371d",
       "width": 372,
       "height": 317,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1887,10 +1931,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/view-settings.png",
-      "sha256": "936fac8b577702541f8e8ff398b2f123ac7b44c80ad2c836bda8fbd0262fe2c2",
+      "sha256": "1f75763a8bd3ef9c26f8296b9a9d726a8d7e398b3313b9ecb85b6894a65d8667",
       "width": 960,
       "height": 443,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1898,10 +1942,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/accent-color.png",
-      "sha256": "11fa09e01f4b35a0b41b196f522e76d88c6f31aef54ad30fe2d32704972309fc",
+      "sha256": "8de2c0ba9a410deb7608dd053268539dbb13aa9f72a5aaa6e28b99791341f759",
       "width": 902,
       "height": 523,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1909,10 +1953,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/editor-settings.png",
-      "sha256": "0c54e81d94241b957819a0c0b04b2f92afb8392f491884ed2b55fe962f93013f",
+      "sha256": "8bbf72c71e009151d79f360d1d04fb99087ce03391523c81b830f5b22fbd7953",
       "width": 904,
       "height": 594,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1920,10 +1964,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/frame-cache.png",
-      "sha256": "494b748898bd5fd6199108684571a9f701cd089a7865a1f3f639ebd643b5a903",
+      "sha256": "3bd824270d95ecdded53d046da285715a57bbca63480815a4d2b7c927c8b08c7",
       "width": 904,
       "height": 286,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1931,10 +1975,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/node-cache.png",
-      "sha256": "a124926abaad888fc4bfab16a8d22b77739c0b5d0616b19997f8b2f51c9b6d94",
+      "sha256": "9bc4e8cb2cdaf99d15136bbb8ac72f78a246bfcf0a142fae07ff889be4090c5e",
       "width": 904,
       "height": 222,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1942,10 +1986,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/property-editor.png",
-      "sha256": "5464c9b3b83601fc1b4e80a20c18c011557e2204107c6be0f5d1fa031172a9c9",
+      "sha256": "3c4bf16e5a1c119d7861852a2643370b42e8cbbd1629dde14614129d3b86f0f2",
       "width": 904,
       "height": 91,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1953,10 +1997,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/font-settings-on-linux.png",
-      "sha256": "9bd975da3b81b81480f7af6e1b2562f8dbca43a4cb65808bc8fa1a4bef77c704",
+      "sha256": "e0f52570b152bf53507b2b2807616f00ce9a2a69ffba51a0e90e91d028c6fbe1",
       "width": 960,
       "height": 220,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1964,10 +2008,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/font-settings-on-windows.png",
-      "sha256": "f231923cf54c70d0a7484ea628e6b5452e5b29e81f17e747ac33eaa3cdfb7184",
+      "sha256": "9f56d2372e669ee9d5c9d86ca376c5faf0204f1419c7941f3f8bdf2e2f3bb1f4",
       "width": 960,
       "height": 220,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1975,10 +2019,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/extension-settings.png",
-      "sha256": "ced29e7a05297e88c076a2f5d802e5b8369e795f4d7ba3c293aaa8b1bf926070",
+      "sha256": "ca351689c99ec7ecce3a587b8312bab48e16c85c5d219465943a06fb5f94edaf",
       "width": 960,
       "height": 399,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1986,10 +2030,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/decoder-priority-settings.png",
-      "sha256": "59413b77abc4bee0ec8ff57c0655a8ab5183d437be895b8267d582870edbf2c9",
+      "sha256": "b0a6fe7fe955812394198e11725bea2e78dedd5b14869a107e524cf5b39d85c1",
       "width": 960,
       "height": 444,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -1997,10 +2041,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/ffmpeg-decoder-settings.png",
-      "sha256": "79acb0b2122e1bedde1c1777130370e08f6431069136520ddc19ca69c462d233",
+      "sha256": "fcb3a96a3cb6212c658386747b14d7669eead85b0fa969519dca39ce61cd14e6",
       "width": 960,
       "height": 221,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2008,10 +2052,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/get-started/_images/editor-overview.png",
-      "sha256": "d078842391809f05b8f2525063fee99a02deffa53763672ba3602049215e1d6a",
+      "sha256": "ef9f10ad94c80ff29b9f95d3b1815cf8eb3f6568e276b9d27747bddda606eca2",
       "width": 1500,
       "height": 900,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2019,10 +2063,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/library.png",
-      "sha256": "f7229a18ccd35ad1cd84a5dfc831cd04579125c2beff1ea22e0db5aa61f5246a",
+      "sha256": "c0a1ccb7802a6a24c38674c5de032d576c6ffbca1f807912699b0acbaeff4fca",
       "width": 620,
       "height": 650,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2030,10 +2074,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/easings.png",
-      "sha256": "f944cd80d2bd8dca723e4311458aa2a54b01f5cc65cbee38cd9bc0749a8c9035",
+      "sha256": "8817517d938a2283859c600e1f10beb642f8a1a61ee220511ceeff5d3baa2bb3",
       "width": 620,
       "height": 650,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2041,10 +2085,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/timeline.png",
-      "sha256": "cd3946cffb896347414ba9720814c5e6fb15feec7367afee1c8dea1e4e645aa4",
+      "sha256": "23710a0df2e8cbf8aa6387769e4bf92349c52269ebf53f847012e2d86524ead3",
       "width": 1200,
       "height": 430,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2052,10 +2096,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/element-properties.png",
-      "sha256": "bf736087a871581081a5d6210818005a5502fbd73bf3d2a83b88f89b918851f2",
+      "sha256": "f37d14e0ae23b22e34cd1a2ae688d1bbb93b05fcbfd7560a3f2869f757c2d870",
       "width": 520,
       "height": 850,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2063,10 +2107,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/scene-settings.png",
-      "sha256": "664d2742cc170440e5f57e71a3997d21b67e04d7e1eaff472ac74db0ec5aa02d",
+      "sha256": "975446ce99352c2861b31c00fddd37dadb0282fe9de88e9fae6590f0197fcabd",
       "width": 520,
-      "height": 309,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "height": 465,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2074,10 +2118,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/preview-settings.png",
-      "sha256": "cbf5d55feb8e693e58db513c60cee5f5bb86f05b0b1b804d48eef1f6aed4ea6a",
+      "sha256": "e921507ce73dbb7adf71bf3a04241b10913eae748ef5278fa45292df43c92acd",
       "width": 620,
       "height": 1000,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2085,10 +2129,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/graph-editor.png",
-      "sha256": "66784d169fd0aed382bac66d527ec9b0f366412e182b4b0cb31d318483b4c376",
+      "sha256": "c064bd22106fb58aa211f4f87e98d1018c463b31118e5e006aede889eeb4d10c",
       "width": 1120,
       "height": 650,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2096,10 +2140,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/node-graph.png",
-      "sha256": "4e7284bea9ef967b8ca30e82bcf84211167b62808bf6280e5a64e5874cf3afa2",
+      "sha256": "201a4c209267ebba364f7a575372006d3d97918a19afaaafad282606987df754",
       "width": 940,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2107,10 +2151,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/telemetry-settings.png",
-      "sha256": "b1aee0946b80447869c5ac5becc5818e4f43e09b338fd1f9298f2457f60530c9",
+      "sha256": "be4d4662f5570dcdd40fcfb2d4bc3ad6eca5e2f5e315e3d2bc426388bd667614",
       "width": 960,
       "height": 506,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2118,10 +2162,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/get-started/_images/6.keyframe/property.png",
-      "sha256": "5359457fe059114168968b9e811f45e75b104d613ad5cf627b78f05f8606ca87",
+      "sha256": "6595bb3cd2687676cea1cb87677d085a34adec1f74258aa1d6388389b4728242",
       "width": 520,
       "height": 88,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2129,10 +2173,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/3d-scene.png",
-      "sha256": "a80ad02670cdb8d352d4df8d99e39fde9c69d719ee1b588d339336383e7f34d5",
+      "sha256": "c44aaa583c84b8850c960c58c716611b634efb1b974554156abab78da653ecbe",
       "width": 420,
       "height": 320,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2140,10 +2184,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/audio-visualizer/waveform.png",
-      "sha256": "409602c9033a01ff0813ce2fa4b05c6b69d619d9d769cb5e38b07546d2cd2ade",
+      "sha256": "eabd0840a3bb0c3808633c373a5dc4e9e66ceaa587748d6d4507c27eac3d2dfb",
       "width": 620,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2151,10 +2195,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/audio-visualizer/spectrum.png",
-      "sha256": "ec9810d27678608d1fe5af1fcfe303c3f2ea20230caff4520f3a558ae99d6b6f",
+      "sha256": "4d76539e869edec5a8939dcce5402f898810f2c469c04931117546a4ccd50090",
       "width": 620,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2162,10 +2206,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/audio-visualizer/meter.png",
-      "sha256": "973a8cfa0038b975cfffcbaa475b35957d028332fd2a443d7983f6763362dceb",
+      "sha256": "1661a46d98aa19064512eb961fec97d927e3d1733bc70d72ff3c41b177b89f0b",
       "width": 320,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2173,10 +2217,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/audio-visualizer/spectrogram.png",
-      "sha256": "1c3acab8ebf486cfe2e3f6f892f65e731b675d08485aefdb8a68002d43841680",
+      "sha256": "72288a7397036941e35b2827a1268b1933afb59d763778a68466cbdf4516186c",
       "width": 620,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2184,10 +2228,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/audio-visualizer/phase-scope.png",
-      "sha256": "daefe7587982cf5a112b065564bb516187f94a5cefee7769e91dc38d59dacbfd",
+      "sha256": "03f5535742d7357a6bdfabb01973ef20dd1546ae938b21eb29e50efabc520954",
       "width": 620,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2195,10 +2239,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/color-grading/wheels.png",
-      "sha256": "3d54d6a5523c6f9091abae525862be9231bfaa1ab75087f13602ff056d1a37dc",
+      "sha256": "68743dee0793e31bb74dd10083022c747bc2d22addcf7651952e64e57b4b7bfb",
       "width": 1080,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2206,10 +2250,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/color-grading/tonal-range.png",
-      "sha256": "d0f04f8f3e60828de28c93e4e1fb23b5aea476dbdde8d6d267f35eb012928aa6",
+      "sha256": "bc1bf5551389a3658680b2cf29b2b46029a9f6c1d789ef9f130527e4f2db5617",
       "width": 1080,
       "height": 420,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2217,10 +2261,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/color-scopes/waveform.png",
-      "sha256": "c9f814b43032102ab19bdf96438d9529b8bbe9985229c16a86eb0aba4c267326",
+      "sha256": "ae3b2486fe0be07373aad72d6a3a4a3861a708685cacae4b998650e1934f530c",
       "width": 620,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2228,10 +2272,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/color-scopes/histogram.png",
-      "sha256": "8d02e8b05867407ea89e9ec22c072c95f4b593241160ad6cd82517626deb6568",
+      "sha256": "961e59152beaca63b6c49fa8cbb9e15d6bbe6de10fb6c2dd3faa7b107bcf8cbe",
       "width": 620,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2239,10 +2283,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/color-scopes/vectorscope.png",
-      "sha256": "1058fe07ccea43c446c8cffb409f8b38a75600d72e7e04bb4f5fa12daac9cad5",
+      "sha256": "d8ac1227b6dc03542086d8eac675f5ce3e6c6880a5d123fa988a56a3fa692424",
       "width": 620,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2250,10 +2294,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/color-scopes/false-color.png",
-      "sha256": "4330c0a127092d4c91b0eb57133115dc00e79559b6bd83bc437f622400a0042b",
+      "sha256": "4159cb79589b187f13ac6ea137f4f9654dc867f1b937fba76a4b809094c9e4e8",
       "width": 620,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2261,10 +2305,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/color-scopes/zebra.png",
-      "sha256": "28d6b536c8fcdb120eb50a76a6399122d4a03c522de5d98f14597a1f69c06546",
+      "sha256": "2fe85410a72f078d46fb4a42b92b51b90eb1d237b4a909b3c42f7987f55ed961",
       "width": 620,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2272,10 +2316,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/curves/custom.png",
-      "sha256": "ac5d1d823a61bab5f8e35e643b5a328d86c5780fe87ca492e787ce6fdab5a3a9",
+      "sha256": "607b744cef63d3e4281190658c2d47232af19f81e7a64f3e1863ab40b6014704",
       "width": 520,
       "height": 440,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2283,10 +2327,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/curves/hue-saturation.png",
-      "sha256": "c1d79b75228afa6f049240fcfcc3394912a1489abe770682f4c2c71f0d8b5363",
+      "sha256": "22c1c29a3dd3816bbe17e52c463d644b5aedb22f097b06b52de057643e3e5c53",
       "width": 520,
       "height": 440,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2294,10 +2338,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/dock-layout.png",
-      "sha256": "288768dc0241c7e802e2d48ec6d58ef5999bad6aa5ac14321793fd8e394e190d",
+      "sha256": "896d0253953ef7bcf99e1ea638602be73cd2af7bd115c52db4796029b7e50ea4",
       "width": 420,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2305,10 +2349,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/file-browser/home.png",
-      "sha256": "4ef9426bfcb4d45d32838d9d14a34a25f5dd910b4ad31a100e1728871af5a6fd",
+      "sha256": "4aa16d543a8d140e093ee7f1fa52e6bd3b9b257326dcaf343837e1ff4db9372e",
       "width": 560,
       "height": 470,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2316,10 +2360,32 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/file-browser/folder.png",
-      "sha256": "632e9f880d5a2c5567db3e6f5acff40f306cf614ebbae307638704e2d9adf380",
+      "sha256": "7c8193c7746ed1045ef2dc3f375607e4b7776a5ee92e80ef3568942774369b6e",
       "width": 560,
       "height": 260,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "file-browser-this-device",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/reference/tool-tabs/_images/file-browser/this-device.png",
+      "sha256": "8c915b2983486ca3a3fd310ebdd1c455a2e7fc176bc1ebb9d6f25abbddcfb991",
+      "width": 560,
+      "height": 470,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "property-scene",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/reference/tool-tabs/_images/element-property/scene.png",
+      "sha256": "975446ce99352c2861b31c00fddd37dadb0282fe9de88e9fae6590f0197fcabd",
+      "width": 520,
+      "height": 465,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2327,10 +2393,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/history.png",
-      "sha256": "1554b1083572910e66173cb9d3499b7323f87e987a23324a3a791f1aec487fd1",
+      "sha256": "df738442b9967056fe8aa407ab70f0bec25693bd9ced29319f7592942e423b74",
       "width": 420,
       "height": 340,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2338,10 +2404,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/missing-media.png",
-      "sha256": "e2f52c992c4161784d94cb6c149c77bf5d01a1eed0e66844fa17ac6184a6120b",
+      "sha256": "29693e6ff013d51397064f0ee1bacd3f3032192ff080a2bc32bfd888f6ab7a6c",
       "width": 620,
       "height": 560,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2349,10 +2415,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/mobile-preview.png",
-      "sha256": "1a2a6846d88c2569947480dcd775852ba9107cf8823f54c2543ebb1790273811",
+      "sha256": "f1c44a51efd0446479a1566e4ab8271dc1ee32919f21539bd38156d546846276",
       "width": 420,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2360,10 +2426,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/output/export.png",
-      "sha256": "76d113931e8e7ed4db65ffc6cd809171a7f23acb0bd4a36456578433b9c7b11a",
+      "sha256": "7be7ac668c1c4222f12c90007d258420e57495393e7c65f7fabfe4d8f77becc3",
       "width": 452,
       "height": 692,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2371,10 +2437,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/output/progress.png",
-      "sha256": "c6b4d673123ff8040f27baeb9afe46f83c77761540c4455274aba88ebf21b5c8",
+      "sha256": "8b9955cf9bf0b807ecc176121578f91174e59de9a2c0bb0ed298f8c6194c412d",
       "width": 452,
       "height": 314,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2382,10 +2448,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/output/profiles.png",
-      "sha256": "db66d47abf080b56f732c7c91b4f461f98138e4301a206d16e7d34bfd35bf60c",
+      "sha256": "a97e55ca7b0fa75a00c0f9770045283771850ab8afe50f1bbd73fc79d47ae2d5",
       "width": 452,
       "height": 314,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2393,10 +2459,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/path-editor.png",
-      "sha256": "d14ed211d2195aeaced11e67704e9ba61ec64a07a7eca39928067f65188a1179",
+      "sha256": "dd2d97190d6f8b3b01f85bbbc844a7f812b15edaea58b9142cae71ae9040995e",
       "width": 900,
       "height": 520,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2404,10 +2470,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/proxies.png",
-      "sha256": "d2ac7cea1b1828b8978e8beed61ef82c950f65c636300062d9364d2c8918db4c",
+      "sha256": "f960008b6211a2e1f0e7074d19e358eea4cd9104a6aeda6b9363b407eb25275d",
       "width": 620,
       "height": 780,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2415,10 +2481,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/silence-split.png",
-      "sha256": "c7c784feb779f419c57706737ad71ec0715356cd4234b99abc2ad5c76fb3cfec",
+      "sha256": "ce7b58f0290bdc10798a3285a903379e50c0eb59744bcf9c65b30063e5618101",
       "width": 760,
       "height": 640,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2426,10 +2492,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/terminal.png",
-      "sha256": "60308cddc1b2e95ef2d8ec29c0a6dcf21c13ee718e87f16ae5e7e8228bee342d",
+      "sha256": "e546589dc46398ea45822ff434de651d77bf19f024cb08eaadf568ad1e3c1e9c",
       "width": 760,
       "height": 260,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2437,10 +2503,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/transition.png",
-      "sha256": "5798fd1247895da0ccc67f26cbf239c11f5d6d9a359fd724acb8ee4f6385f102",
+      "sha256": "8e7b90103a25b5069052036023b3d278c5beca652956ce0f6ddfb403ddd5ac02",
       "width": 480,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2448,10 +2514,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/undisplayable-data.png",
-      "sha256": "8804bcc863bb52d130906914ec8caa83af636edd44a62da0e7aae047a9abd9f2",
+      "sha256": "65d52f1ebf200d08ed81b2b031a8cb8c2625db77a373873625ca110c3a7c6f6a",
       "width": 620,
       "height": 560,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2459,10 +2525,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/version-control.png",
-      "sha256": "670f1d43ebf4345f149f1e8b93a1311969b9e03f72e52aee3352eda533edb2af",
+      "sha256": "c3a5125d3b2a94a016da19ee1e0d2917ccc6151d1b5484693117b120c7cb208d",
       "width": 1000,
       "height": 560,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2470,10 +2536,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/web-browser.png",
-      "sha256": "cc4755aff2a10178d760e29c1398284d51e7e5aa0e82c11e4591e5df73e1b4f7",
+      "sha256": "2ba38f7173ddf30b53b289fda8e1d56c1b2b65b7f9c109c21d50f4a718c2f2ac",
       "width": 760,
       "height": 380,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2481,10 +2547,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/library/search.png",
-      "sha256": "1b80d97b34945cfdc3cd03398412885a1d24c21488412f0a36ec2cb5a9b67789",
+      "sha256": "9ebb67dfbe67088e53a1c827c6cfee1138d1f161d2149b59095c5d296c05e749",
       "width": 620,
       "height": 560,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2492,10 +2558,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/library/filter-effects.png",
-      "sha256": "e6583512a69aa6806dbf1bf585a6cf05876f5ce0fe35dd780f9ae87991afc95a",
+      "sha256": "c464f7073f6ecb3382b6d79de946b2100fa77edc780cee1e0770bf500e74b1ee",
       "width": 620,
       "height": 560,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2503,10 +2569,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/library/transitions.png",
-      "sha256": "a71a2eb59dd2ed1c53f2065ecb1e4987725eb0b35ffe40a8473e7c9a849561ec",
+      "sha256": "00c9fc8d1c7c323a0577c622ba6133d152849e63b591466920b667b0d9a0f004",
       "width": 620,
       "height": 560,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2514,10 +2580,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/graph-editor/spring.png",
-      "sha256": "fc53ab51c873135bb2f9b0e061be8e3d508dd5690ccc987001a0ec1853b36c57",
+      "sha256": "c0d8d188f2cd3855763f1b0a93b839776e04e736691fd9ad564da0c3e2e0b838",
       "width": 1120,
       "height": 560,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2525,10 +2591,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/graph-editor/speed.png",
-      "sha256": "798968b1fe7a3da1a30333ec3fed0b01207a971303fc360b7735caa7f3f5a567",
+      "sha256": "4472792a2a85b2ef459289176db7f61fe1f0cf43d9fdec2eafd899a7c917e834",
       "width": 1120,
       "height": 480,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2536,10 +2602,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/node-graph/shader.png",
-      "sha256": "f0954ca501f3781db99c506e4b287ec2c70c6ef4a2029f8d4384520cf6214b31",
+      "sha256": "1a403bf77ce5d7209f5ad4f1d8d88531127c65af0456667dfc8fdf708bd5723c",
       "width": 980,
       "height": 620,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2547,10 +2613,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/timeline/layers.png",
-      "sha256": "ca72be154cb17af7bbaeee7d0938144683a28dc1a0df817e3ea4cf6f24c0ab39",
+      "sha256": "7ca3cd125b7be278c586ab341bde51e5f0234854645179247077d5dd15a4ea34",
       "width": 1200,
       "height": 400,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2558,10 +2624,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/timeline/element-menu.png",
-      "sha256": "45ffc36651972b257cc62d91050f2131d52a66bf6fe055dcf5c9107fa9ce324b",
-      "width": 512,
-      "height": 978,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "sha256": "168c3198a3047561f61aa77164618e405622472b47444431ba2ff760bf71d597",
+      "width": 481,
+      "height": 802,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2569,10 +2635,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/timeline/panel-menu.png",
-      "sha256": "5e716df61f91cdf3bdeebd690a27b625e5b7f6c9366bab8374eca13b3af1471b",
+      "sha256": "6c5dc5b04e88531982344ba43927fde9a4b19f3937495d6df47c0e20e60d4934",
       "width": 534,
       "height": 788,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2580,10 +2646,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/timeline/transition.png",
-      "sha256": "7a5a22b939f481fa0bb2770c6c613ef1769b5718754594fe18b855d1c0bf703d",
+      "sha256": "06b3ce3ab7b50399f84dc8e670414bc4359449c166712520c0235c7e12b2a93a",
       "width": 1200,
       "height": 200,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2591,10 +2657,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/timeline/follow.png",
-      "sha256": "aeb351b6aaebe42b1e7afbc445ac8e9120fdf671aa5333302c326a37648453bd",
+      "sha256": "de7c3d6b22395eb901e99542f66ba559a89160f7181051f0a58b85191e98cb8e",
       "width": 1200,
       "height": 230,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2602,10 +2668,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/timeline/track-matte.png",
-      "sha256": "29219655b867a13ac6d9971aa8c5993957e039a1824050f63e31681fd0c8328c",
+      "sha256": "85bf8812f425d4478544250de6a8b06d04228b64684a440b4303154cecdf4f34",
       "width": 1100,
       "height": 240,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2613,10 +2679,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/timeline/layer-headers.png",
-      "sha256": "c0bf1a6363ff5783dd858a072928ca8a555d71aac84c08fb566db997937eb4d8",
+      "sha256": "6918e35f3d88a31b73a229d0d2e7df86c66e7e100ac9b9d10d194aee231a3414",
       "width": 900,
       "height": 260,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2624,10 +2690,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/timeline/warning.png",
-      "sha256": "a5406aa43c4dd19c276593c21a75b87cae77e3e293d3b59c4efeb9958de25568",
+      "sha256": "19db5afe2b1419ab689d32933fb6005cce75b622815fc79e8f633db0ee87c932",
       "width": 900,
       "height": 230,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2635,10 +2701,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/timeline/keyframe-marks.png",
-      "sha256": "93960b78337cf95211fee7c5a4843c496c664bfebbf37fdc9ff3b42daf527b59",
+      "sha256": "1a916c7e927542efc36b596d2ddfcf7d4551c6bddc199df2a480408c838da2a9",
       "width": 1200,
       "height": 200,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2646,10 +2712,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/timeline/inline-animation.png",
-      "sha256": "6540da7ea6f3fa925cad272e6313ced47e860c76a1e36f73166e9dc703b24c9e",
+      "sha256": "13c038ed1ddac8b891ba395c202cc611bed666a665e5018965c100f124a7cc2c",
       "width": 1200,
       "height": 260,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2657,10 +2723,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/timeline/sound.png",
-      "sha256": "cbdc9c4b0e92971bc5111b6a24c048465672b0da66dc0631d116f8902d1e53be",
+      "sha256": "2ca35d88bb56427307ec5a7b287da545d4207bdca5fad5f099412f4c2436e0a8",
       "width": 1200,
       "height": 190,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2668,10 +2734,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/timeline/portal.png",
-      "sha256": "f235166538faa8ad573bb4a123ea8a1c6559dfbf1fe0dcf5c3d946bb5c36a3fc",
+      "sha256": "7ca72c831c47db0305225b2685a8b4bd30e2a49f2e4edf9c1ca19d3b9ba88542",
       "width": 1000,
       "height": 200,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2679,10 +2745,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/preview/controls.png",
-      "sha256": "f35eb3aeb52e5d098314f7ccefb39198025b660609e60b207a26e1ac6b886e58",
+      "sha256": "79f89f9b3f47e632d9400a084840477d41ac42341b3038bb88177f1fa196d6a0",
       "width": 960,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2690,10 +2756,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/preview/guides.png",
-      "sha256": "5f9ebdb63e5fc61896103355e56d55c27996f67b8ce126d564a4ba4c7f6dc19f",
+      "sha256": "179950e8d0cc61518dd0506f7e2af6cd2567c4b0835fa942579ba953cf72dcb4",
       "width": 960,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2701,10 +2767,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/preview/onion-skin.png",
-      "sha256": "51dc0433ed7bbe033d5fc087798eb69bcb0beaf6c6e7d6a905e9248404de3ede",
+      "sha256": "5e20aa6bc52c48df08e6ffeda17055fbcc93eed33e33106b91d0a9390ff4ef89",
       "width": 960,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2712,10 +2778,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/preview/checkerboard.png",
-      "sha256": "8ebed62456640d81a808a058cd7e9c8fc4068522ff7021fee872b0301d2b7523",
+      "sha256": "7c9c68f68ee27d0995ca4d66836954d940396f755741504f1acc6a3beebe7bc9",
       "width": 960,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2723,10 +2789,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/preview/effect-comparison.png",
-      "sha256": "5fc40eca262f40928d685378b2032324fb0a5d69d056339dc77507e1fd63ee1e",
+      "sha256": "bf583091f5e6b2cd32c96b64fba5c8299b9196ddc7b5e40e676bb803e8afa217",
       "width": 960,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2734,10 +2800,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/preview/effect-handles.png",
-      "sha256": "74346f44384e8712aa86e56cdbc221f7d4685ddea8171e46962e5a6b0d063c41",
+      "sha256": "6958969609542c4bd7b2fd09524df774355bd85dea5a51eb342b40dc399c9dd5",
       "width": 960,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2745,10 +2811,32 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/preview/3d-editing.png",
-      "sha256": "c537b8b0616ec1b444e069b834e211d6559be0e373c441a1fb04f7787e16e901",
+      "sha256": "11ab35afce24c7044218f922cc35ee4f2969faed6260afaeec2d512c47547438",
       "width": 960,
       "height": 600,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "preview-action-bar",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/reference/tool-tabs/_images/preview/action-bar.png",
+      "sha256": "6dd8656411fa684c58838e36eec3164219b338fde46e033f9a45083d11e618f8",
+      "width": 960,
+      "height": 600,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
+      "desktopDirty": false
+    },
+    {
+      "id": "preview-motion-path",
+      "locale": "ja",
+      "culture": "ja-JP",
+      "path": "content/docs/ja/reference/tool-tabs/_images/preview/motion-path.png",
+      "sha256": "9ccecebf60c17653a9535af96c9736437433fd8cb6826038f132758f806cc3af",
+      "width": 960,
+      "height": 600,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2756,10 +2844,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/element-property/effect-picker.png",
-      "sha256": "7c70e1b8064f8e82fe6b3b4769e476e0b3b2c46c371f081b1d6579ef05360ac4",
+      "sha256": "aa3d031262635a7d2140ab366e41015bcf8cf7ff8479334484e3564928f97870",
       "width": 560,
-      "height": 497,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "height": 504,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2767,10 +2855,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/element-property/transforms.png",
-      "sha256": "50ece6208a1638b72b3d7ce751077f531db6a590a7c27629a11a1d21974850d2",
+      "sha256": "a28de4fdb4d349768586266ba886badd9b4a38341607c7a7984b49d593e7c228",
       "width": 520,
       "height": 144,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2778,10 +2866,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/element-property/color-picker.png",
-      "sha256": "5b402bd8dec2ec4d895f06d8e91b23a5fabb1c4e3a5d61cbab328a8664a66a4e",
+      "sha256": "6820a8fb19943ee8972d27471beed445371503438d7fbba978c38564c27742ab",
       "width": 520,
       "height": 395,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2789,10 +2877,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/element-property/color-palette.png",
-      "sha256": "c2269e2dd7382b05d99e429b63b604cf5aabf6187fd26ea97f7f84980a6345ad",
+      "sha256": "2588c78003d674d9382147e14f453b730b2b0cb51ded330b860cf4fe993bd867",
       "width": 520,
       "height": 355,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2800,10 +2888,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/tool-tabs/_images/element-property/several-elements.png",
-      "sha256": "79b8d8232368c561939bac75539a7af03a3dc0a58203f14882356da177cf7510",
+      "sha256": "37fcf5e70a7c5cc8cb3a25e8dc2947a801dc6e2874e0d5d3db62f5b557bb6a31",
       "width": 520,
       "height": 424,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2811,10 +2899,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/get-started/_images/6.keyframe/expression.png",
-      "sha256": "e70d0af7222f33a4c7c04ca8f1f8d988f638e0debdaab26ab6f22e3670efc532",
+      "sha256": "91fa9a7651b40a720f3c1a0715aafb55cbdf7daae7af2cbfe87d27bde29040f0",
       "width": 560,
       "height": 520,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2822,10 +2910,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/library/audio-effects/_images/equalizer-editor.png",
-      "sha256": "334522f02b00e52e57ff7141fa29993371b4f10d57db7fc5b2315c43a447a125",
+      "sha256": "f995e8689fa89498e37a0a4b0c13f01a5daeae82842140014db74e95cf7b7a55",
       "width": 560,
       "height": 322,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2833,10 +2921,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/reference/library/audio-effects/_images/compressor-editor.png",
-      "sha256": "bdda9a00bb3c35e6c3b28a94e2db19a368a492c4c242cf68bc385bfcdf05cab0",
+      "sha256": "bef6bf151b3fe2e3df351c0a7e72b61cb4580b08afbfd47542d79d2377847ac1",
       "width": 560,
       "height": 382,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2844,10 +2932,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/get-started/_images/multichannel-audio/panner.png",
-      "sha256": "87958c355ffff0d317f2bb3697bee86c9d2d53180d287bfd6babe0afa8a93610",
+      "sha256": "f5dacc3a4acbf0c9bce68d0c0da6eee4228f0d4be20e7f9077cef2ed6372cb45",
       "width": 560,
       "height": 410,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2855,10 +2943,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/get-started/_images/multichannel-audio/channel-assignment.png",
-      "sha256": "b44dcac75c122624900f279697a45de17be80d9c01b0150eeb0c5de83565aa70",
+      "sha256": "2dd9b029efa45f6c78a937157d0ac032851eb65e7ac0a62e642f751a71ae75d1",
       "width": 560,
       "height": 162,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2866,10 +2954,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/preview-settings.png",
-      "sha256": "5e022b23791ac84bfa128f9387bcec6ad2c4455cff8728b97c700f6e41914b38",
+      "sha256": "a3a0717d38bd2066f99740573fe543d6105dd2c04a3512f644c28e4b5a39d2f8",
       "width": 960,
-      "height": 973,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "height": 1103,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2877,10 +2965,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/gpu.png",
-      "sha256": "c5c9f57e722906f7cf2a7c31ae21469a2338935c9a0df384f7b49ab106acf16f",
+      "sha256": "d4f0240c34de4ab2ef4b60e6c0ec1c2dc2184dedde22eb8b7c0ad70f216702b4",
       "width": 904,
-      "height": 90,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "height": 91,
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2888,10 +2976,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/proxy-media.png",
-      "sha256": "dbcd24727fcb8de554e0514b16ab2532777ef4170e45432f2f6867e4090f05c1",
+      "sha256": "f41a174bbe525b3951a294709a65b821396fb40c1b91aaafc322ec21406ce714",
       "width": 904,
       "height": 237,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2899,10 +2987,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/ai-agents.png",
-      "sha256": "fe4ace752b5e72ee564b0aaa71f65e386447983ad54ea1ac41ae56107f6fe1b8",
+      "sha256": "8a413de96e129442be8fe399cb498e71e51c026634b8fd7ed97ef75958c60862",
       "width": 960,
       "height": 417,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2910,10 +2998,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/version-control.png",
-      "sha256": "e475e835525ee15c4cdbe41a72ff5a9c0e13b6b38384b1e19dbcdeab9a61e46d",
+      "sha256": "8dff39d28117448c1cc3f7b9794b67deadd0b41b5063af33ac3225cc17537e39",
       "width": 960,
       "height": 501,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2921,10 +3009,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/browser.png",
-      "sha256": "9d58d0c02ab88e65f6bd156546d897ac397174ddd30a81ad3257b7a361dd4a49",
+      "sha256": "3d381778f81125acbd7a2be1e762b370086af21042db133191073b6b4b8520c3",
       "width": 960,
       "height": 745,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2932,10 +3020,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/terminal.png",
-      "sha256": "6310bb351eeca4ccc893e48d270fb8bc4266ba52b9069956feaa1c4ad74c2b40",
+      "sha256": "111104095c8fdcf01bd603a673bcda11368930798cbc971893115415b81d1aea",
       "width": 960,
       "height": 632,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2943,10 +3031,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/remote-control.png",
-      "sha256": "368cc079e267c45dae515d3a150e3672accd63176d1c692b3d7b7cbfe93e0160",
+      "sha256": "167f8d36f62492ec18faf72e68831b69981566ebe4d88a75b3d22beeb65f6ca0",
       "width": 936,
       "height": 304,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     },
     {
@@ -2954,10 +3042,10 @@
       "locale": "ja",
       "culture": "ja-JP",
       "path": "content/docs/ja/settings/_images/settings-sync.png",
-      "sha256": "f78f174e548e056a96a6bcb45747350681d983fa35e58936e213304e7be82e50",
+      "sha256": "81d155c2770f23c9aeaebbaa1c06eb0b45cdfce91f18bc5b46c4e4ea5037550c",
       "width": 936,
       "height": 413,
-      "desktopCommit": "0591cec00c402700056c6c6f87b26834f489168d",
+      "desktopCommit": "c6a2e76ca5a14b9d64900fa7a6c7ce14761a0aff",
       "desktopDirty": false
     }
   ]
