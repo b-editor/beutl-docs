@@ -165,24 +165,20 @@ internal static class VideoScenarios
             "The filter effect picker did not open.");
         var presenter = session.Window.GetVisualDescendants().OfType<LibraryItemPickerFlyoutPresenter>()
             .Single(p => p.IsEffectivelyVisible);
-        // Switch to the list display off-record: tile mode plays animated thumbnails from
-        // background renders, whose progress cannot be reproduced frame-for-frame.
-        var showTiles = presenter.GetVisualDescendants().OfType<Button>()
-            .Single(button => button.Name == "ShowTilesButton");
-        if (((LibraryItemPickerFlyoutPresenter)presenter).ShowTiles) HeadlessTestHelpers.Click(showTiles);
         // The picker's scrollbars fade on an idle timer, and long item names marquee-scroll:
         // both advance in wall-clock time and cannot be reproduced frame-for-frame.
         foreach (var scroll in presenter.GetVisualDescendants().OfType<ScrollViewer>())
         {
-            scroll.HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden;
             scroll.VerticalScrollBarVisibility = ScrollBarVisibility.Hidden;
         }
         foreach (var marquee in presenter.GetVisualDescendants().OfType<Beutl.Controls.MarqueeTextBlock>())
             marquee.IsMarqueeActive = false;
+        session.Window.FocusManager?.Focus(null);
         Settle();
+        await session.WaitForThumbnailsAsync();
         session.PumpAnimations();
         await session.HoldAsync(0.5);
-        // Blur is the first row in list mode, so it is clicked directly: typing into the search
+        // Blur is the first tile, so it is clicked directly: typing into the search
         // box would rest on its 100 ms wall-clock debounce, which lands on different recorded
         // frames depending on how fast each frame happened to render.
         await session.WaitUntilAsync(() => FindPickerItem(session, typeof(Blur)) != null && !presenter.IsBusy,
@@ -514,9 +510,6 @@ internal static class VideoScenarios
         {
             var view = Window.GetVisualDescendants().OfType<LibraryTabView>().Single(v => v.IsEffectivelyVisible);
             ToolTabScreenshots.ShowLibraryTab(view, kind);
-            // The pickers of the property panel share the view mode, and another demo turns them into a list.
-            if (!DesktopInternals.Property<global::Reactive.Bindings.IReactiveProperty<bool>>(view.DataContext!, "ShowTiles").Value)
-                DesktopInternals.Method(view.DataContext!.GetType(), "ToggleShowTiles").Invoke(view.DataContext, null);
             var carousel = view.FindControl<Carousel>("carousel")!;
             Control? Find() => carousel.GetVisualDescendants().OfType<Control>().FirstOrDefault(control =>
                 control.IsEffectivelyVisible && control.GetType().Name == "LibraryEntryControl" && control.DataContext is { } entry
@@ -541,6 +534,7 @@ internal static class VideoScenarios
             scroll.Offset = new Avalonia.Vector(0, Math.Round(Math.Clamp(contentY - scroll.Viewport.Height / 2,
                 0, Math.Max(0, scroll.Extent.Height - scroll.Viewport.Height))));
             Settle();
+            await WaitForThumbnailsAsync();
             PumpAnimations();
             return Find() ?? throw new InvalidOperationException($"The entry of {implementationType.Name} scrolled away.");
         }
@@ -565,6 +559,27 @@ internal static class VideoScenarios
                 HeadlessTestHelpers.Render(1);
             }
             Settle();
+        }
+
+        // The pictures of the library and of the picker are drawn on other threads. Waits off-record until the ones
+        // on screen are there, so that no video starts with empty tiles.
+        public async Task WaitForThumbnailsAsync()
+        {
+            byte[]? previous = null;
+            int unchanged = 0;
+            // A software renderer takes seconds for the first thumbnail of some effects.
+            for (var elapsed = Stopwatch.StartNew(); elapsed.Elapsed < TimeSpan.FromMinutes(2); await Task.Delay(100))
+            {
+                Settle();
+                byte[] pixels = HeadlessTestHelpers.CaptureFramePixels(Window).Pixels;
+                bool drawing = Window.GetVisualDescendants().OfType<Beutl.Controls.AnimatedThumbnail>()
+                    .Any(thumbnail => thumbnail.IsEffectivelyVisible && thumbnail.Source is { Still: null }
+                        && DesktopInternals.Property<bool>(thumbnail, "IsOnScreen"));
+                unchanged = previous != null && !drawing && pixels.AsSpan().SequenceEqual(previous) ? unchanged + 1 : 0;
+                if (unchanged == 20) return;
+                previous = pixels;
+            }
+            throw new TimeoutException("The thumbnails were not drawn.");
         }
 
         public async Task WaitUntilAsync(Func<bool> condition, string message, double realSeconds = 15)
