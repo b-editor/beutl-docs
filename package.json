@@ -25,10 +25,10 @@
     "preview:test": "node --test scripts/effect-preview.test.mjs"
   },
   "dependencies": {
-    "fumadocs-core": "^16.19.0",
-    "fumadocs-mdx": "^16.0.0",
-    "fumadocs-ui": "npm:@fumadocs/base-ui@^16.19.0",
-    "next": "^16.4.0",
+    "fumadocs-core": "^16.20.6",
+    "fumadocs-mdx": "^16.1.7",
+    "fumadocs-ui": "npm:@fumadocs/base-ui@^16.20.6",
+    "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "unkernel": "0.3.0-261211-8c60aa6"
@@ -38,12 +38,12 @@
     "@types/mdast": "^4.0.4",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "pngjs": "7.0.0",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "unist-util-visit": "^5.2.0",
     "wrangler": "^4.177.0"
   },
