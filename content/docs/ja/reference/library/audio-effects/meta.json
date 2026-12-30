@@ -2,6 +2,7 @@
   "title": "オーディオエフェクト",
   "pages": [
     "delay",
+    "reverb",
     "equalizer",
     "compressor",
     "limiter",

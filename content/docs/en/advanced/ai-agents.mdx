@@ -63,6 +63,8 @@ After an agent or another program writes a loaded scene's files, `reload_from_di
 
 If an instance becomes unavailable, rediscover it with `list_instances`. Omitting `instanceId` switches to headless file editing; it does not select the active editor.
 
+What an agent has just changed is marked: a frame and a tag in the preview and a ring on the timeline, in a color for each agent. A button jumps to changes at other times. The marks go away when you click the preview or the timeline, or edit, and are neither saved nor exported.
+
 ## Editing files headlessly
 
 Without `instanceId`, the same server uses a file-backed session. Start with `open_project` or `create_project`; these sessions do not use `sceneId`. Call `save_project` after successful edits.

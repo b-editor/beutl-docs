@@ -34,7 +34,7 @@ Each element file stores its timeline position, duration, layer, name, and setti
 
 ## `.beutl`
 
-Beutl stores local UI state here, including the dock arrangement and editor view state, and the thumbnail the start screen shows for the project, in `.beutl/thumbnails`.
+Beutl stores local UI state here, including the dock arrangement and editor view state, and the thumbnail the start screen shows for the project, in `.beutl/thumbnails`. The results of [Background Removal](../advanced/background-removal.mdx) are kept in `.beutl/mattes`.
 
 When a project closes, Beutl records the scene that was selected in `.beutl/view-state/<project file name>.config`, and the project opens on that scene the next time. Without a record, or when the project no longer holds that scene, the project opens on its last scene. The record is written only when the project closes, so after a crash the project opens on the scene of its last clean close.
 

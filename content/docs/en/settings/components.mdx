@@ -1,6 +1,6 @@
 ---
 title: "Additional Components"
-description: "The software that Beutl installs while it runs: FFmpeg, Chromium (CEF), and Node.js."
+description: "The software that Beutl installs while it runs: FFmpeg, Chromium (CEF), Node.js, and the software that removes backgrounds."
 ---
 
 Some software that Beutl uses is not part of its packages. Beutl installs it when it is needed, and **Settings → Additional Components** shows what is there.
@@ -10,6 +10,9 @@ Some software that Beutl uses is not part of its packages. Beutl installs it whe
 | FFmpeg | Reads and writes video and audio | When Beutl starts without it |
 | Chromium (CEF) | Draws [HTML clips](../reference/library/drawables/scripted/html-page.mdx) | When a page first needs it |
 | Node.js | Runs [AI agents](../advanced/ai-agents.mdx) | When you first use an agent |
+| ONNX Runtime | Runs the models that [remove backgrounds](../advanced/background-removal.mdx) | When first needed |
+| BiRefNet | Finds people and objects to remove the background | When first needed |
+| EdgeTAM | Follows the subjects you pick | When you first pick subjects |
 
 ## The page
 
@@ -22,7 +25,7 @@ Each row shows what the software is for, its version, its size on the disk, and 
 
 The [Status](../reference/index.mdx#application-status) popup of the title bar also shows installations, and leads to this page.
 
-Beutl deletes a version of CEF or Node.js that no Beutl has used for 14 days.
+Beutl deletes unused versions of these components, such as a version of CEF or Node.js that no Beutl has used for 14 days. A download that breaks off is continued. The three components for background removal are not shown on an Intel Mac.
 
 ## FFmpeg
 

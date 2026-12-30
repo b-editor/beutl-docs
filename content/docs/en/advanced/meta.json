@@ -5,6 +5,8 @@
     "expressions",
     "ai-agents",
     "rendering-process",
+    "background-removal",
+    "linked-computers",
     "render-cache",
     "supported-types-by-property-editor"
   ]
