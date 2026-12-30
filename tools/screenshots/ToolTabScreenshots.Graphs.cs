@@ -26,7 +26,7 @@ namespace Beutl.Docs.Screenshots;
 // The tabs that pick and connect things: the library, the graph editor and the node graph.
 internal static partial class ToolTabScreenshots
 {
-    private static async Task Library(int tab, string output, string? search = null)
+    private static async Task Library(string kind, string output, string? search = null)
     {
         await using var project = await SampleProject.Create();
         // The galleries draw their tiles on what the scene holds.
@@ -36,13 +36,21 @@ internal static partial class ToolTabScreenshots
         await project.RenderPreviewAsync(5);
         await Capture(project.Editor, LibraryTabExtension.Instance, 620, 560, output, (_, view, _) =>
         {
-            view.FindControl<Carousel>("carousel")!.PageTransition = null;
-            view.FindControl<TabStrip>("tabStrip")!.SelectedIndex = tab;
-            Settle();
+            ShowLibraryTab(view, kind);
             if (search != null)
                 view.GetVisualDescendants().OfType<TextBox>().Single(box => box.Name == "SearchBox").Text = search;
             return Task.CompletedTask;
         });
+    }
+
+    // Since b-editor/beutl#6479 the library has a tab for each kind of entry. The tabs are found by the kind they list.
+    public static void ShowLibraryTab(Control view, string kind)
+    {
+        view.FindControl<Carousel>("carousel")!.PageTransition = null;
+        var tabs = view.FindControl<TabStrip>("tabStrip")!;
+        tabs.SelectedItem = tabs.Items.OfType<TabStripItem>()
+            .Single(item => DesktopInternals.Property<object>(item.Tag!, "Kind").ToString() == kind);
+        Settle();
     }
 
     // A shape that springs into place, with the curve and the values of the spring.

@@ -18,8 +18,6 @@ using Beutl.Editor.Components.NodeGraphTab.ViewModels;
 using Beutl.Editor.Components.NodeGraphTab.Views;
 using Beutl.Editor.Components.PreviewSettingsTab.ViewModels;
 using Beutl.Editor.Components.PreviewSettingsTab.Views;
-using Beutl.Editor.Components.SceneSettingsTab.ViewModels;
-using Beutl.Editor.Components.SceneSettingsTab.Views;
 using Beutl.Editor.Components.TimelineTab.ViewModels;
 using Beutl.Editor.Components.TimelineTab.Views;
 using Beutl.Editor.Models;
@@ -76,18 +74,8 @@ internal static class EditorScreenshots
                 using var model = new LibraryTabViewModel(editor);
                 var view = new LibraryTabView { DataContext = model };
                 using var host = new CaptureHost(view, 620, 650);
-                if (id == "library-easings")
-                {
-                    view.FindControl<Carousel>("carousel")!.PageTransition = null;
-                    view.FindControl<TabStrip>("tabStrip")!.SelectedIndex = 1;
-                    Settle();
-                }
-                else
-                {
-                    foreach (var item in view.GetVisualDescendants().OfType<TreeViewItem>().Take(3))
-                        item.IsExpanded = true;
-                    Settle();
-                }
+                ToolTabScreenshots.ShowLibraryTab(view, id == "library-easings" ? "Easings" : "Elements");
+                await host.WaitUntilStableAsync();
                 await host.SaveAsync(output);
                 break;
             }
@@ -116,14 +104,16 @@ internal static class EditorScreenshots
             }
             case "scene-settings-tab":
             {
-                using var model = new SceneSettingsTabViewModel(editor);
-                var view = new SceneSettingsTabView { DataContext = model };
-                // Since b-editor/beutl#4668 the tab also holds the frame rate, sample rate and audio channels. The
-                // window has room for every row, and the capture ends below the Discard changes button.
-                using var host = new CaptureHost(view, 520, 720);
-                var buttons = view.FindControl<Control>("RevertButton")
-                    ?? throw new InvalidOperationException("The scene settings tab has no action buttons.");
-                await host.SaveAsync(output, () => new Rect(0, 0, 520, CaptureHost.Bounds(buttons, host.Window).Bottom + 20));
+                // Since b-editor/beutl#6488 the property tab shows the settings of the scene while nothing is selected.
+                using var model = new ElementPropertyTabViewModel(editor);
+                var view = new ElementPropertyTabView { DataContext = model };
+                using var host = new CaptureHost(view, 520, 1100);
+                await host.SaveAsync(output, () =>
+                {
+                    var last = view.GetVisualDescendants().OfType<Control>().SingleOrDefault(item => item.Name == "layersEditor")
+                        ?? throw new InvalidOperationException("The property tab does not show the settings of the scene.");
+                    return new Rect(0, 0, 520, CaptureHost.Bounds(last, host.Window).Bottom + 20);
+                });
                 break;
             }
             case "preview-settings-tab":
