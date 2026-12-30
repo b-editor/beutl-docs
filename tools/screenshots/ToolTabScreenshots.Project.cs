@@ -136,6 +136,13 @@ internal static partial class ToolTabScreenshots
             {
                 model.RootPath.Value = media;
                 await HeadlessTestHelpers.WaitUntilAsync(() => model.Items.Count == 6, message: "The folder was not listed.");
+                await host.WaitUntilStableAsync();
+                // The path ends in the temporary folders of this run, one of which is named after a new ID each time.
+                var crumb = host.Window.GetVisualDescendants().OfType<Avalonia.Controls.TextBlock>()
+                    .SingleOrDefault(text => Guid.TryParseExact(text.Text, "N", out var id))
+                    ?? throw new InvalidOperationException("The path of the folder does not show the sample's folder.");
+                crumb.Text = "Videos";
+                host.Window.GetVisualDescendants().OfType<Avalonia.Controls.TextBlock>().Single(text => text.Text == "samples").Text = "user";
             }
             else
             {
@@ -145,6 +152,18 @@ internal static partial class ToolTabScreenshots
                 foreach (var (item, index) in model.MediaFileItems.OrderBy(file => file.Name.Value, StringComparer.Ordinal).Select((item, index) => (item, index)).ToArray())
                     model.MediaFileItems.Move(model.MediaFileItems.IndexOf(item), index);
             }
+        });
+    }
+
+    // The favorites and the locations of this device, which is the other page of the file tab.
+    private static async Task FileBrowserPlaces(string output)
+    {
+        await using var project = await SampleProject.Create();
+        await Capture(project.Editor, FileBrowserTabExtension.Instance, 560, 470, output, (context, _, _) =>
+        {
+            DesktopInternals.Property<IReactiveProperty<bool>>(context, "ShowsPlaces").Value = true;
+            Settle();
+            return Task.CompletedTask;
         });
     }
 

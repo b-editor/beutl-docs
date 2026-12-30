@@ -54,7 +54,7 @@ internal static class EditorScreenshots
             return;
         }
         if (id is not ("editor-overview" or "library-tab" or "library-easings" or "timeline-tab"
-            or "element-properties" or "keyframe-property" or "scene-settings-tab" or "preview-settings-tab"
+            or "element-properties" or "keyframe-property" or "scene-settings-tab" or "property-scene" or "preview-settings-tab"
             or "graph-editor-tab" or "node-graph-tab"))
             throw new ArgumentException($"Unknown screenshot scenario: {id}");
 
@@ -103,6 +103,7 @@ internal static class EditorScreenshots
                 break;
             }
             case "scene-settings-tab":
+            case "property-scene":
             {
                 // Since b-editor/beutl#6488 the property tab shows the settings of the scene while nothing is selected.
                 using var model = new ElementPropertyTabViewModel(editor);

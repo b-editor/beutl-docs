@@ -43,6 +43,7 @@ internal static partial class ToolTabScreenshots
         ["dock-layout-tab"] = DockLayout,
         ["file-browser-home"] = output => FileBrowser(openFolder: false, output),
         ["file-browser-folder"] = output => FileBrowser(openFolder: true, output),
+        ["file-browser-this-device"] = FileBrowserPlaces,
         ["export-tab"] = ExportPage,
         ["export-progress"] = output => ExportQueue(running: true, output),
         ["export-profiles"] = output => ExportQueue(running: false, output),
