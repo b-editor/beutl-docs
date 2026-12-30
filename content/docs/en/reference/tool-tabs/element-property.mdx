@@ -49,6 +49,12 @@ A value that moves shows its number in amber, and a small curve behind its name.
 
 A row shows the value at the playhead. An edit between two keyframes adds a keyframe there, and the rest of the movement stays as it was. For values with nothing in between, such as a text, a font, or a choice, the edit changes the next keyframe instead.
 
+### Looping keyframes [#loop]
+
+**Loop…** in the menu of an animated field repeats its movement beyond the keyframes: **Cycle**, **Ping-Pong**, **Offset** or **Continue**, with **Range** set to **Before**, **After** or **Both**. It needs keyframes at two or more times. **Offset** and **Continue** are not available for values that cannot be added up. A loop is an expression; when a field has a different expression, **Replace with Loop** puts the loop in its place. The timeline marks the repeats with outline diamonds, and the Graph Editor draws them dashed.
+
+The window of a value's movement also has a **Loop** row, and buttons that open the **Graph Editor** and the **Inline View**.
+
 ### Brushes
 
 The window of a brush has a tab for each kind: none, solid, gradient, image, and noise. The common settings are on the first page, and **Details** has the rest. The **X**, **Y**, **Scale**, and **Rotation** fields move the picture of a brush, as **Placement** does for an object.
@@ -87,7 +93,7 @@ When effects come after Mesh Warp, Corner Pin, or Puppet, the preview hides them
 
 ## Editing properties
 
-Expanding an object reveals a per-property editor.
+Expanding an object reveals a per-property editor. An on/off property is a check box at the end of the field, and a click anywhere on the field switches it.
 
 Right-click a field for its menu; in the list of all properties, the **vertical three-dot menu (⋮)** on the right of a row is the same. For animated properties, it opens the [Graph Editor](./graph-editor.mdx) or expands the animation onto the timeline.
 
@@ -125,7 +131,7 @@ A press on a box becomes a drag only after it moves 3 pixels sideways, so a clic
 
 A number that has a range, such as Opacity, shows where its value sits while you point at it: the box fills up to the value, from zero when the range spans zero and from the minimum otherwise, and a slim thumb marks the value. At rest it looks like any other box.
 
-The boxes of points, sizes, vectors, thicknesses, corner radii, and color components take a drag too. Each box moves its own component, and the single box of a uniform value moves them all. Relative points and rectangles move by 1% per pixel for a relative value and by 1 per pixel for an absolute one. Number boxes in list items, nodes, and settings pages stay plain text boxes.
+The boxes of points, sizes, vectors, thicknesses, corner radii, and color components take a drag too. Each box moves its own component, and the single box of a uniform value moves them all. Relative points and rectangles move by 1% per pixel for a relative value and by 1 per pixel for an absolute one. Number boxes in list items and settings pages stay plain text boxes.
 
 ### Typing calculations [#typing-calculations]
 
