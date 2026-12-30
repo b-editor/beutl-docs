@@ -121,15 +121,14 @@ internal static class Scenarios
                     if (id == "create-project-options")
                     {
                         // The format and the dock layout: the settings column from the size row down.
-                        var sizeRow = (Control)(dialog.FindControl<Control>("SizeEditor")
-                            ?? throw new InvalidOperationException("The new project dialog has no size editor.")).Parent!;
-                        var sizeSection = (Control)sizeRow.Parent!;
-                        var settings = (Panel)sizeSection.Parent!;
-                        await host.SaveAsync(output, () => settings.Children
-                            .SkipWhile(row => row != sizeSection)
-                            .Where(row => row.IsVisible)
-                            .Select(row => CaptureHost.Bounds(row, host.Window))
-                            .Aggregate((union, row) => union.Union(row))
+                        // Since b-editor/beutl#6574 the fields are a control of their own, which the new scene
+                        // dialog shares.
+                        var size = dialog.GetVisualDescendants().OfType<Control>().SingleOrDefault(part => part.Name == "SizeEditor")
+                            ?? throw new InvalidOperationException("The new project dialog has no size editor.");
+                        var layouts = dialog.FindControl<Control>("Layouts")
+                            ?? throw new InvalidOperationException("The new project dialog has no dock layouts.");
+                        await host.SaveAsync(output, () => CaptureHost.Bounds(size, host.Window)
+                            .Union(CaptureHost.Bounds(layouts, host.Window))
                             .Inflate(12));
                     }
                     else

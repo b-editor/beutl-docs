@@ -97,6 +97,8 @@ internal static class PropertyScreenshots
             // The selected tile plays its effect.
             foreach (var list in picker!.GetVisualDescendants().OfType<ListBox>()) list.SelectedItem = null;
             host.MovePointerAway();
+            // The search box has the keyboard, and its caret blinks.
+            host.Window.FocusManager?.Focus(null);
         }, (view, host) => Rows(host, Find<ObjectListSection>(view), Find<LibraryItemPickerFlyoutPresenter>(host.Window)));
     }
 

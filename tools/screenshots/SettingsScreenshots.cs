@@ -32,7 +32,7 @@ internal static class SettingsScreenshots
             // With the guides on, the rows below them can be read.
             using var guides = SampleProject.Set(Configuration.EditorConfig.IsPreviewGuideEnabled, true);
             var model = new PreviewSettingsPageViewModel(Configuration.EditorConfig);
-            await Capture(new PreviewSettingsPage { DataContext = model }, model, 1100, output);
+            await Capture(new PreviewSettingsPage { DataContext = model }, model, 1300, output);
         },
         ["version-control-settings"] = output =>
         {
@@ -100,7 +100,7 @@ internal static class SettingsScreenshots
         await using var api = new BeutlApiApplication(new HttpClient(), new ExtensionProvider(Configuration.ExtensionConfig),
             Configuration.ViewConfig, Configuration.UpdateConfig);
         object service = DesktopInternals.Create(DesktopInternals.Type("Beutl.Services.RemoteControlService"), api, ScreenshotApp.Instance.Notifications,
-            Path.Combine(BeutlHomeIsolation.CurrentHome!, "remote-control-sample"), null, null);
+            Path.Combine(BeutlHomeIsolation.CurrentHome!, "remote-control-sample"), null, null, null, null, null, null, null, null);
         await using var stop = (IAsyncDisposable)service;
         using var model = DesktopInternals.Create<RemoteControlSectionViewModel>(service, new ReactivePropertySlim<bool>(true));
         var section = new RemoteControlSection { DataContext = model, VerticalAlignment = Avalonia.Layout.VerticalAlignment.Top };

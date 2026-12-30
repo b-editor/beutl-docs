@@ -181,11 +181,11 @@ internal static partial class ToolTabScreenshots
         Assembly components = typeof(Beutl.Editor.Components.OutputTab.OutputService).Assembly;
         object progress = DesktopInternals.Create(DesktopInternals.Type(components, "Beutl.Editor.Components.OutputTab.OutputProgress"),
             Enum.Parse(DesktopInternals.Type(components, "Beutl.Editor.Components.OutputTab.OutputStage"), "Running"),
-            0.42, TimeSpan.FromSeconds(16));
+            0.42, TimeSpan.FromSeconds(16), null);
         DesktopInternals.Method(jobs[0].GetType(), "Show").Invoke(jobs[0], [progress]);
         DesktopInternals.Property<IReactiveProperty<bool>>(panel, "IsQueueRunning").Value = true;
 
-        Type format = DesktopInternals.Type("Beutl.ViewModels.Export.ExportFormat");
+        Type format = DesktopInternals.Type(components, "Beutl.Editor.Components.OutputTab.ExportFormat");
         object time = DesktopInternals.Method(format, "Time").Invoke(null, [TimeSpan.FromSeconds(52)])!;
         object about = DesktopInternals.Method(format, "About").Invoke(null, [time])!;
         var remaining = (string)DesktopInternals.Type(typeof(Strings).Assembly, "Beutl.Language.ExportStrings")
