@@ -167,9 +167,9 @@ internal static class VideoScenarios
             .Single(p => p.IsEffectivelyVisible);
         // Switch to the list display off-record: tile mode plays animated thumbnails from
         // background renders, whose progress cannot be reproduced frame-for-frame.
-        var showTiles = presenter.GetVisualDescendants().OfType<ToggleButton>()
+        var showTiles = presenter.GetVisualDescendants().OfType<Button>()
             .Single(button => button.Name == "ShowTilesButton");
-        if (showTiles.IsChecked == true) HeadlessTestHelpers.Click(showTiles);
+        if (((LibraryItemPickerFlyoutPresenter)presenter).ShowTiles) HeadlessTestHelpers.Click(showTiles);
         // The picker's scrollbars fade on an idle timer, and long item names marquee-scroll:
         // both advance in wall-clock time and cannot be reproduced frame-for-frame.
         foreach (var scroll in presenter.GetVisualDescendants().OfType<ScrollViewer>())
@@ -340,7 +340,7 @@ internal static class VideoScenarios
             session.Window.GetVisualDescendants().OfType<GraphEditorView>().Any(view => view.IsEffectivelyVisible),
             "The graph editor did not open.");
         DisableWindowAnimations(session.Window);
-        var easingType = typeof(BackEaseInOut);
+        var easingType = typeof(CubicEaseInOut);
         var itemControl = await session.PrepareLibraryItemAsync("Easings", easingType);
         var graphView = session.Window.GetVisualDescendants().OfType<GraphEditorView>().Single(view => view.IsEffectivelyVisible);
         var key = graphView.GetVisualDescendants().OfType<Path>()
@@ -349,7 +349,8 @@ internal static class VideoScenarios
             .First();
         var target = CenterOf(key, session.Window);
         await session.HoldAsync(0.8);
-        await session.DragControlAsync(itemControl, null, target, 1.8);
+        // Left of the middle: the buttons that show under the pointer cover the middle of a narrow cell.
+        await session.DragControlAsync(itemControl, new Point(8, itemControl.Bounds.Height / 2), target, 1.8);
         await session.WaitUntilAsync(() =>
             fixture.WidthAnimation!.KeyFrames[1].Easing.Value?.GetType() == easingType,
             "Dropping the easing did not change the keyframe easing.");
@@ -528,6 +529,9 @@ internal static class VideoScenarios
         {
             var view = Window.GetVisualDescendants().OfType<LibraryTabView>().Single(v => v.IsEffectivelyVisible);
             ToolTabScreenshots.ShowLibraryTab(view, kind);
+            // The pickers of the property panel share the view mode, and another demo turns them into a list.
+            if (!DesktopInternals.Property<global::Reactive.Bindings.IReactiveProperty<bool>>(view.DataContext!, "ShowTiles").Value)
+                DesktopInternals.Method(view.DataContext!.GetType(), "ToggleShowTiles").Invoke(view.DataContext, null);
             var carousel = view.FindControl<Carousel>("carousel")!;
             Control? Find() => carousel.GetVisualDescendants().OfType<Control>().FirstOrDefault(control =>
                 control.IsEffectivelyVisible && control.GetType().Name == "LibraryEntryControl" && control.DataContext is { } entry
@@ -545,6 +549,8 @@ internal static class VideoScenarios
             var control = Find()
                 ?? throw new InvalidOperationException($"The library does not list {implementationType.Name} under {kind}.");
             // In the middle of the page, the entry shows with what is above and below it.
+            // The table of the easings has a scroll viewer of its own, so this takes the outermost one, the page's.
+            scroll = control.GetVisualAncestors().TakeWhile(ancestor => ancestor != carousel).OfType<ScrollViewer>().Last();
             double contentY = (control.TranslatePoint(new Point(0, control.Bounds.Height / 2), scroll)
                 ?? throw new InvalidOperationException("The library entry is not attached.")).Y + scroll.Offset.Y;
             scroll.Offset = new Avalonia.Vector(0, Math.Round(Math.Clamp(contentY - scroll.Viewport.Height / 2,
