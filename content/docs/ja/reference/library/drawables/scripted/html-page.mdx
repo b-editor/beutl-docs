@@ -15,7 +15,7 @@ description: "要素自身の時間に合わせて HTML ページを 1 フレー
 
 ### ソース
 
-描画する HTML ファイルです。要素プロパティタブで選びます。フォルダーを指定すると、その中の `index.html` を表します。ページが読み込めるのはファイルのあるフォルダーの中だけで、ネットワークには接続できません。
+描画する HTML ファイルです。プロパティタブで選びます。フォルダーを指定すると、その中の `index.html` を表します。ページが読み込めるのはファイルのあるフォルダーの中だけで、ネットワークには接続できません。
 
 - **型:** `HtmlSource?`
 - **既定値:** `null`
@@ -55,7 +55,7 @@ HyperFrames の文書と同じように、スクリプトを書かずに宣言�
 
 Beutl が独自の要素として描画する時間指定付きの画像、動画、音声は、`data-var-src` の変数の既定値に追従します。アニメーションやリンクをした値はファイルに書き込まれないため、要素は既定値のままです。
 
-#### 要素プロパティタブの変数 [#variables-panel]
+#### プロパティタブの変数 [#variables-panel]
 
 各変数は **変数** の下に 1 行ずつ表示され、ページが宣言した `label`（なければ ID）が名前になります。行をリセットすると宣言された既定値に戻ります。**変数** の見出しには次のボタンがあります。
 
@@ -111,4 +111,4 @@ HTML ページの描画には Chromium（CEF）を使います。CEF は Beutl �
 - [`HtmlSource.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Media/Source/HtmlSource.cs)
 - [`HtmlVariable.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Graphics/HtmlVariable.cs)
 - [`IHtmlPageProvider.cs`](https://github.com/b-editor/beutl/blob/e2965d65cccc5e822692b5963556d6fe93c410e5/src/Beutl.Engine/Media/Html/IHtmlPageProvider.cs)
-- [`HtmlClipPropertiesEditor.axaml`](https://github.com/b-editor/beutl/blob/46b8b56e4cba5dc4163ddf9436d0f51bd68514aa/src/Beutl.Editor.Components/HtmlClipProperties/Views/HtmlClipPropertiesEditor.axaml)（要素プロパティタブ）
+- [`HtmlClipPropertiesEditor.axaml`](https://github.com/b-editor/beutl/blob/46b8b56e4cba5dc4163ddf9436d0f51bd68514aa/src/Beutl.Editor.Components/HtmlClipProperties/Views/HtmlClipPropertiesEditor.axaml)（プロパティタブ）

@@ -1,0 +1,53 @@
+---
+title: "Remove a background"
+description: "Keep people and objects and make the rest transparent without a green screen."
+---
+
+The **Background Removal** effect keeps the people and objects in a video or an image and makes the rest transparent. No green screen is needed. To key out a single color instead, use [Chroma Key](../reference/library/filter-effects/chroma-key.mdx).
+
+## Add the effect
+
+1. Select the video or image element.
+2. Add **Background Removal** from **Library → Effects → Masking & Keying**.
+
+The preview does not wait: it shows the picture uncut until the result for a frame is ready.
+
+## Settings
+
+| Setting | Default | Meaning |
+|------|------|------|
+| **Subjects** | All | **All** keeps every subject, **Selected** keeps the ones you pick |
+| **Accuracy** | Standard | **Standard** or **High**. Shown only when both are available (Apple silicon Mac with macOS 14 or later) |
+| **Expand Edges** | 0 px (-100 to 100) | Grows the kept area, or shrinks it with a negative value |
+| **Feather** | 1 px (0 to 100) | Softens the edge |
+| **Reduce Flicker** | On | Steadies the edge from frame to frame. Videos only |
+| **Invert** | Off | Keeps the background instead |
+
+## Analysis
+
+A video with the effect applied directly is analyzed in the background while its scene is open, one file at a time, starting at the playhead. A row above the properties shows the progress and can stop or resume it, and a line along the bottom of the element shows the analyzed parts.
+
+An export analyzes what is left before it renders, so it takes longer when the analysis has not finished. The results are kept in the project's `.beutl/mattes` folder, so moving, splitting or copying the element does not analyze the file again. Behind another effect, or on a group or a scene, the effect works on what is drawn and is not analyzed ahead.
+
+## Pick the subjects to keep
+
+This works on a video or image on which Background Removal is the first enabled effect.
+
+1. Set **Subjects** to **Selected**. The preview shows the frame uncut.
+2. Click the subjects to keep. Click a picked one to remove it.
+3. Choose **Done** or press `Enter`. `Esc` cancels.
+
+Beutl follows the subjects forward and backward. If it loses one, choose **Pick again in preview** on a later frame and click there.
+
+## Downloads and supported computers
+
+The first use downloads what is needed, about 140 MB at most, and the first pick downloads another 53 MB. You can install these ahead in [Additional Components](../settings/components.mdx).
+
+- On macOS 14 or later, **Standard** uses the system's own feature and downloads nothing.
+- On an Intel Mac, only **Standard** on macOS 14 or later works, and you cannot pick subjects.
+
+The time per frame depends on the computer, from a few hundredths of a second to a few seconds. Picking subjects adds to it.
+
+## Source
+
+- [`BackgroundRemoval.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.25/src/Beutl.Engine/Graphics/FilterEffects/BackgroundRemoval.cs)

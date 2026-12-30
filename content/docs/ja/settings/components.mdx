@@ -10,6 +10,9 @@ Beutl が使うソフトウェアの一部は、パッケージに含まれて�
 | FFmpeg | 動画と音声の読み込みと書き出し | Beutl の起動時にないとき |
 | Chromium（CEF） | [HTML クリップ](../reference/library/drawables/scripted/html-page.mdx)の描画 | ページが初めて必要としたとき |
 | Node.js | [AI エージェント](../advanced/ai-agents.mdx)の実行 | エージェントを初めて使うとき |
+| ONNX Runtime | [背景を除去する](../advanced/background-removal.mdx)モデルを動かします | 初めて必要になったとき |
+| BiRefNet | 背景除去のために人物や物を見つけます | 初めて必要になったとき |
+| EdgeTAM | 背景除去で選んだ被写体を追いかけます | 初めて被写体を選ぶとき |
 
 ## ページの見方
 
@@ -22,7 +25,7 @@ Beutl が使うソフトウェアの一部は、パッケージに含まれて�
 
 インストールの状況は、タイトルバーの[ステータス](../reference/index.mdx#application-status)のポップアップにも表示され、そこからこのページを開けます。
 
-14 日間どの Beutl も使っていないバージョンの CEF と Node.js は、削除されます。
+14 日間どの Beutl も使っていないバージョンの CEF と Node.js など、使われていないバージョンは削除されます。途中で切れたダウンロードは続きから再開します。背景除去の 3 つは Intel Mac には表示されません。
 
 ## FFmpeg
 

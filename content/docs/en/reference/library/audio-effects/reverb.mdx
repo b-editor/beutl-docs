@@ -1,0 +1,65 @@
+---
+title: "Reverb"
+description: "Adds the reflections of a room or a hall to the audio signal."
+---
+
+Adds the reflections of a room or a hall to the audio signal. It needs no impulse files and adds no latency.
+
+## Library location
+
+Library → Audio Effect → Delay & Modulation → Reverb
+
+## Properties
+
+### Decay (s) (Decay)
+
+How long the reflections last.
+
+- **Type:** `float`
+- **Default:** `2`
+- **Animatable:** Yes
+- **Range:** `[0.1, 10]`
+
+### Size (%) (Size)
+
+The size of the room.
+
+- **Type:** `float`
+- **Default:** `100`
+- **Animatable:** Yes
+- **Range:** `[10, 200]`
+
+### Damping (%) (Damping)
+
+How quickly the high frequencies fade.
+
+- **Type:** `float`
+- **Default:** `30`
+- **Animatable:** Yes
+- **Range:** `[0, 100]`
+
+### Pre-delay (ms) (PreDelay)
+
+The time before the reflections start.
+
+- **Type:** `float`
+- **Default:** `20`
+- **Animatable:** Yes
+- **Range:** `[0, 200]`
+
+### Mix (%) (Mix)
+
+The balance between the original and the reverberated sound.
+
+- **Type:** `float`
+- **Default:** `25`
+- **Animatable:** Yes
+- **Range:** `[0, 100]`
+
+## Surround sound
+
+Left and right pairs are processed together. Single channels, such as mono and center, get their own reverb, and the LFE channel passes through unchanged.
+
+## Source
+
+[`ReverbEffect.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.25/src/Beutl.Engine/Audio/Effects/ReverbEffect.cs)

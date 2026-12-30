@@ -1,0 +1,65 @@
+---
+title: "Use your other computers"
+description: "Export on another computer, keep projects in sync, and work on a project that is on another computer."
+---
+
+Computers signed in to the same Beutl account can be linked. A linked computer can export for you, keep a project in sync, and show and play its own projects here.
+
+Both computers need 2.0.0-preview.25 or later, and the other computer has to be on with Beutl running. There is no setting to turn on; [Control from a phone](../settings/remote-control.mdx) is separate.
+
+## Connect two computers
+
+1. Sign in to the same account on both.
+2. Open **Settings → Account** and find **Other computers**.
+3. Click **Connect** beside the other computer.
+4. On the other computer, check that both show the same key, and click **Allow**.
+5. Back on the first computer, check the key again and click **Connect**.
+
+Each pair is connected once, and the link works both ways. **Unlink** in the menu of a computer ends it at once, without asking. It also stops the exports for that computer and ends syncing; both computers keep their copies.
+
+<Callout type="warning">
+
+A linked computer may do everything Beutl can do on the other one, including installing extensions. Link only your own computers, and compare the key on both.
+
+</Callout>
+
+## Export on another computer
+
+In the [export panel](../reference/tool-tabs/output.mdx), choose the computer under **Export On**. The field appears once your account has a second computer.
+
+- The files that the export reads are sent over, and the video comes back to the folder you chose here. What the other computer already has is not sent again.
+- This computer does not need FFmpeg or the encoder of the format.
+- If the other computer lacks FFmpeg or an extension, the panel offers to install it there. A Mac can ask for an administrator's password on its own screen.
+- Once everything is sent, you can close the project or Beutl. Beutl fetches the result at the next start, if that is within 24 hours.
+- Each computer exports one item at a time.
+
+## Keep a project in sync
+
+Right-click a project on the start screen or in the **Projects** sidebar and choose **Send to** followed by the computer's name. Media outside the project folder are sent too, and arrive in the project's `resources` folder.
+
+A shared project has **Sync with … Now**, **Sync Automatically** (on by default) and **Stop Syncing** in its menu. Changes move after you close the project, not while you edit. The line under the project's name says where it stands.
+
+When both computers changed the project, choose **Use the Version on …** or **Use the Version on This Computer**. With [version control](../reference/tool-tabs/version-control.mdx), the other version stays in the history; without it, it is kept as another project.
+
+The version history and the agent threads are shared too. The history is not sent when the Git repository holds more than the project, is in the middle of a merge, is shallow or contains links, or when it uses Git LFS and the other computer has no Git LFS.
+
+## Work on a project of another computer
+
+The start screen lists the projects of each linked computer under its name. Click one to open it. The project stays on the other computer.
+
+- The window shows the Agent tab, a preview and a timeline you can only view. Agents run on the other computer.
+- Play it with the player buttons, or press the timeline to move the playhead. The picture and sound arrive about a quarter of a second late, and HDR is shown as SDR. This computer needs FFmpeg to play.
+- **Export** renders on the other computer and sends the video here.
+- **Copy to This Computer** in the project's menu copies it, so that you can edit it here.
+
+The other computer shows that you are connected and can disconnect you.
+
+## What is sent where
+
+Your account keeps the list of computers and relays commands between them, encrypted so that only your computers can read them. Media and project files go directly between the computers, encrypted, and no copy is stored online. The preview tries a direct connection first and then a relay.
+
+On the same network or a VPN the transfer is fastest. Across different networks Beutl tries a direct connection, which some networks do not allow. A large transfer then uses whatever connection each computer is on, including a phone's.
+
+## Source
+
+- [`Beutl.RemoteControl`](https://github.com/b-editor/beutl/tree/v2.0.0-preview.25/src/Beutl.RemoteControl)

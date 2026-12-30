@@ -1,167 +1,114 @@
 ---
 title: "Files"
-description: "Describes the role of the File Browser tab and how to use it."
+description: "The role of the file tab and its main usage."
 ---
 
-A tab for **browsing and organizing files** in the project folder or any other folder, and **dragging them onto the timeline** to import them.
-You can also bookmark favorites, search for media files within a project, view thumbnails, and perform file operations such as renaming, deleting, and creating new folders.
+This tab is where you **find the media of your project, browse the folders of your computer, and bring files into the timeline**.
 
-## Tab characteristics
+## Tab Characteristics
 
 - **Open by default**: Yes
-- **Allow multiple instances**: Yes
+- **Multiple instances**: Yes
 
-## How to open
+## How to Open
 
-Open it from the menu bar via **View → Tools → Files**.
+You can open it from the menu bar via **"View" → "Tools" → "Files"**. You can open several tabs and look at different places.
 
-Open several tabs to browse different folders or storage locations. Each tab title follows the location it displays.
+## Screen Layout
 
-## Layout
+The tab has these pages, shown as tabs. When the tab is wide, a column on the left takes their place and lists the kinds of the project's media, the places of this computer and the storages.
 
-The tab switches between two views.
+| Page | Contents |
+|------|------|
+| **Project** | The media of the open project |
+| **This Device** | Favorites, shared media folders and folders of this computer |
+| **Beutl storage** | [Online storage](#online-storage). Shown while you are signed in |
 
-- **Home view** (default): Stacks three sections vertically — **Favorites**, **Project Directory**, and **Media Files**.
-- **Directory browse view**: Lists the contents of a folder. Opening any folder switches to this view.
+Above the list are the **Search** box, the **View** button and the **Menu** button.
 
-A toolbar is shown at the top regardless of which view is active.
+- **View**: **Icon View** (default), **List View** or **Tree View** (folders only), **Sort By** (**Date Added**, **Name**, **Size**), and on the Project page **Unused only**.
+- **Menu**: **New Folder**, **Paste**, **Refresh**, **Choose Folder…** and **Organize Project Assets**.
 
-### Toolbar buttons
+Each tab remembers its folder, page, view and sort order. **Unused only** is not remembered. Changes on disk appear by themselves.
 
-| Button | When shown | Action |
-|--------|-----------|--------|
-| **Open Folder** | Browse view only | Opens a folder picker dialog and shows the contents of the selected folder |
-| **Breadcrumb** | Browse view only | Shows the current folder path as a hierarchy. Click any segment to jump to that level |
-| **Display mode toggle** | Browse view only | Each press cycles through **List → Tree → Icon** |
-| **New Folder** | Browse view only | Creates a new folder inside the current folder |
-| **Refresh** | Always | Reloads the current view |
-| **Home** | Always | Returns to the home view |
+## Project page
 
-The file system is monitored automatically: when files or folders are added, removed, renamed, or modified, the view updates on its own. Project-related files (paths containing `.bep` / `.scene` / `.belm` / `.beutl`) are excluded from monitoring because they change frequently.
+![The Project page](_images/file-browser/home.png)
 
-## Home view
+The page searches every folder of the project for videos, images, audio, subtitles and HTML files, and lists the other scenes of the project too, up to 5,000 files. It also lists media used from outside the project. A file that a scene uses has a check mark (**In use**). A missing file has a warning mark; double-click it to [relink it](./missing-media.mdx).
 
-Each section can be **collapsed or expanded** with the toggle in its header, and the small button to the right of the header switches between **icon view** and **list view**.
+## This Device page
 
-![The home view with favorites, the project directory, and media files](_images/file-browser/home.png)
+![The This Device page with Favorites and Locations](_images/file-browser/this-device.png)
 
-### Favorites
+- **Favorites**: **Templates** (where templates saved from the timeline go) and **Materials** come first, followed by what you add with **Add to Favorites** or by dropping it here. [Materials and templates from the Store](../../get-started/packages.mdx) are reached from here.
+- **Shared media folders**: [shared media folders](../../settings/editor.mdx#shared-media-folders). A missing one offers to download it or to choose its folder.
+- **Locations**: the project folder, Desktop, Downloads, Videos, Pictures, Music and the drives.
 
-A place for bookmarking any folder or file. The **Templates** folder (the destination for templates saved from the timeline) and **Materials** folder are pinned. [Store materials and templates](../../get-started/packages.mdx) are available from these folders.
+A project without media opens on this page.
 
-- The favorites list is persisted as a setting and preserved across launches.
-- To add: right-click an item and choose **Add to Favorites**, or drag and drop onto this section.
-- To remove: right-click a registered item and choose **Remove from Favorites**.
-- A guide message is shown when nothing is registered.
+In a folder, a path at the top takes you up, and the star adds the folder to Favorites. Search includes the subfolders and shows the first 500 results.
 
-### Project directory
+![A folder](_images/file-browser/folder.png)
 
-Lists the contents of the project folder that owns the currently open scene. If no project is open, the parent folder of the scene file is used instead.
+## Listening and looking through
 
-### Media files
+- Videos and scenes show their length. Sounds show a shape of their loudness.
+- Press the play button on a sound, or `Space`, to **Listen** to it. One sound plays at a time, and it and the playback of the scene stop each other.
+- In Icon View, move the pointer from left to right over a video to go through it. A proxy is used if there is one. A large video with few keyframes can take a moment for each picture.
 
-**Recursively searches** the project folder and lists up to 200 image, video, and audio files that it finds.
+## Adding to the timeline
 
-## Directory browse view
+Press **Add at the playhead** on a file, double-click it, or press `Enter`. The file goes to the playhead, on the layer above everything at that time. A scene added this way is placed like a video, with a linked sound element if it has sound. Subtitle files ask for a style first. Dragging to the timeline or the preview works as before.
 
-Lists the contents of the selected folder using the display mode chosen in the toolbar.
+To make a double click open files in their app again, change **Double-clicking a file** in the [editor settings](../../settings/editor.mdx).
 
-![The project's resources folder in the icon view, with thumbnails](_images/file-browser/folder.png)
+## Mouse and keys
 
-### Display modes
+| Action | Result |
+|------|------|
+| Click, `Ctrl`/`Shift` + click | Select, select several |
+| Double-click, `Enter` | Open a folder, or add the file |
+| `Ctrl + F`, `Esc` | Search, clear the search |
+| `Space` | Listen to the selected sound |
+| `Ctrl + C`, `Ctrl + V`, `Ctrl + A` | Copy, paste, select all |
+| `F2` | Rename |
+| `Delete` | Move to the trash |
+| `Backspace`, `Alt + Up` | Parent folder |
+| `F5`, `Ctrl + R` | Refresh |
 
-- **Icon View**: Tiles items as 64x64 thumbnails or icons with their file names.
-- **List View**: Lays items out one per row with 24x24 thumbnails or icons and their file names.
-- **Tree View**: Lets you traverse the folder hierarchy by expanding folders.
+On macOS, use `Cmd` instead of `Ctrl`.
 
-### Thumbnails and tooltips
+## Right-click menu
 
-Object templates can also display thumbnails. A template of several elements is identified as **Multiple Elements**.
+The menu shows what applies to the item: **Open**, **Add at the playhead**, **Replace media of the selected element**, **Relink Missing Media**, **Show on Timeline**, **Listen**, **Generate proxy**, **Open with Default App**, the command that shows it in your file manager, **Copy**, **Rename…**, **Move to Trash**, **Add to Favorites** / **Remove from Favorites** and **Use as shared media folder**.
 
-Thumbnails are generated automatically for images (png / jpg / jpeg / gif / bmp / webp / ico / tiff / tif) and videos (mp4 / avi / mov / mkv / wmv / flv / webm). Files for which a thumbnail cannot be generated are shown with an icon based on their extension.
+- **Replace media of the selected element** keeps the element's length and position. The new file has to be of the same kind (video, image or sound).
+- **Move to Trash** does not ask first. Where there is no trash, Beutl asks before it deletes for good.
 
-Hovering an item shows a tooltip with media information.
-
-- **Video**: resolution, frame rate, codec, duration, file size
-- **Audio** (mp3 / wav / ogg / flac / aac / wma / m4a): codec, sample rate, channel count, duration, file size
-- **Other files**: file size and last modified date
-
-## Item operations
-
-### Mouse operations
-
-- **Single click**: Select (use `Ctrl` / `Shift` for multi-selection)
-- **Double click**: Enter the folder if it is a folder, or open the file with the OS's default application
-- **Drag**: Hand off the file or folder to the timeline, another tab, or an external application (Finder / Explorer, etc.)
-
-### Right-click menu
-
-| Item | Action |
-|------|--------|
-| **Open** | Enters the folder if it is a folder, or opens the file with the default application |
-| **Rename…** | Enter a new name in a flyout (an error is shown if a file or folder with the same name exists) |
-| **Delete…** | Permanently deletes the item after confirmation — it does not go to the trash. Multiple selections are deleted in one go |
-| **Add to Favorites / Remove from Favorites** | The label changes depending on whether the item is already a favorite |
-| **Use as shared media folder** | Folders only. Adds the folder as a [shared media folder](../../settings/editor.mdx#shared-media-folders); for a folder that already is one, the item shows its name |
-
-Beutl refuses to rename, delete, or move a file the open project uses, or a folder that contains one, and shows a notification instead. This covers the scene and element files, the media and model files that elements play, and the textures and other files a model refers to. Close the file or remove it from the project first. When you delete several items at once and one of them is in use, including one that came into use while the confirmation was open, none of them is deleted.
-
-## Online storage
-
-Choose **Storage locations → Beutl storage** to open online storage. If you are not signed in, use **Open account settings** to sign in. Choose **This Device** to return to local files.
-
-Online items offer download, copy-link, rename, move, details, public/private, and delete actions according to your permissions. Dropping local files uploads them; dragging online files downloads them before handing them to the editor or another app. Icon and list views are available.
-
-## Reveal in the system file manager
-
-Right-click an item and choose **Open in Finder** on macOS, **Open in File Explorer** on Windows, or **Open in File Manager** on Linux. For a file, this opens its containing folder and selects it where the OS supports that action.
+Files and folders that the open project uses cannot be renamed, deleted or moved, and a notification says so.
 
 ## Drag and drop
 
-### From the File Browser to the outside
+- You can drag items to the **timeline**, the **preview**, the Properties and other apps.
+- A scene of the same project can be dragged to the timeline or the preview.
+- Files dropped from outside onto the Project page are copied into the project's `resources` folder.
+- Dropped onto a folder, outside files are copied and files from the same tab are moved. Onto a shared media folder or a location they are always copied, and onto Favorites they are added as favorites.
+- When a name is taken, choose **Keep Both**, **Replace** or **Do Not Add**. For a folder, choose **Merge** or **Skip**.
 
-Drag items from the File Browser onto the **Timeline**, **Element Property** tab, or **Finder / Explorer**, etc. Multiple selected items can also be dragged together. Dropping a video, image, or audio file onto the timeline adds it as the corresponding element.
+## Online storage [#online-storage]
 
-### Within the File Browser
+Sign in to show the **Beutl storage** page. Online items offer actions such as download, copy link, rename, move, details, public/private and delete, according to your permissions. Dropping local files uploads them, and dragging online files downloads them for the editor or another app.
 
-Dragging items between folders or sections inside the File Browser performs a **move** (not a copy).
-
-- Drop on a folder item -> moves into that folder
-- Drop on the empty area of the browse view -> moves into the currently shown folder
-- Drop on the **Project Directory** section in the home view -> moves into the project folder
-- Drop on the **Media Files** section in the home view -> moves into the `resources` folder inside the project folder (created automatically if missing)
-- Drops into the same folder, or moving a folder onto itself or one of its descendants, are skipped
-- Moving a file the open project uses is refused, as for rename and delete
-
-### From outside into the File Browser
-
-Dropping items from an OS file manager performs a **copy** (existing files with the same name are not overwritten).
-
-- Drop on a folder item -> copies into that folder
-- Drop on the **Favorites** section -> registers the path as a favorite
-- Drop on the **Project Directory** section -> copies into the project folder
-- Drop on the **Media Files** section -> copies into the `resources` folder inside the project folder
-
-## Related documents
+## Related Documents
 
 - [Project Structure](../../get-started/project-structure.mdx)
-- [Adding Elements](../../get-started/add-element.mdx)
+- [Add Element](../../get-started/add-element.mdx)
 - [Timeline](./timeline.mdx)
 
 ## Source
 
-- [`FileBrowserTabViewModel.Storage.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Editor.Components/FileBrowserTab/ViewModels/FileBrowserTabViewModel.Storage.cs)
-- [`FileManagerLauncher.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.8/src/Beutl.Editor.Components/FileBrowserTab/Services/FileManagerLauncher.cs)
-- [`FileBrowserTabViewModel.FileOperations.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor.Components/FileBrowserTab/ViewModels/FileBrowserTabViewModel.FileOperations.cs)
-- [`FileSourceFiles.cs`](https://github.com/b-editor/beutl/blob/fb0eb00b07159f8c1a96c308b38958e29590686a/src/Beutl.Editor/FileSourceFiles.cs)
-
-- [`FileBrowserTabExtension.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/FileBrowserTab/FileBrowserTabExtension.cs)
-- [`FileBrowserTabViewModel.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/FileBrowserTab/ViewModels/FileBrowserTabViewModel.cs)
-- [`FileSystemItemViewModel.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/FileBrowserTab/ViewModels/FileSystemItemViewModel.cs)
-- [`FileBrowserTabView.axaml`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/FileBrowserTab/Views/FileBrowserTabView.axaml) / [`.axaml.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/FileBrowserTab/Views/FileBrowserTabView.axaml.cs)
-- [`FileItemDragBehavior.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/FileBrowserTab/Views/FileItemDragBehavior.cs)
-- [`FileSelectionBehavior.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/FileBrowserTab/Views/FileSelectionBehavior.cs)
-- [`MediaFileSearcher.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/FileBrowserTab/Services/MediaFileSearcher.cs)
-- [`FileThumbnailService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/FileBrowserTab/Services/FileThumbnailService.cs)
-- [`FavoritesManager.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/FileBrowserTab/Services/FavoritesManager.cs)
-- [`DirectoryWatcherService.cs`](https://github.com/b-editor/beutl/blob/main/src/Beutl.Editor.Components/FileBrowserTab/Services/DirectoryWatcherService.cs)
+- [`FileBrowserTabExtension.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.25/src/Beutl.Editor.Components/FileBrowserTab/FileBrowserTabExtension.cs)
+- [`FileBrowserTabViewModel.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.25/src/Beutl.Editor.Components/FileBrowserTab/ViewModels/FileBrowserTabViewModel.cs)
+- [`FileBrowserTabView.axaml`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.25/src/Beutl.Editor.Components/FileBrowserTab/Views/FileBrowserTabView.axaml)
+- [`FileSearcher.cs`](https://github.com/b-editor/beutl/blob/v2.0.0-preview.25/src/Beutl.Editor.Components/FileBrowserTab/Services/FileSearcher.cs)

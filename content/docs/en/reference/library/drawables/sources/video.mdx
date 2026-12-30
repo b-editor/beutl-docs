@@ -82,6 +82,10 @@ The first line of the **Deinterlace** submenu reports what Beutl finds in the fi
 
 Only the FFmpeg decoder deinterlaces. While deinterlacing is on, Beutl reads the video with it even when another decoder comes first in the [decoder priority](../../../../settings/extension.mdx). A [proxy](../../../tool-tabs/proxies.mdx) is generated with the element's deinterlacing settings, so an element with other settings needs a proxy of its own.
 
+### Fit to Frame (FrameFit)
+
+How the picture is sized against the frame of the scene, in the **Placement** section: **Fit**, **Fill** or **Original**. It applies before the transform, so 100% scale is the fitted size, and it follows a change of the scene's size. Choosing one puts the position back to 0, unless it has keyframes or an expression. A video added from the editor starts with **Fit**, and so does an image larger than the frame. Projects from earlier versions keep **Original**.
+
 ## Common properties
 
 This object inherits from `Drawable` and exposes the [common properties](../../common-properties.mdx) declared on its base classes.

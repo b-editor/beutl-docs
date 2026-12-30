@@ -79,6 +79,30 @@ The preview has its own controls for the settings you change most often.
 - **Move**, **Hand**, **Crop selection**, and **3D camera control** buttons (in the column left of the frame): Choose the tool for the frame. Each tooltip shows the tool's current key; see [Tool shortcuts](#preview-tool-shortcuts).
 - **Guides**, **Onion skin**, and **Checkerboard** buttons (in the column right of the frame): Toggle those overlays. The column also has **Show Preview in Another Window** and **Preview Settings**.
 
+### Moving and resizing objects [#move-objects]
+
+- A dragged object snaps when its middle or sides reach the middle or edges of the frame, or the middle of another object, and a line shows the alignment. Hold `Ctrl` (`Cmd` on macOS) to move freely.
+- Dragging a corner keeps the aspect ratio. Hold `Shift`, or drag an edge, to change it.
+- `Shift` + click adds an object to the selection or removes it.
+- After you click the preview, the timeline's duplicate, group and delete keys work there too. `Enter` edits a selected text, and `Esc` deselects.
+- Double-click a text to [edit it](../library/drawables/shapes/text.mdx#edit-in-preview), a shape to open the path editor, or a placed scene to open that scene.
+
+### Action bar [#action-bar]
+
+![The action bar above a selected text](_images/preview/action-bar.png)
+
+Common actions appear beside what you select in the preview: **Edit Text**, **Fill**, **Edit Path**, **Fit to Frame**, **Replace file**, **Flip horizontally**, **Center in Frame**, **Group**, **Duplicate**, **Delete** and **More actions**, depending on the object. Turn it off with **Show Action Bar** in the right-click menu or **Action Bar** in the [preview settings](../../settings/preview.mdx#action-bar).
+
+### Gradients
+
+While the brush window of a gradient fill or stroke is open, the gradient's line and colors lie over the object in place of the move handles. Drag the ends, center or angle; `Shift` turns in 45° steps and `Ctrl` (`Cmd`) moves freely. Drag a color to move it, press the line to add one, and drag one away from the line, or press `Delete`, to remove it.
+
+### Motion path [#motion-path]
+
+![The path of a circle with three keyframes and a dot for each frame](_images/preview/motion-path.png)
+
+A selected element whose position has keyframes shows its path, with a dot for each frame and a diamond for each keyframe. Drag a diamond to move the keyframe, click it to go to its time, and right-click it for its easing and removal. A hollow diamond is a keyframe of X or Y only. Keyframes at the same place move together; hold `Alt` to move one. A locked element, or a position changed by an expression, shows a pale path that cannot be dragged.
+
 ### Zooming and panning
 
 | Action | How |

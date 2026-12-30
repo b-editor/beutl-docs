@@ -8,7 +8,7 @@ A **keyframe** is a mark that says "at this time, use this value". Put keyframes
 ## Turning animation on [#enable]
 
 1. Move the playhead to the time where the movement starts.
-2. In the **Element Property** tab, click the ◇ (diamond) next to the value. It turns into ◆, and a keyframe with the current value is made there.
+2. In the **Properties** tab, click the ◇ (diamond) next to the value. It turns into ◆, and a keyframe with the current value is made there.
 
 Numbers show the ◇ all the time. For another kind of value, right-click its field and choose **Add animation**. To edit the animation on the timeline or in the [Graph Editor](../reference/tool-tabs/graph-editor.mdx), right-click the field and choose **Edit Animation in Inline View** or **Edit Animation**.
 
@@ -25,7 +25,7 @@ You can also click the ◇ to add a keyframe with the value as it is. On a keyfr
 
 ## Moving between keyframes [#navigate]
 
-The line below the element's name in **Element Property** shows its keyframes. Click one to go to its time. While the pointer is over a field, it shows only the keyframes of that field.
+The line below the element's name in **Properties** shows its keyframes. Click one to go to its time. While the pointer is over a field, it shows only the keyframes of that field.
 
 To change how a value moves between two keyframes, click the small curve behind its name. See [Changing how a value moves](../reference/tool-tabs/element-property.mdx#movement).
 
@@ -50,6 +50,14 @@ These are the ones you will use most:
 If a control point overlaps a keyframe and is hard to grab, hold `Alt` while dragging to move the control point.
 
 </Callout>
+
+## Repeating a motion [#loop]
+
+To repeat a movement without adding more keyframes, choose **Loop…** in the menu of the animated field. See [Looping keyframes](../reference/tool-tabs/element-property.mdx#loop).
+
+## Moving a path in the preview
+
+A selected element with keyframes on its position shows its [motion path](../reference/tool-tabs/preview-settings.mdx#motion-path) in the preview. Drag a diamond on it to move a keyframe.
 
 ## Deleting an animation [#delete]
 

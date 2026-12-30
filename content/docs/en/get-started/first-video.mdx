@@ -25,13 +25,13 @@ When Beutl starts for the first time, it installs FFmpeg by itself. You can go o
 
 A project opens with four areas. This picture shows them after a shape and some text have been added.
 
-![The editor with the Library at the top left, the Preview in the middle, Element Property at the top right, and the Timeline at the bottom](_images/editor-overview.png)
+![The editor with the Library at the top left, the Preview in the middle, Properties at the top right, and the Timeline at the bottom](_images/editor-overview.png)
 
 | Area | Where | What it is for |
 |------|-------|----------------|
 | Library | Top left | Choosing what to add to the video |
 | Preview | Middle | Checking how the video looks |
-| Element Property | Top right | Changing the settings of the selected element |
+| Properties | Top right | Changing the settings of the selected element |
 | Timeline | Bottom | Arranging elements in time |
 
 Text, images, videos, and anything else you put on the timeline are called **elements**. The blue vertical line is the **playhead**, and the preview shows the video at its time.
@@ -40,9 +40,9 @@ Text, images, videos, and anything else you put on the timeline are called **ele
 
 1. Drag **Text** from the Library to the left end of the timeline. This creates an element that lasts five seconds.
 2. Click the new element to select it.
-3. In **Element Property** on the right, type `Hello, Beutl!` into the **Text** field.
+3. In **Properties** on the right, replace `Text` in the **Text** field with `Hello, Beutl!`.
 
-The preview stays empty until you type something.
+A new text shows `Text` until you replace it. You can also double-click it in the preview and type there.
 
 The next video adds a rectangle, but the steps are the same.
 
@@ -53,7 +53,7 @@ The next video adds a rectangle, but the steps are the same.
 Change **Opacity** from `0` to `100` over one second. The marks that set a value at a certain time are called **keyframes**.
 
 1. Click the left end of the scale above the timeline to move the playhead to the start.
-2. In **Element Property**, click the ◇ next to **Opacity**. It turns into ◆, and a keyframe is made at the start.
+2. In **Properties**, click the ◇ next to **Opacity**. It turns into ◆, and a keyframe is made at the start.
 3. Enter `0` for **Opacity**.
 4. Click the one-second position on the scale to move the playhead there.
 5. Enter `100` for **Opacity**. A keyframe is added there.
@@ -66,9 +66,8 @@ Move the playhead back to the start and press the play button below the preview.
 
 A new scene is five minutes long. If you exported it now, the video would go on with nothing to see after the text ends. Change the length to five seconds.
 
-1. Open **Scene > Scene settings** from the menu bar.
+1. Open **Scene > Scene settings** from the menu bar. The scene appears in **Properties**.
 2. Enter `00:00:05` for **Duration Time**.
-3. Click **Apply**.
 
 ## 7. Export to a video file [#export]
 

@@ -3,7 +3,7 @@ title: "Text"
 description: "Renders a string with the given font and style."
 ---
 
-Renders a string with a configurable font, weight, style and per-character spacing. When `Split by characters` is on, every character becomes its own object so you can apply effects to characters individually.
+Renders a string with a configurable font, weight, style, and letter and line spacing. When `Split by characters` is on, every character becomes its own object so you can apply effects to characters individually.
 
 ![Five texts in different styles](_images/text.png)
 
@@ -44,21 +44,52 @@ Font style (normal / italic / oblique).
 
 ### Weight (FontWeight)
 
-Font weight (Thin … Black).
+Font weight. Any whole number can be animated with keyframes. A variable font shows a number you can type or drag, with a list of names; other fonts show the list only.
 
-For a variable font with a `wght` axis, Beutl renders the requested weight, clamped to the font’s supported range.
+For a variable font with a `wght` axis, Beutl renders the requested weight, clamped to the font’s supported range. Italic text whose weight exists only upright is drawn with the nearest italic weight.
 
 - **Type:** `FontWeight`
 - **Default:** `Media.FontWeight.Regular`
-- **Animatable:** No
+- **Animatable:** Yes
 
-### Spacing (Spacing)
+### Font Axes (FontVariations)
 
-Extra horizontal space inserted between characters in pixels.
+The axes of a variable font, such as **Width**, **Slant**, **Italic** and **Optical Size**. Only the axes of the selected font are shown, and each can be animated. A value out of the font's range is clamped. The weight stays in **Weight**.
+
+### OpenType Features (FontFeatures)
+
+Turns the font's OpenType features on and off, grouped as **Spacing**, **Numbers**, **Letter Case**, **Ligatures**, **Letterforms**, **Stylistic Sets**, **Character Variants** and **Other**. For example, **Tabular Figures** keeps a counter from moving as its digits change. Not animatable.
+
+### Letter spacing (LetterSpacing)
+
+Space added between characters, as a percentage of the text size.
 
 - **Type:** `float`
 - **Default:** `0`
 - **Animatable:** Yes
+
+Until 2.0.0-preview.24 this value was in pixels. Old projects are converted and look the same, except where the size is animated or changed by a `<size>` tag: the spacing now scales with it. An expression or a node connection still gives the old number, which is now read as a percentage; divide it by the text size and multiply by 100. An expression that refers to `Spacing` has to use `LetterSpacing`.
+
+### Line spacing (LineSpacing)
+
+The distance between lines, as a percentage of the line height. It has no effect on a single line. In vertical text it is the distance between columns.
+
+- **Type:** `float`
+- **Default:** `100`
+- **Animatable:** Yes
+
+### Wrapping
+
+Keeps the text within a box:
+
+| Value | Result |
+|------|------|
+| **None** (default) | Lines break only where you break them |
+| **Wrap** | Lines break at the **Width** |
+| **Shrink to box** | The text is made smaller to fit the **Width** and **Height** |
+| **Shrink to lines** | The text is made smaller to fit in **Max lines** |
+
+**Width** (default 1728), **Height** (972) and **Max lines** (2) show when the chosen value uses them. When you first choose a value, the box is fitted to the scene. In vertical text the **Height** is the length of a line. The text never becomes larger than **Size**. Only **Wrap** splits a word that is longer than a line, and languages such as Thai wrap at spaces. Drag the handles at the ends of the lines in the preview to change the line length.
 
 ### Alignment (TextAlignment)
 
@@ -70,7 +101,7 @@ Aligns each line within the width of the longest line: **Align left** (`Start`),
 
 ### Direction (WritingMode)
 
-**Horizontal** (`HorizontalTb`) or **Vertical** (`VerticalRl`), for Japanese vertical text. In vertical text, glyphs flow from top to bottom and each manual line break starts a new column to the left. Japanese punctuation, brackets, and prolonged sound marks use vertical glyph forms, and Latin runs are rotated clockwise. `Text Alignment` aligns each column within the height of the tallest column. Automatic wrapping, ruby, and tate-chu-yoko are not supported.
+**Horizontal** (`HorizontalTb`) or **Vertical** (`VerticalRl`), for Japanese vertical text. In vertical text, glyphs flow from top to bottom and each manual line break starts a new column to the left. Japanese punctuation, brackets, and prolonged sound marks use vertical glyph forms, and Latin runs are rotated clockwise. `Text Alignment` aligns each column within the height of the tallest column. Tate-chu-yoko is not supported.
 
 - **Type:** `WritingMode`
 - **Default:** `Media.WritingMode.HorizontalTb`
@@ -89,7 +120,7 @@ When `true`, each character is rendered as a separate object so effects can be a
 The string to render. Inline tags can be used to vary the style across ranges of the text.
 
 - **Type:** `string?`
-- **Default:** `""`
+- **Default:** `""` (a text added from the editor starts with `Text`)
 - **Animatable:** No
 
 **Inline tag examples:**
@@ -101,6 +132,8 @@ The string to render. Inline tags can be used to vary the style across ranges of
 <stroke="#FF0000,2">This text has a red 2-pixel stroke.</stroke>
 <stroke="#FF0000,2,round,round,outside,10">You can also specify cap (flat, round, square), join (miter, round, bevel), alignment (center, inside, outside), and miter limit.</stroke>
 <cspace=10>This text has a 10-pixel character spacing.</cspace>
+<cspace=10%>This text has character spacing of 10% of its size.</cspace>
+<ruby=とうきょう>東京</ruby>
 <weight=bold>This text is bold. In addition to "bold", you can specify thin, ultra-light, light, semi-light, regular, medium, semi-bold, bold, b, extra-bold, black, extra-black.</weight>
 <b>You can also use a simple "b" tag to make text bold.</b>
 <style=italic>If the font supports it, this text is italic. In addition to "italic", you can specify normal and oblique.</style>
@@ -111,6 +144,20 @@ This text
 is not wrapped to a new line.
 </single-line>
 ```
+
+Text in `<single-line>` is not wrapped by **Wrapping** either.
+
+### Ruby [#ruby]
+
+`<ruby=reading>base</ruby>` draws the reading at half size above the base, or to its right in vertical text, with the base's color, weight and stroke. You can also select characters in the text field and choose **Add ruby…** in its menu; **Change ruby…** and **Remove ruby** edit it. The tag has to close on the same line. A text with a reading spreads all its lines apart evenly, and a long reading may hang over the characters beside it.
+
+## Editing in the preview [#edit-in-preview]
+
+Double-click a text in the preview to place the caret, or press `Enter` or **Edit Text** to select all of it. Finish with `Esc`, `Ctrl + Enter` (`Cmd + Enter` on macOS), or a press outside the text.
+
+- A bar offers color swatches and **Other Color**, **Bold**, **Italic**, and **Decrease** / **Increase Text Size**. They apply to the selection, or to the whole text without one, and write the tags above. `Ctrl + B` and `Ctrl + I` work too.
+- The whole session is one undo step. A text left empty gets its old text back.
+- A text given by an expression cannot be edited here.
 
 ### Stroke (Pen)
 
@@ -134,7 +181,7 @@ This object inherits from `Drawable` and exposes the [common properties](../../c
 
 ## Usage
 
-Enter the text, pick a font, and adjust the size and other properties. For animated lyrics or per-letter motion, enable `Split by characters` and combine with transforms or filter effects.
+Type the text in the Properties tab or [in the preview](#edit-in-preview), pick a font, and adjust the size and other properties. For animated lyrics or per-letter motion, enable `Split by characters` and combine with transforms or filter effects.
 
 ## Source
 
