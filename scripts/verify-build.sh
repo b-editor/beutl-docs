@@ -22,6 +22,11 @@ test ! -e out/en
 # Every page names a social card (og:image), and the build drew each of them.
 test -f out/og/en/index.png
 test -f out/og/ja/get-started/install.png
+untagged=$(grep -rL --include='*.html' 'property="og:image"' out | grep -vxE 'out/(404|_not-found)\.html' || true)
+if [ -n "$untagged" ]; then
+  echo "::error::pages without og:image: $untagged"
+  exit 1
+fi
 grep -rhoE 'property="og:image" content="[^"?]+' out --include='*.html' \
   | sed 's|.*https://docs.beutl.beditor.net|out|' | sort -u > /tmp/og-images.txt
 xargs ls < /tmp/og-images.txt > /dev/null
