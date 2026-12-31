@@ -23,11 +23,12 @@ const FAMILIES: Record<string, string> = {
 const LETTERS_PER_FONT = 400;
 const ATTEMPTS = 4;
 
-async function get(url: string): Promise<Response> {
+async function get(url: string): Promise<ArrayBuffer> {
   for (let attempt = 1; ; attempt++) {
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
-      if (response.ok) return response;
+      // Read here, so that a connection lost in the middle is tried again too.
+      if (response.ok) return await response.arrayBuffer();
       throw new Error(`${response.status} ${response.statusText}`);
     } catch (error) {
       if (attempt === ATTEMPTS) throw new Error(`Could not load ${url.slice(0, 120)}`, { cause: error });
@@ -41,10 +42,10 @@ async function loadFont(family: string, weight: CardFont['weight'], letters: str
   url.searchParams.set('family', `${family}:wght@${weight}`);
   url.searchParams.set('text', letters);
   // Without a known browser as the user agent, the answer is TrueType, which the renderer can read.
-  const css = await (await get(url.href)).text();
+  const css = new TextDecoder().decode(await get(url.href));
   const source = /src: url\((https:[^)]+)\) format\('(?:truetype|opentype)'\)/.exec(css);
   if (!source) throw new Error(`Google Fonts returned no TrueType font for ${family}`);
-  return { name, data: await (await get(source[1])).arrayBuffer(), weight, style: 'normal' };
+  return { name, data: await get(source[1]), weight, style: 'normal' };
 }
 
 async function loadFonts(lang: string): Promise<CardFont[]> {
@@ -71,6 +72,10 @@ const loading = new Map<string, Promise<CardFont[]>>();
 /** The letters of every card of a language, loaded once for all of them. */
 export function getCardFonts(lang: string): Promise<CardFont[]> {
   let fonts = loading.get(lang);
-  if (!fonts) loading.set(lang, (fonts = loadFonts(lang)));
+  if (!fonts) {
+    loading.set(lang, (fonts = loadFonts(lang)));
+    // The development server can try again once the network is back.
+    fonts.catch(() => loading.delete(lang));
+  }
   return fonts;
 }
