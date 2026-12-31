@@ -12,6 +12,7 @@ content/docs/<lang>/                 # Pages (.mdx), meta.json (sidebar titles a
 app/[lang]/                          # Root layout and the page route
 app/search-index/[file]/route.ts     # Static search index per language (/search-index/<lang>.json)
 app/sitemap.ts                       # /sitemap.xml: every page, in the languages that have translated it
+app/og/[...path]/route.tsx           # Social cards (/og/<lang>/<page>.png), drawn by the build
 components/                          # Home page, category index, MDX components, search dialog
 lib/                                 # i18n, content source, UI translations, remark plugin for videos
 lib/effect-previews.json             # Live filter-effect preview definitions (controls, defaults)
@@ -29,6 +30,13 @@ wrangler.toml                        # Cloudflare Workers Static Assets
 .github/workflows/build.yml          # Test + build on pull requests
 .github/workflows/deploy.yml         # Build + deploy on push to main
 ```
+
+## Social cards
+
+The build draws an Open Graph picture for every translated page, in the look of the cards on
+[beutl.beditor.net](https://beutl.beditor.net): the section, the title and the `description` of the page, and
+the first PNG or JPEG on it. Pages with a live effect preview show its poster, and pages without a picture only
+text. The build loads the letters for it from Google Fonts.
 
 ## Development
 

@@ -19,6 +19,12 @@ test -f out/index.txt
 test -f out/get-started/install.html
 test -f out/get-started/install.txt
 test ! -e out/en
+# Every page names a social card (og:image), and the build drew each of them.
+test -f out/og/en/index.png
+test -f out/og/ja/get-started/install.png
+grep -rhoE 'property="og:image" content="[^"?]+' out --include='*.html' \
+  | sed 's|.*https://docs.beutl.beditor.net|out|' | sort -u > /tmp/og-images.txt
+xargs ls < /tmp/og-images.txt > /dev/null
 count=$(find out -type f | wc -l)
 echo "build file count: $count"
 if [ "$count" -lt 1000 ]; then
