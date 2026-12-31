@@ -5,7 +5,7 @@ const withMDX = createMDX();
 
 // Languages served with a prefix; keep in sync with lib/i18n.ts.
 const PREFIXED_LANGUAGES = ['ja', 'zh-CN', 'ko', 'es', 'de', 'fr', 'it', 'pl', 'pt-BR', 'ru', 'tr', 'vi'];
-const NOT_ENGLISH = [...PREFIXED_LANGUAGES, 'en', '_next', 'img', 'media', 'search-index']
+const NOT_ENGLISH = [...PREFIXED_LANGUAGES, 'en', '_next', 'img', 'media', 'og', 'search-index']
   .map((segment) => segment.replace('-', '\\-'))
   .join('|');
 

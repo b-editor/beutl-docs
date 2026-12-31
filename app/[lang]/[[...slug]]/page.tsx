@@ -11,6 +11,7 @@ import { HomePage } from '@/components/home-page';
 import { getLanguageAlternates, isTranslated, source } from '@/lib/source';
 import { i18n } from '@/lib/i18n';
 import { gitConfig } from '@/lib/shared';
+import { getOpenGraph } from '@/lib/social-card';
 
 type Props = PageProps<'/[lang]/[[...slug]]'>;
 
@@ -74,5 +75,6 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       canonical: isTranslated(page) ? page.url : languages[i18n.defaultLanguage],
       languages,
     },
+    openGraph: await getOpenGraph(page),
   };
 }

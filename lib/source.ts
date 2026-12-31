@@ -20,7 +20,7 @@ export const source = loader({
   i18n,
 });
 
-type SourcePage = NonNullable<ReturnType<typeof source.getPage>>;
+export type SourcePage = NonNullable<ReturnType<typeof source.getPage>>;
 
 /**
  * Whether a page is written in the language of its URL. A language that has not translated a page
